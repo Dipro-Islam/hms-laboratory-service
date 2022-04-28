@@ -1,0 +1,17 @@
+server:
+  port: ${PORT:9020}
+  servlet:
+    context-path: /api/v1/lis
+
+spring:
+  main:
+    allow-bean-definition-overriding: true
+  application:
+    name: lis-service
+  profiles:
+    active: '@spring.active.profile@'
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui-custom.html
+    operationsSorter: method
