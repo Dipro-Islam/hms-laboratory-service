@@ -1,0 +1,52 @@
+package co.egen.somch.lis.entity;
+
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.experimental.Accessors;
+import org.hibernate.annotations.GenericGenerator;
+
+import javax.persistence.*;
+import java.util.List;
+
+@Entity
+@Table(name = "lis_test_template")
+@Data
+@NoArgsConstructor
+@Accessors(chain = true)
+public class TestTemplate extends Auditable  {
+
+    @Id
+    @GeneratedValue(generator = "uuid")
+    @GenericGenerator(name = "uuid", strategy = "uuid2")
+    private String id;
+
+    @Column(name = "template_name")
+    private String templateName;
+
+    @Column(name = "template_description")
+    private String templateDescription;
+
+    @Column(name = "result_entry_form")
+    private String resultEntryForm;
+
+    @Column(name = "report_print_file")
+    private String reportPrintFile;
+
+    @Column(name = "report_title")
+    private String reportTitle;
+
+    @Column(name = "test_method")
+    private String testMethod;
+
+    @Column(name = "interpretation")
+    private String interpretation;
+
+    @Column(name = "report_comment")
+    private String reportComment;
+
+    @OneToMany(mappedBy = "testTemplate", fetch = FetchType.LAZY)
+    private List<TestItem> testItemList;
+
+    @OneToMany(mappedBy = "testTemplate", fetch = FetchType.LAZY)
+    private List<PatientTestResult> patientTestResultList;
+}
