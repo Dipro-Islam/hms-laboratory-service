@@ -1,0 +1,42 @@
+package co.egen.somch.lis.entity;
+
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.experimental.Accessors;
+import org.hibernate.annotations.GenericGenerator;
+
+import javax.persistence.*;
+import java.util.List;
+
+@Entity
+@Table(name = "lis_sample_collection")
+@Data
+@NoArgsConstructor
+@Accessors(chain = true)
+public class SampleCollection extends Auditable {
+
+    @Id
+    @GeneratedValue(generator = "uuid")
+    @GenericGenerator(name = "uuid", strategy = "uuid2")
+    private String id;
+
+    @Column(name = "barcode_uid")
+    private String barcodeUid;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "sample_id", nullable = false, foreignKey = @ForeignKey(name = "fk_lis_sample_collection_sample_id"))
+    private TestSample testSample;
+
+    @Column(name = "sample_id", insertable = false, updatable = false)
+    private String sampleId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "sample_container_id", nullable = false, foreignKey = @ForeignKey(name = "fk_lis_sample_collection_sample_container_id"))
+    private TestSampleContainer testSampleContainer;
+
+    @Column(name = "sample_container_id", insertable = false, updatable = false)
+    private String sampleContainerId;
+
+    @OneToMany(mappedBy = "sampleCollection", fetch = FetchType.LAZY)
+    private List<PatientTestDetail> patientTestDetailList;
+}

@@ -1,0 +1,153 @@
+package co.egen.somch.lis.entity;
+
+import com.fasterxml.jackson.annotation.JsonFormat;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.experimental.Accessors;
+import org.hibernate.annotations.GenericGenerator;
+import org.springframework.format.annotation.DateTimeFormat;
+
+import javax.persistence.*;
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Entity
+@Table(name = "lis_patient_test_detail")
+@Data
+@NoArgsConstructor
+@Accessors(chain = true)
+public class PatientTestDetail extends Auditable {
+
+    @Id
+    @GeneratedValue(generator = "uuid")
+    @GenericGenerator(name = "uuid", strategy = "uuid2")
+    private String id;
+
+    @Column(name = "prescription_id")
+    private String prescriptionId;
+
+    @Column(name = "admission_id")
+    private String admissionId;
+
+    @Column(name = "invoice_id")
+    private String invoiceId;
+
+    @Column(name = "invoice_uid")
+    private String invoiceUid;
+
+    @Column(name = "invoice_detail_id")
+    private String invoiceDetailId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "test_item_id", nullable = false, foreignKey = @ForeignKey(name = "fk_lis_patient_test_detail_test_item_id"))
+    private TestItem testItem;
+
+    @Column(name = "test_item_id", insertable = false, updatable = false)
+    private String testItemId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "sample_id", nullable = false, foreignKey = @ForeignKey(name = "fk_lis_patient_test_detail_sample_id"))
+    private TestSample testSample;
+
+    @Column(name = "sample_id", insertable = false, updatable = false)
+    private String sampleId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "sample_container_id", nullable = false, foreignKey = @ForeignKey(name = "fk_lis_patient_test_detail_sample_container_id"))
+    private TestSampleContainer testSampleContainer;
+
+    @Column(name = "sample_container_id", insertable = false, updatable = false)
+    private String sampleContainerId;
+
+    //(0=pending, 1=appointed, 2=appointment canceled, 3=image captured, 4=report prepared, 5=report verified, 6= report finalized, 7= report addendum)
+    @Column(name = "status")
+    private String status;
+
+    @Column(name = "canceled_by")
+    private String canceledBy;
+
+    @Column(name = "canceled_at")
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime canceledAt;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "sample_collection_id", nullable = true, foreignKey = @ForeignKey(name = "fk_lis_patient_test_detail_sample_collection_id"))
+    private SampleCollection sampleCollection;
+
+    @Column(name = "sample_collection_id", insertable = false, updatable = false)
+    private String sampleCollectionId;
+
+    @Column(name = "collected_count")
+    private Integer collectedCount;
+
+    @Column(name = "collected_by")
+    private String collectedBy;
+
+    @Column(name = "collected_at")
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime collectedAt;
+
+    @Column(name = "received_by")
+    private String receivedBy;
+
+    @Column(name = "received_at")
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime receivedAt;
+
+    @Column(name = "prepared_by")
+    private String preparedBy;
+
+    @Column(name = "prepared_at")
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime preparedAt;
+
+    @Column(name = "verified_by")
+    private String verifiedBy;
+
+    @Column(name = "verified_at")
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime verifiedAt;
+
+    @Column(name = "finalized_by")
+    private String finalizedBy;
+
+    @Column(name = "finalized_at")
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime finalizedAt;
+
+    @Column(name = "printed_count")
+    private Integer printedCount;
+
+    @Column(name = "printed_by")
+    private String printedBy;
+
+    @Column(name = "printed_at")
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime printedAt;
+
+    @Column(name = "report_received_by")
+    private String reportReceivedBy;
+
+    @Column(name = "report_received_at")
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime reportReceivedAt;
+
+    @Column(name = "report_delivered_by")
+    private String reportDeliveredBy;
+
+    @Column(name = "report_delivered_at")
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime reportDeliveredAt;
+
+    @OneToMany(mappedBy = "patientTestDetail", fetch = FetchType.LAZY)
+    private List<PatientTestResult> patientTestResultList;
+}

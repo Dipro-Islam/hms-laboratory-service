@@ -1,0 +1,70 @@
+package co.egen.somch.lis.entity;
+
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.experimental.Accessors;
+import org.hibernate.annotations.GenericGenerator;
+
+import javax.persistence.*;
+import java.util.List;
+
+@Entity
+@Table(name = "lis_test_item")
+@Data
+@NoArgsConstructor
+@Accessors(chain = true)
+public class TestItem extends Auditable {
+
+    @Id
+    @GeneratedValue(generator = "uuid")
+    @GenericGenerator(name = "uuid", strategy = "uuid2")
+    private String id;
+
+    @Column(name = "item_id")
+    private String itemId;
+
+    @Column(name = "service_unit_id")
+    private String serviceUnitId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "sample_id", nullable = false, foreignKey = @ForeignKey(name = "fk_lis_test_item_sample_id"))
+    private TestSample testSample;
+
+    @Column(name = "sample_id", insertable = false, updatable = false)
+    private String sampleId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "sample_container_id", nullable = false, foreignKey = @ForeignKey(name = "fk_lis_test_item_sample_container_id"))
+    private TestSampleContainer testSampleContainer;
+
+    @Column(name = "sample_container_id", insertable = false, updatable = false)
+    private String sampleContainerId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "test_template_id", nullable = false, foreignKey = @ForeignKey(name = "fk_lis_test_item_template_id"))
+    private TestTemplate testTemplate;
+
+    @Column(name = "test_template_id", insertable = false, updatable = false)
+    private String testTemplateId;
+
+    @Column(name = "normal_report_time")
+    private Integer normalReportTime;
+
+    @Column(name = "urgent_report_time")
+    private Integer urgentReportTime;
+
+    @Column(name = "sample_collection_note")
+    private String sampleCollectionNote;
+
+    @OneToMany(mappedBy = "testItem", fetch = FetchType.LAZY)
+    private List<TestItemAttribute> testItemAttributeList;
+
+    @OneToMany(mappedBy = "testItem", fetch = FetchType.LAZY)
+    private List<AnalyzerAttributeMap> analyzerAttributeMapList;
+
+    @OneToMany(mappedBy = "testItem", fetch = FetchType.LAZY)
+    private List<PatientTestDetail> patientTestDetailList;
+
+    @OneToMany(mappedBy = "testItem", fetch = FetchType.LAZY)
+    private List<PatientTestResult> patientTestResultList;
+}
