@@ -21,7 +21,7 @@ public class AnalyzerAttributeMap extends Auditable {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "analyzer_attribute_id", nullable = false, foreignKey = @ForeignKey(name = "fk_lis_analyzer_attribute_map_analyzer_attribute_id"))
-    private AnalyzerAttribute AnalyzerAttribute;
+    private AnalyzerAttribute analyzerAttribute;
 
     @Column(name = "analyzer_attribute_id", insertable = false, updatable = false)
     private String analyzerAttributeId;
