@@ -24,17 +24,23 @@ public class TestSampleService {
     private final TestSampleRepository testSampleRepository;
 
     public TestSampleDto saveTestSample(TestSampleDto testSampleDto) {
-        log.info("req for save test sample {}", testSampleDto);
+        TestSample testSample = new TestSample();
+        testSample = TestSampleTransformService.toTestSample(testSample, testSampleDto);
+        return TestSampleTransformService.toTestSampleDto(testSampleRepository.save(testSample), testSampleDto);
+    }
+
+    public TestSampleDto updateTestSample(TestSampleDto testSampleDto) {
         TestSample testSample = new TestSample();
         testSample = TestSampleTransformService.toTestSample(testSample, testSampleDto);
         return TestSampleTransformService.toTestSampleDto(testSampleRepository.save(testSample), testSampleDto);
     }
 
     public void deleteSaveTestSample(String id) {
+        log.info("req for save test sample {}", id);
         testSampleRepository.deleteById(id);
     }
 
-    public Page<TestSampleDto> getAllSaveTestSample(TestSampleSearchDto testSampleSearchDto, Pageable pageable) {
+    public Page<TestSampleDto> getAllTestSample(TestSampleSearchDto testSampleSearchDto, Pageable pageable) {
         Predicate predicate = TestSamplePredicateService.searchTestSample(testSampleSearchDto);
         return TestSampleTransformService.toTestSampleDtoPage(testSampleRepository.findAll(predicate, pageable), pageable);
     }
