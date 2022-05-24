@@ -21,6 +21,7 @@ import javax.transaction.Transactional;
 @Transactional
 @RequiredArgsConstructor
 public class TestSampleService {
+
     private final TestSampleRepository testSampleRepository;
 
     public TestSampleDto saveTestSample(TestSampleDto testSampleDto) {

@@ -32,6 +32,5 @@ public class TestSampleTransformService {
     public static Page<TestSampleDto> toTestSampleDtoPage(Page<TestSample> testSamplePage, Pageable pageable) {
         List<TestSampleDto> testSampleDtos = new ArrayList<>();
         return new PageImpl<>(toTestSampleDtoList(testSamplePage.getContent(), testSampleDtos), pageable, testSamplePage.getTotalElements());
-
     }
 }
