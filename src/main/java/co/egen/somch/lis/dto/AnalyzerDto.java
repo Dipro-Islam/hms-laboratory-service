@@ -3,6 +3,7 @@ package co.egen.somch.lis.dto;
 import co.egen.somch.lis.entity.AnalyzerAttribute;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 
@@ -12,6 +13,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Accessors(chain = true)
+@EqualsAndHashCode(of = {"id"})
 public class AnalyzerDto {
 
     private String id;

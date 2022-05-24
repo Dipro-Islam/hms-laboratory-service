@@ -12,7 +12,7 @@ public class AnalyzerTransformService {
                 .setLisInterface(analyzerDto.getLisInterface());
     }
 
-    public static AnalyzerDto toAnalyzer(Analyzer analyzer, AnalyzerDto analyzerDto){
+    public static AnalyzerDto toAnalyzer(AnalyzerDto analyzerDto, Analyzer analyzer){
         return analyzerDto.setId(analyzer.getId())
                 .setAnalyzerUid(analyzer.getAnalyzerUid())
                 .setAnalyzerName(analyzer.getAnalyzerName())
