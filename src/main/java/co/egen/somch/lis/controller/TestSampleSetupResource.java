@@ -24,13 +24,13 @@ public class TestSampleSetupResource {
     private final TestSampleService testSampleService;
 
     @PostMapping()
-    TestSampleSetupDto saveTestSampleSetup(TestSampleSetupDto testSampleSetupDto) {
+    TestSampleSetupDto saveTestSampleSetup(@RequestBody TestSampleSetupDto testSampleSetupDto) {
         log.info("req for save test sample {}", testSampleSetupDto.toString());
         return testSampleService.saveTestSampleSetup(testSampleSetupDto);
     }
 
     @PutMapping()
-    TestSampleSetupDto updateTestSampleSetup(TestSampleSetupDto testSampleSetupDto) {
+    TestSampleSetupDto updateTestSampleSetup(@RequestBody TestSampleSetupDto testSampleSetupDto) {
         log.info("req for save test sample {}", testSampleSetupDto.toString());
         return testSampleService.updateTestSampleSetup(testSampleSetupDto);
     }
@@ -39,6 +39,12 @@ public class TestSampleSetupResource {
     TestSampleSetupDto getTestSampleSetup(@PathVariable String id) {
         log.info("req get sample by id  {}", id);
         return testSampleService.getTestSampleSetup(id);
+    }
+
+    @GetMapping("/get-all2")
+    Page<TestSampleSetupDto> getAllTestSampleSetup() {
+        log.info("req 222");
+        return null;
     }
 
     @GetMapping("/get-all")
