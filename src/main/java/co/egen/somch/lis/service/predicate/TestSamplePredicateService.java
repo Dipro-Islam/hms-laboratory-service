@@ -1,21 +1,21 @@
 package co.egen.somch.lis.service.predicate;
 
 import co.egen.somch.lis.dto.TestSampleSearchDto;
-import co.egen.somch.lis.entity.QTestSample;
+import co.egen.somch.lis.entity.QTestSampleSetup;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
 
 public class TestSamplePredicateService {
-    private final static QTestSample qItemSample = QTestSample.testSample;
+    private final static QTestSampleSetup qItemSampleSetup = QTestSampleSetup.testSampleSetup;
 
-    public static Predicate searchTestSample(TestSampleSearchDto testSampleSearchDto) {
+    public static Predicate searchTestSampleSetup(TestSampleSearchDto testSampleSearchDto) {
 
         BooleanBuilder b = new BooleanBuilder();
 
         if (testSampleSearchDto.getSampleName() != null && StringUtils.isNotBlank(testSampleSearchDto.getSampleName())) {
             BooleanBuilder storeBB = new BooleanBuilder();
-            storeBB.and(qItemSample.sampleName.eq(testSampleSearchDto.getSampleName()));
+            storeBB.and(qItemSampleSetup.sampleName.eq(testSampleSearchDto.getSampleName()));
             b.and(storeBB);
         }
 
