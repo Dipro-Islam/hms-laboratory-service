@@ -22,7 +22,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.validation.Valid;
-import java.util.Objects;
 
 @RestController
 @RequestMapping(path="/analyzer", produces = {"application/json"})
@@ -37,65 +36,34 @@ public class AnalyzerController {
     @PostMapping()
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<AnalyzerDto>> save(@Valid @RequestBody AnalyzerDto analyzerDto) {
-        try {
-            log.info("Saving analyzer", analyzerDto);
-            return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), analyzerService.saveAnalyzer(analyzerDto));
-        } catch (NotFoundException e) {
-            log.warn("{}", e.getMessage());
-            return apiResponseEntityFactory.notFound(e.getMessage());
-        } catch (IllegalArgumentException e) {
-            log.warn("{}", e.getMessage());
-            return apiResponseEntityFactory.badRequest(e.getMessage());
-        } catch (Exception e) {
-            e.printStackTrace();
-            log.error("Error in Analyzer {}", e.getMessage());
-            return apiResponseEntityFactory.errorResponse(StatusEnum.ERROR.getValue());
-        }
+        log.info("Saving analyzer", analyzerDto);
+        return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), analyzerService.saveAnalyzer(analyzerDto));
     }
 
     @PutMapping("/{id}")
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<AnalyzerDto>> update(@Valid @RequestBody AnalyzerDto analyzerDto) {
-        try {
-            return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(),
+        return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(),
                     analyzerService.updateAnalyzer(analyzerDto));
-        } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return apiResponseEntityFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            e.printStackTrace();
-            log.error("Error in department {}", e.getMessage());
-            return apiResponseEntityFactory.errorResponse(StatusEnum.ERROR.getValue());
-        }
     }
 
     @DeleteMapping("/{id}")
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
-        try {
-            analyzerService.delete(id);
-            return apiResponseEntityFactory.deleteResponse();
-        } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return apiResponseEntityFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            log.error("Error in analyzer delete {}", e.getMessage());
-            return apiResponseEntityFactory.errorResponse(StatusEnum.ERROR.getValue());
-        }
+        analyzerService.delete(id);
+        return apiResponseEntityFactory.deleteResponse();
     }
 
     @GetMapping("/{id}")
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<AnalyzerDto>> getById(@PathVariable("id") String id) {
-        try {
-            return apiResponseEntityFactory.getResponse(analyzerService.getByAnalyzerId(id));
-        } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return apiResponseEntityFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            log.error("Error in getting analyzer info by id {}", e.getMessage());
-            return apiResponseEntityFactory.errorResponse(StatusEnum.ERROR.getValue());
-        }
+        return apiResponseEntityFactory.getResponse(analyzerService.getByAnalyzerId(id));
+    }
+
+    @PostMapping("/search")
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<Page<AnalyzerDto>>> searchDepartment(@RequestBody AnalyzerDto analyzerDto) {
+        return apiResponseEntityFactory.getResponse(analyzerService.searchAnalyzer(analyzerDto));
     }
 
 

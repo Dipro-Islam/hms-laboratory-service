@@ -2,6 +2,7 @@ package co.egen.somch.lis.dto;
 
 import co.egen.somch.lis.entity.Analyzer;
 import co.egen.somch.lis.entity.AnalyzerAttributeMap;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -16,10 +17,11 @@ import java.util.List;
 public class AnalyzerAttributeDto {
 
     private String id;
-    private Analyzer analyzer;
+    @JsonIgnoreProperties({"analyzerAttributeList"})
+    private AnalyzerDto analyzerDto;
     private String analyzerAttributeCode;
     private String analyzerName;
     private String resultUnit;
     private String normalRange;
-    private List<AnalyzerAttributeMap> analyzerAttributeMapList;
+    private List<AnalyzerAttributeMapDto> analyzerAttributeMapDtoList;
 }

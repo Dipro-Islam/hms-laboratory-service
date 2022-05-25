@@ -1,6 +1,7 @@
 package co.egen.somch.lis.dto;
 
 import co.egen.somch.lis.entity.TestItem;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -13,7 +14,8 @@ import lombok.experimental.Accessors;
 public class AnalyzerAttributeMapDto {
 
     private String id;
-    private co.egen.somch.lis.entity.AnalyzerAttribute AnalyzerAttribute;
+    @JsonIgnoreProperties({"analyzerAttributeMapDtoList"})
+    private AnalyzerAttributeDto analyzerAttributeDto;
     private String analyzerAttributeId;
     private TestItem testItem;
     private String testItemId;

@@ -9,6 +9,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 import org.springframework.cloud.openfeign.EnableFeignClients;
 import org.springframework.context.annotation.Bean;
+import org.springframework.data.projection.SpelAwareProxyProjectionFactory;
 
 @SpringBootApplication
 @EnableFeignClients("co.egen.somch.lis")
@@ -33,6 +34,11 @@ public class LisServiceApplication {
                 )
                 // AddSecurityItem section applies created scheme globally
                 .addSecurityItem(new SecurityRequirement().addList("accessTokenSecurityScheme"));
+    }
+
+    @Bean
+    public SpelAwareProxyProjectionFactory projectionFactory() {
+        return new SpelAwareProxyProjectionFactory();
     }
 
 }

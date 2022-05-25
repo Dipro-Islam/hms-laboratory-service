@@ -1,0 +1,23 @@
+
+
+### post analyzer
+POST http://localhost:9009/api/v1/lis/analyzer/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "searchTerm" : "abcd"
+}
+###
+GET http://localhost:9009/api/v1/lis/analyzer/4bce8d8e-dbfa-11ec-9d64-0242ac120002
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+### Post analyzer
+POST http://localhost:9009/api/v1/lis/analyzer
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "id": 1
+}
