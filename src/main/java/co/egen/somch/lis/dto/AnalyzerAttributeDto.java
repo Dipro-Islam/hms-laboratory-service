@@ -16,7 +16,6 @@ import java.util.List;
 public class AnalyzerAttributeDto extends SearchDto {
 
     private String id;
-    @JsonIgnoreProperties({"analyzerAttributeList"})
     private AnalyzerDto analyzerDto;
     private String analyzerAttributeCode;
     private String analyzerName;

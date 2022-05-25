@@ -14,7 +14,6 @@ import lombok.experimental.Accessors;
 public class AnalyzerAttributeMapDto {
 
     private String id;
-    @JsonIgnoreProperties({"analyzerAttributeMapDtoList"})
     private AnalyzerAttributeDto analyzerAttributeDto;
     private String analyzerAttributeId;
     private TestItem testItem;
