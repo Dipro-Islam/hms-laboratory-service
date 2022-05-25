@@ -1,6 +1,10 @@
 package co.egen.somch.lis.dto;
 
-import co.egen.somch.lis.entity.*;
+import co.egen.somch.lis.entity.PatientTestResult;
+import co.egen.somch.lis.entity.SampleCollection;
+import co.egen.somch.lis.entity.TestItem;
+import co.egen.somch.lis.entity.TestSampleContainer;
+import co.egen.somch.lis.entity.TestSampleSetup;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -23,7 +27,7 @@ public class PatientTestDetailDto {
     private String invoiceDetailId;
     private TestItem testItem;
     private String testItemId;
-    private TestSample testSample;
+    private TestSampleSetup testSampleSetup;
     private String sampleId;
     private TestSampleContainer testSampleContainer;
     private String sampleContainerId;
