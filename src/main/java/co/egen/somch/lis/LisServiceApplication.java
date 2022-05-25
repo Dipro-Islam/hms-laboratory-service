@@ -36,9 +36,4 @@ public class LisServiceApplication {
                 .addSecurityItem(new SecurityRequirement().addList("accessTokenSecurityScheme"));
     }
 
-    @Bean
-    public SpelAwareProxyProjectionFactory projectionFactory() {
-        return new SpelAwareProxyProjectionFactory();
-    }
-
 }
