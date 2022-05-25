@@ -15,7 +15,6 @@ import java.util.List;
 @AllArgsConstructor
 @Accessors(chain = true)
 public class TestSampleSetupDto {
-
     private String id;
     private String sampleName;
     private List<TestItem> testItemList;
