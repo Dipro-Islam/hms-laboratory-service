@@ -1,6 +1,5 @@
 package co.egen.somch.lis.controller;
 
-import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.AnalyzerDto;
@@ -62,7 +61,7 @@ public class AnalyzerController {
 
     @PostMapping("/search")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<Page<AnalyzerDto>>> searchDepartment(@RequestBody AnalyzerDto analyzerDto) {
+    public ResponseEntity<ApiResponse<Page<AnalyzerDto>>> searchAnalyzer(@RequestBody AnalyzerDto analyzerDto) {
         return apiResponseEntityFactory.getResponse(analyzerService.searchAnalyzer(analyzerDto));
     }
 
