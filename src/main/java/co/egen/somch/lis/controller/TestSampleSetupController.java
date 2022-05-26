@@ -46,7 +46,7 @@ public class TestSampleSetupController {
         return apiResponseEntityFactory.getResponse(testSampleService.getTestSampleSetup(id));
     }
 
-    @GetMapping("/get-all")
+    @PostMapping("/search")
     ResponseEntity<ApiResponse<Page<TestSampleSetupDto>>> getAllTestSampleSetup(@RequestBody TestSampleSearchDto testSampleSearchDto, Pageable pageable) {
         log.info("req to get all testSample by pageable data");
         return apiResponseEntityFactory.getResponse(testSampleService.getAllTestSampleSetup(testSampleSearchDto, pageable));
