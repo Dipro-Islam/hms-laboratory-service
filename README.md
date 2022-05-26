@@ -2,7 +2,7 @@
 mvn spring-boot:run -P local
 
 ### swagger
-http://localhost:9014/api/v1/lis/swagger-ui/index.html
+http://localhost:9021/api/v1/lis/swagger-ui/index.html
 
 ### Run instruction
 1 clone somch-common , then checkout to dev branch, then run: mvn clean install
