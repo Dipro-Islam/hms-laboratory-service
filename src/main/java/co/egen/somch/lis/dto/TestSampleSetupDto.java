@@ -1,5 +1,6 @@
 package co.egen.somch.lis.dto;
 
+import co.egen.somch.lis.entity.Auditable;
 import co.egen.somch.lis.entity.PatientTestDetail;
 import co.egen.somch.lis.entity.SampleCollection;
 import co.egen.somch.lis.entity.TestItem;
@@ -14,7 +15,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Accessors(chain = true)
-public class TestSampleSetupDto {
+public class TestSampleSetupDto extends Auditable {
     private String id;
     private String sampleName;
     private List<TestItem> testItemList;
