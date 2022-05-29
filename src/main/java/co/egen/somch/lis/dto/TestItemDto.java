@@ -1,6 +1,6 @@
 package co.egen.somch.lis.dto;
 
-import co.egen.somch.lis.entity.AnalyzerAttributeMap;
+import co.egen.somch.lis.entity.AnalyzerAttributeAligning;
 import co.egen.somch.lis.entity.PatientTestDetail;
 import co.egen.somch.lis.entity.PatientTestResult;
 import co.egen.somch.lis.entity.TestItemAttribute;
@@ -33,7 +33,7 @@ public class TestItemDto {
     private Integer urgentReportTime;
     private String sampleCollectionNote;
     private List<TestItemAttribute> testItemAttributeList;
-    private List<AnalyzerAttributeMap> analyzerAttributeMapList;
+    private List<AnalyzerAttributeAligning> analyzerAttributeAligningList;
     private List<PatientTestDetail> patientTestDetailList;
     private List<PatientTestResult> patientTestResultList;
 }

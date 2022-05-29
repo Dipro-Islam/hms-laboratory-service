@@ -1,6 +1,6 @@
 package co.egen.somch.lis.dto;
 
-import co.egen.somch.lis.entity.AnalyzerAttribute;
+import co.egen.somch.lis.request_dto.SearchDto;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -12,7 +12,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Accessors(chain = true)
-public class AnalyzerDto {
+public class AnalyzerDto extends SearchDto {
 
     private String id;
     private String analyzerUid;
@@ -20,5 +20,5 @@ public class AnalyzerDto {
 
     //(0=by test name, 1=by test code)
     private Integer lisInterface;
-    private List<AnalyzerAttribute> analyzerAttributeList;
+    private List<AnalyzerAttributeDto> analyzerAttributeList;
 }

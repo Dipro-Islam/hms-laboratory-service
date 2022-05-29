@@ -12,7 +12,7 @@ import javax.persistence.*;
 @Data
 @NoArgsConstructor
 @Accessors(chain = true)
-public class AnalyzerAttributeMap extends Auditable {
+public class AnalyzerAttributeAligning extends Auditable {
 
     @Id
     @GeneratedValue(generator = "uuid")

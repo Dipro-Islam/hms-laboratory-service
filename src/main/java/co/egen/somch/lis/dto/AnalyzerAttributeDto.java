@@ -1,7 +1,7 @@
 package co.egen.somch.lis.dto;
 
-import co.egen.somch.lis.entity.Analyzer;
-import co.egen.somch.lis.entity.AnalyzerAttributeMap;
+import co.egen.somch.lis.request_dto.SearchDto;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -13,13 +13,13 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Accessors(chain = true)
-public class AnalyzerAttributeDto {
+public class AnalyzerAttributeDto extends SearchDto {
 
     private String id;
-    private Analyzer analyzer;
+    private AnalyzerDto analyzerDto;
     private String analyzerAttributeCode;
     private String analyzerName;
     private String resultUnit;
     private String normalRange;
-    private List<AnalyzerAttributeMap> analyzerAttributeMapList;
+    private List<AnalyzerAttributeAligningDto> analyzerAttributeMapDtoList;
 }

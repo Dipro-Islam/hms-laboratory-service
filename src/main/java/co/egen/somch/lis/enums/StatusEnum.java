@@ -6,7 +6,10 @@ public enum StatusEnum {
 	PENDING("PENDING"),
 	ENABLED("ENABLED"),
 	DISABLED("DISABLED"),
-	DELETED("DELETED");
+	DELETED("DELETED"),
+	SAVE_SUCCESSFULLY("Saved successfully!"),
+	UPDATE_SUCCESSFULLY("Update successfully!"),
+	ERROR("ERROR!");
 
 	private final String value;
 	
