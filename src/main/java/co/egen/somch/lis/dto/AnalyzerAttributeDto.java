@@ -21,5 +21,5 @@ public class AnalyzerAttributeDto extends SearchDto {
     private String analyzerName;
     private String resultUnit;
     private String normalRange;
-    private List<AnalyzerAttributeMapDto> analyzerAttributeMapDtoList;
+    private List<AnalyzerAttributeAligningDto> analyzerAttributeMapDtoList;
 }

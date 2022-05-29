@@ -49,5 +49,5 @@ public class AnalyzerAttribute extends Auditable {
     private String normalRange;
 
     @OneToMany(mappedBy = "analyzerAttribute", fetch = FetchType.LAZY)
-    private List<AnalyzerAttributeMap> analyzerAttributeMapList;
+    private List<AnalyzerAttributeAligning> analyzerAttributeAligningList;
 }

@@ -11,7 +11,7 @@ import lombok.experimental.Accessors;
 @NoArgsConstructor
 @AllArgsConstructor
 @Accessors(chain = true)
-public class AnalyzerAttributeMapDto {
+public class AnalyzerAttributeAligningDto {
 
     private String id;
     private AnalyzerAttributeDto analyzerAttributeDto;

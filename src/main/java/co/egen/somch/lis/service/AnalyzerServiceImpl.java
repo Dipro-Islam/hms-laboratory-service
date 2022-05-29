@@ -1,7 +1,6 @@
 package co.egen.somch.lis.service;
 
 import co.egen.somch.common.exception.NotFoundException;
-import co.egen.somch.common.utill.DtoToEntityConversionUtil;
 import co.egen.somch.lis.dto.AnalyzerDto;
 import co.egen.somch.lis.entity.Analyzer;
 import co.egen.somch.lis.repository.AnalyzerRepository;
@@ -27,8 +26,8 @@ public class AnalyzerServiceImpl implements AnalyzerService {
 
     @Override
     public AnalyzerDto saveAnalyzer(AnalyzerDto analyzerDto) {
-        Analyzer analyzer = analyzerRepository.save(AnalyzerTransformService.toAnalyzerDto(new Analyzer(), analyzerDto));
-        return DtoToEntityConversionUtil.convert(analyzer, AnalyzerDto.class);
+        Analyzer analyzer = analyzerRepository.save(AnalyzerTransformService.toAnalyzer(new Analyzer(), analyzerDto));
+        return AnalyzerTransformService.toAnalyzerDto(new AnalyzerDto(), analyzer);
     }
 
     @Override
@@ -39,9 +38,9 @@ public class AnalyzerServiceImpl implements AnalyzerService {
         }
         AtomicReference<Analyzer> analyzerAtom = new AtomicReference<>();
         analyzerOptional.ifPresent(analyzer-> {
-            analyzerAtom.set(analyzerRepository.save(AnalyzerTransformService.toAnalyzerDto(analyzerOptional.get(), analyzerDto)));
+            analyzerAtom.set(analyzerRepository.save(AnalyzerTransformService.toAnalyzer(analyzerOptional.get(), analyzerDto)));
         });
-        return AnalyzerTransformService.toAnalyzer(new AnalyzerDto(), analyzerAtom.get());
+        return AnalyzerTransformService.toAnalyzerDto(new AnalyzerDto(), analyzerAtom.get());
     }
 
     @Override
@@ -58,7 +57,7 @@ public class AnalyzerServiceImpl implements AnalyzerService {
         if(analyzerOptional.isEmpty()) {
             throw new NotFoundException(String.format("Analyzer is not found with id [%s]", id));
         }
-        return AnalyzerTransformService.toAnalyzer(new AnalyzerDto(), analyzerOptional.get());
+        return AnalyzerTransformService.toAnalyzerDto(new AnalyzerDto(), analyzerOptional.get());
     }
 
     @Override
@@ -68,6 +67,6 @@ public class AnalyzerServiceImpl implements AnalyzerService {
         }
         Pageable pageable = PageRequest.of(analyzerDto.getOffset(), analyzerDto.getSize(), Sort.by("id").descending());
         Predicate analyzerPredicate = AnalyzerPredicate.searchAnalyzer(analyzerDto);
-        return DtoToEntityConversionUtil.convertPage(analyzerRepository.findAll(analyzerPredicate, pageable), AnalyzerDto.class);
+        return AnalyzerTransformService.toAnalyzerDtoPage(analyzerRepository.findAll(analyzerPredicate, pageable), pageable);
     }
 }
