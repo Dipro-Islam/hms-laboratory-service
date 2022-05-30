@@ -1,0 +1,71 @@
+package co.egen.somch.lis.service;
+
+import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.lis.dto.AnalyzerAttributeDto;
+import co.egen.somch.lis.entity.AnalyzerAttribute;
+import co.egen.somch.lis.repository.AnalyzerAttributeRepository;
+import co.egen.somch.lis.service.predicate.AnalyzerAttributePredicate;
+import co.egen.somch.lis.service.transform.AnalyzerAttributeTransformService;
+import com.querydsl.core.types.Predicate;
+import lombok.RequiredArgsConstructor;
+import org.apache.commons.lang3.StringUtils;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.stereotype.Service;
+
+import java.util.Optional;
+import java.util.concurrent.atomic.AtomicReference;
+
+@RequiredArgsConstructor
+@Service
+public class AnalyzerAttributeServiceImpl implements AnalyzerAttributeService{
+    private final AnalyzerAttributeRepository analyzerAttributeRepository;
+
+    @Override
+    public AnalyzerAttributeDto saveAnalyzerAttribute(AnalyzerAttributeDto analyzerAttributeDto) {
+        AnalyzerAttribute analyzerAttribute = analyzerAttributeRepository.save(AnalyzerAttributeTransformService.toAnalyzerAttribute(new AnalyzerAttribute(), analyzerAttributeDto));
+        return AnalyzerAttributeTransformService.toAnalyzerAttributeDto(new AnalyzerAttributeDto(), analyzerAttribute);
+    }
+
+    @Override
+    public AnalyzerAttributeDto updateAnalyzerAttribute(AnalyzerAttributeDto analyzerAttributeDto) {
+        Optional<AnalyzerAttribute> analyzerAttributeOptional = analyzerAttributeRepository.findById(analyzerAttributeDto.getId());
+        if(analyzerAttributeOptional.isEmpty()) {
+            throw new NotFoundException(String.format("Analyzer Attribute is not found with id [%s]", analyzerAttributeDto.getId()));
+        }
+        AtomicReference<AnalyzerAttribute> analyzerAttributeAtom = new AtomicReference<>();
+        analyzerAttributeOptional.ifPresent(analyzer-> {
+            analyzerAttributeAtom.set(analyzerAttributeRepository.save(AnalyzerAttributeTransformService.toAnalyzerAttribute(analyzerAttributeOptional.get(), analyzerAttributeDto)));
+        });
+        return AnalyzerAttributeTransformService.toAnalyzerAttributeDto(new AnalyzerAttributeDto(), analyzerAttributeAtom.get());
+    }
+
+    @Override
+    public void delete(String id) {
+        analyzerAttributeRepository.deleteById(id);
+    }
+
+    @Override
+    public AnalyzerAttributeDto getByAnalyzerAttributeId(String id) {
+        if(StringUtils.isBlank(id)) {
+            throw new IllegalArgumentException(String.format("analyzerAttributeId cannot be empty [%s]",id));
+        }
+        Optional<AnalyzerAttribute> analyzerAttributeOptional = analyzerAttributeRepository.findById(id);
+        if(analyzerAttributeOptional.isEmpty()) {
+            throw new NotFoundException(String.format("Analyzer Attribute is not found with id [%s]", id));
+        }
+        return AnalyzerAttributeTransformService.toAnalyzerAttributeDto(new AnalyzerAttributeDto(), analyzerAttributeOptional.get());
+    }
+
+    @Override
+    public Page<AnalyzerAttributeDto> searchAnalyzerAttribute(AnalyzerAttributeDto analyzerAttributeDto) {
+        if(analyzerAttributeDto==null) {
+            throw new IllegalArgumentException("analyzerAttributeDto cannot be empty!");
+        }
+        Pageable pageable = PageRequest.of(analyzerAttributeDto.getOffset(), analyzerAttributeDto.getSize(), Sort.by("id").descending());
+        Predicate analyzerAttributePredicate = AnalyzerAttributePredicate.searchAnalyzerAttribute(analyzerAttributeDto);
+        return AnalyzerAttributeTransformService.toAnalyzerAttributeDtoPage(analyzerAttributeRepository.findAll(analyzerAttributePredicate, pageable), pageable);
+    }
+}
