@@ -14,7 +14,7 @@ import java.util.List;
 public class AnalyzerAttributeTransformService {
 
     public static AnalyzerAttribute toAnalyzerAttribute(AnalyzerAttribute analyzerAttribute, AnalyzerAttributeDto analyzerAttributeDto) {
-        return analyzerAttribute.setAnalyzerName(analyzerAttributeDto.getAnalyzerName())
+        return analyzerAttribute.setAnalyzerAttributeName(analyzerAttributeDto.getAnalyzerAttributeName())
                 .setAnalyzer(AnalyzerTransformService.toAnalyzer(new Analyzer(), analyzerAttributeDto.getAnalyzerDto()))
                 .setAnalyzerAttributeCode(analyzerAttributeDto.getAnalyzerAttributeCode())
                 .setResultUnit(analyzerAttributeDto.getResultUnit())
@@ -22,7 +22,7 @@ public class AnalyzerAttributeTransformService {
     }
 
     public static AnalyzerAttributeDto toAnalyzerAttributeDto(AnalyzerAttributeDto analyzerAttributeDto, AnalyzerAttribute analyzerAttribute) {
-        return analyzerAttributeDto.setAnalyzerName(analyzerAttribute.getAnalyzerName())
+        return analyzerAttributeDto.setAnalyzerAttributeName(analyzerAttribute.getAnalyzerAttributeName())
                 .setAnalyzerDto(AnalyzerTransformService.toAnalyzerDto(new AnalyzerDto(), analyzerAttribute.getAnalyzer()))
                 .setAnalyzerAttributeCode(analyzerAttribute.getAnalyzerAttributeCode())
                 .setResultUnit(analyzerAttribute.getResultUnit())
