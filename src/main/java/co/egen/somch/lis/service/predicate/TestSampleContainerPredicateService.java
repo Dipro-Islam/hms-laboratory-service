@@ -10,15 +10,12 @@ public class TestSampleContainerPredicateService {
     private final static QTestSampleContainer qTestSampleContainer = QTestSampleContainer.testSampleContainer;
 
     public static Predicate searchTestSampleContainerSetup(TestSampleContainerSearchDto testSampleContainerSearchDto) {
-
         BooleanBuilder b = new BooleanBuilder();
-
         if (null != testSampleContainerSearchDto.getSampleContainerName() && StringUtils.isNotBlank(testSampleContainerSearchDto.getSampleContainerName())) {
             BooleanBuilder storeBB = new BooleanBuilder();
-            storeBB.and(qTestSampleContainer.sampleContainerName.eq(testSampleContainerSearchDto.getSampleContainerName()));
+            storeBB.and(qTestSampleContainer.sampleContainerName.like("%" + testSampleContainerSearchDto.getSampleContainerName() + "%"));
             b.and(storeBB);
         }
-
         return b;
     }
 }
