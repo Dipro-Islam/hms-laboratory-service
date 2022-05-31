@@ -2,6 +2,7 @@ package co.egen.somch.lis.entity;
 
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 
@@ -50,4 +51,9 @@ public class AnalyzerAttribute extends Auditable {
 
     @OneToMany(mappedBy = "analyzerAttribute", fetch = FetchType.LAZY)
     private List<AnalyzerAttributeAligning> analyzerAttributeAligningList;
+
+    public AnalyzerAttribute(String id) {
+
+        this.id = id;
+    }
 }
