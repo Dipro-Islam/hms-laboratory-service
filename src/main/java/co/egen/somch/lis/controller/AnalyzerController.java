@@ -39,7 +39,7 @@ public class AnalyzerController {
         return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), analyzerService.saveAnalyzer(analyzerDto));
     }
 
-    @PutMapping("/{id}")
+    @PutMapping()
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<AnalyzerDto>> update(@Valid @RequestBody AnalyzerDto analyzerDto) {
         return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(),
