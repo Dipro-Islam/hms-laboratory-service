@@ -1,0 +1,59 @@
+package co.egen.somch.lis.service.testSampleContainerSetup;
+
+import co.egen.somch.lis.dto.TestSampleContainerDto;
+import co.egen.somch.lis.dto.TestSampleContainerSearchDto;
+import co.egen.somch.lis.entity.TestSampleContainer;
+import co.egen.somch.lis.exception.NotFoundException;
+import co.egen.somch.lis.repository.TestSampleContainerSetupRepository;
+import co.egen.somch.lis.service.predicate.TestSampleContainerPredicateService;
+import co.egen.somch.lis.service.transform.TestSampleContainerSetupTransformService;
+import com.querydsl.core.types.Predicate;
+import lombok.AllArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+
+@Slf4j
+@Service
+@AllArgsConstructor
+public class TestSampleContainerSetupServiceImpl implements TestSampleContainerSetupService {
+    private final TestSampleContainerSetupRepository testSampleContainerSetupRepository;
+
+
+    @Override
+    public TestSampleContainerDto saveTestSampleContainerSetup(TestSampleContainerDto testSampleContainerDto) {
+        log.info("saveTestSampleContainerSetup");
+        TestSampleContainer testSampleContainer = new TestSampleContainer();
+        testSampleContainer = TestSampleContainerSetupTransformService.toTestSampleContainer(testSampleContainer, testSampleContainerDto);
+        return TestSampleContainerSetupTransformService.totoTestSampleContainerDto(testSampleContainerSetupRepository.save(testSampleContainer), testSampleContainerDto);
+    }
+
+    @Override
+    public TestSampleContainerDto updateTestSampleContainerSetup(TestSampleContainerDto testSampleContainerDto) {
+        log.info("updateTestSampleContainerSetup");
+        TestSampleContainer testSampleContainer = new TestSampleContainer();
+        testSampleContainer = TestSampleContainerSetupTransformService.toTestSampleContainer(testSampleContainer, testSampleContainerDto);
+        return TestSampleContainerSetupTransformService.totoTestSampleContainerDto(testSampleContainerSetupRepository.save(testSampleContainer), testSampleContainerDto);
+    }
+
+    @Override
+    public void deleteTestSampleContainerSetup(String id) {
+        log.info("deleteTestSampleContainerSetup");
+        testSampleContainerSetupRepository.deleteById(id);
+    }
+
+    @Override
+    public Page<TestSampleContainerDto> getAllTestSampleContainerSetup(TestSampleContainerSearchDto testSampleContainerSearchDto, Pageable pageable) {
+        log.info("getAllTestSampleContainerSetup");
+        Predicate predicate = TestSampleContainerPredicateService.searchTestSampleContainerSetup(testSampleContainerSearchDto);
+        return TestSampleContainerSetupTransformService.toTestSampleContainerPage(testSampleContainerSetupRepository.findAll(predicate, pageable), pageable);
+    }
+
+    @Override
+    public TestSampleContainerDto getTestSampleContainerContainerSetup(String id) {
+        log.info("getTestSampleContainerContainerSetup");
+        TestSampleContainerDto TestSampleContainerDto = new TestSampleContainerDto();
+        return TestSampleContainerSetupTransformService.totoTestSampleContainerDto(testSampleContainerSetupRepository.findById(id).orElseThrow(() -> new NotFoundException("Test Sample", "id", id)), TestSampleContainerDto);
+    }
+}
