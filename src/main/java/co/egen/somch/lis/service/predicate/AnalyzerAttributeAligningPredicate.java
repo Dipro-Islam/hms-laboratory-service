@@ -17,7 +17,7 @@ public class AnalyzerAttributeAligningPredicate {
         BooleanBuilder b = new BooleanBuilder();
 
         if(StringUtils.isNotBlank(analyzerAttributeAligningDto.getSearchTerm())) {
-            b.or(Q_ANALYZER_ATTRIBUTE_ALIGNING.analyzerAttribute.analyzerName.containsIgnoreCase(analyzerAttributeAligningDto.getSearchTerm()));
+
         }
         return b;
     }
