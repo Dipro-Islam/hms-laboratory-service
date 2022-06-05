@@ -21,6 +21,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.validation.Valid;
+import java.util.List;
 
 @RestController
 @RequestMapping(path="/analyzer-attribute", produces = {"application/json"})
@@ -39,7 +40,7 @@ public class AnalyzerAttributeController {
         return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), analyzerAttributeService.saveAnalyzerAttribute(analyzerAttributeDto));
     }
 
-    @PutMapping("/{id}")
+    @PutMapping()
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<AnalyzerAttributeDto>> update(@Valid @RequestBody AnalyzerAttributeDto analyzerAttributeDto) {
         return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(),
@@ -63,5 +64,11 @@ public class AnalyzerAttributeController {
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<Page<AnalyzerAttributeDto>>> searchAnalyzerAttribute(@RequestBody AnalyzerAttributeDto analyzerAttributeDto) {
         return apiResponseEntityFactory.getResponse(analyzerAttributeService.searchAnalyzerAttribute(analyzerAttributeDto));
+    }
+
+    @GetMapping("/all")
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<List<AnalyzerAttributeDto>>> findAllAnalyzerAttribute() {
+        return apiResponseEntityFactory.getResponse(analyzerAttributeService.findAllAnalyzerAttribute(true));
     }
 }

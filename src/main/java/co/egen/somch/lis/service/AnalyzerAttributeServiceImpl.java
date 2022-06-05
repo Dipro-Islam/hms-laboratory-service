@@ -15,6 +15,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicReference;
 
@@ -67,5 +69,10 @@ public class AnalyzerAttributeServiceImpl implements AnalyzerAttributeService{
         Pageable pageable = PageRequest.of(analyzerAttributeDto.getOffset(), analyzerAttributeDto.getSize(), Sort.by("id").descending());
         Predicate analyzerAttributePredicate = AnalyzerAttributePredicate.searchAnalyzerAttribute(analyzerAttributeDto);
         return AnalyzerAttributeTransformService.toAnalyzerAttributeDtoPage(analyzerAttributeRepository.findAll(analyzerAttributePredicate, pageable), pageable);
+    }
+
+    @Override
+    public List<AnalyzerAttributeDto> findAllAnalyzerAttribute(Boolean enabled) {
+        return AnalyzerAttributeTransformService.toAnalyzerAttributeDtoList(analyzerAttributeRepository.findAllByEnabled(enabled), new ArrayList<>());
     }
 }

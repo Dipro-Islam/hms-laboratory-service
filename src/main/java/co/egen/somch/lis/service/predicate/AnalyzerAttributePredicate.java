@@ -17,8 +17,8 @@ public class AnalyzerAttributePredicate {
         BooleanBuilder b = new BooleanBuilder();
         if(StringUtils.isNotBlank(analyzerAttributeDto.getSearchTerm())) {
             b.or(Q_ANALYZER_ATTRIBUTE.analyzerAttributeCode.containsIgnoreCase(analyzerAttributeDto.getSearchTerm()))
-                    .or(Q_ANALYZER_ATTRIBUTE.analyzerName.containsIgnoreCase(analyzerAttributeDto.getSearchTerm()))
-                    .or(Q_ANALYZER_ATTRIBUTE.resultUnit.containsIgnoreCase(analyzerAttributeDto.getResultUnit()))
+                    .or(Q_ANALYZER_ATTRIBUTE.analyzerAttributeName.containsIgnoreCase(analyzerAttributeDto.getSearchTerm()))
+                    .or(Q_ANALYZER_ATTRIBUTE.resultUnit.containsIgnoreCase(analyzerAttributeDto.getSearchTerm()))
                     .or(Q_ANALYZER_ATTRIBUTE.normalRange.containsIgnoreCase(analyzerAttributeDto.getSearchTerm()));
 
         }

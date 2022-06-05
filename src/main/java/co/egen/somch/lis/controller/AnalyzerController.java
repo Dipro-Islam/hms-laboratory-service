@@ -21,6 +21,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.validation.Valid;
+import java.util.List;
 
 @RestController
 @RequestMapping(path="/analyzer", produces = {"application/json"})
@@ -65,5 +66,10 @@ public class AnalyzerController {
         return apiResponseEntityFactory.getResponse(analyzerService.searchAnalyzer(analyzerDto));
     }
 
+    @GetMapping("/all")
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<List<AnalyzerDto>>> findAllAnalyzer() {
+        return apiResponseEntityFactory.getResponse(analyzerService.findAllAnalyzer(true));
+    }
 
 }

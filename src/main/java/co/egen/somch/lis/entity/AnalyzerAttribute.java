@@ -41,7 +41,7 @@ public class AnalyzerAttribute extends Auditable {
     private String analyzerAttributeCode;
 
     @Column(name = "analyzer_attribute_name")
-    private String analyzerName;
+    private String analyzerAttributeName;
 
     @Column(name = "result_unit")
     private String resultUnit;
