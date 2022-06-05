@@ -2,6 +2,12 @@ package co.egen.somch.lis.service.testItem;
 
 import co.egen.somch.lis.dto.TestItemDto;
 import co.egen.somch.lis.dto.TestItemSearchDto;
+import co.egen.somch.lis.entity.TestItem;
+import co.egen.somch.lis.exception.NotFoundException;
+import co.egen.somch.lis.repository.TestItemRepository;
+import co.egen.somch.lis.service.predicate.TestItemPredicateService;
+import co.egen.somch.lis.service.transform.TestItemTransformSetupService;
+import com.querydsl.core.types.Predicate;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -12,28 +18,33 @@ import org.springframework.stereotype.Service;
 @Service
 @AllArgsConstructor
 public class TestItemSetupServiceImpl implements TestItemSetupService {
+    private final TestItemRepository testItemRepository;
+
+
     @Override
     public TestItemDto saveTestItemSetup(TestItemDto testItemDto) {
-        return null;
+        return TestItemTransformSetupService.toTestItemDto(testItemRepository.save(TestItemTransformSetupService.toTestItem(new TestItem(), testItemDto)), new TestItemDto());
     }
 
     @Override
     public TestItemDto updateTestItemSetup(TestItemDto testItemDto) {
-        return null;
+        return TestItemTransformSetupService.toTestItemDto(testItemRepository.save(TestItemTransformSetupService.toTestItem(new TestItem(), testItemDto)), new TestItemDto());
     }
 
     @Override
     public void deleteTestItemSetup(String id) {
-
+        testItemRepository.deleteById(id);
     }
 
     @Override
-    public Page<TestItemDto> getAllTestItemSetup(TestItemSearchDto TestItemSearchDto, Pageable pageable) {
-        return null;
+    public Page<TestItemDto> getAllTestItemSetup(TestItemSearchDto testItemSearchDto, Pageable pageable) {
+        Predicate predicate = TestItemPredicateService.searchTestItemSetup(testItemSearchDto);
+        return TestItemTransformSetupService.toTestItemDtoPage(testItemRepository.findAll(predicate, pageable), pageable);
     }
 
     @Override
     public TestItemDto getTestItemSetup(String id) {
-        return null;
+        TestItemDto testItem = new TestItemDto();
+        return TestItemTransformSetupService.toTestItemDto(testItemRepository.findById(id).orElseThrow(() -> new NotFoundException("Test od", "id", id)), testItem);
     }
 }
