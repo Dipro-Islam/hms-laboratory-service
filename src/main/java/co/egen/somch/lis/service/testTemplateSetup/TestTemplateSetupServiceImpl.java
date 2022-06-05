@@ -1,0 +1,58 @@
+package co.egen.somch.lis.service.testTemplateSetup;
+
+import co.egen.somch.lis.dto.TestTemplateDto;
+import co.egen.somch.lis.dto.TestTemplateSearchDto;
+import co.egen.somch.lis.entity.TestTemplate;
+import co.egen.somch.lis.exception.NotFoundException;
+import co.egen.somch.lis.repository.TestTemplateRepository;
+import co.egen.somch.lis.service.predicate.TestTemplatePredicate;
+import co.egen.somch.lis.service.transform.TestTemplateSetupTransformService;
+import com.querydsl.core.types.Predicate;
+import lombok.AllArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+
+@Slf4j
+@Service
+@AllArgsConstructor
+public class TestTemplateSetupServiceImpl implements TestTemplateSetupService {
+    private final TestTemplateRepository testTemplateRepository;
+
+
+    @Override
+    public TestTemplateDto saveTestTemplateSetup(TestTemplateDto testTemplateDto) {
+        log.info("saveTestTemplateSetup");
+        TestTemplate testTemplate = new TestTemplate();
+        return TestTemplateSetupTransformService.toTestTemplateDto(testTemplateRepository.save(TestTemplateSetupTransformService.toTestTemplate(testTemplate, testTemplateDto)), testTemplateDto);
+    }
+
+    @Override
+    public TestTemplateDto updateTestTemplateSetup(TestTemplateDto testTemplateDto) {
+        log.info("updateTestTemplateSetup");
+        TestTemplate testTemplate = new TestTemplate();
+        return TestTemplateSetupTransformService.toTestTemplateDto(testTemplateRepository.save(TestTemplateSetupTransformService.toTestTemplate(testTemplate, testTemplateDto)), testTemplateDto);
+    }
+
+    @Override
+    public void deleteTestTemplateSetup(String id) {
+        log.info("deleteTestTemplateSetup");
+        testTemplateRepository.deleteById(id);
+    }
+
+    @Override
+    public Page<TestTemplateDto> getAllTestTemplateSetup(TestTemplateSearchDto testTemplateSearchDto, Pageable pageable) {
+        log.info("getAllTestTemplateSetup");
+        Predicate predicate = TestTemplatePredicate.searchTestTemplate(testTemplateSearchDto);
+        log.info("get all test template search criteria : " + predicate.toString());
+        return TestTemplateSetupTransformService.toTestSampleDtoPage(testTemplateRepository.findAll(predicate, pageable), pageable);
+    }
+
+    @Override
+    public TestTemplateDto getTestTemplateSetup(String id) {
+        log.info("getTestTemplateContainerSetup");
+        TestTemplateDto TestTemplateDto = new TestTemplateDto();
+        return TestTemplateSetupTransformService.toTestTemplateDto(testTemplateRepository.findById(id).orElseThrow(() -> new NotFoundException("Test Sample", "id", id)), TestTemplateDto);
+    }
+}
