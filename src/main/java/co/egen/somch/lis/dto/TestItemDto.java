@@ -22,6 +22,7 @@ public class TestItemDto {
 
     private String id;
     private String itemId;
+    private String testItemUid;
     private String serviceUnitId;
     private TestSampleSetup testSampleSetup;
     private String sampleId;
