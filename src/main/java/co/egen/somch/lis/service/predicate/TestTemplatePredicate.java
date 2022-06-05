@@ -11,25 +11,35 @@ public class TestTemplatePredicate {
 
     public static Predicate searchTestTemplate(TestTemplateSearchDto testTemplateSearchDto) {
         BooleanBuilder b = new BooleanBuilder();
-        if (testTemplateSearchDto.getTemplateName() != null && StringUtils.isNotBlank(testTemplateSearchDto.getTemplateName())) {
+        if (null != testTemplateSearchDto.getGlobalSearchText() && StringUtils.isNotBlank(testTemplateSearchDto.getGlobalSearchText())) {
             BooleanBuilder storeBB = new BooleanBuilder();
-            storeBB.and(qTestTemplate.templateName.like("%" + testTemplateSearchDto.getTemplateName() + "%"));
+            storeBB.or(qTestTemplate.templateName.like("%" + testTemplateSearchDto.getGlobalSearchText() + "%"))
+                    .or(qTestTemplate.reportTitle.like("%" + testTemplateSearchDto.getGlobalSearchText() + "%"))
+                    .or(qTestTemplate.resultEntryForm.like("%" + testTemplateSearchDto.getGlobalSearchText() + "%"))
+                    .or(qTestTemplate.reportPrintFile.like("%" + testTemplateSearchDto.getGlobalSearchText() + "%"));
+
             b.and(storeBB);
-        }
-        if (testTemplateSearchDto.getReportTitle() != null && StringUtils.isNotBlank(testTemplateSearchDto.getReportTitle())) {
-            BooleanBuilder storeBB = new BooleanBuilder();
-            storeBB.and(qTestTemplate.reportTitle.like("%" + testTemplateSearchDto.getReportTitle() + "%"));
-            b.and(storeBB);
-        }
-        if (testTemplateSearchDto.getResultEntryForm() != null && StringUtils.isNotBlank(testTemplateSearchDto.getResultEntryForm())) {
-            BooleanBuilder storeBB = new BooleanBuilder();
-            storeBB.and(qTestTemplate.resultEntryForm.like("%" + testTemplateSearchDto.getResultEntryForm() + "%"));
-            b.and(storeBB);
-        }
-        if (testTemplateSearchDto.getReportPrintFile() != null && StringUtils.isNotBlank(testTemplateSearchDto.getReportPrintFile())) {
-            BooleanBuilder storeBB = new BooleanBuilder();
-            storeBB.and(qTestTemplate.reportPrintFile.like("%" + testTemplateSearchDto.getReportPrintFile() + "%"));
-            b.and(storeBB);
+        } else {
+            if (null != testTemplateSearchDto.getTemplateName() && StringUtils.isNotBlank(testTemplateSearchDto.getTemplateName())) {
+                BooleanBuilder storeBB = new BooleanBuilder();
+                storeBB.and(qTestTemplate.templateName.like("%" + testTemplateSearchDto.getTemplateName() + "%"));
+                b.and(storeBB);
+            }
+            if (null != testTemplateSearchDto.getReportTitle() && StringUtils.isNotBlank(testTemplateSearchDto.getReportTitle())) {
+                BooleanBuilder storeBB = new BooleanBuilder();
+                storeBB.and(qTestTemplate.reportTitle.like("%" + testTemplateSearchDto.getReportTitle() + "%"));
+                b.and(storeBB);
+            }
+            if (null != testTemplateSearchDto.getResultEntryForm() && StringUtils.isNotBlank(testTemplateSearchDto.getResultEntryForm())) {
+                BooleanBuilder storeBB = new BooleanBuilder();
+                storeBB.and(qTestTemplate.resultEntryForm.like("%" + testTemplateSearchDto.getResultEntryForm() + "%"));
+                b.and(storeBB);
+            }
+            if (null != testTemplateSearchDto.getReportPrintFile() && StringUtils.isNotBlank(testTemplateSearchDto.getReportPrintFile())) {
+                BooleanBuilder storeBB = new BooleanBuilder();
+                storeBB.and(qTestTemplate.reportPrintFile.like("%" + testTemplateSearchDto.getReportPrintFile() + "%"));
+                b.and(storeBB);
+            }
         }
         return b;
     }

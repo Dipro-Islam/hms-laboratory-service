@@ -15,4 +15,5 @@ public class TestTemplateSearchDto {
     private String reportTitle;
     private String reportPrintFile;
     private String resultEntryForm;
+    private String globalSearchText;
 }
