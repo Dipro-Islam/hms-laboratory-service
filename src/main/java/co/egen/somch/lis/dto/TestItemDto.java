@@ -29,6 +29,7 @@ public class TestItemDto {
     private TestSampleContainer testSampleContainer;
     private String sampleContainerId;
     private TestTemplate testTemplate;
+    private String itemName;
     private String testTemplateId;
     private Integer normalReportTime;
     private Integer urgentReportTime;

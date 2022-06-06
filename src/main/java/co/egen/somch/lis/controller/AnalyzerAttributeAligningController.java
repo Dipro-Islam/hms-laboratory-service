@@ -25,7 +25,7 @@ import javax.validation.Valid;
 @RestController
 @Slf4j
 @RequiredArgsConstructor
-@RequestMapping(path="/analyzer-attribute-map", produces = {"application/json"})
+@RequestMapping(path="/analyzer-attribute-aligning", produces = {"application/json"})
 @Tag(name = "AnalyzerAttributeAligningController", description = "AnalyzerAttributeAligningController description")
 public class AnalyzerAttributeAligningController {
 
