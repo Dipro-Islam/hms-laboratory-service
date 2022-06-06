@@ -1,0 +1,69 @@
+package co.egen.somch.lis.controller;
+
+import co.egen.somch.common.model.ApiResponse;
+import co.egen.somch.common.model.ApiResponseEntityFactory;
+import co.egen.somch.lis.dto.TestItemDto;
+import co.egen.somch.lis.dto.TestItemSearchDto;
+import co.egen.somch.lis.enums.StatusEnum;
+import co.egen.somch.lis.service.testItem.TestItemSetupService;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@Slf4j
+@RestController
+@RequiredArgsConstructor
+@RequestMapping(path = "/test-item-setup", produces = {"application/json"})
+public class TestItemSetupController {
+    private final TestItemSetupService testItemSetupService;
+    private final ApiResponseEntityFactory apiResponseEntityFactory;
+
+    @PostMapping()
+    ResponseEntity<ApiResponse<TestItemDto>> saveTestItemSetup(@RequestBody TestItemDto testItemDto) {
+        log.info("req for save test item {}", testItemDto.toString());
+        return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), testItemSetupService.saveTestItemSetup(testItemDto));
+    }
+
+    @PutMapping()
+    ResponseEntity<ApiResponse<TestItemDto>> updateTestItemlateSetup(@RequestBody TestItemDto testItemDto) {
+        log.info("req for save test item {} : ", testItemDto.toString());
+        return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(), testItemSetupService.updateTestItemSetup(testItemDto));
+    }
+
+    @GetMapping("/{id}")
+    ResponseEntity<ApiResponse<TestItemDto>> getTestItemSetup(@PathVariable String id) {
+        log.info("req get item by id  {} : ", id);
+        return apiResponseEntityFactory.getResponse(testItemSetupService.getTestItemSetup(id));
+    }
+
+    @PostMapping("/search")
+    ResponseEntity<ApiResponse<Page<TestItemDto>>> getAllTestItemSetup(@RequestBody TestItemSearchDto testItemSearchDto, Pageable pageable) {
+        log.info("req to get all item by pageable data");
+        return apiResponseEntityFactory.getResponse(testItemSetupService.getAllTestItemSetup(testItemSearchDto, pageable));
+    }
+
+    @GetMapping("/get-all")
+    ResponseEntity<ApiResponse<List<TestItemDto>>> getAllTestItemSetup() {
+        log.info("req to get all item by pageable data");
+        return apiResponseEntityFactory.getResponse(testItemSetupService.getAllTestItemSetup());
+    }
+
+    @DeleteMapping("/{id}")
+    ResponseEntity<ApiResponse<Object>> deleteTestItemSetup(@PathVariable String id) {
+        log.info("req to delete item id : {} : ", id);
+        testItemSetupService.deleteTestItemSetup(id);
+        return apiResponseEntityFactory.deleteResponse();
+    }
+}
