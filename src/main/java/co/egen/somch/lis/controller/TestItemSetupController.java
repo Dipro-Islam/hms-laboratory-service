@@ -20,6 +20,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 @Slf4j
 @RestController
 @RequiredArgsConstructor
@@ -50,6 +52,12 @@ public class TestItemSetupController {
     ResponseEntity<ApiResponse<Page<TestItemDto>>> getAllTestItemSetup(@RequestBody TestItemSearchDto testItemSearchDto, Pageable pageable) {
         log.info("req to get all item by pageable data");
         return apiResponseEntityFactory.getResponse(testItemSetupService.getAllTestItemSetup(testItemSearchDto, pageable));
+    }
+
+    @GetMapping("/get-all")
+    ResponseEntity<ApiResponse<List<TestItemDto>>> getAllTestItemSetup() {
+        log.info("req to get all item by pageable data");
+        return apiResponseEntityFactory.getResponse(testItemSetupService.getAllTestItemSetup());
     }
 
     @DeleteMapping("/{id}")

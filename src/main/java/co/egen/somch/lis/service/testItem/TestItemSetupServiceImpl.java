@@ -14,6 +14,9 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Slf4j
 @Service
 @AllArgsConstructor
@@ -40,6 +43,12 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
     public Page<TestItemDto> getAllTestItemSetup(TestItemSearchDto testItemSearchDto, Pageable pageable) {
         Predicate predicate = TestItemPredicateService.searchTestItemSetup(testItemSearchDto);
         return TestItemTransformSetupService.toTestItemDtoPage(testItemRepository.findAll(predicate, pageable), pageable);
+    }
+
+    @Override
+    public List<TestItemDto> getAllTestItemSetup() {
+        List<TestItemDto> testItemDtoList = new ArrayList<>();
+        return TestItemTransformSetupService.toTestItemDtoList(testItemRepository.findAll(), testItemDtoList);
     }
 
     @Override
