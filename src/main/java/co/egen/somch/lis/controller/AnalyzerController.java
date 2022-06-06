@@ -4,7 +4,7 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.AnalyzerDto;
 import co.egen.somch.lis.enums.StatusEnum;
-import co.egen.somch.lis.service.AnalyzerService;
+import co.egen.somch.lis.service.analyzer.AnalyzerService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

@@ -1,4 +1,4 @@
-package co.egen.somch.lis.service;
+package co.egen.somch.lis.service.analyzerAttributeAligning;
 
 import co.egen.somch.lis.dto.AnalyzerAttributeAligningDto;
 import org.springframework.data.domain.Page;
