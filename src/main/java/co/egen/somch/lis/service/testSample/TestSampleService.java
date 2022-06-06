@@ -2,7 +2,7 @@ package co.egen.somch.lis.service.testSample;
 
 import co.egen.somch.lis.dto.TestSampleSearchDto;
 import co.egen.somch.lis.dto.TestSampleSetupDto;
-import co.egen.somch.lis.entity.TestSampleSetup;
+import co.egen.somch.lis.entity.TestSample;
 import co.egen.somch.lis.exception.NotFoundException;
 import co.egen.somch.lis.repository.TestSampleRepository;
 import co.egen.somch.lis.service.predicate.TestSamplePredicateService;
@@ -25,15 +25,15 @@ public class TestSampleService {
     private final TestSampleRepository testSampleRepository;
 
     public TestSampleSetupDto saveTestSampleSetup(TestSampleSetupDto testSampleSetupDto) {
-        TestSampleSetup testSampleSetup = new TestSampleSetup();
-        testSampleSetup = TestSampleTransformSetupService.toTestSample(testSampleSetup, testSampleSetupDto);
-        return TestSampleTransformSetupService.toTestSampleDto(testSampleRepository.save(testSampleSetup), testSampleSetupDto);
+        TestSample testSample = new TestSample();
+        testSample = TestSampleTransformSetupService.toTestSample(testSample, testSampleSetupDto);
+        return TestSampleTransformSetupService.toTestSampleDto(testSampleRepository.save(testSample), testSampleSetupDto);
     }
 
     public TestSampleSetupDto updateTestSampleSetup(TestSampleSetupDto testSampleSetupDto) {
-        TestSampleSetup testSampleSetup = new TestSampleSetup();
-        testSampleSetup = TestSampleTransformSetupService.toTestSample(testSampleSetup, testSampleSetupDto);
-        return TestSampleTransformSetupService.toTestSampleDto(testSampleRepository.save(testSampleSetup), testSampleSetupDto);
+        TestSample testSample = new TestSample();
+        testSample = TestSampleTransformSetupService.toTestSample(testSample, testSampleSetupDto);
+        return TestSampleTransformSetupService.toTestSampleDto(testSampleRepository.save(testSample), testSampleSetupDto);
     }
 
     public void deleteSaveTestSampleSetup(String id) {

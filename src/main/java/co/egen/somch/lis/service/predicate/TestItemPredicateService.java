@@ -14,9 +14,9 @@ public class TestItemPredicateService {
         if (testItemSearchDto.getGlobalText() != null && StringUtils.isNotBlank(testItemSearchDto.getGlobalText())) {
             BooleanBuilder storeBB = new BooleanBuilder();
             storeBB.or(Q_TEST_ITEM.testItemRate.like("%" + testItemSearchDto.getGlobalText() + "%"))
-                    .or(Q_TEST_ITEM.serviceUnitId.like("%" + testItemSearchDto.getGlobalText() + "%"))
-                    .or(Q_TEST_ITEM.testItemUid.like("%" + testItemSearchDto.getGlobalText() + "%"))
-                    .or(Q_TEST_ITEM.testSampleSetup.sampleName.like("%" + testItemSearchDto.getGlobalText() + "%"))
+                    .or(Q_TEST_ITEM.departmentId.like("%" + testItemSearchDto.getGlobalText() + "%"))
+                    .or(Q_TEST_ITEM.testItemCode.like("%" + testItemSearchDto.getGlobalText() + "%"))
+                    .or(Q_TEST_ITEM.testSample.sampleName.like("%" + testItemSearchDto.getGlobalText() + "%"))
                     .or(Q_TEST_ITEM.testSampleContainer.sampleContainerName.like("%" + testItemSearchDto.getGlobalText() + "%"))
                     .or(Q_TEST_ITEM.testTemplate.templateName.like("%" + testItemSearchDto.getGlobalText() + "%"))
             ;

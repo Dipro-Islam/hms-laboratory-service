@@ -34,7 +34,7 @@ public class SampleCollection extends Auditable {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "sample_id", nullable = false, foreignKey = @ForeignKey(name = "fk_lis_sample_collection_sample_id"))
-    private TestSampleSetup testSampleSetup;
+    private TestSample testSample;
 
     @Column(name = "sample_id", insertable = false, updatable = false)
     private String sampleId;
