@@ -20,7 +20,7 @@ import java.util.List;
 @Data
 @NoArgsConstructor
 @Accessors(chain = true)
-public class TestSampleSetup extends Auditable {
+public class TestSample extends Auditable {
     @Id
     @GeneratedValue(generator = "uuid")
     @GenericGenerator(name = "uuid", strategy = "uuid2")
@@ -29,12 +29,12 @@ public class TestSampleSetup extends Auditable {
     @Column(name = "sample_name")
     private String sampleName;
 
-    @OneToMany(mappedBy = "testSampleSetup", fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "testSample", fetch = FetchType.LAZY)
     private List<TestItem> testItemList;
 
-    @OneToMany(mappedBy = "testSampleSetup", fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "testSample", fetch = FetchType.LAZY)
     private List<PatientTestDetail> patientTestDetailList;
 
-    @OneToMany(mappedBy = "testSampleSetup", fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "testSample", fetch = FetchType.LAZY)
     private List<SampleCollection> sampleCollectionList;
 }

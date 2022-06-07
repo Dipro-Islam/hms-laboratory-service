@@ -1,9 +1,7 @@
 package co.egen.somch.lis.service.transform;
 
 import co.egen.somch.lis.dto.AnalyzerDto;
-import co.egen.somch.lis.dto.TestSampleSetupDto;
 import co.egen.somch.lis.entity.Analyzer;
-import co.egen.somch.lis.entity.TestSampleSetup;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
