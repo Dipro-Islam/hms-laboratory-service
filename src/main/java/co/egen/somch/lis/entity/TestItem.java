@@ -35,9 +35,6 @@ public class TestItem extends Auditable {
     @Column(name = "test_item_code")
     private String testItemCode;
 
-    @Column(name = "item_name")
-    private String itemName;
-
     @Column(name = "department_id")
     private String departmentId;
 

@@ -17,7 +17,6 @@ public class TestItemDto {
     private String id;
     private String itemId;
     private String testItemCode;
-    private String itemName;
     private String departmentId;
     private String departmentName;
     private TestSample testSample;
