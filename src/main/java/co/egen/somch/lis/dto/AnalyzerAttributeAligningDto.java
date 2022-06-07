@@ -1,8 +1,6 @@
 package co.egen.somch.lis.dto;
 
-import co.egen.somch.lis.entity.TestItem;
 import co.egen.somch.lis.request_dto.SearchDto;
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;

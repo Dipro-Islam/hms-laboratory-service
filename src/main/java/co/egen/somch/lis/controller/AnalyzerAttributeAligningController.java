@@ -39,7 +39,7 @@ public class AnalyzerAttributeAligningController {
         return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), analyzerAttributeAligningService.saveAnalyzerAttributeAligning(analyzerAttributeAligningDto));
     }
 
-    @PutMapping("/{id}")
+    @PutMapping()
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<AnalyzerAttributeAligningDto>> update(@Valid @RequestBody AnalyzerAttributeAligningDto analyzerAttributeAligningDto) {
         return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(),

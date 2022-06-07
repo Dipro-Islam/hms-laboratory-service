@@ -4,8 +4,11 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.lis.dto.AnalyzerAttributeAligningDto;
 import co.egen.somch.lis.entity.AnalyzerAttributeAligning;
 import co.egen.somch.lis.repository.AnalyzerAttributeAligningRepository;
+import co.egen.somch.lis.service.analyzerAttribute.AnalyzerAttributeService;
 import co.egen.somch.lis.service.predicate.AnalyzerAttributeAligningPredicate;
+import co.egen.somch.lis.service.testItem.TestItemSetupService;
 import co.egen.somch.lis.service.transform.AnalyzerAttributeAligningTransformService;
+import co.egen.somch.lis.service.transform.TestItemTransformSetupService;
 import com.querydsl.core.types.Predicate;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
@@ -23,6 +26,8 @@ import java.util.concurrent.atomic.AtomicReference;
 public class AnalyzerAttributeAligningServiceImpl implements AnalyzerAttributeAligningService {
 
     private final AnalyzerAttributeAligningRepository analyzerAttributeAligningRepository;
+    private final TestItemSetupService testItemSetupService;
+    private final AnalyzerAttributeService analyzerAttributeService;
 
     @Override
     public AnalyzerAttributeAligningDto saveAnalyzerAttributeAligning(AnalyzerAttributeAligningDto analyzerAttributeAligningDto) {
@@ -69,6 +74,13 @@ public class AnalyzerAttributeAligningServiceImpl implements AnalyzerAttributeAl
         }
         Pageable pageable = PageRequest.of(analyzerAttributeAligningDto.getOffset(), analyzerAttributeAligningDto.getSize(), Sort.by("id").descending());
         Predicate analyzerAttributeAligningPredicate = AnalyzerAttributeAligningPredicate.searchAnalyzerAttributeAligning(analyzerAttributeAligningDto);
-        return AnalyzerAttributeAligningTransformService.toAnalyzerAttributeAligningDtoPage(analyzerAttributeAligningRepository.findAll(analyzerAttributeAligningPredicate, pageable), pageable);
+        Page<AnalyzerAttributeAligning> analyzerAttributeAligningPage = analyzerAttributeAligningRepository.findAll(analyzerAttributeAligningPredicate, pageable);
+        if(!analyzerAttributeAligningPage.isEmpty() && analyzerAttributeAligningPage.getContent().size()>0) {
+            for (int i = 0; i < analyzerAttributeAligningPage.getContent().size(); i++) {
+                analyzerAttributeAligningPage.getContent().get(i).setTestItem(testItemSetupService.getTestItemSetupEntity(analyzerAttributeAligningPage.getContent().get(i).getTestItemId()));
+                analyzerAttributeAligningPage.getContent().get(i).setAnalyzerAttribute(analyzerAttributeService.getEntityByAnalyzerAttributeId(analyzerAttributeAligningPage.getContent().get(i).getAnalyzerAttributeId()));
+            }
+        }
+        return AnalyzerAttributeAligningTransformService.toAnalyzerAttributeAligningDtoPage(analyzerAttributeAligningPage, pageable);
     }
 }

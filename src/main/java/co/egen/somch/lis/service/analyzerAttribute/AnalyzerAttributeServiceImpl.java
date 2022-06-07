@@ -62,6 +62,18 @@ public class AnalyzerAttributeServiceImpl implements AnalyzerAttributeService{
     }
 
     @Override
+    public AnalyzerAttribute getEntityByAnalyzerAttributeId(String id) {
+        if(StringUtils.isBlank(id)) {
+            throw new IllegalArgumentException(String.format("analyzerAttributeId cannot be empty [%s]",id));
+        }
+        Optional<AnalyzerAttribute> analyzerAttributeOptional = analyzerAttributeRepository.findById(id);
+        if(analyzerAttributeOptional.isEmpty()) {
+            throw new NotFoundException(String.format("Analyzer Attribute is not found with id [%s]", id));
+        }
+        return analyzerAttributeOptional.get();
+    }
+
+    @Override
     public Page<AnalyzerAttributeDto> searchAnalyzerAttribute(AnalyzerAttributeDto analyzerAttributeDto) {
         if(analyzerAttributeDto==null) {
             throw new IllegalArgumentException("analyzerAttributeDto cannot be empty!");
