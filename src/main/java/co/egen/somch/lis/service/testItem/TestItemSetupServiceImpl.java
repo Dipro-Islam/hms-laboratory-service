@@ -2,18 +2,26 @@ package co.egen.somch.lis.service.testItem;
 
 import co.egen.somch.lis.dto.TestItemDto;
 import co.egen.somch.lis.dto.TestItemSearchDto;
+import co.egen.somch.lis.entity.QTestItem;
+import co.egen.somch.lis.entity.QTestSample;
+import co.egen.somch.lis.entity.QTestSampleContainer;
+import co.egen.somch.lis.entity.QTestTemplate;
 import co.egen.somch.lis.entity.TestItem;
-import co.egen.somch.lis.exception.NotFoundException;
+import co.egen.somch.lis.projection.QTestItemProjection;
+import co.egen.somch.lis.projection.TestItemProjection;
 import co.egen.somch.lis.repository.TestItemRepository;
 import co.egen.somch.lis.service.predicate.TestItemPredicateService;
 import co.egen.somch.lis.service.transform.TestItemTransformSetupService;
 import com.querydsl.core.types.Predicate;
+import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import javax.persistence.EntityManager;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -22,7 +30,7 @@ import java.util.List;
 @AllArgsConstructor
 public class TestItemSetupServiceImpl implements TestItemSetupService {
     private final TestItemRepository testItemRepository;
-
+    private final EntityManager entityManager;
 
     @Override
     public TestItemDto saveTestItemSetup(TestItemDto testItemDto) {
@@ -40,9 +48,41 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
     }
 
     @Override
-    public Page<TestItemDto> getAllTestItemSetup(TestItemSearchDto testItemSearchDto, Pageable pageable) {
+    public Page<TestItemProjection> getAllTestItemSetup(TestItemSearchDto testItemSearchDto, Pageable pageable) {
         Predicate predicate = TestItemPredicateService.searchTestItemSetup(testItemSearchDto);
-        return TestItemTransformSetupService.toTestItemDtoPage(testItemRepository.findAll(predicate, pageable), pageable);
+        final QTestItem qTestItem = QTestItem.testItem;
+        final QTestSample qTestSample = QTestSample.testSample;
+        final QTestTemplate qTestTemplate = QTestTemplate.testTemplate;
+        final QTestSampleContainer qTestSampleContainer = QTestSampleContainer.testSampleContainer;
+        final JPAQuery<TestItem> qTestItemJPAQuery = new JPAQuery<>(entityManager);
+        qTestItemJPAQuery.from(qTestItem)
+                .leftJoin(qTestSample).on(qTestItem.testSample.id.eq(qTestSample.id))
+                .leftJoin(qTestTemplate).on(qTestItem.testTemplate.id.eq(qTestTemplate.id))
+                .leftJoin(qTestSampleContainer).on(qTestItem.testSampleContainer.id.eq(qTestSampleContainer.id))
+                .where(predicate).orderBy(qTestTemplate.createdDate.desc())
+                .limit(pageable.getPageSize())
+                .offset(pageable.getOffset());
+
+        List<TestItemProjection> testItemProjectionList = qTestItemJPAQuery.select(new QTestItemProjection(
+                qTestItem.id,
+                qTestItem.itemId,
+                qTestItem.testItemCode,
+                qTestItem.itemName,
+                qTestItem.departmentId,
+                qTestItem.departmentName,
+                qTestItem.testItemRate,
+                qTestSample.sampleName,
+                qTestItem.sampleId,
+                qTestSampleContainer.sampleContainerName,
+                qTestItem.sampleContainerId,
+                qTestTemplate.templateName,
+                qTestItem.testTemplateId,
+                qTestItem.normalReportTime,
+                qTestItem.urgentReportTime,
+                qTestItem.sampleCollectionNote
+        )).fetch();
+        return new PageImpl<>(testItemProjectionList, pageable, qTestItemJPAQuery.stream().count());
+//        return TestItemTransformSetupService.toTestItemDtoPage(testItemRepository.findAll(predicate, pageable), pageable);
     }
 
     @Override
@@ -52,8 +92,36 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
     }
 
     @Override
-    public TestItemDto getTestItemSetup(String id) {
-        TestItemDto testItem = new TestItemDto();
-        return TestItemTransformSetupService.toTestItemDto(testItemRepository.findById(id).orElseThrow(() -> new NotFoundException("Test od", "id", id)), testItem);
+    public TestItemProjection getTestItemSetup(String id) {
+        final QTestItem qTestItem = QTestItem.testItem;
+        final QTestSample qTestSample = QTestSample.testSample;
+        final QTestTemplate qTestTemplate = QTestTemplate.testTemplate;
+        final QTestSampleContainer qTestSampleContainer = QTestSampleContainer.testSampleContainer;
+        final JPAQuery<TestItem> qTestItemJPAQuery = new JPAQuery<>(entityManager);
+        return qTestItemJPAQuery.from(qTestItem)
+                .leftJoin(qTestSample).on(qTestItem.testSample.id.eq(qTestSample.id))
+                .leftJoin(qTestTemplate).on(qTestItem.testTemplate.id.eq(qTestTemplate.id))
+                .leftJoin(qTestSampleContainer).on(qTestItem.testSampleContainer.id.eq(qTestSampleContainer.id))
+                .where(qTestItem.id.eq(id)).select(new QTestItemProjection(qTestItem.id,
+                        qTestItem.itemId,
+                        qTestItem.itemName,
+                        qTestItem.testItemCode,
+                        qTestItem.departmentId,
+                        qTestItem.departmentName,
+                        qTestItem.testItemRate,
+                        qTestSample.sampleName,
+                        qTestItem.sampleId,
+                        qTestSampleContainer.sampleContainerName,
+                        qTestItem.sampleContainerId,
+                        qTestTemplate.templateName,
+                        qTestItem.testTemplateId,
+                        qTestItem.normalReportTime,
+                        qTestItem.urgentReportTime,
+                        qTestItem.sampleCollectionNote
+                )).fetchFirst();
+
+
+        //  return TestItemTransformSetupService.toTestItemDto(testItemRepository.findById(id).orElseThrow(() -> new NotFoundException("Test od", "id", id)), testItem);
+        //  return null;
     }
 }

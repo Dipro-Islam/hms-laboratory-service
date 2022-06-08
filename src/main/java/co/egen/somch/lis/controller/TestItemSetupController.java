@@ -5,6 +5,7 @@ import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.TestItemDto;
 import co.egen.somch.lis.dto.TestItemSearchDto;
 import co.egen.somch.lis.enums.StatusEnum;
+import co.egen.somch.lis.projection.TestItemProjection;
 import co.egen.somch.lis.service.testItem.TestItemSetupService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -43,13 +44,13 @@ public class TestItemSetupController {
     }
 
     @GetMapping("/{id}")
-    ResponseEntity<ApiResponse<TestItemDto>> getTestItemSetup(@PathVariable String id) {
+    ResponseEntity<ApiResponse<TestItemProjection>> getTestItemSetup(@PathVariable String id) {
         log.info("req get item by id  {} : ", id);
         return apiResponseEntityFactory.getResponse(testItemSetupService.getTestItemSetup(id));
     }
 
     @PostMapping("/search")
-    ResponseEntity<ApiResponse<Page<TestItemDto>>> getAllTestItemSetup(@RequestBody TestItemSearchDto testItemSearchDto, Pageable pageable) {
+    ResponseEntity<ApiResponse<Page<TestItemProjection>>> getAllTestItemSetup(@RequestBody TestItemSearchDto testItemSearchDto, Pageable pageable) {
         log.info("req to get all item by pageable data");
         return apiResponseEntityFactory.getResponse(testItemSetupService.getAllTestItemSetup(testItemSearchDto, pageable));
     }
