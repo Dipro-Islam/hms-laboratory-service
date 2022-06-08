@@ -28,9 +28,7 @@ public class AnalyzerAttributeAligningTransformService {
         return analyzerAttributeAligningDto.setAnalyzerAttributeId(analyzerAttributeAligning.getAnalyzerAttribute().getId())
                 .setTestItemId(analyzerAttributeAligning.getTestItemId())
                 .setAnalyzerAttributeId(analyzerAttributeAligning.getAnalyzerAttributeId())
-                .setId(analyzerAttributeAligning.getId())
-                .setTestItemDto(TestItemTransformSetupService.toTestItemDto(analyzerAttributeAligning.getTestItem(), new TestItemDto()))
-                .setAnalyzerAttributeDto(AnalyzerAttributeTransformService.toAnalyzerAttributeDto(new AnalyzerAttributeDto(), analyzerAttributeAligning.getAnalyzerAttribute()));
+                .setId(analyzerAttributeAligning.getId());
     }
 
     public static List<AnalyzerAttributeAligningDto> toAnalyzerAttributeAligningDtoList(List<AnalyzerAttributeAligning> analyzerAttributeAlignings, List<AnalyzerAttributeAligningDto> analyzerAttributeAligningDtos) {

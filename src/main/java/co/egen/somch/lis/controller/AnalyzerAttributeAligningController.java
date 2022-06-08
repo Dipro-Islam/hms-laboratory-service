@@ -3,6 +3,7 @@ package co.egen.somch.lis.controller;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.AnalyzerAttributeAligningDto;
+import co.egen.somch.lis.dto.projection.AnalyzerAttributeAligningProjection;
 import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.service.analyzerAttributeAligning.AnalyzerAttributeAligningService;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -61,7 +62,7 @@ public class AnalyzerAttributeAligningController {
 
     @PostMapping("/search")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<Page<AnalyzerAttributeAligningDto>>> searchAnalyzerAttributeAligning(@RequestBody AnalyzerAttributeAligningDto analyzerAttributeAligningDto) {
+    public ResponseEntity<ApiResponse<Page<AnalyzerAttributeAligningProjection>>> searchAnalyzerAttributeAligning(@RequestBody AnalyzerAttributeAligningDto analyzerAttributeAligningDto) {
         return apiResponseEntityFactory.getResponse(analyzerAttributeAligningService.searchAnalyzerAttributeAligning(analyzerAttributeAligningDto));
     }
 }
