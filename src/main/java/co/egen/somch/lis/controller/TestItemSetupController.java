@@ -37,7 +37,7 @@ public class TestItemSetupController {
     }
 
     @PutMapping()
-    ResponseEntity<ApiResponse<TestItemDto>> updateTestItemlateSetup(@RequestBody TestItemDto testItemDto) {
+    ResponseEntity<ApiResponse<TestItemDto>> updateTestItemSetup(@RequestBody TestItemDto testItemDto) {
         log.info("req for save test item {} : ", testItemDto.toString());
         return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(), testItemSetupService.updateTestItemSetup(testItemDto));
     }

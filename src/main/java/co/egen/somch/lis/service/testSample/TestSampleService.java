@@ -15,6 +15,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import javax.transaction.Transactional;
+import java.util.ArrayList;
+import java.util.List;
 
 @Slf4j
 @Service
@@ -41,7 +43,7 @@ public class TestSampleService {
         testSampleRepository.deleteById(id);
     }
 
-    public Page<TestSampleSetupDto> getAllTestSampleSetup(TestSampleSearchDto testSampleSearchDto, Pageable pageable) {
+    public Page<TestSampleSetupDto> testSampleSetupDtoSearch(TestSampleSearchDto testSampleSearchDto, Pageable pageable) {
         Predicate predicate = TestSamplePredicateService.searchTestSampleSetup(testSampleSearchDto);
         return TestSampleTransformSetupService.toTestSampleDtoPage(testSampleRepository.findAll(predicate, pageable), pageable);
     }
@@ -49,5 +51,10 @@ public class TestSampleService {
     public TestSampleSetupDto getTestSampleSetup(String id) {
         TestSampleSetupDto testSampleSetupDto = new TestSampleSetupDto();
         return TestSampleTransformSetupService.toTestSampleDto(testSampleRepository.findById(id).orElseThrow(() -> new NotFoundException("Test Sample", "id", id)), testSampleSetupDto);
+    }
+
+    public List<TestSampleSetupDto> getAllSampleSetup() {
+        List<TestSampleSetupDto> testSampleSetupDtos = new ArrayList<>();
+        return TestSampleTransformSetupService.toTestSampleDtoList(testSampleRepository.findAll(), testSampleSetupDtos);
     }
 }

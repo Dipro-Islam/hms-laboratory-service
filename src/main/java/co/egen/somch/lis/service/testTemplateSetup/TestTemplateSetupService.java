@@ -5,6 +5,8 @@ import co.egen.somch.lis.dto.TestTemplateSearchDto;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+import java.util.List;
+
 public interface TestTemplateSetupService {
     TestTemplateDto saveTestTemplateSetup(TestTemplateDto testTemplateDto);
 
@@ -12,7 +14,9 @@ public interface TestTemplateSetupService {
 
     void deleteTestTemplateSetup(String id);
 
-    Page<TestTemplateDto> getAllTestTemplateSetup(TestTemplateSearchDto TestTemplateSearchDto, Pageable pageable);
+    Page<TestTemplateDto> searchAllTestTemplateSetup(TestTemplateSearchDto TestTemplateSearchDto, Pageable pageable);
 
     TestTemplateDto getTestTemplateSetup(String id);
+
+    List<TestTemplateDto> getAllTestTemplateSetup();
 }

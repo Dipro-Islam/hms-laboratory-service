@@ -5,6 +5,8 @@ import co.egen.somch.lis.dto.TestSampleContainerSearchDto;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+import java.util.List;
+
 public interface TestSampleContainerSetupService {
     TestSampleContainerDto saveTestSampleContainerSetup(TestSampleContainerDto testSampleContainerDto);
 
@@ -12,7 +14,9 @@ public interface TestSampleContainerSetupService {
 
     void deleteTestSampleContainerSetup(String id);
 
-    Page<TestSampleContainerDto> getAllTestSampleContainerSetup(TestSampleContainerSearchDto testSampleContainerSearchDto, Pageable pageable);
+    Page<TestSampleContainerDto> searchTestContainerSetup(TestSampleContainerSearchDto testSampleContainerSearchDto, Pageable pageable);
 
     TestSampleContainerDto getTestSampleContainerContainerSetup(String id);
+
+    List<TestSampleContainerDto> getAllTestSampleContainer();
 }

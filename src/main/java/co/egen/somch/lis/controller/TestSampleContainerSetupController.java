@@ -20,6 +20,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 @Slf4j
 @RestController
 @RequiredArgsConstructor
@@ -47,9 +49,15 @@ public class TestSampleContainerSetupController {
     }
 
     @PostMapping("/search")
-    ResponseEntity<ApiResponse<Page<TestSampleContainerDto>>> getAllTestSampleContainerSetup(@RequestBody TestSampleContainerSearchDto testSampleContainerSearchDto, Pageable pageable) {
-        log.info("rest call getAllTestSampleSetup {}", testSampleContainerSearchDto.toString());
-        return apiResponseEntityFactory.getResponse(testSampleContainerSetupService.getAllTestSampleContainerSetup(testSampleContainerSearchDto, pageable));
+    ResponseEntity<ApiResponse<Page<TestSampleContainerDto>>> findAllTestSampleContainerDto(@RequestBody TestSampleContainerSearchDto testSampleContainerSearchDto, Pageable pageable) {
+        log.info("rest call to search test sample container dto   {}", testSampleContainerSearchDto.toString());
+        return apiResponseEntityFactory.getResponse(testSampleContainerSetupService.searchTestContainerSetup(testSampleContainerSearchDto, pageable));
+    }
+
+    @GetMapping("/get-all")
+    ResponseEntity<ApiResponse<List<TestSampleContainerDto>>> getAllTestSampleContainerDto() {
+        log.info("rest call getAllTestSampleSetup ");
+        return apiResponseEntityFactory.getResponse(testSampleContainerSetupService.getAllTestSampleContainer());
     }
 
     @DeleteMapping("/{id}")
