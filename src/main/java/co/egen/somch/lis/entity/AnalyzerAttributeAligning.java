@@ -8,7 +8,7 @@ import org.hibernate.annotations.GenericGenerator;
 import javax.persistence.*;
 
 @Entity
-@Table(name = "lis_analyzer_attribute_map")
+@Table(name = "lis_analyzer_attribute_aligning")
 @Data
 @NoArgsConstructor
 @Accessors(chain = true)
