@@ -14,8 +14,10 @@ public class TestItemTransformSetupService {
     public static TestItemDto toTestItemDto(TestItem testItem, TestItemDto testItemDto) {
         return testItemDto.setId(testItem.getId())
                 .setItemId(testItem.getItemId())
+                .setItemName(testItem.getItemName())
                 .setTestItemCode(testItem.getTestItemCode())
                 .setDepartmentId(testItem.getDepartmentId())
+                .setTestItemRate(testItemDto.getTestItemRate())
                 .setTestSample(new TestSample().setId(testItem.getTestSample().getId()))
                 .setSampleId(testItem.getSampleId())
                 .setTestSampleContainer(testItem.getTestSampleContainer())
@@ -29,9 +31,11 @@ public class TestItemTransformSetupService {
     public static TestItem toTestItem(TestItem testItem, TestItemDto testItemDto) {
         return testItem.setId(testItemDto.getId())
                 .setItemId(testItemDto.getItemId())
+                .setItemName(testItemDto.getItemName())
                 .setTestItemCode(testItemDto.getTestItemCode())
                 .setDepartmentId(testItemDto.getDepartmentId())
                 .setTestSample(testItemDto.getTestSample())
+                .setTestItemRate(testItemDto.getTestItemRate())
                 .setSampleId(testItemDto.getSampleId())
                 .setTestSampleContainer(testItemDto.getTestSampleContainer())
                 .setTestTemplate(testItemDto.getTestTemplate())
