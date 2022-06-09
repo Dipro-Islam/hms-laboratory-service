@@ -2,6 +2,7 @@ package co.egen.somch.lis.service.testItem;
 
 import co.egen.somch.lis.dto.TestItemDto;
 import co.egen.somch.lis.dto.TestItemSearchDto;
+import co.egen.somch.lis.entity.TestItem;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -17,6 +18,8 @@ public interface TestItemSetupService {
     Page<TestItemDto> getAllTestItemSetup(TestItemSearchDto TestItemSearchDto, Pageable pageable);
 
     TestItemDto getTestItemSetup(String id);
+
+    TestItem getTestItemSetupEntity(String id);
 
     List<TestItemDto> getAllTestItemSetup();
 }

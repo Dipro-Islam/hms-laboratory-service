@@ -1,8 +1,6 @@
 package co.egen.somch.lis.dto;
 
-import co.egen.somch.lis.entity.TestItem;
 import co.egen.somch.lis.request_dto.SearchDto;
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -17,6 +15,6 @@ public class AnalyzerAttributeAligningDto extends SearchDto {
     private String id;
     private AnalyzerAttributeDto analyzerAttributeDto;
     private String analyzerAttributeId;
-    private TestItem testItem;
+    private TestItemDto testItemDto;
     private String testItemId;
 }

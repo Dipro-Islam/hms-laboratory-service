@@ -35,9 +35,6 @@ public class TestItem extends Auditable {
     @Column(name = "test_item_code")
     private String testItemCode;
 
-    @Column(name = "item_name")
-    private String itemName;
-
     @Column(name = "department_id")
     private String departmentId;
 
@@ -46,6 +43,9 @@ public class TestItem extends Auditable {
 
     @Column(name = "test_item_rate")
     private Double testItemRate;
+
+    @Column(name = "item_name")
+    private String itemName;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "sample_id", nullable = false, foreignKey = @ForeignKey(name = "fk_lis_test_item_sample_id"))

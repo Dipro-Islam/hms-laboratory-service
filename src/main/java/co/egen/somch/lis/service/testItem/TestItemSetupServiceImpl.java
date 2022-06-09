@@ -16,6 +16,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Slf4j
 @Service
@@ -55,5 +56,9 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
     public TestItemDto getTestItemSetup(String id) {
         TestItemDto testItem = new TestItemDto();
         return TestItemTransformSetupService.toTestItemDto(testItemRepository.findById(id).orElseThrow(() -> new NotFoundException("Test od", "id", id)), testItem);
+    }
+
+    public TestItem getTestItemSetupEntity(String id) {
+        return testItemRepository.findById(id).orElseThrow(()-> new NotFoundException("Test id", "id", id));
     }
 }

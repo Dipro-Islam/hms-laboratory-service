@@ -3,8 +3,9 @@ package co.egen.somch.lis.controller;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.AnalyzerAttributeAligningDto;
+import co.egen.somch.lis.dto.projection.AnalyzerAttributeAligningProjection;
 import co.egen.somch.lis.enums.StatusEnum;
-import co.egen.somch.lis.service.AnalyzerAttributeAligningService;
+import co.egen.somch.lis.service.analyzerAttributeAligning.AnalyzerAttributeAligningService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -25,7 +26,7 @@ import javax.validation.Valid;
 @RestController
 @Slf4j
 @RequiredArgsConstructor
-@RequestMapping(path="/analyzer-attribute-map", produces = {"application/json"})
+@RequestMapping(path="/analyzer-attribute-aligning", produces = {"application/json"})
 @Tag(name = "AnalyzerAttributeAligningController", description = "AnalyzerAttributeAligningController description")
 public class AnalyzerAttributeAligningController {
 
@@ -39,7 +40,7 @@ public class AnalyzerAttributeAligningController {
         return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), analyzerAttributeAligningService.saveAnalyzerAttributeAligning(analyzerAttributeAligningDto));
     }
 
-    @PutMapping("/{id}")
+    @PutMapping()
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<AnalyzerAttributeAligningDto>> update(@Valid @RequestBody AnalyzerAttributeAligningDto analyzerAttributeAligningDto) {
         return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(),
@@ -61,7 +62,7 @@ public class AnalyzerAttributeAligningController {
 
     @PostMapping("/search")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<Page<AnalyzerAttributeAligningDto>>> searchAnalyzerAttributeAligning(@RequestBody AnalyzerAttributeAligningDto analyzerAttributeAligningDto) {
+    public ResponseEntity<ApiResponse<Page<AnalyzerAttributeAligningProjection>>> searchAnalyzerAttributeAligning(@RequestBody AnalyzerAttributeAligningDto analyzerAttributeAligningDto) {
         return apiResponseEntityFactory.getResponse(analyzerAttributeAligningService.searchAnalyzerAttributeAligning(analyzerAttributeAligningDto));
     }
 }

@@ -1,4 +1,4 @@
-package co.egen.somch.lis.service;
+package co.egen.somch.lis.service.analyzerAttribute;
 
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.lis.dto.AnalyzerAttributeDto;
@@ -59,6 +59,18 @@ public class AnalyzerAttributeServiceImpl implements AnalyzerAttributeService{
             throw new NotFoundException(String.format("Analyzer Attribute is not found with id [%s]", id));
         }
         return AnalyzerAttributeTransformService.toAnalyzerAttributeDto(new AnalyzerAttributeDto(), analyzerAttributeOptional.get());
+    }
+
+    @Override
+    public AnalyzerAttribute getEntityByAnalyzerAttributeId(String id) {
+        if(StringUtils.isBlank(id)) {
+            throw new IllegalArgumentException(String.format("analyzerAttributeId cannot be empty [%s]",id));
+        }
+        Optional<AnalyzerAttribute> analyzerAttributeOptional = analyzerAttributeRepository.findById(id);
+        if(analyzerAttributeOptional.isEmpty()) {
+            throw new NotFoundException(String.format("Analyzer Attribute is not found with id [%s]", id));
+        }
+        return analyzerAttributeOptional.get();
     }
 
     @Override

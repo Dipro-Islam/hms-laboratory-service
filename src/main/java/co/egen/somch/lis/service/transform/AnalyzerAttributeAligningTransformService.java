@@ -1,6 +1,8 @@
 package co.egen.somch.lis.service.transform;
 
 import co.egen.somch.lis.dto.AnalyzerAttributeAligningDto;
+import co.egen.somch.lis.dto.AnalyzerAttributeDto;
+import co.egen.somch.lis.dto.TestItemDto;
 import co.egen.somch.lis.entity.AnalyzerAttribute;
 import co.egen.somch.lis.entity.AnalyzerAttributeAligning;
 import co.egen.somch.lis.entity.TestItem;
@@ -18,13 +20,14 @@ public class AnalyzerAttributeAligningTransformService {
                 .setId(analyzerAttributeAligningDto.getId())
                 .setAnalyzerAttribute(new AnalyzerAttribute(analyzerAttributeAligningDto.getAnalyzerAttributeDto().getId()))
                 .setAnalyzerAttributeId(analyzerAttributeAligningDto.getAnalyzerAttributeDto().getId())
-                .setTestItem(new TestItem(analyzerAttributeAligningDto.getTestItem().getId()))
-                .setTestItemId(analyzerAttributeAligningDto.getTestItem().getId());
+                .setTestItem(new TestItem(analyzerAttributeAligningDto.getTestItemDto().getId()))
+                .setTestItemId(analyzerAttributeAligningDto.getTestItemDto().getId());
     }
 
     public static AnalyzerAttributeAligningDto toAnalyzerAttributeAligningDto(AnalyzerAttributeAligningDto analyzerAttributeAligningDto, AnalyzerAttributeAligning analyzerAttributeAligning) {
         return analyzerAttributeAligningDto.setAnalyzerAttributeId(analyzerAttributeAligning.getAnalyzerAttribute().getId())
-                .setTestItemId(analyzerAttributeAligning.getTestItem().getId())
+                .setTestItemId(analyzerAttributeAligning.getTestItemId())
+                .setAnalyzerAttributeId(analyzerAttributeAligning.getAnalyzerAttributeId())
                 .setId(analyzerAttributeAligning.getId());
     }
 
