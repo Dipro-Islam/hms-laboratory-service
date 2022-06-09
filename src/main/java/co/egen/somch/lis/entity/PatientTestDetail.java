@@ -32,17 +32,13 @@ public class PatientTestDetail extends Auditable {
     @GenericGenerator(name = "uuid", strategy = "uuid2")
     private String id;
 
-    @Column(name = "prescription_id")
-    private String prescriptionId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "patient_test_id", nullable = false, foreignKey = @ForeignKey(name = "fk_ris_patient_test_detail_patient_test_id"))
+    private PatientTest patientTest;
 
-    @Column(name = "admission_id")
-    private String admissionId;
+    @Column(name = "patient_test_id", insertable = false, updatable = false)
+    private String patientTestId;
 
-    @Column(name = "invoice_id")
-    private String invoiceId;
-
-    @Column(name = "invoice_uid")
-    private String invoiceUid;
 
     @Column(name = "invoice_detail_id")
     private String invoiceDetailId;
@@ -67,6 +63,9 @@ public class PatientTestDetail extends Auditable {
 
     @Column(name = "sample_container_id", insertable = false, updatable = false)
     private String sampleContainerId;
+
+    @Column(name = "auto_approved", nullable = false)
+    private Boolean autoApproved = true;
 
     //(0=pending, 1=appointed, 2=appointment canceled, 3=image captured, 4=report prepared, 5=report verified, 6= report finalized, 7= report addendum)
     @Column(name = "status")
