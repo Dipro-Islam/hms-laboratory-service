@@ -13,13 +13,13 @@ public class TestSampleContainerSetupTransformService {
     public static TestSampleContainerDto totoTestSampleContainerDto(TestSampleContainer testSampleContainer, TestSampleContainerDto testSampleContainerDto) {
         return testSampleContainerDto.setId(testSampleContainer.getId())
                 .setSampleContainerName(testSampleContainer.getSampleContainerName())
-                .setSampleCollectionList(testSampleContainer.getSampleCollectionList());
+                .setEnabled(testSampleContainer.getEnabled());
     }
 
     public static TestSampleContainer toTestSampleContainer(TestSampleContainer testSampleContainer, TestSampleContainerDto testSampleContainerDto) {
         return testSampleContainer.setId(testSampleContainerDto.getId())
                 .setSampleContainerName(testSampleContainerDto.getSampleContainerName())
-                .setSampleCollectionList(testSampleContainerDto.getSampleCollectionList());
+                ;
     }
 
     public static List<TestSampleContainerDto> toTestSampleContainerDtoList(List<TestSampleContainer> testSampleContainerList, List<TestSampleContainerDto> testSampleContainerDtoList) {

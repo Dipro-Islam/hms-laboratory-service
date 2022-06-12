@@ -46,8 +46,10 @@ public class TestItemProjection {
 
     private String sampleCollectionNote;
 
+    private Boolean enabled;
+
     @QueryProjection
-    public TestItemProjection(String itemId, String testItemCode, String itemName, String departmentId, String departmentName, Double testItemRate, String testSampleName, String sampleId, String testSampleContainerName, String sampleContainerId, String testTemplateName, String testTemplateId, Integer normalReportTime, Integer urgentReportTime, String sampleCollectionNote) {
+    public TestItemProjection(String itemId, String testItemCode, String itemName, String departmentId, String departmentName, Double testItemRate, String testSampleName, String sampleId, String testSampleContainerName, String sampleContainerId, String testTemplateName, String testTemplateId, Integer normalReportTime, Integer urgentReportTime, String sampleCollectionNote, Boolean enabled) {
         this.itemId = itemId;
         this.testItemCode = testItemCode;
         this.itemName = itemName;
@@ -63,10 +65,11 @@ public class TestItemProjection {
         this.normalReportTime = normalReportTime;
         this.urgentReportTime = urgentReportTime;
         this.sampleCollectionNote = sampleCollectionNote;
+        this.enabled = enabled;
     }
 
     @QueryProjection
-    public TestItemProjection(String id, String itemId, String testItemCode, String itemName, String departmentId, String departmentName, Double testItemRate, String testSampleName, String sampleId, String testSampleContainerName, String sampleContainerId, String testTemplateName, String testTemplateId, Integer normalReportTime, Integer urgentReportTime, String sampleCollectionNote) {
+    public TestItemProjection(String id, String itemId, String testItemCode, String itemName, String departmentId, String departmentName, Double testItemRate, String testSampleName, String sampleId, String testSampleContainerName, String sampleContainerId, String testTemplateName, String testTemplateId, Integer normalReportTime, Integer urgentReportTime, String sampleCollectionNote, Boolean enabled) {
         this.id = id;
         this.itemId = itemId;
         this.testItemCode = testItemCode;
@@ -83,5 +86,6 @@ public class TestItemProjection {
         this.normalReportTime = normalReportTime;
         this.urgentReportTime = urgentReportTime;
         this.sampleCollectionNote = sampleCollectionNote;
+        this.enabled = enabled;
     }
 }

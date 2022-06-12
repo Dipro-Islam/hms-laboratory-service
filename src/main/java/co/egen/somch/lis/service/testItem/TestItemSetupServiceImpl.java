@@ -79,7 +79,8 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
                 qTestItem.testTemplateId,
                 qTestItem.normalReportTime,
                 qTestItem.urgentReportTime,
-                qTestItem.sampleCollectionNote
+                qTestItem.sampleCollectionNote,
+                qTestItem.enabled
         )).fetch();
         return new PageImpl<>(testItemProjectionList, pageable, qTestItemJPAQuery.stream().count());
 //        return TestItemTransformSetupService.toTestItemDtoPage(testItemRepository.findAll(predicate, pageable), pageable);
@@ -113,7 +114,8 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
                 qTestItem.testTemplateId,
                 qTestItem.normalReportTime,
                 qTestItem.urgentReportTime,
-                qTestItem.sampleCollectionNote
+                qTestItem.sampleCollectionNote,
+                qTestItem.enabled
         )).fetch();
         return testItemProjectionList;
     }
@@ -144,12 +146,9 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
                         qTestItem.testTemplateId,
                         qTestItem.normalReportTime,
                         qTestItem.urgentReportTime,
-                        qTestItem.sampleCollectionNote
+                        qTestItem.sampleCollectionNote,
+                        qTestItem.enabled
                 )).fetchFirst();
-
-
-        //  return TestItemTransformSetupService.toTestItemDto(testItemRepository.findById(id).orElseThrow(() -> new NotFoundException("Test od", "id", id)), testItem);
-        //  return null;
     }
 
     public TestItem getTestItemSetupEntity(String id) {

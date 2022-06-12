@@ -21,4 +21,5 @@ public class TestSampleContainerDto {
     private List<TestItem> testItemList;
     private List<PatientTestDetail> patientTestDetailList;
     private List<SampleCollection> sampleCollectionList;
+    private Boolean enabled;
 }
