@@ -1,8 +1,6 @@
 package co.egen.somch.lis.dto;
 
-import co.egen.somch.lis.entity.PatientTestDetail;
-import co.egen.somch.lis.entity.TestSampleContainer;
-import co.egen.somch.lis.entity.TestSample;
+import co.egen.somch.lis.request_dto.SearchDto;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -14,13 +12,13 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Accessors(chain = true)
-public class SampleCollectionDto {
+public class SampleCollectionDto extends SearchDto {
 
     private String id;
     private String barcodeUid;
-    private TestSample testSample;
+    private TestSampleDto testSampleDto;
     private String sampleId;
-    private TestSampleContainer testSampleContainer;
+    private TestSampleContainerDto testSampleContainerDto;
     private String sampleContainerId;
-    private List<PatientTestDetail> patientTestDetailList;
+    private List<PatientTestDetailDto> patientTestDetailDtoList;
 }
