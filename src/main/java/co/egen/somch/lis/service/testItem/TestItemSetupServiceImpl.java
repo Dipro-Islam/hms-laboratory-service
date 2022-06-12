@@ -7,6 +7,7 @@ import co.egen.somch.lis.entity.QTestSample;
 import co.egen.somch.lis.entity.QTestSampleContainer;
 import co.egen.somch.lis.entity.QTestTemplate;
 import co.egen.somch.lis.entity.TestItem;
+import co.egen.somch.lis.exception.NotFoundException;
 import co.egen.somch.lis.projection.QTestItemProjection;
 import co.egen.somch.lis.projection.TestItemProjection;
 import co.egen.somch.lis.repository.TestItemRepository;
