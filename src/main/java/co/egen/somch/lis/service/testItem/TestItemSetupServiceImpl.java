@@ -7,6 +7,7 @@ import co.egen.somch.lis.entity.QTestSample;
 import co.egen.somch.lis.entity.QTestSampleContainer;
 import co.egen.somch.lis.entity.QTestTemplate;
 import co.egen.somch.lis.entity.TestItem;
+import co.egen.somch.lis.exception.NotFoundException;
 import co.egen.somch.lis.projection.QTestItemProjection;
 import co.egen.somch.lis.projection.TestItemProjection;
 import co.egen.somch.lis.repository.TestItemRepository;
@@ -22,7 +23,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
-import java.util.ArrayList;
 import java.util.List;
 
 @Slf4j
@@ -86,9 +86,36 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
     }
 
     @Override
-    public List<TestItemDto> getAllTestItemSetup() {
-        List<TestItemDto> testItemDtoList = new ArrayList<>();
-        return TestItemTransformSetupService.toTestItemDtoList(testItemRepository.findAll(), testItemDtoList);
+    public List<TestItemProjection> getAllTestItemSetup() {
+        final QTestItem qTestItem = QTestItem.testItem;
+        final QTestSample qTestSample = QTestSample.testSample;
+        final QTestTemplate qTestTemplate = QTestTemplate.testTemplate;
+        final QTestSampleContainer qTestSampleContainer = QTestSampleContainer.testSampleContainer;
+        final JPAQuery<TestItem> qTestItemJPAQuery = new JPAQuery<>(entityManager);
+        qTestItemJPAQuery.from(qTestItem)
+                .leftJoin(qTestSample).on(qTestItem.testSample.id.eq(qTestSample.id))
+                .leftJoin(qTestTemplate).on(qTestItem.testTemplate.id.eq(qTestTemplate.id))
+                .leftJoin(qTestSampleContainer).on(qTestItem.testSampleContainer.id.eq(qTestSampleContainer.id));
+
+        List<TestItemProjection> testItemProjectionList = qTestItemJPAQuery.select(new QTestItemProjection(
+                qTestItem.id,
+                qTestItem.itemId,
+                qTestItem.testItemCode,
+                qTestItem.itemName,
+                qTestItem.departmentId,
+                qTestItem.departmentName,
+                qTestItem.testItemRate,
+                qTestSample.sampleName,
+                qTestItem.sampleId,
+                qTestSampleContainer.sampleContainerName,
+                qTestItem.sampleContainerId,
+                qTestTemplate.templateName,
+                qTestItem.testTemplateId,
+                qTestItem.normalReportTime,
+                qTestItem.urgentReportTime,
+                qTestItem.sampleCollectionNote
+        )).fetch();
+        return testItemProjectionList;
     }
 
     @Override
