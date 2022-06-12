@@ -13,7 +13,7 @@ public class TestSampleTransformSetupService {
     public static TestSampleSetupDto toTestSampleDto(TestSample testSample, TestSampleSetupDto testSampleSetupDto) {
         return testSampleSetupDto.setId(testSample.getId())
                 .setSampleName(testSample.getSampleName())
-                .setSampleCollectionList(testSample.getSampleCollectionList());
+                .setEnabled(testSample.getEnabled());
     }
 
     public static TestSample toTestSample(TestSample testSample, TestSampleSetupDto testSampleSetupDto) {
