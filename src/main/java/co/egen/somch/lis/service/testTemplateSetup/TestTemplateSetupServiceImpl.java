@@ -14,6 +14,9 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Slf4j
 @Service
 @AllArgsConstructor
@@ -42,11 +45,18 @@ public class TestTemplateSetupServiceImpl implements TestTemplateSetupService {
     }
 
     @Override
-    public Page<TestTemplateDto> getAllTestTemplateSetup(TestTemplateSearchDto testTemplateSearchDto, Pageable pageable) {
-        log.info("getAllTestTemplateSetup");
+    public Page<TestTemplateDto> searchAllTestTemplateSetup(TestTemplateSearchDto testTemplateSearchDto, Pageable pageable) {
+        log.info("searchAllTestTemplateSetup");
         Predicate predicate = TestTemplatePredicate.searchTestTemplate(testTemplateSearchDto);
         log.info("get all test template search criteria : " + predicate.toString());
         return TestTemplateSetupTransformService.toTestSampleDtoPage(testTemplateRepository.findAll(predicate, pageable), pageable);
+    }
+
+    @Override
+    public List<TestTemplateDto> getAllTestTemplateSetup() {
+        log.info("getAllTestTemplateSetup");
+        List<TestTemplateDto> testTemplateDtoList = new ArrayList<>();
+        return TestTemplateSetupTransformService.toTestTemplateDtoList(testTemplateRepository.findAll(), testTemplateDtoList);
     }
 
     @Override

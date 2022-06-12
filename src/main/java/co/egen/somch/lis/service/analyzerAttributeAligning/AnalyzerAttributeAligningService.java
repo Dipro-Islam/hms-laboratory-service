@@ -8,6 +8,8 @@ public interface AnalyzerAttributeAligningService {
     AnalyzerAttributeAligningDto saveAnalyzerAttributeAligning(AnalyzerAttributeAligningDto analyzerAttributeMapDto);
     AnalyzerAttributeAligningDto updateAnalyzerAttributeAligning(AnalyzerAttributeAligningDto analyzerAttributeMapDto);
     void delete(String id);
+
     AnalyzerAttributeAligningDto getByAnalyzerAttributeAligningId(String id);
+
     Page<AnalyzerAttributeAligningProjection> searchAnalyzerAttributeAligning(AnalyzerAttributeAligningDto analyzerAttributeMapDto);
 }

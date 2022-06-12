@@ -10,8 +10,11 @@ public interface AnalyzerAttributeService {
     AnalyzerAttributeDto saveAnalyzerAttribute(AnalyzerAttributeDto analyzerAttributeDto);
     AnalyzerAttributeDto updateAnalyzerAttribute(AnalyzerAttributeDto analyzerAttributeDto);
     void delete(String id);
+
     AnalyzerAttributeDto getByAnalyzerAttributeId(String id);
+
     AnalyzerAttribute getEntityByAnalyzerAttributeId(String id);
+
     Page<AnalyzerAttributeDto> searchAnalyzerAttribute(AnalyzerAttributeDto analyzerAttributeDto);
     List<AnalyzerAttributeDto> findAllAnalyzerAttribute(Boolean enabled);
 

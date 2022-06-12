@@ -2,6 +2,7 @@ package co.egen.somch.lis.service.transform;
 
 import co.egen.somch.lis.dto.TestItemDto;
 import co.egen.somch.lis.entity.TestItem;
+import co.egen.somch.lis.entity.TestSample;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -13,9 +14,11 @@ public class TestItemTransformSetupService {
     public static TestItemDto toTestItemDto(TestItem testItem, TestItemDto testItemDto) {
         return testItemDto.setId(testItem.getId())
                 .setItemId(testItem.getItemId())
+                .setItemName(testItem.getItemName())
                 .setTestItemCode(testItem.getTestItemCode())
                 .setDepartmentId(testItem.getDepartmentId())
-                .setTestSample(testItem.getTestSample())
+                .setTestItemRate(testItemDto.getTestItemRate())
+                .setTestSample(new TestSample().setId(testItem.getTestSample().getId()))
                 .setSampleId(testItem.getSampleId())
                 .setTestSampleContainer(testItem.getTestSampleContainer())
                 .setTestTemplate(testItem.getTestTemplate())
@@ -23,19 +26,17 @@ public class TestItemTransformSetupService {
                 .setNormalReportTime(testItem.getNormalReportTime())
                 .setItemName(testItem.getItemName())
                 .setUrgentReportTime(testItem.getUrgentReportTime())
-                .setSampleCollectionNote(testItem.getSampleCollectionNote())
-                .setAnalyzerAttributeAligningList(testItem.getAnalyzerAttributeAligningList())
-                .setPatientTestDetailList(testItem.getPatientTestDetailList())
-                .setPatientTestResultList(testItem.getPatientTestResultList())
-                ;
+                .setSampleCollectionNote(testItem.getSampleCollectionNote());
     }
 
     public static TestItem toTestItem(TestItem testItem, TestItemDto testItemDto) {
         return testItem.setId(testItemDto.getId())
                 .setItemId(testItemDto.getItemId())
+                .setItemName(testItemDto.getItemName())
                 .setTestItemCode(testItemDto.getTestItemCode())
                 .setDepartmentId(testItemDto.getDepartmentId())
                 .setTestSample(testItemDto.getTestSample())
+                .setTestItemRate(testItemDto.getTestItemRate())
                 .setSampleId(testItemDto.getSampleId())
                 .setTestSampleContainer(testItemDto.getTestSampleContainer())
                 .setTestTemplate(testItemDto.getTestTemplate())
@@ -43,11 +44,7 @@ public class TestItemTransformSetupService {
                 .setNormalReportTime(testItemDto.getNormalReportTime())
                 .setItemName(testItemDto.getItemName())
                 .setUrgentReportTime(testItemDto.getUrgentReportTime())
-                .setSampleCollectionNote(testItemDto.getSampleCollectionNote())
-                .setAnalyzerAttributeAligningList(testItemDto.getAnalyzerAttributeAligningList())
-                .setPatientTestDetailList(testItemDto.getPatientTestDetailList())
-                .setPatientTestResultList(testItemDto.getPatientTestResultList())
-                ;
+                .setSampleCollectionNote(testItemDto.getSampleCollectionNote());
     }
 
     public static List<TestItemDto> toTestItemDtoList(List<TestItem> TestItemSetups, List<TestItemDto> testItemDtoList) {

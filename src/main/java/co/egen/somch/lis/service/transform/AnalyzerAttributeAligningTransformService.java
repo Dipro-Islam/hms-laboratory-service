@@ -1,8 +1,6 @@
 package co.egen.somch.lis.service.transform;
 
 import co.egen.somch.lis.dto.AnalyzerAttributeAligningDto;
-import co.egen.somch.lis.dto.AnalyzerAttributeDto;
-import co.egen.somch.lis.dto.TestItemDto;
 import co.egen.somch.lis.entity.AnalyzerAttribute;
 import co.egen.somch.lis.entity.AnalyzerAttributeAligning;
 import co.egen.somch.lis.entity.TestItem;

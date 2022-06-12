@@ -24,7 +24,7 @@ public class AnalyzerAttributeAligningProjection {
     private String itemName;
 
     @QueryProjection
-    public AnalyzerAttributeAligningProjection(String id, String analyzerName,String analyzerAttributeId, String analyzerAttributeCode, String analyzerAttributeName, String testItemId, String testItemCode, String itemName) {
+    public AnalyzerAttributeAligningProjection(String id, String analyzerName, String analyzerAttributeId, String analyzerAttributeCode, String analyzerAttributeName, String testItemId, String testItemCode, String itemName) {
         this.id = id;
         this.analyzerName = analyzerName;
         this.analyzerAttributeId = analyzerAttributeId;

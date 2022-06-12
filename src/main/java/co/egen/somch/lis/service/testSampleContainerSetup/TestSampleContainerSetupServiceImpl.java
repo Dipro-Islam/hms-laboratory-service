@@ -14,6 +14,9 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Slf4j
 @Service
 @AllArgsConstructor
@@ -44,10 +47,17 @@ public class TestSampleContainerSetupServiceImpl implements TestSampleContainerS
     }
 
     @Override
-    public Page<TestSampleContainerDto> getAllTestSampleContainerSetup(TestSampleContainerSearchDto testSampleContainerSearchDto, Pageable pageable) {
+    public Page<TestSampleContainerDto> searchTestContainerSetup(TestSampleContainerSearchDto testSampleContainerSearchDto, Pageable pageable) {
         log.info("getAllTestSampleContainerSetup");
         Predicate predicate = TestSampleContainerPredicateService.searchTestSampleContainerSetup(testSampleContainerSearchDto);
         return TestSampleContainerSetupTransformService.toTestSampleContainerPage(testSampleContainerSetupRepository.findAll(predicate, pageable), pageable);
+    }
+
+    @Override
+    public List<TestSampleContainerDto> getAllTestSampleContainer() {
+        log.info("getAllTestSampleContainerSetup");
+        List<TestSampleContainerDto> testSampleContainerDtoList = new ArrayList<>();
+        return TestSampleContainerSetupTransformService.toTestSampleContainerDtoList(testSampleContainerSetupRepository.findAll(), testSampleContainerDtoList);
     }
 
     @Override

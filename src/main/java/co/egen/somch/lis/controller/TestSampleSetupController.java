@@ -20,6 +20,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 @Slf4j
 @RestController
 @RequiredArgsConstructor
@@ -46,10 +48,16 @@ public class TestSampleSetupController {
         return apiResponseEntityFactory.getResponse(testSampleService.getTestSampleSetup(id));
     }
 
+    @GetMapping("/all")
+    ResponseEntity<ApiResponse<List<TestSampleSetupDto>>> getAllTestSampleSetup() {
+        log.info("req get sample by id   : ");
+        return apiResponseEntityFactory.getResponse(testSampleService.getAllSampleSetup());
+    }
+
     @PostMapping("/search")
     ResponseEntity<ApiResponse<Page<TestSampleSetupDto>>> getAllTestSampleSetup(@RequestBody TestSampleSearchDto testSampleSearchDto, Pageable pageable) {
         log.info("req to get all testSample by pageable data");
-        return apiResponseEntityFactory.getResponse(testSampleService.getAllTestSampleSetup(testSampleSearchDto, pageable));
+        return apiResponseEntityFactory.getResponse(testSampleService.testSampleSetupDtoSearch(testSampleSearchDto, pageable));
     }
 
     @DeleteMapping("/{id}")
