@@ -1,4 +1,4 @@
-package co.egen.somch.lis.service;
+package co.egen.somch.lis.service.analyzer;
 
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.lis.dto.AnalyzerDto;

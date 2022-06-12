@@ -124,4 +124,8 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
         //  return TestItemTransformSetupService.toTestItemDto(testItemRepository.findById(id).orElseThrow(() -> new NotFoundException("Test od", "id", id)), testItem);
         //  return null;
     }
+
+    public TestItem getTestItemSetupEntity(String id) {
+        return testItemRepository.findById(id).orElseThrow(() -> new NotFoundException("Test id", "id", id));
+    }
 }

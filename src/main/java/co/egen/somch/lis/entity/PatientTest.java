@@ -1,0 +1,77 @@
+package co.egen.somch.lis.entity;
+
+import com.fasterxml.jackson.annotation.JsonFormat;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.experimental.Accessors;
+import org.hibernate.annotations.GenericGenerator;
+import org.springframework.format.annotation.DateTimeFormat;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.FetchType;
+import javax.persistence.GeneratedValue;
+import javax.persistence.Id;
+import javax.persistence.OneToMany;
+import javax.persistence.Table;
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Entity
+@Table(name = "lis_patient_test")
+@Data
+@NoArgsConstructor
+@Accessors(chain = true)
+public class PatientTest extends Auditable {
+
+    @Id
+    @GeneratedValue(generator = "uuid")
+    @GenericGenerator(name = "uuid", strategy = "uuid2")
+    private String id;
+
+    @Column(name = "patient_id")
+    private String patientId;
+
+    @Column(name = "patient_ncid")
+    private String patientNcId;
+
+    @Column(name = "patient_name")
+    private String patientName;
+
+    @Column(name = "gender_id")
+    private String genderId;
+
+    @Column(name = "gender_name")
+    private String genderName;
+
+    @Column(name = "dob")
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+    @JsonFormat(pattern = "dd-MM-yyyy HH:mm:ss")
+    private LocalDateTime dob;
+
+    @Column(name = "prescription_id")
+    private String prescriptionId;
+
+    @Column(name = "prescription_ncid")
+    private String prescriptionNcId;
+
+    @Column(name = "admission_id")
+    private String admissionId;
+
+    @Column(name = "admission_ncid")
+    private String admissionNcId;
+
+    @Column(name = "invoice_id")
+    private String invoiceId;
+
+    @Column(name = "invoice_ncid")
+    private String invoiceNcId;
+
+    @Column(name = "invoice_date")
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+    @JsonFormat(pattern = "dd-MM-yyyy")
+    private LocalDateTime invoiceDate;
+
+    @OneToMany(mappedBy = "patientTest", fetch = FetchType.LAZY)
+    private List<PatientTestDetail> patientTestDetailList;
+}

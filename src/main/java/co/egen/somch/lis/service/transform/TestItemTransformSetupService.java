@@ -24,6 +24,7 @@ public class TestItemTransformSetupService {
                 .setTestTemplate(testItem.getTestTemplate())
                 .setTestTemplateId(testItem.getTestTemplateId())
                 .setNormalReportTime(testItem.getNormalReportTime())
+                .setItemName(testItem.getItemName())
                 .setUrgentReportTime(testItem.getUrgentReportTime())
                 .setSampleCollectionNote(testItem.getSampleCollectionNote());
     }
@@ -41,6 +42,7 @@ public class TestItemTransformSetupService {
                 .setTestTemplate(testItemDto.getTestTemplate())
                 .setTestTemplateId(testItemDto.getTestTemplateId())
                 .setNormalReportTime(testItemDto.getNormalReportTime())
+                .setItemName(testItemDto.getItemName())
                 .setUrgentReportTime(testItemDto.getUrgentReportTime())
                 .setSampleCollectionNote(testItemDto.getSampleCollectionNote());
     }

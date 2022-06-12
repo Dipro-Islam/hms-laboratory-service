@@ -1,4 +1,4 @@
-package co.egen.somch.lis.service;
+package co.egen.somch.lis.service.analyzer;
 
 import co.egen.somch.lis.dto.AnalyzerDto;
 import org.springframework.data.domain.Page;

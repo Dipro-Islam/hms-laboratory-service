@@ -1,4 +1,4 @@
-package co.egen.somch.lis.service;
+package co.egen.somch.lis.service.analyzerAttribute;
 
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.lis.dto.AnalyzerAttributeDto;
@@ -51,19 +51,31 @@ public class AnalyzerAttributeServiceImpl implements AnalyzerAttributeService{
 
     @Override
     public AnalyzerAttributeDto getByAnalyzerAttributeId(String id) {
-        if(StringUtils.isBlank(id)) {
-            throw new IllegalArgumentException(String.format("analyzerAttributeId cannot be empty [%s]",id));
+        if (StringUtils.isBlank(id)) {
+            throw new IllegalArgumentException(String.format("analyzerAttributeId cannot be empty [%s]", id));
         }
         Optional<AnalyzerAttribute> analyzerAttributeOptional = analyzerAttributeRepository.findById(id);
-        if(analyzerAttributeOptional.isEmpty()) {
+        if (analyzerAttributeOptional.isEmpty()) {
             throw new NotFoundException(String.format("Analyzer Attribute is not found with id [%s]", id));
         }
         return AnalyzerAttributeTransformService.toAnalyzerAttributeDto(new AnalyzerAttributeDto(), analyzerAttributeOptional.get());
     }
 
     @Override
+    public AnalyzerAttribute getEntityByAnalyzerAttributeId(String id) {
+        if (StringUtils.isBlank(id)) {
+            throw new IllegalArgumentException(String.format("analyzerAttributeId cannot be empty [%s]", id));
+        }
+        Optional<AnalyzerAttribute> analyzerAttributeOptional = analyzerAttributeRepository.findById(id);
+        if (analyzerAttributeOptional.isEmpty()) {
+            throw new NotFoundException(String.format("Analyzer Attribute is not found with id [%s]", id));
+        }
+        return analyzerAttributeOptional.get();
+    }
+
+    @Override
     public Page<AnalyzerAttributeDto> searchAnalyzerAttribute(AnalyzerAttributeDto analyzerAttributeDto) {
-        if(analyzerAttributeDto==null) {
+        if (analyzerAttributeDto == null) {
             throw new IllegalArgumentException("analyzerAttributeDto cannot be empty!");
         }
         Pageable pageable = PageRequest.of(analyzerAttributeDto.getOffset(), analyzerAttributeDto.getSize(), Sort.by("id").descending());

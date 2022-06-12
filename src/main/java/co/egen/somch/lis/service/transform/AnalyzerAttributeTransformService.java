@@ -26,6 +26,7 @@ public class AnalyzerAttributeTransformService {
                 .setAnalyzerDto(AnalyzerTransformService.toAnalyzerDto(new AnalyzerDto(), analyzerAttribute.getAnalyzer()))
                 .setAnalyzerAttributeCode(analyzerAttribute.getAnalyzerAttributeCode())
                 .setResultUnit(analyzerAttribute.getResultUnit())
+                .setId(analyzerAttribute.getId())
                 .setNormalRange(analyzerAttribute.getNormalRange());
     }
 
