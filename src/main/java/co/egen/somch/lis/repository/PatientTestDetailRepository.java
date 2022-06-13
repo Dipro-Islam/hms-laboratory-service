@@ -6,5 +6,5 @@ import org.springframework.data.querydsl.QuerydslPredicateExecutor;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface PatientTestDetailRepository extends JpaRepository<PatientTestDetail, Long>, QuerydslPredicateExecutor<PatientTestDetail> {
+public interface PatientTestDetailRepository extends JpaRepository<PatientTestDetail, String>, QuerydslPredicateExecutor<PatientTestDetail> {
 }

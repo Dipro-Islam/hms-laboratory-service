@@ -67,7 +67,7 @@ public class PatientTestDetail extends Auditable {
     @Column(name = "auto_approved", nullable = false)
     private Boolean autoApproved = true;
 
-    //(0=pending, 1=appointed, 2=appointment canceled, 3=image captured, 4=report prepared, 5=report verified, 6= report finalized, 7= report addendum)
+    //(0=pending, 1=sample_collection, 2=sample_received, 3=result entry, 4=report verified, 5= report finalized, 6= report addendum, 7=report_printed, 8=report_delivered)
     @Column(name = "status")
     private String status;
 
