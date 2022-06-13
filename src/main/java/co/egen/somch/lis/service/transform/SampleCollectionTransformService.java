@@ -1,8 +1,6 @@
 package co.egen.somch.lis.service.transform;
 
-import co.egen.somch.lis.dto.AnalyzerDto;
 import co.egen.somch.lis.dto.SampleCollectionDto;
-import co.egen.somch.lis.entity.Analyzer;
 import co.egen.somch.lis.entity.SampleCollection;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -20,9 +18,9 @@ public class SampleCollectionTransformService {
     }
 
     public static SampleCollection toSampleCollection(SampleCollection sampleCollection, SampleCollectionDto sampleCollectionDto) {
-        return sampleCollection.setSampleId(sampleCollectionDto.getTestSampleContainer().getId())
+        return sampleCollection.setSampleId(sampleCollectionDto.getTestSampleDto().getId())
                 .setBarcodeUid(sampleCollectionDto.getBarcodeUid())
-                .setSampleContainerId(sampleCollectionDto.getTestSampleContainer().getId())
+                .setSampleContainerId(sampleCollectionDto.getTestSampleContainerDto().getId())
                 .setId(sampleCollection.getId());
     }
 
