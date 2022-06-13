@@ -22,5 +22,5 @@ public interface TestItemSetupService {
 
     TestItem getTestItemSetupEntity(String id);
 
-    List<TestItemDto> getAllTestItemSetup();
+    List<TestItemProjection> getAllTestItemSetup();
 }

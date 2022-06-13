@@ -26,4 +26,5 @@ public class TestTemplateDto {
     private String reportComment;
     private List<TestItem> testItemList;
     private List<PatientTestResult> patientTestResultList;
+    private Boolean enabled;
 }

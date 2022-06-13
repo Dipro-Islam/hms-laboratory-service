@@ -29,12 +29,14 @@ public class TestSampleService {
     public TestSampleSetupDto saveTestSampleSetup(TestSampleSetupDto testSampleSetupDto) {
         TestSample testSample = new TestSample();
         testSample = TestSampleTransformSetupService.toTestSample(testSample, testSampleSetupDto);
+        testSample.setEnabled(testSampleSetupDto.getEnabled());
         return TestSampleTransformSetupService.toTestSampleDto(testSampleRepository.save(testSample), testSampleSetupDto);
     }
 
     public TestSampleSetupDto updateTestSampleSetup(TestSampleSetupDto testSampleSetupDto) {
         TestSample testSample = new TestSample();
         testSample = TestSampleTransformSetupService.toTestSample(testSample, testSampleSetupDto);
+        testSample.setEnabled(testSampleSetupDto.getEnabled());
         return TestSampleTransformSetupService.toTestSampleDto(testSampleRepository.save(testSample), testSampleSetupDto);
     }
 
