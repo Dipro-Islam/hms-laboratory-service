@@ -1,11 +1,6 @@
 package co.egen.somch.lis.dto;
 
 import co.egen.somch.lis.entity.PatientTest;
-import co.egen.somch.lis.entity.PatientTestResult;
-import co.egen.somch.lis.entity.SampleCollection;
-import co.egen.somch.lis.entity.TestItem;
-import co.egen.somch.lis.entity.TestSample;
-import co.egen.somch.lis.entity.TestSampleContainer;
 import co.egen.somch.lis.request_dto.SearchDto;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -29,15 +24,15 @@ public class PatientTestDetailDto extends SearchDto {
 
     private String invoiceDetailId;
 
-    private TestItem testItem;
+    private TestItemDto testItemDto;
 
     private String testItemId;
 
-    private TestSample testSample;
+    private TestSampleDto testSampleDto;
 
     private String sampleId;
 
-    private TestSampleContainer testSampleContainer;
+    private TestSampleContainerDto testSampleContainerDto;
 
     private String sampleContainerId;
 
@@ -50,7 +45,7 @@ public class PatientTestDetailDto extends SearchDto {
 
     private LocalDateTime canceledAt;
 
-    private SampleCollection sampleCollection;
+    private SampleCollectionDto sampleCollectionDto;
 
     private String sampleCollectionId;
 
@@ -90,5 +85,5 @@ public class PatientTestDetailDto extends SearchDto {
 
     private LocalDateTime reportDeliveredAt;
 
-    private List<PatientTestResult> patientTestResultList;
+    private List<PatientTestResultDto> patientTestResultDtoList;
 }
