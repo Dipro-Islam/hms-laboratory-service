@@ -25,12 +25,16 @@ public class TestItemAttributeGroupServiceImpl implements TestItemAttributeGroup
 
     @Override
     public TestItemAttributeGroupDto saveTestItemAttributeGroup(TestItemAttributeGroupDto testItemAttributeGroupDto) {
-        return TestItemAttributeGroupTransformService.toTestItemAttributeGroupDto(testItemAttributeGroupRepository.save(TestItemAttributeGroupTransformService.toTestItemAttributeGroup(new TestItemAttributeGroup(), testItemAttributeGroupDto)), new TestItemAttributeGroupDto());
+        TestItemAttributeGroup testItemAttributeGroup = TestItemAttributeGroupTransformService.toTestItemAttributeGroup(new TestItemAttributeGroup(), testItemAttributeGroupDto);
+        testItemAttributeGroup.setEnabled(testItemAttributeGroupDto.getEnabled());
+        return TestItemAttributeGroupTransformService.toTestItemAttributeGroupDto(testItemAttributeGroupRepository.save(testItemAttributeGroup), new TestItemAttributeGroupDto());
     }
 
     @Override
     public TestItemAttributeGroupDto updateTestItemAttributeGroup(TestItemAttributeGroupDto testItemAttributeGroupDto) {
-        return TestItemAttributeGroupTransformService.toTestItemAttributeGroupDto(testItemAttributeGroupRepository.save(TestItemAttributeGroupTransformService.toTestItemAttributeGroup(new TestItemAttributeGroup(), testItemAttributeGroupDto)), new TestItemAttributeGroupDto());
+        TestItemAttributeGroup testItemAttributeGroup = TestItemAttributeGroupTransformService.toTestItemAttributeGroup(new TestItemAttributeGroup(), testItemAttributeGroupDto);
+        testItemAttributeGroup.setEnabled(testItemAttributeGroupDto.getEnabled());
+        return TestItemAttributeGroupTransformService.toTestItemAttributeGroupDto(testItemAttributeGroupRepository.save(testItemAttributeGroup), new TestItemAttributeGroupDto());
     }
 
     @Override

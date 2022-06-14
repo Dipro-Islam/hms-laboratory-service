@@ -12,4 +12,5 @@ import lombok.experimental.Accessors;
 public class TestItemAttributeGroupDto {
     private String id;
     private String attributeGroupName;
+    private Boolean enabled;
 }

@@ -11,7 +11,9 @@ import java.util.List;
 
 public class TestItemAttributeGroupTransformService {
     public static TestItemAttributeGroupDto toTestItemAttributeGroupDto(TestItemAttributeGroup testItemAttributeGroup, TestItemAttributeGroupDto testItemAttributeGroupDto) {
-        return testItemAttributeGroupDto.setAttributeGroupName(testItemAttributeGroup.getAttributeGroupName()).setId(testItemAttributeGroup.getId());
+        return testItemAttributeGroupDto.
+                setAttributeGroupName(testItemAttributeGroup.getAttributeGroupName())
+                .setId(testItemAttributeGroup.getId());
     }
 
     public static TestItemAttributeGroup toTestItemAttributeGroup(TestItemAttributeGroup testItemAttributeGroup, TestItemAttributeGroupDto testItemAttributeGroupDto) {
