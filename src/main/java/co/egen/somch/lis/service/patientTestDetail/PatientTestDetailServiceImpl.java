@@ -43,7 +43,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
     }
 
     @Override
-    public Page<PatientTestDetailDto> searchSampleCollectionPage(PatientTestDetailDto patientTestDetailDto) {
+    public Page<PatientTestDetailDto> searchPatientTestDetailPage(PatientTestDetailDto patientTestDetailDto) {
 
         return null;
     }

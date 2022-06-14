@@ -8,5 +8,5 @@ public interface PatientTestDetailService {
     PatientTestDetailDto update(PatientTestDetailDto patientTestDetailDto);
     void delete(String id);
     PatientTestDetailDto getById(String id);
-    Page<PatientTestDetailDto> searchSampleCollectionPage(PatientTestDetailDto patientTestDetailDto);
+    Page<PatientTestDetailDto> searchPatientTestDetailPage(PatientTestDetailDto patientTestDetailDto);
 }
