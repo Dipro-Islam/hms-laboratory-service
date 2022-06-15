@@ -11,7 +11,7 @@ public class TestSamplePredicateService {
 
     public static Predicate searchTestSampleSetup(TestSampleSearchDto testSampleSearchDto) {
         BooleanBuilder b = new BooleanBuilder();
-        if (testSampleSearchDto.getSampleName() != null && StringUtils.isNotBlank(testSampleSearchDto.getSampleName())) {
+        if (null != testSampleSearchDto.getSampleName() && StringUtils.isNotBlank(testSampleSearchDto.getSampleName())) {
             BooleanBuilder storeBB = new BooleanBuilder();
             storeBB.and(qItemSample.sampleName.like("%" + testSampleSearchDto.getSampleName() + "%"));
             b.and(storeBB);
