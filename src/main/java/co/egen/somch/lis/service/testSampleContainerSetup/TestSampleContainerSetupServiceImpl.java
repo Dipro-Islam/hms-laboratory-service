@@ -5,7 +5,7 @@ import co.egen.somch.lis.dto.TestSampleContainerSearchDto;
 import co.egen.somch.lis.entity.TestSampleContainer;
 import co.egen.somch.lis.exception.NotFoundException;
 import co.egen.somch.lis.repository.TestSampleContainerSetupRepository;
-import co.egen.somch.lis.service.predicate.TestSampleContainerPredicateService;
+import co.egen.somch.lis.service.predicate.TestSampleContainerPredicate;
 import co.egen.somch.lis.service.transform.TestSampleContainerSetupTransformService;
 import com.querydsl.core.types.Predicate;
 import lombok.AllArgsConstructor;
@@ -51,7 +51,7 @@ public class TestSampleContainerSetupServiceImpl implements TestSampleContainerS
     @Override
     public Page<TestSampleContainerDto> searchTestContainerSetup(TestSampleContainerSearchDto testSampleContainerSearchDto, Pageable pageable) {
         log.info("getAllTestSampleContainerSetup");
-        Predicate predicate = TestSampleContainerPredicateService.searchTestSampleContainerSetup(testSampleContainerSearchDto);
+        Predicate predicate = TestSampleContainerPredicate.searchTestSampleContainerSetup(testSampleContainerSearchDto);
         return TestSampleContainerSetupTransformService.toTestSampleContainerPage(testSampleContainerSetupRepository.findAll(predicate, pageable), pageable);
     }
 

@@ -6,7 +6,7 @@ import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
 
-public class TestItemAttributePredicateService {
+public class TestItemAttributePredicate {
     private final static QTestItemAttribute qTestItemAttribute = QTestItemAttribute.testItemAttribute;
 
     public static Predicate searchItemAttribute(GlobalTextSearchDto globalTextSearchDto) {

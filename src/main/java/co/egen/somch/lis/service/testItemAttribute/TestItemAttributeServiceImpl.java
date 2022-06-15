@@ -10,7 +10,7 @@ import co.egen.somch.lis.entity.TestItemAttribute;
 import co.egen.somch.lis.projection.QTestItemAttributeProjection;
 import co.egen.somch.lis.projection.TestItemAttributeProjection;
 import co.egen.somch.lis.repository.TestItemAttributeRepository;
-import co.egen.somch.lis.service.predicate.TestItemAttributePredicateService;
+import co.egen.somch.lis.service.predicate.TestItemAttributePredicate;
 import co.egen.somch.lis.service.transform.TestItemAttributeSetupTransformService;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -50,7 +50,7 @@ public class TestItemAttributeServiceImpl implements TestItemAttributeService {
 
     @Override
     public Page<TestItemAttributeProjection> getAllTestTestItemAttribute(GlobalTextSearchDto globalTextSearchDto, Pageable pageable) {
-        Predicate predicate = TestItemAttributePredicateService.searchItemAttribute(globalTextSearchDto);
+        Predicate predicate = TestItemAttributePredicate.searchItemAttribute(globalTextSearchDto);
         final QTestItemAttribute qTestItemAttribute = QTestItemAttribute.testItemAttribute;
         final QTestItem qTestItem = QTestItem.testItem;
         final QTestItemAttributeGroup qTestItemAttributeGroup = QTestItemAttributeGroup.testItemAttributeGroup;
