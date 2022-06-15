@@ -1,0 +1,25 @@
+package co.egen.somch.lis.service.predicate;
+
+import co.egen.somch.lis.dto.PatientTestDetailDto;
+import co.egen.somch.lis.entity.QPatientTestDetail;
+import com.querydsl.core.BooleanBuilder;
+import com.querydsl.core.types.Predicate;
+import org.apache.commons.lang3.StringUtils;
+
+
+public class PatientTestDetailPredicate {
+    private final static QPatientTestDetail Q_PATIENT_TEST_DETAIL = QPatientTestDetail.patientTestDetail;
+    public PatientTestDetailPredicate(){
+        super();
+    }
+
+    public static Predicate searchPatientTestDetail(PatientTestDetailDto patientTestDetailDto) {
+        BooleanBuilder b = new BooleanBuilder();
+        if(StringUtils.isNotBlank(patientTestDetailDto.getSearchTerm())) {
+            b.or(Q_PATIENT_TEST_DETAIL.testItem.departmentName.containsIgnoreCase(patientTestDetailDto.getSearchTerm()))
+                    .or(Q_PATIENT_TEST_DETAIL.testSample.sampleName.containsIgnoreCase(patientTestDetailDto.getSearchTerm()));
+
+        }
+        return b;
+    }
+}
