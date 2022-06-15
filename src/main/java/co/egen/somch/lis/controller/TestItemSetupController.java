@@ -56,7 +56,7 @@ public class TestItemSetupController {
     }
 
     @GetMapping("/get-all")
-    ResponseEntity<ApiResponse<List<TestItemDto>>> getAllTestItemSetup() {
+    ResponseEntity<ApiResponse<List<TestItemProjection>>> getAllTestItemSetup() {
         log.info("req to get all item by pageable data");
         return apiResponseEntityFactory.getResponse(testItemSetupService.getAllTestItemSetup());
     }

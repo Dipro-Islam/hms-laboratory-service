@@ -29,6 +29,7 @@ public class TestSampleContainerSetupServiceImpl implements TestSampleContainerS
         log.info("saveTestSampleContainerSetup");
         TestSampleContainer testSampleContainer = new TestSampleContainer();
         testSampleContainer = TestSampleContainerSetupTransformService.toTestSampleContainer(testSampleContainer, testSampleContainerDto);
+        testSampleContainer.setEnabled(testSampleContainerDto.getEnabled());
         return TestSampleContainerSetupTransformService.totoTestSampleContainerDto(testSampleContainerSetupRepository.save(testSampleContainer), testSampleContainerDto);
     }
 
@@ -37,6 +38,7 @@ public class TestSampleContainerSetupServiceImpl implements TestSampleContainerS
         log.info("updateTestSampleContainerSetup");
         TestSampleContainer testSampleContainer = new TestSampleContainer();
         testSampleContainer = TestSampleContainerSetupTransformService.toTestSampleContainer(testSampleContainer, testSampleContainerDto);
+        testSampleContainer.setEnabled(testSampleContainerDto.getEnabled());
         return TestSampleContainerSetupTransformService.totoTestSampleContainerDto(testSampleContainerSetupRepository.save(testSampleContainer), testSampleContainerDto);
     }
 
