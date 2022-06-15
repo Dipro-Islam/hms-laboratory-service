@@ -2,14 +2,33 @@ package co.egen.somch.lis.service.patientTestDetail;
 
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.lis.dto.PatientTestDetailDto;
+import co.egen.somch.lis.dto.projection.PatientTestDetailProjection;
+import co.egen.somch.lis.dto.projection.QPatientTestDetailProjection;
 import co.egen.somch.lis.entity.PatientTestDetail;
+import co.egen.somch.lis.entity.QPatientTest;
+import co.egen.somch.lis.entity.QPatientTestDetail;
+import co.egen.somch.lis.entity.QTestItem;
+import co.egen.somch.lis.entity.QTestSample;
+import co.egen.somch.lis.entity.QTestSampleContainer;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
+import co.egen.somch.lis.service.predicate.PatientTestDetailPredicate;
 import co.egen.somch.lis.service.transform.PatientTestDetailTransformService;
+import com.querydsl.core.types.Predicate;
+import com.querydsl.core.types.dsl.PathBuilderFactory;
+import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
+
+import javax.persistence.EntityManager;
+import java.util.List;
 
 @AllArgsConstructor
 @Slf4j
@@ -17,6 +36,7 @@ import org.springframework.stereotype.Service;
 public class PatientTestDetailServiceImpl implements PatientTestDetailService {
 
     private final PatientTestDetailRepository patientTestDetailRepository;
+    private final EntityManager entityManager;
 
     @Override
     public PatientTestDetailDto save(PatientTestDetailDto patientTestDetailDto) {
@@ -43,8 +63,43 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
     }
 
     @Override
-    public Page<PatientTestDetailDto> searchPatientTestDetailPage(PatientTestDetailDto patientTestDetailDto) {
+    public Page<PatientTestDetailProjection> searchPatientTestDetailPage(PatientTestDetailDto patientTestDetailDto) {
+        if(patientTestDetailDto==null) {
+            throw new NotFoundException("patientTestDetailDto cannot be empty!");
+        }
+        Pageable pageable = PageRequest.of(patientTestDetailDto.getOffset(), patientTestDetailDto.getSize(), Sort.by("id").descending());
+        Predicate predicate = PatientTestDetailPredicate.searchPatientTestDetail(patientTestDetailDto);
 
-        return null;
+        final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
+        final QTestSample qTestSample = QTestSample.testSample;
+        final QTestItem qTestItem = QTestItem.testItem;
+        final QTestSampleContainer qTestSampleContainer = QTestSampleContainer.testSampleContainer;
+        final QPatientTest qPatientTest = QPatientTest.patientTest;
+        final JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);
+        Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PatientTestDetail.class));
+        query.from(qPatientTestDetail)
+                .leftJoin(qPatientTestDetail.testSample, qTestSample)
+                .leftJoin(qPatientTestDetail.testItem, qTestItem)
+                .leftJoin(qPatientTestDetail.testSampleContainer, qTestSampleContainer)
+                .leftJoin(qPatientTestDetail.patientTest, qPatientTest)
+                .where(predicate)
+                .orderBy(qPatientTestDetail.createdDate.desc())
+                .limit(pageable.getPageSize())
+                .offset(pageable.getOffset());
+
+        List<PatientTestDetailProjection> patientTestDetailProjections =
+            query.select(new QPatientTestDetailProjection(
+                    qPatientTestDetail.id,
+                    qPatientTest.invoiceNcId,
+                    qPatientTest.prescriptionNcId,
+                    qPatientTest.admissionNcId,
+                    qTestItem.itemName,
+                    qTestItem.id,
+                    qTestItem.departmentName,
+                    qTestSample.sampleName,
+                    qTestSampleContainer.sampleContainerName,
+                    qTestSampleContainer.id
+            )).fetch();
+        return new PageImpl<>(patientTestDetailProjections, pageable, query.fetchCount());
     }
 }

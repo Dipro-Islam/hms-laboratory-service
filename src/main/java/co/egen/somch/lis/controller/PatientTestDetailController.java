@@ -3,6 +3,7 @@ package co.egen.somch.lis.controller;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.PatientTestDetailDto;
+import co.egen.somch.lis.dto.projection.PatientTestDetailProjection;
 import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.service.patientTestDetail.PatientTestDetailService;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -55,14 +56,14 @@ public class PatientTestDetailController {
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAnyRole('system-admin')")
+    @PreAuthorize("hasAnyRole('system-admōin')")
     public ResponseEntity<ApiResponse<PatientTestDetailDto>> getById(@PathVariable("id") String id) {
         return apiResponseEntityFactory.getResponse(patientTestDetailService.getById(id));
     }
 
-    @PostMapping("/search-patient-test")
+    @PostMapping("/search-patient-test-detail")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<Page<PatientTestDetailDto>>> searchPatientTest(@RequestBody PatientTestDetailDto patientTestDetailDto) {
+    public ResponseEntity<ApiResponse<Page<PatientTestDetailProjection>>> searchPatientTest(@RequestBody PatientTestDetailDto patientTestDetailDto) {
         return apiResponseEntityFactory.getResponse(patientTestDetailService.searchPatientTestDetailPage(patientTestDetailDto));
     }
 }
