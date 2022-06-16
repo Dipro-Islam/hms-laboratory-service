@@ -3,6 +3,7 @@ package co.egen.somch.lis.controller;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.SampleCollectionDto;
+import co.egen.somch.lis.dto.projection.PatientTestDetailProjection;
 import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.service.sampleCollection.SampleCollectionService;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -21,6 +22,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.validation.Valid;
+import java.util.List;
 
 @RestController
 @RequestMapping(path="/sample-collection", produces = {"application/json"})
@@ -36,6 +38,13 @@ public class SampleCollectionController {
     public ResponseEntity<ApiResponse<SampleCollectionDto>> save(@Valid @RequestBody SampleCollectionDto sampleCollectionDto) {
         log.info("Saving sample collection", sampleCollectionDto);
         return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), sampleCollectionService.save(sampleCollectionDto));
+    }
+
+    @PostMapping("/save")
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<SampleCollectionDto>> save(@Valid @RequestBody List<PatientTestDetailProjection> patientTestDetailProjection) {
+        log.info("Saving sample collection", patientTestDetailProjection);
+        return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), sampleCollectionService.save(patientTestDetailProjection));
     }
 
     @PutMapping()

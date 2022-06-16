@@ -48,4 +48,7 @@ public class SampleCollection extends Auditable {
 
     @OneToMany(mappedBy = "sampleCollection", fetch = FetchType.LAZY)
     private List<PatientTestDetail> patientTestDetailList;
+
+    @Column(name = "department_id")
+    private String departmentId;
 }

@@ -96,7 +96,9 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                     qTestItem.itemName,
                     qTestItem.id,
                     qTestItem.departmentName,
+                    qTestItem.departmentId,
                     qTestSample.sampleName,
+                    qTestSample.id,
                     qTestSampleContainer.sampleContainerName,
                     qTestSampleContainer.id
             )).fetch();

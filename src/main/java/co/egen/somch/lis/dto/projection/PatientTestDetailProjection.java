@@ -21,12 +21,14 @@ public class PatientTestDetailProjection {
     private String testName;
     private String testItemId;
     private String departmentName;
+    private String departmentId;
     private String specimen;
+    private String testSampleId;
     private String containerName;
     private String containerId;
 
     @QueryProjection
-    public PatientTestDetailProjection(String id, String invoiceNo, String prescriptionId, String admissionId,String testName, String testItemId, String departmentName, String specimen, String containerName, String containerId) {
+    public PatientTestDetailProjection(String id, String invoiceNo, String prescriptionId, String admissionId,String testName, String testItemId, String departmentName, String departmentId, String specimen, String testSampleId, String containerName, String containerId) {
         this.id = id;
         this.invoiceNo = invoiceNo;
         this.prescriptionId = prescriptionId;
@@ -34,20 +36,24 @@ public class PatientTestDetailProjection {
         this.testName = testName;
         this.testItemId = testItemId;
         this.departmentName = departmentName;
+        this.departmentId = departmentId;
         this.specimen = specimen;
+        this.testSampleId = testSampleId;
         this.containerName = containerName;
         this.containerId = containerId;
     }
 
     @QueryProjection
-    public PatientTestDetailProjection(String invoiceNo, String prescriptionId, String admissionId, String testName, String testItemId, String departmentName, String specimen, String containerName, String containerId) {
+    public PatientTestDetailProjection(String invoiceNo, String prescriptionId, String admissionId, String testName, String testItemId, String departmentName, String departmentId, String specimen,String testSampleId, String containerName, String containerId) {
         this.invoiceNo = invoiceNo;
         this.prescriptionId = prescriptionId;
         this.admissionId = admissionId;
         this.testName = testName;
         this.testItemId = testItemId;
         this.departmentName = departmentName;
+        this.departmentId = departmentId;
         this.specimen = specimen;
+        this.testSampleId = testSampleId;
         this.containerName = containerName;
         this.containerId = containerId;
     }
