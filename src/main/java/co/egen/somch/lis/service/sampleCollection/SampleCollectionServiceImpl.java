@@ -4,6 +4,8 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.lis.dto.SampleCollectionDto;
 import co.egen.somch.lis.dto.projection.PatientTestDetailProjection;
+import co.egen.somch.lis.entity.PatientTestDetail;
+import co.egen.somch.lis.entity.QPatientTestDetail;
 import co.egen.somch.lis.entity.QSampleCollection;
 import co.egen.somch.lis.entity.QTestSample;
 import co.egen.somch.lis.entity.QTestSampleContainer;
@@ -28,9 +30,13 @@ import javax.persistence.EntityManager;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 @AllArgsConstructor
@@ -49,9 +55,22 @@ public class SampleCollectionServiceImpl implements SampleCollectionService{
     @Override
     public SampleCollectionDto save(List<PatientTestDetailProjection> patientTestDetailProjections) {
         List<SampleCollection> sampleCollection = SampleCollectionTransformService.toSampleCollectionList(new ArrayList<>(), patientTestDetailProjections);
-        var sampleCollections =sampleCollection.stream().
-                map(sampleCollection1 -> sampleCollection1.setBarcodeUid(this.barcodeGenerator())).collect(Collectors.toList());
-        sampleCollectionRepository.saveAll(sampleCollections);
+        var sampleCollections =sampleCollection.stream().filter(
+                distinctByKeys(SampleCollection::getDepartmentId, SampleCollection::getSampleId, SampleCollection::getSampleContainerId)).collect(Collectors.toList());
+
+        List<SampleCollection> sampleCollectionList = sampleCollectionRepository.saveAll(sampleCollections);
+        List<String> ids = new ArrayList<>();
+        patientTestDetailProjections.forEach((e) -> ids.add(e.getId()));
+        Predicate predicate = SampleCollectionPredicate.getSampleCollection(ids);
+
+        final JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);
+        final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
+        List<PatientTestDetail> patientTestDetails = query.from(qPatientTestDetail)
+                .where(predicate)
+                .orderBy(qPatientTestDetail.id.asc())
+                .fetch();
+
+
         return null;
     }
 
@@ -138,5 +157,19 @@ public class SampleCollectionServiceImpl implements SampleCollectionService{
                     .orderBy(qSampleCollection.id.desc())
                     .fetchFirst();
         }
+    }
+
+    private static <T> java.util.function.Predicate<T> distinctByKeys(final Function<? super T, ?>... keyExtractors)
+    {
+        final Map<List<?>, Boolean> seen = new ConcurrentHashMap<>();
+
+        return t ->
+        {
+            final List<?> keys = Arrays.stream(keyExtractors)
+                    .map(ke -> ke.apply(t))
+                    .collect(Collectors.toList());
+
+            return seen.putIfAbsent(keys, Boolean.TRUE) == null;
+        };
     }
 }
