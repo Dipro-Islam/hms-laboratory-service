@@ -1,7 +1,9 @@
 package co.egen.somch.lis.service.sampleCollection;
 
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.lis.dto.SampleCollectionDto;
+import co.egen.somch.lis.dto.projection.PatientTestDetailProjection;
 import co.egen.somch.lis.entity.QSampleCollection;
 import co.egen.somch.lis.entity.QTestSample;
 import co.egen.somch.lis.entity.QTestSampleContainer;
@@ -23,8 +25,13 @@ import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.stream.Collectors;
 
 @AllArgsConstructor
 @Slf4j
@@ -37,6 +44,15 @@ public class SampleCollectionServiceImpl implements SampleCollectionService{
     public SampleCollectionDto save(SampleCollectionDto sampleCollectionDto) {
         return SampleCollectionTransformService.toSampleCollectionDto(new SampleCollectionDto(),
                 sampleCollectionRepository.save(SampleCollectionTransformService.toSampleCollection(new SampleCollection(), sampleCollectionDto)));
+    }
+
+    @Override
+    public SampleCollectionDto save(List<PatientTestDetailProjection> patientTestDetailProjections) {
+        List<SampleCollection> sampleCollection = SampleCollectionTransformService.toSampleCollectionList(new ArrayList<>(), patientTestDetailProjections);
+        var sampleCollections =sampleCollection.stream().
+                map(sampleCollection1 -> sampleCollection1.setBarcodeUid(this.barcodeGenerator())).collect(Collectors.toList());
+        sampleCollectionRepository.saveAll(sampleCollections);
+        return null;
     }
 
     @Override
@@ -91,5 +107,36 @@ public class SampleCollectionServiceImpl implements SampleCollectionService{
                 .offset(pageable.getOffset());
 
         return null;
+    }
+
+    public String barcodeGenerator() {
+        synchronized (this) {
+            LocalDate localDate = LocalDate.now();
+            String year = localDate.format(DateTimeFormatter.ofPattern("yy"));
+            String month = localDate.format(DateTimeFormatter.ofPattern("MM"));
+            String barcodeValue = "S" + "01" + year + month;
+            var sampleCollectionDb = this.getFirstBarcodeByBarcodeUid(barcodeValue);
+            String ticketIdAuto;
+            if (null != sampleCollectionDb) {
+                ticketIdAuto = barcodeValue + StringUtil.joinerStringLastPartIncrement(sampleCollectionDb.getBarcodeUid(), 7, 1);
+            } else {
+                ticketIdAuto = barcodeValue + StringUtil.intToZeroAddedString(1, 7);
+            }
+            return ticketIdAuto;
+        }
+    }
+
+    private SampleCollection getFirstBarcodeByBarcodeUid(String barcodeValue) {
+        synchronized (this) {
+            final QSampleCollection qSampleCollection = QSampleCollection.sampleCollection;
+            final JPAQuery<SampleCollection> query = new JPAQuery<>(entityManager);
+
+            return query.from(qSampleCollection)
+                    .where(
+                            qSampleCollection.barcodeUid.like("%" + barcodeValue + "%")
+                    )
+                    .orderBy(qSampleCollection.id.desc())
+                    .fetchFirst();
+        }
     }
 }

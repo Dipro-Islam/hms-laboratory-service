@@ -16,11 +16,15 @@ public class PatientTestPredicate {
     public static Predicate searchPatientTest(PatientTestDto patientTestDto) {
         BooleanBuilder b = new BooleanBuilder();
 
-        if(StringUtils.isNotBlank(patientTestDto.getAdmissionNcId())||StringUtils.isNotBlank(patientTestDto.getInvoiceNcId())
-                || StringUtils.isNotBlank(patientTestDto.getPrescriptionNcId())) {
-            b.or(qPatientTest.admissionNcId.containsIgnoreCase(patientTestDto.getAdmissionNcId()))
-                    .or(qPatientTest.invoiceNcId.containsIgnoreCase(patientTestDto.getInvoiceNcId()))
-                    .or(qPatientTest.prescriptionNcId.containsIgnoreCase(patientTestDto.getPrescriptionNcId()));
+        if (StringUtils.isNotBlank(patientTestDto.getAdmissionNcId())) {
+            b.or(qPatientTest.admissionNcId.containsIgnoreCase(patientTestDto.getAdmissionNcId()));
+
+        }
+        if (StringUtils.isNotBlank(patientTestDto.getInvoiceNcId())) {
+            b.or(qPatientTest.invoiceNcId.containsIgnoreCase(patientTestDto.getInvoiceNcId()));
+        }
+        if (StringUtils.isNotBlank(patientTestDto.getPrescriptionNcId())) {
+            b.or(qPatientTest.prescriptionNcId.containsIgnoreCase(patientTestDto.getPrescriptionNcId()));
         }
         return b;
     }

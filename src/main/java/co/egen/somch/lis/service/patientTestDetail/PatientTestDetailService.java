@@ -1,6 +1,7 @@
 package co.egen.somch.lis.service.patientTestDetail;
 
 import co.egen.somch.lis.dto.PatientTestDetailDto;
+import co.egen.somch.lis.dto.projection.PatientTestDetailProjection;
 import org.springframework.data.domain.Page;
 
 public interface PatientTestDetailService {
@@ -8,5 +9,5 @@ public interface PatientTestDetailService {
     PatientTestDetailDto update(PatientTestDetailDto patientTestDetailDto);
     void delete(String id);
     PatientTestDetailDto getById(String id);
-    Page<PatientTestDetailDto> searchPatientTestDetailPage(PatientTestDetailDto patientTestDetailDto);
+    Page<PatientTestDetailProjection> searchPatientTestDetailPage(PatientTestDetailDto patientTestDetailDto);
 }

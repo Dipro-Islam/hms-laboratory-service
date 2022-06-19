@@ -1,6 +1,5 @@
 package co.egen.somch.lis.dto;
 
-import co.egen.somch.lis.entity.PatientTest;
 import co.egen.somch.lis.request_dto.SearchDto;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -18,7 +17,7 @@ public class PatientTestDetailDto extends SearchDto {
 
     private String id;
 
-    private PatientTest patientTest;
+    private PatientTestDto patientTestDto;
 
     private String patientTestId;
 

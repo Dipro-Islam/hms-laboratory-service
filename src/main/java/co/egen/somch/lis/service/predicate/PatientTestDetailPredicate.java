@@ -20,6 +20,9 @@ public class PatientTestDetailPredicate {
                     .or(Q_PATIENT_TEST_DETAIL.testSample.sampleName.containsIgnoreCase(patientTestDetailDto.getSearchTerm()));
 
         }
+        if(StringUtils.isNotBlank(patientTestDetailDto.getPatientTestId())) {
+            b.or(Q_PATIENT_TEST_DETAIL.patientTestId.containsIgnoreCase(patientTestDetailDto.getPatientTestId()));
+        }
         return b;
     }
 }
