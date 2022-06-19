@@ -5,7 +5,7 @@ import co.egen.somch.lis.dto.TestSampleSetupDto;
 import co.egen.somch.lis.entity.TestSample;
 import co.egen.somch.lis.exception.NotFoundException;
 import co.egen.somch.lis.repository.TestSampleRepository;
-import co.egen.somch.lis.service.predicate.TestSamplePredicateService;
+import co.egen.somch.lis.service.predicate.TestSamplePredicate;
 import co.egen.somch.lis.service.transform.TestSampleTransformSetupService;
 import com.querydsl.core.types.Predicate;
 import lombok.RequiredArgsConstructor;
@@ -46,7 +46,7 @@ public class TestSampleService {
     }
 
     public Page<TestSampleSetupDto> testSampleSetupDtoSearch(TestSampleSearchDto testSampleSearchDto, Pageable pageable) {
-        Predicate predicate = TestSamplePredicateService.searchTestSampleSetup(testSampleSearchDto);
+        Predicate predicate = TestSamplePredicate.searchTestSampleSetup(testSampleSearchDto);
         return TestSampleTransformSetupService.toTestSampleDtoPage(testSampleRepository.findAll(predicate, pageable), pageable);
     }
 

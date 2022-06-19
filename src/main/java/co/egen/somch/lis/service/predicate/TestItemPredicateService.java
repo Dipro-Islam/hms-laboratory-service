@@ -11,7 +11,7 @@ public class TestItemPredicateService {
 
     public static Predicate searchTestItemSetup(TestItemSearchDto testItemSearchDto) {
         BooleanBuilder b = new BooleanBuilder();
-        if (testItemSearchDto.getGlobalText() != null && StringUtils.isNotBlank(testItemSearchDto.getGlobalText())) {
+        if (null != testItemSearchDto.getGlobalText() && StringUtils.isNotBlank(testItemSearchDto.getGlobalText())) {
             BooleanBuilder storeBB = new BooleanBuilder();
             storeBB.or(Q_TEST_ITEM.testItemRate.like("%" + testItemSearchDto.getGlobalText() + "%"))
                     .or(Q_TEST_ITEM.departmentId.like("%" + testItemSearchDto.getGlobalText() + "%"))

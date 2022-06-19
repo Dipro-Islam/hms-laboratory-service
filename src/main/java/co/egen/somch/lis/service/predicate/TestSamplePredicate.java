@@ -6,12 +6,12 @@ import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
 
-public class TestSamplePredicateService {
+public class TestSamplePredicate {
     private final static QTestSample qItemSample = QTestSample.testSample;
 
     public static Predicate searchTestSampleSetup(TestSampleSearchDto testSampleSearchDto) {
         BooleanBuilder b = new BooleanBuilder();
-        if (testSampleSearchDto.getSampleName() != null && StringUtils.isNotBlank(testSampleSearchDto.getSampleName())) {
+        if (null != testSampleSearchDto.getSampleName() && StringUtils.isNotBlank(testSampleSearchDto.getSampleName())) {
             BooleanBuilder storeBB = new BooleanBuilder();
             storeBB.and(qItemSample.sampleName.like("%" + testSampleSearchDto.getSampleName() + "%"));
             b.and(storeBB);

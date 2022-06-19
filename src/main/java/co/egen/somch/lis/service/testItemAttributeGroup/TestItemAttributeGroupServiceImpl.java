@@ -5,7 +5,7 @@ import co.egen.somch.lis.dto.TestItemAttributeGroupDto;
 import co.egen.somch.lis.entity.TestItemAttributeGroup;
 import co.egen.somch.lis.exception.NotFoundException;
 import co.egen.somch.lis.repository.TestItemAttributeGroupRepository;
-import co.egen.somch.lis.service.predicate.TestAttributeGroupPredicateService;
+import co.egen.somch.lis.service.predicate.TestAttributeGroupPredicate;
 import co.egen.somch.lis.service.transform.TestItemAttributeGroupTransformService;
 import com.querydsl.core.types.Predicate;
 import lombok.AllArgsConstructor;
@@ -56,7 +56,7 @@ public class TestItemAttributeGroupServiceImpl implements TestItemAttributeGroup
     @Override
     public Page<TestItemAttributeGroupDto> getTestItemAttributeGroupPage(GlobalTextSearchDto globalTextSearchDto, Pageable pageable) {
         log.info("getTestItemAttributeGroupPage");
-        Predicate predicate = TestAttributeGroupPredicateService.searchTestItemAttributeGroup(globalTextSearchDto);
+        Predicate predicate = TestAttributeGroupPredicate.searchTestItemAttributeGroup(globalTextSearchDto);
         return TestItemAttributeGroupTransformService.toTestSampleDtoPage(testItemAttributeGroupRepository.findAll(predicate, pageable), pageable);
 
     }
