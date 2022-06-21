@@ -10,7 +10,11 @@ import co.egen.somch.lis.entity.QSampleCollection;
 import co.egen.somch.lis.entity.QTestSample;
 import co.egen.somch.lis.entity.QTestSampleContainer;
 import co.egen.somch.lis.entity.SampleCollection;
+import co.egen.somch.lis.enums.SampleCollectionStatus;
+import co.egen.somch.lis.enums.StatusEnum;
+import co.egen.somch.lis.repository.PatientTestDetailRepository;
 import co.egen.somch.lis.repository.SampleCollectionRepository;
+import co.egen.somch.lis.service.predicate.PatientTestDetailPredicate;
 import co.egen.somch.lis.service.predicate.SampleCollectionPredicate;
 import co.egen.somch.lis.service.transform.SampleCollectionTransformService;
 import com.querydsl.core.types.Predicate;
@@ -45,6 +49,7 @@ import java.util.stream.Collectors;
 public class SampleCollectionServiceImpl implements SampleCollectionService{
     private final SampleCollectionRepository sampleCollectionRepository;
     private final EntityManager entityManager;
+    private final PatientTestDetailRepository patientTestDetailRepository;
 
     @Override
     public SampleCollectionDto save(SampleCollectionDto sampleCollectionDto) {
@@ -53,7 +58,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService{
     }
 
     @Override
-    public SampleCollectionDto save(List<PatientTestDetailProjection> patientTestDetailProjections) {
+    public String save(List<PatientTestDetailProjection> patientTestDetailProjections) {
         List<SampleCollection> sampleCollection = SampleCollectionTransformService.toSampleCollectionList(new ArrayList<>(), patientTestDetailProjections);
         var sampleCollections =sampleCollection.stream().filter(
                 distinctByKeys(SampleCollection::getDepartmentId, SampleCollection::getSampleId, SampleCollection::getSampleContainerId)).collect(Collectors.toList());
@@ -61,7 +66,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService{
         List<SampleCollection> sampleCollectionList = sampleCollectionRepository.saveAll(sampleCollections);
         List<String> ids = new ArrayList<>();
         patientTestDetailProjections.forEach((e) -> ids.add(e.getId()));
-        Predicate predicate = SampleCollectionPredicate.getSampleCollection(ids);
+        Predicate predicate = PatientTestDetailPredicate.getPatientTestDetail(ids);
 
         final JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);
         final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
@@ -70,8 +75,22 @@ public class SampleCollectionServiceImpl implements SampleCollectionService{
                 .orderBy(qPatientTestDetail.id.asc())
                 .fetch();
 
+        for(int i=0; i<patientTestDetails.size(); i++) {
+            if(patientTestDetails.get(i).getStatus()==0) {
+                for (int j = 0; j < sampleCollectionList.size(); j++) {
+                    if (patientTestDetails.get(i).getDepartmentId().equalsIgnoreCase(sampleCollectionList.get(j).getDepartmentId())
+                            && patientTestDetails.get(i).getSampleId().equalsIgnoreCase(sampleCollectionList.get(j).getSampleId())
+                            && patientTestDetails.get(i).getSampleContainerId().equalsIgnoreCase(sampleCollectionList.get(j).getSampleContainerId())) {
 
-        return null;
+                        patientTestDetails.get(i).setSampleCollectionId(sampleCollectionList.get(j).getId());
+                        patientTestDetails.get(i).setStatus(SampleCollectionStatus.SAMPLE_COLLECTION.getValue());
+                    }
+                }
+            }
+
+        }
+        patientTestDetailRepository.saveAll(patientTestDetails);
+        return StatusEnum.SAVE_SUCCESSFULLY.getValue();
     }
 
     @Override
@@ -159,7 +178,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService{
         }
     }
 
-    private static <T> java.util.function.Predicate<T> distinctByKeys(final Function<? super T, ?>... keyExtractors)
+    private <T> java.util.function.Predicate<T> distinctByKeys(final Function<? super T, ?>... keyExtractors)
     {
         final Map<List<?>, Boolean> seen = new ConcurrentHashMap<>();
 

@@ -44,7 +44,7 @@ public class SampleCollectionController {
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<SampleCollectionDto>> save(@Valid @RequestBody List<PatientTestDetailProjection> patientTestDetailProjection) {
         log.info("Saving sample collection", patientTestDetailProjection);
-        return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), sampleCollectionService.save(patientTestDetailProjection));
+        return apiResponseEntityFactory.saveResponse(sampleCollectionService.save(patientTestDetailProjection));
     }
 
     @PutMapping()

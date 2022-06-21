@@ -6,6 +6,8 @@ import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
 
+import java.util.List;
+
 
 public class PatientTestDetailPredicate {
     private final static QPatientTestDetail Q_PATIENT_TEST_DETAIL = QPatientTestDetail.patientTestDetail;
@@ -22,6 +24,15 @@ public class PatientTestDetailPredicate {
         }
         if(StringUtils.isNotBlank(patientTestDetailDto.getPatientTestId())) {
             b.or(Q_PATIENT_TEST_DETAIL.patientTestId.containsIgnoreCase(patientTestDetailDto.getPatientTestId()));
+        }
+        return b;
+    }
+
+    public static Predicate getPatientTestDetail(List<String> ids) {
+        BooleanBuilder b = new BooleanBuilder();
+
+        if(ids.size()>0) {
+            b.and(Q_PATIENT_TEST_DETAIL.id.in(ids));
         }
         return b;
     }

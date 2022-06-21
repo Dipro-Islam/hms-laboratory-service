@@ -69,7 +69,7 @@ public class PatientTestDetail extends Auditable {
 
     //(0=pending, 1=sample_collection, 2=sample_received, 3=result entry, 4=report verified, 5= report finalized, 6= report addendum, 7=report_printed, 8=report_delivered)
     @Column(name = "status")
-    private String status;
+    private Integer status;
 
     @Column(name = "canceled_by")
     private String canceledBy;
@@ -158,4 +158,7 @@ public class PatientTestDetail extends Auditable {
 
     @OneToMany(mappedBy = "patientTestDetail", fetch = FetchType.LAZY)
     private List<PatientTestResult> patientTestResultList;
+
+    @Column(name = "department_id")
+    private String departmentId;
 }
