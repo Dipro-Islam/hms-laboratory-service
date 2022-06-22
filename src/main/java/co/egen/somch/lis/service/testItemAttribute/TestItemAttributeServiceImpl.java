@@ -54,27 +54,29 @@ public class TestItemAttributeServiceImpl implements TestItemAttributeService {
         final QTestItemAttribute qTestItemAttribute = QTestItemAttribute.testItemAttribute;
         final QTestItem qTestItem = QTestItem.testItem;
         final QTestItemAttributeGroup qTestItemAttributeGroup = QTestItemAttributeGroup.testItemAttributeGroup;
-        final JPAQuery<TestItem> qTestItemJPAQuery = new JPAQuery<>(entityManager);
-        qTestItemJPAQuery.from(qTestItemAttribute)
+        final JPAQuery<TestItemAttribute> testItemAttributeJPAQuery = new JPAQuery<>(entityManager);
+        testItemAttributeJPAQuery.from(qTestItemAttribute)
                 .leftJoin(qTestItem).on(qTestItemAttribute.testItem.id.eq(qTestItem.id))
                 .leftJoin(qTestItemAttributeGroup).on(qTestItemAttribute.testItemAttributeGroup.id.eq(qTestItemAttributeGroup.id))
                 .where(predicate).orderBy(qTestItemAttribute.createdDate.desc())
                 .limit(pageable.getPageSize())
                 .offset(pageable.getOffset());
 
-        List<TestItemAttributeProjection> testItemAttributeProjectionList = qTestItemJPAQuery.select(new QTestItemAttributeProjection(
+        List<TestItemAttributeProjection> testItemAttributeProjectionList = testItemAttributeJPAQuery.select(new QTestItemAttributeProjection(
+                qTestItemAttribute.id,
                 qTestItem.id,
                 qTestItemAttribute.attributeSerialNo,
                 qTestItemAttribute.attributeName,
                 qTestItemAttribute.attributeGroupSerialNo,
-                qTestItemAttribute.attributeGroupId,
+                qTestItemAttributeGroup.id,
                 qTestItemAttribute.defaultValue,
                 qTestItemAttribute.resultUnit,
                 qTestItemAttribute.normalRange,
                 qTestItemAttribute.showInd,
-                qTestItemAttribute.hideResultInd
+                qTestItemAttribute.hideResultInd,
+                qTestItemAttribute.enabled
         )).fetch();
-        return new PageImpl<>(testItemAttributeProjectionList, pageable, qTestItemJPAQuery.stream().count());
+        return new PageImpl<>(testItemAttributeProjectionList, pageable, testItemAttributeJPAQuery.stream().count());
     }
 
     @Override
@@ -82,21 +84,23 @@ public class TestItemAttributeServiceImpl implements TestItemAttributeService {
         final QTestItemAttribute qTestItemAttribute = QTestItemAttribute.testItemAttribute;
         final QTestItem qTestItem = QTestItem.testItem;
         final QTestItemAttributeGroup qTestItemAttributeGroup = QTestItemAttributeGroup.testItemAttributeGroup;
-        final JPAQuery<TestItem> qTestItemJPAQuery = new JPAQuery<>(entityManager);
-        qTestItemJPAQuery.from(qTestItemAttribute)
+        final JPAQuery<TestItem> testItemAttributeJPAQuery = new JPAQuery<>(entityManager);
+        testItemAttributeJPAQuery.from(qTestItemAttribute)
                 .leftJoin(qTestItem).on(qTestItemAttribute.testItem.id.eq(qTestItem.id))
                 .leftJoin(qTestItemAttributeGroup).on(qTestItemAttribute.testItemAttributeGroup.id.eq(qTestItemAttributeGroup.id));
-        List<TestItemAttributeProjection> testItemAttributeProjectionList = qTestItemJPAQuery.select(new QTestItemAttributeProjection(
+        List<TestItemAttributeProjection> testItemAttributeProjectionList = testItemAttributeJPAQuery.select(new QTestItemAttributeProjection(
+                qTestItemAttribute.id,
                 qTestItem.id,
                 qTestItemAttribute.attributeSerialNo,
                 qTestItemAttribute.attributeName,
                 qTestItemAttribute.attributeGroupSerialNo,
-                qTestItemAttribute.attributeGroupId,
+                qTestItemAttributeGroup.id,
                 qTestItemAttribute.defaultValue,
                 qTestItemAttribute.resultUnit,
                 qTestItemAttribute.normalRange,
                 qTestItemAttribute.showInd,
-                qTestItemAttribute.hideResultInd
+                qTestItemAttribute.hideResultInd,
+                qTestItemAttribute.enabled
         )).fetch();
 
         return testItemAttributeProjectionList;
@@ -112,17 +116,20 @@ public class TestItemAttributeServiceImpl implements TestItemAttributeService {
                 .leftJoin(qTestItem).on(qTestItemAttribute.testItem.id.eq(qTestItem.id))
                 .leftJoin(qTestItemAttributeGroup).on(qTestItemAttribute.testItemAttributeGroup.id.eq(qTestItemAttributeGroup.id))
                 .where(qTestItemAttribute.id.eq(id)).select(new QTestItemAttributeProjection(
+                        qTestItemAttribute.id,
                         qTestItem.id,
                         qTestItemAttribute.attributeSerialNo,
                         qTestItemAttribute.attributeName,
                         qTestItemAttribute.attributeGroupSerialNo,
-                        qTestItemAttribute.attributeGroupId,
+                        qTestItemAttributeGroup.id,
                         qTestItemAttribute.defaultValue,
                         qTestItemAttribute.resultUnit,
                         qTestItemAttribute.normalRange,
                         qTestItemAttribute.showInd,
-                        qTestItemAttribute.hideResultInd
+                        qTestItemAttribute.hideResultInd,
+                        qTestItemAttribute.enabled
                 )).fetchFirst();
+
 
     }
 
