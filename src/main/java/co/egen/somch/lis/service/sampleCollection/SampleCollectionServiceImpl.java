@@ -62,8 +62,20 @@ public class SampleCollectionServiceImpl implements SampleCollectionService{
         List<SampleCollection> sampleCollection = SampleCollectionTransformService.toSampleCollectionList(new ArrayList<>(), patientTestDetailProjections);
         var sampleCollections =sampleCollection.stream().filter(
                 distinctByKeys(SampleCollection::getDepartmentId, SampleCollection::getSampleId, SampleCollection::getSampleContainerId)).collect(Collectors.toList());
+        List<SampleCollection> sampleCollectionList = new ArrayList<>();
+        for(SampleCollection sampleCollection1 : sampleCollections) {
+            Predicate sampleCollectionPredicate = SampleCollectionPredicate.searchSampleCollectionByDepartmentIdAndSampleIdAndSampleContainerId(sampleCollection1.getDepartmentId(),
+                                                sampleCollection1.getSampleId(), sampleCollection1.getSampleContainerId());
+            Optional<SampleCollection> sampleCollectionOptional = sampleCollectionRepository.findOne(sampleCollectionPredicate);
 
-        List<SampleCollection> sampleCollectionList = sampleCollectionRepository.saveAll(sampleCollections);
+            if(sampleCollectionOptional.isPresent()) {
+                sampleCollectionList.add(sampleCollectionOptional.get());
+            } else {
+                sampleCollectionList.add(sampleCollectionRepository.save(sampleCollection1));
+            }
+
+        }
+
         List<String> ids = new ArrayList<>();
         patientTestDetailProjections.forEach((e) -> ids.add(e.getId()));
         Predicate predicate = PatientTestDetailPredicate.getPatientTestDetail(ids);
@@ -78,12 +90,15 @@ public class SampleCollectionServiceImpl implements SampleCollectionService{
         for(int i=0; i<patientTestDetails.size(); i++) {
             if(patientTestDetails.get(i).getStatus()==0) {
                 for (int j = 0; j < sampleCollectionList.size(); j++) {
-                    if (patientTestDetails.get(i).getDepartmentId().equalsIgnoreCase(sampleCollectionList.get(j).getDepartmentId())
-                            && patientTestDetails.get(i).getSampleId().equalsIgnoreCase(sampleCollectionList.get(j).getSampleId())
-                            && patientTestDetails.get(i).getSampleContainerId().equalsIgnoreCase(sampleCollectionList.get(j).getSampleContainerId())) {
+                    if (patientTestDetailProjections.get(i).getDepartmentId().equalsIgnoreCase(sampleCollectionList.get(j).getDepartmentId())
+                            && patientTestDetailProjections.get(i).getTestSampleId().equalsIgnoreCase(sampleCollectionList.get(j).getSampleId())
+                            && patientTestDetailProjections.get(i).getContainerId().equalsIgnoreCase(sampleCollectionList.get(j).getSampleContainerId())) {
 
                         patientTestDetails.get(i).setSampleCollectionId(sampleCollectionList.get(j).getId());
                         patientTestDetails.get(i).setStatus(SampleCollectionStatus.SAMPLE_COLLECTION.getValue());
+                        patientTestDetails.get(i).setDepartmentId(patientTestDetailProjections.get(i).getDepartmentId());
+                        patientTestDetails.get(i).setSampleId(patientTestDetailProjections.get(i).getTestSampleId());
+                        patientTestDetails.get(i).setSampleContainerId(patientTestDetailProjections.get(i).getContainerId());
                     }
                 }
             }
@@ -154,13 +169,13 @@ public class SampleCollectionServiceImpl implements SampleCollectionService{
             String month = localDate.format(DateTimeFormatter.ofPattern("MM"));
             String barcodeValue = "S" + "01" + year + month;
             var sampleCollectionDb = this.getFirstBarcodeByBarcodeUid(barcodeValue);
-            String ticketIdAuto;
+            String barcodeAuto;
             if (null != sampleCollectionDb) {
-                ticketIdAuto = barcodeValue + StringUtil.joinerStringLastPartIncrement(sampleCollectionDb.getBarcodeUid(), 7, 1);
+                barcodeAuto = barcodeValue + StringUtil.joinerStringLastPartIncrement(sampleCollectionDb.getBarcodeUid(), 7, 1);
             } else {
-                ticketIdAuto = barcodeValue + StringUtil.intToZeroAddedString(1, 7);
+                barcodeAuto = barcodeValue + StringUtil.intToZeroAddedString(1, 7);
             }
-            return ticketIdAuto;
+            return barcodeAuto;
         }
     }
 

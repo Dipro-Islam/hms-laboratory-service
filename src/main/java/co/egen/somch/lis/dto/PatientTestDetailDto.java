@@ -85,4 +85,8 @@ public class PatientTestDetailDto extends SearchDto {
     private LocalDateTime reportDeliveredAt;
 
     private List<PatientTestResultDto> patientTestResultDtoList;
+
+    private String departmentId;
+
+    private Integer urgentFlag;
 }
