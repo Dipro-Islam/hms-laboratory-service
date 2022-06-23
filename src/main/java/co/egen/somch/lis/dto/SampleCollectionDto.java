@@ -20,5 +20,6 @@ public class SampleCollectionDto extends SearchDto {
     private String sampleId;
     private TestSampleContainerDto testSampleContainerDto;
     private String sampleContainerId;
+    private String departmentId;
     private List<PatientTestDetailDto> patientTestDetailDtoList;
 }

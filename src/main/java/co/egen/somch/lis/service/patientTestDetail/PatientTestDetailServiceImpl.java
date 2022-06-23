@@ -100,7 +100,8 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                     qTestSample.sampleName,
                     qTestSample.id,
                     qTestSampleContainer.sampleContainerName,
-                    qTestSampleContainer.id
+                    qTestSampleContainer.id,
+                    qPatientTestDetail.status
             )).fetch();
         return new PageImpl<>(patientTestDetailProjections, pageable, query.fetchCount());
     }

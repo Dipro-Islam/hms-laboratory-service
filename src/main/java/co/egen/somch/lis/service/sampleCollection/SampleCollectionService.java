@@ -8,7 +8,7 @@ import java.util.List;
 
 public interface SampleCollectionService {
     SampleCollectionDto save(SampleCollectionDto sampleCollectionDto);
-    SampleCollectionDto save(List<PatientTestDetailProjection> patientTestDetailProjectionList);
+    String save(List<PatientTestDetailProjection> patientTestDetailProjectionList);
     SampleCollectionDto update(SampleCollectionDto sampleCollectionDto);
     void delete(String id);
     SampleCollectionDto getById(String id);

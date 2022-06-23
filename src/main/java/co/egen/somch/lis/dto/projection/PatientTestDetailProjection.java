@@ -26,9 +26,10 @@ public class PatientTestDetailProjection {
     private String testSampleId;
     private String containerName;
     private String containerId;
+    private Integer status;
 
     @QueryProjection
-    public PatientTestDetailProjection(String id, String invoiceNo, String prescriptionId, String admissionId,String testName, String testItemId, String departmentName, String departmentId, String specimen, String testSampleId, String containerName, String containerId) {
+    public PatientTestDetailProjection(String id, String invoiceNo, String prescriptionId, String admissionId,String testName, String testItemId, String departmentName, String departmentId, String specimen, String testSampleId, String containerName, String containerId, Integer status) {
         this.id = id;
         this.invoiceNo = invoiceNo;
         this.prescriptionId = prescriptionId;
@@ -41,10 +42,11 @@ public class PatientTestDetailProjection {
         this.testSampleId = testSampleId;
         this.containerName = containerName;
         this.containerId = containerId;
+        this.status = status;
     }
 
     @QueryProjection
-    public PatientTestDetailProjection(String invoiceNo, String prescriptionId, String admissionId, String testName, String testItemId, String departmentName, String departmentId, String specimen,String testSampleId, String containerName, String containerId) {
+    public PatientTestDetailProjection(String invoiceNo, String prescriptionId, String admissionId, String testName, String testItemId, String departmentName, String departmentId, String specimen,String testSampleId, String containerName, String containerId, Integer status) {
         this.invoiceNo = invoiceNo;
         this.prescriptionId = prescriptionId;
         this.admissionId = admissionId;
@@ -56,5 +58,6 @@ public class PatientTestDetailProjection {
         this.testSampleId = testSampleId;
         this.containerName = containerName;
         this.containerId = containerId;
+        this.status = status;
     }
 }

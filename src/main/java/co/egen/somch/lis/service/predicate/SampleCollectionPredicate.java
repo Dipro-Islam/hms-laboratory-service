@@ -6,6 +6,8 @@ import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
 
+import java.util.List;
+
 public class SampleCollectionPredicate {
     private final static QSampleCollection Q_SAMPLE_COLLECTION = QSampleCollection.sampleCollection;
 
@@ -18,6 +20,15 @@ public class SampleCollectionPredicate {
 
         if(StringUtils.isNotBlank(sampleCollectionDto.getSearchTerm())) {
             b.or(Q_SAMPLE_COLLECTION.barcodeUid.containsIgnoreCase(sampleCollectionDto.getSearchTerm()));
+        }
+        return b;
+    }
+
+    public static Predicate getSampleCollection(List<String> ids) {
+        BooleanBuilder b = new BooleanBuilder();
+
+        if(ids.size()>0) {
+            b.and(Q_SAMPLE_COLLECTION.id.in(ids));
         }
         return b;
     }
