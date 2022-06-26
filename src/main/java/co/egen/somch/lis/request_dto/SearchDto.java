@@ -13,7 +13,7 @@ import javax.persistence.MappedSuperclass;
 @NoArgsConstructor
 public class SearchDto {
     private String searchTerm;
-    private Integer page;
+    private Integer page = 0;
     private Integer size = 10;
     private Integer offset = 0;
 }

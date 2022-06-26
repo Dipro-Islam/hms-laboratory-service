@@ -93,6 +93,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                     qPatientTest.invoiceNcId,
                     qPatientTest.prescriptionNcId,
                     qPatientTest.admissionNcId,
+                    qPatientTest.patientNcId,
                     qTestItem.itemName,
                     qTestItem.id,
                     qTestItem.departmentName,
@@ -101,7 +102,11 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                     qTestItem.testSample.id,
                     qTestItem.testSampleContainer.sampleContainerName,
                     qTestItem.testSampleContainer.id,
-                    qPatientTestDetail.status
+                    qPatientTestDetail.status,
+                    qPatientTest.genderName,
+                    qPatientTest.dob,
+                    qPatientTest.patientName,
+                    qPatientTest.invoiceDate
             )).fetch();
         return new PageImpl<>(patientTestDetailProjections, pageable, query.fetchCount());
     }
