@@ -32,7 +32,8 @@ public class SampleCollectionTransformService {
                 .setTestSampleContainer(new TestSampleContainer().setId(patientTestDetailProjection.getContainerId()))
                 .setDepartmentId(patientTestDetailProjection.getDepartmentId())
                 .setSampleContainerId(patientTestDetailProjection.getContainerId())
-                .setSampleId(patientTestDetailProjection.getTestSampleId());
+                .setSampleId(patientTestDetailProjection.getTestSampleId())
+                .setInvoiceId(patientTestDetailProjection.getInvoiceId());
     }
 
     public static List<SampleCollectionDto> toSampleCollectionDtoList(List<SampleCollection> sampleCollections, List<SampleCollectionDto> sampleCollectionDtos) {

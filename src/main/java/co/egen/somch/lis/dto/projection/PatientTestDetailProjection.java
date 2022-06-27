@@ -17,6 +17,7 @@ import java.time.LocalDateTime;
 public class PatientTestDetailProjection {
     private String id;
     private String invoiceNo;
+    private String invoiceId;
     private String prescriptionId;
     private String admissionId;
     private String patientId;
@@ -39,9 +40,10 @@ public class PatientTestDetailProjection {
     private LocalDateTime invoiceDate;
 
     @QueryProjection
-    public PatientTestDetailProjection(String id, String invoiceNo, String prescriptionId, String admissionId, String patientId, String testName, String testItemId, String departmentName, String departmentId, String specimen, String testSampleId, String containerName, String containerId, Integer status, String gender, LocalDateTime dob, String patientName, LocalDateTime invoiceDate) {
+    public PatientTestDetailProjection(String id, String invoiceNo, String invoiceId, String prescriptionId, String admissionId, String patientId, String testName, String testItemId, String departmentName, String departmentId, String specimen, String testSampleId, String containerName, String containerId, Integer status, String gender, LocalDateTime dob, String patientName, LocalDateTime invoiceDate) {
         this.id = id;
         this.invoiceNo = invoiceNo;
+        this.invoiceId = invoiceId;
         this.prescriptionId = prescriptionId;
         this.admissionId = admissionId;
         this.patientId = patientId;
@@ -61,8 +63,9 @@ public class PatientTestDetailProjection {
     }
 
     @QueryProjection
-    public PatientTestDetailProjection(String invoiceNo, String prescriptionId, String admissionId, String patientId, String testName, String testItemId, String departmentName, String departmentId, String specimen, String testSampleId, String containerName, String containerId, Integer status, String gender, LocalDateTime dob, String patientName, LocalDateTime invoiceDate) {
+    public PatientTestDetailProjection(String invoiceNo, String invoiceId, String prescriptionId, String admissionId, String patientId, String testName, String testItemId, String departmentName, String departmentId, String specimen, String testSampleId, String containerName, String containerId, Integer status, String gender, LocalDateTime dob, String patientName, LocalDateTime invoiceDate) {
         this.invoiceNo = invoiceNo;
+        this.invoiceId = invoiceId;
         this.prescriptionId = prescriptionId;
         this.admissionId = admissionId;
         this.patientId = patientId;

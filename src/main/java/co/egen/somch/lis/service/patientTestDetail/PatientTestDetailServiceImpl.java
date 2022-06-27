@@ -67,7 +67,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
         if(patientTestDetailDto==null) {
             throw new NotFoundException("patientTestDetailDto cannot be empty!");
         }
-        Pageable pageable = PageRequest.of(patientTestDetailDto.getOffset(), patientTestDetailDto.getSize(), Sort.by("id").descending());
+        Pageable pageable = PageRequest.of(patientTestDetailDto.getPage(), patientTestDetailDto.getSize(), Sort.by("id").descending());
         Predicate predicate = PatientTestDetailPredicate.searchPatientTestDetail(patientTestDetailDto);
 
         final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
@@ -91,6 +91,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
             query.select(new QPatientTestDetailProjection(
                     qPatientTestDetail.id,
                     qPatientTest.invoiceNcId,
+                    qPatientTest.invoiceId,
                     qPatientTest.prescriptionNcId,
                     qPatientTest.admissionNcId,
                     qPatientTest.patientNcId,

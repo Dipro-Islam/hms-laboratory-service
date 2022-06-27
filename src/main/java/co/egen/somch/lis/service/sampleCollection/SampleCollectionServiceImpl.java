@@ -64,13 +64,13 @@ public class SampleCollectionServiceImpl implements SampleCollectionService{
                 distinctByKeys(SampleCollection::getDepartmentId, SampleCollection::getSampleId, SampleCollection::getSampleContainerId)).collect(Collectors.toList());
         List<SampleCollection> sampleCollectionList = new ArrayList<>();
         for(SampleCollection sampleCollection1 : sampleCollections) {
-            Predicate sampleCollectionPredicate = SampleCollectionPredicate.searchSampleCollectionByDepartmentIdAndSampleIdAndSampleContainerId(sampleCollection1.getDepartmentId(),
-                                                sampleCollection1.getSampleId(), sampleCollection1.getSampleContainerId());
+            Predicate sampleCollectionPredicate = SampleCollectionPredicate.searchSampleCollectionByDepartmentIdAndSampleIdAndSampleContainerIdAndInvoiceId(sampleCollection1);
             Optional<SampleCollection> sampleCollectionOptional = sampleCollectionRepository.findOne(sampleCollectionPredicate);
 
             if(sampleCollectionOptional.isPresent()) {
                 sampleCollectionList.add(sampleCollectionOptional.get());
             } else {
+                sampleCollection1.setBarcodeUid(barcodeGenerator());
                 sampleCollectionList.add(sampleCollectionRepository.save(sampleCollection1));
             }
 
