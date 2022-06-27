@@ -21,6 +21,7 @@ public class SampleCollectionPredicate {
         if(StringUtils.isNotBlank(sampleCollectionDto.getSearchTerm())) {
             b.or(Q_SAMPLE_COLLECTION.barcodeUid.containsIgnoreCase(sampleCollectionDto.getSearchTerm()));
         }
+
         return b;
     }
 
@@ -29,6 +30,19 @@ public class SampleCollectionPredicate {
 
         if(ids.size()>0) {
             b.and(Q_SAMPLE_COLLECTION.id.in(ids));
+        }
+        return b;
+    }
+
+    public static Predicate searchSampleCollectionByDepartmentIdAndSampleIdAndSampleContainerId(String departmentId, String sampleId, String sampleContainerId) {
+        BooleanBuilder b = new BooleanBuilder();
+        if(StringUtils.isNotBlank(departmentId)
+                && StringUtils.isNotBlank(sampleId)
+                && StringUtils.isNotBlank(sampleContainerId)) {
+
+            b.and(Q_SAMPLE_COLLECTION.departmentId.containsIgnoreCase(departmentId))
+                    .and(Q_SAMPLE_COLLECTION.sampleId.containsIgnoreCase(sampleId))
+                    .and(Q_SAMPLE_COLLECTION.sampleContainerId.containsIgnoreCase(sampleContainerId));
         }
         return b;
     }
