@@ -51,4 +51,7 @@ public class SampleCollection extends Auditable {
 
     @Column(name = "department_id")
     private String departmentId;
+
+    @Column(name = "invoice_id")
+    private String invoiceId;
 }

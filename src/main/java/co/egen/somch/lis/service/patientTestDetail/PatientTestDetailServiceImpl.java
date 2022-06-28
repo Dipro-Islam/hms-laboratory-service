@@ -60,8 +60,8 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
 
     @Override
     public PatientTestDetailDto getById(String id) {
-        if (StringUtils.isBlank(id)) {
-            throw new NotFoundException(String.format("patientId cannot be empty [%s]", id));
+        if(StringUtils.isBlank(id)) {
+            throw new NotFoundException(String.format("patientId cannot be empty [%s]",id));
         }
         PatientTestDetail patientTestDetail = patientTestDetailRepository.findById(id).orElseThrow();
         return PatientTestDetailTransformService.toPatientTestDetailDto(patientTestDetail, new PatientTestDetailDto());
@@ -72,7 +72,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
         if (patientTestDetailDto == null) {
             throw new NotFoundException("patientTestDetailDto cannot be empty!");
         }
-        Pageable pageable = PageRequest.of(patientTestDetailDto.getOffset(), patientTestDetailDto.getSize(), Sort.by("id").descending());
+        Pageable pageable = PageRequest.of(patientTestDetailDto.getPage(), patientTestDetailDto.getSize(), Sort.by("id").descending());
         Predicate predicate = PatientTestDetailPredicate.searchPatientTestDetail(patientTestDetailDto);
 
         final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
@@ -93,26 +93,27 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                 .offset(pageable.getOffset());
 
         List<PatientTestDetailProjection> patientTestDetailProjections =
-                query.select(new QPatientTestDetailProjection(
-                        qPatientTestDetail.id,
-                        qPatientTest.invoiceNcId,
-                        qPatientTest.prescriptionNcId,
-                        qPatientTest.admissionNcId,
-                        qPatientTest.patientNcId,
-                        qTestItem.itemName,
-                        qTestItem.id,
-                        qTestItem.departmentName,
-                        qTestItem.departmentId,
-                        qTestItem.testSample.sampleName,
-                        qTestItem.testSample.id,
-                        qTestItem.testSampleContainer.sampleContainerName,
-                        qTestItem.testSampleContainer.id,
-                        qPatientTestDetail.status,
-                        qPatientTest.genderName,
-                        qPatientTest.dob,
-                        qPatientTest.patientName,
-                        qPatientTest.invoiceDate
-                )).fetch();
+            query.select(new QPatientTestDetailProjection(
+                    qPatientTestDetail.id,
+                    qPatientTest.invoiceNcId,
+                    qPatientTest.invoiceId,
+                    qPatientTest.prescriptionNcId,
+                    qPatientTest.admissionNcId,
+                    qPatientTest.patientNcId,
+                    qTestItem.itemName,
+                    qTestItem.id,
+                    qTestItem.departmentName,
+                    qTestItem.departmentId,
+                    qTestItem.testSample.sampleName,
+                    qTestItem.testSample.id,
+                    qTestItem.testSampleContainer.sampleContainerName,
+                    qTestItem.testSampleContainer.id,
+                    qPatientTestDetail.status,
+                    qPatientTest.genderName,
+                    qPatientTest.dob,
+                    qPatientTest.patientName,
+                    qPatientTest.invoiceDate
+            )).fetch();
         return new PageImpl<>(patientTestDetailProjections, pageable, query.fetchCount());
     }
 

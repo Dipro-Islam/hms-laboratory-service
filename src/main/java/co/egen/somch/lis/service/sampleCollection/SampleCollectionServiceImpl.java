@@ -60,17 +60,17 @@ public class SampleCollectionServiceImpl implements SampleCollectionService{
     @Override
     public String save(List<PatientTestDetailProjection> patientTestDetailProjections) {
         List<SampleCollection> sampleCollection = SampleCollectionTransformService.toSampleCollectionList(new ArrayList<>(), patientTestDetailProjections);
-        var sampleCollections = sampleCollection.stream().filter(
+        var sampleCollections =sampleCollection.stream().filter(
                 distinctByKeys(SampleCollection::getDepartmentId, SampleCollection::getSampleId, SampleCollection::getSampleContainerId)).collect(Collectors.toList());
         List<SampleCollection> sampleCollectionList = new ArrayList<>();
-        for (SampleCollection sampleCollection1 : sampleCollections) {
-            Predicate sampleCollectionPredicate = SampleCollectionPredicate.searchSampleCollectionByDepartmentIdAndSampleIdAndSampleContainerId(sampleCollection1.getDepartmentId(),
-                    sampleCollection1.getSampleId(), sampleCollection1.getSampleContainerId());
+        for(SampleCollection sampleCollection1 : sampleCollections) {
+            Predicate sampleCollectionPredicate = SampleCollectionPredicate.searchSampleCollectionByDepartmentIdAndSampleIdAndSampleContainerIdAndInvoiceId(sampleCollection1);
             Optional<SampleCollection> sampleCollectionOptional = sampleCollectionRepository.findOne(sampleCollectionPredicate);
 
-            if (sampleCollectionOptional.isPresent()) {
+            if(sampleCollectionOptional.isPresent()) {
                 sampleCollectionList.add(sampleCollectionOptional.get());
             } else {
+                sampleCollection1.setBarcodeUid(barcodeGenerator());
                 sampleCollectionList.add(sampleCollectionRepository.save(sampleCollection1));
             }
 
