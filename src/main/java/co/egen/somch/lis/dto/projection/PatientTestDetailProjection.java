@@ -3,7 +3,10 @@ package co.egen.somch.lis.dto.projection;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.querydsl.core.annotations.QueryProjection;
-import lombok.*;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import lombok.experimental.Accessors;
 import org.springframework.format.annotation.DateTimeFormat;
 
@@ -19,7 +22,9 @@ public class PatientTestDetailProjection {
     private String invoiceNo;
     private String prescriptionId;
     private String admissionId;
-    private String patientId;
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    protected LocalDateTime dob;
     private String testName;
     private String testItemId;
     private String departmentName;
@@ -29,10 +34,8 @@ public class PatientTestDetailProjection {
     private String containerName;
     private String containerId;
     private Integer status;
+    private String patientId;
     private String gender;
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    protected LocalDateTime dob;
     private String patientName;
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")

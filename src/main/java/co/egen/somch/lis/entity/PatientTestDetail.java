@@ -162,6 +162,6 @@ public class PatientTestDetail extends Auditable {
     @Column(name = "department_id")
     private String departmentId;
 
-    @Column(name= "urgent_flag")
+    @Column(name = "urgent_flag")
     private Integer urgentFlag;
 }

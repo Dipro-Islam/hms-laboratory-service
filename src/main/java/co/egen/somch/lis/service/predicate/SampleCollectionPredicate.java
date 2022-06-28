@@ -28,7 +28,7 @@ public class SampleCollectionPredicate {
     public static Predicate getSampleCollection(List<String> ids) {
         BooleanBuilder b = new BooleanBuilder();
 
-        if(ids.size()>0) {
+        if (ids.size() > 0) {
             b.and(Q_SAMPLE_COLLECTION.id.in(ids));
         }
         return b;
@@ -36,7 +36,7 @@ public class SampleCollectionPredicate {
 
     public static Predicate searchSampleCollectionByDepartmentIdAndSampleIdAndSampleContainerId(String departmentId, String sampleId, String sampleContainerId) {
         BooleanBuilder b = new BooleanBuilder();
-        if(StringUtils.isNotBlank(departmentId)
+        if (StringUtils.isNotBlank(departmentId)
                 && StringUtils.isNotBlank(sampleId)
                 && StringUtils.isNotBlank(sampleContainerId)) {
 

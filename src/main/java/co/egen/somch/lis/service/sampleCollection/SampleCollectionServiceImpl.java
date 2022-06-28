@@ -60,15 +60,15 @@ public class SampleCollectionServiceImpl implements SampleCollectionService{
     @Override
     public String save(List<PatientTestDetailProjection> patientTestDetailProjections) {
         List<SampleCollection> sampleCollection = SampleCollectionTransformService.toSampleCollectionList(new ArrayList<>(), patientTestDetailProjections);
-        var sampleCollections =sampleCollection.stream().filter(
+        var sampleCollections = sampleCollection.stream().filter(
                 distinctByKeys(SampleCollection::getDepartmentId, SampleCollection::getSampleId, SampleCollection::getSampleContainerId)).collect(Collectors.toList());
         List<SampleCollection> sampleCollectionList = new ArrayList<>();
-        for(SampleCollection sampleCollection1 : sampleCollections) {
+        for (SampleCollection sampleCollection1 : sampleCollections) {
             Predicate sampleCollectionPredicate = SampleCollectionPredicate.searchSampleCollectionByDepartmentIdAndSampleIdAndSampleContainerId(sampleCollection1.getDepartmentId(),
-                                                sampleCollection1.getSampleId(), sampleCollection1.getSampleContainerId());
+                    sampleCollection1.getSampleId(), sampleCollection1.getSampleContainerId());
             Optional<SampleCollection> sampleCollectionOptional = sampleCollectionRepository.findOne(sampleCollectionPredicate);
 
-            if(sampleCollectionOptional.isPresent()) {
+            if (sampleCollectionOptional.isPresent()) {
                 sampleCollectionList.add(sampleCollectionOptional.get());
             } else {
                 sampleCollectionList.add(sampleCollectionRepository.save(sampleCollection1));

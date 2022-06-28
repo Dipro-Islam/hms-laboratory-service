@@ -3,13 +3,16 @@ package co.egen.somch.lis.controller;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.PatientTestDetailDto;
+import co.egen.somch.lis.dto.ResultEntrySearchDto;
 import co.egen.somch.lis.dto.projection.PatientTestDetailProjection;
 import co.egen.somch.lis.enums.StatusEnum;
+import co.egen.somch.lis.projection.ResultEntryProjection;
 import co.egen.somch.lis.service.patientTestDetail.PatientTestDetailService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -24,7 +27,7 @@ import org.springframework.web.bind.annotation.RestController;
 import javax.validation.Valid;
 
 @RestController
-@RequestMapping(path="/patient-test-detail", produces = {"application/json"})
+@RequestMapping(path = "/patient-test-detail", produces = {"application/json"})
 @Slf4j
 @RequiredArgsConstructor
 @Tag(name = "PatientTestDetailController", description = "PatientTestDetailController description")
@@ -65,5 +68,11 @@ public class PatientTestDetailController {
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<Page<PatientTestDetailProjection>>> searchPatientTest(@RequestBody PatientTestDetailDto patientTestDetailDto) {
         return apiResponseEntityFactory.getResponse(patientTestDetailService.searchPatientTestDetailPage(patientTestDetailDto));
+    }
+
+    @PostMapping("/result-entry")
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<Page<ResultEntryProjection>>> resultEntry(@RequestBody ResultEntrySearchDto resultEntrySearchDto, Pageable pageable) {
+        return apiResponseEntityFactory.getResponse(patientTestDetailService.resultEntryList(resultEntrySearchDto, pageable));
     }
 }
