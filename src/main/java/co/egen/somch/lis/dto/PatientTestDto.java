@@ -37,5 +37,7 @@ public class PatientTestDto extends SearchDto {
 
     private String invoiceNcId;
 
+    private LocalDateTime invoiceDate;
+
     List<PatientTestDetailDto> patientTestDetailDtoList;
 }

@@ -1,12 +1,16 @@
 package co.egen.somch.lis.dto.projection;
 
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.querydsl.core.annotations.QueryProjection;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.Accessors;
+import org.springframework.format.annotation.DateTimeFormat;
+
+import java.time.LocalDateTime;
 
 @Getter
 @Setter
@@ -18,6 +22,9 @@ public class PatientTestDetailProjection {
     private String invoiceNo;
     private String prescriptionId;
     private String admissionId;
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    protected LocalDateTime dob;
     private String testName;
     private String testItemId;
     private String departmentName;
@@ -27,13 +34,20 @@ public class PatientTestDetailProjection {
     private String containerName;
     private String containerId;
     private Integer status;
+    private String patientId;
+    private String gender;
+    private String patientName;
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime invoiceDate;
 
     @QueryProjection
-    public PatientTestDetailProjection(String id, String invoiceNo, String prescriptionId, String admissionId,String testName, String testItemId, String departmentName, String departmentId, String specimen, String testSampleId, String containerName, String containerId, Integer status) {
+    public PatientTestDetailProjection(String id, String invoiceNo, String prescriptionId, String admissionId, String patientId, String testName, String testItemId, String departmentName, String departmentId, String specimen, String testSampleId, String containerName, String containerId, Integer status, String gender, LocalDateTime dob, String patientName, LocalDateTime invoiceDate) {
         this.id = id;
         this.invoiceNo = invoiceNo;
         this.prescriptionId = prescriptionId;
         this.admissionId = admissionId;
+        this.patientId = patientId;
         this.testName = testName;
         this.testItemId = testItemId;
         this.departmentName = departmentName;
@@ -43,13 +57,18 @@ public class PatientTestDetailProjection {
         this.containerName = containerName;
         this.containerId = containerId;
         this.status = status;
+        this.gender = gender;
+        this.dob = dob;
+        this.patientName = patientName;
+        this.invoiceDate = invoiceDate;
     }
 
     @QueryProjection
-    public PatientTestDetailProjection(String invoiceNo, String prescriptionId, String admissionId, String testName, String testItemId, String departmentName, String departmentId, String specimen,String testSampleId, String containerName, String containerId, Integer status) {
+    public PatientTestDetailProjection(String invoiceNo, String prescriptionId, String admissionId, String patientId, String testName, String testItemId, String departmentName, String departmentId, String specimen, String testSampleId, String containerName, String containerId, Integer status, String gender, LocalDateTime dob, String patientName, LocalDateTime invoiceDate) {
         this.invoiceNo = invoiceNo;
         this.prescriptionId = prescriptionId;
         this.admissionId = admissionId;
+        this.patientId = patientId;
         this.testName = testName;
         this.testItemId = testItemId;
         this.departmentName = departmentName;
@@ -59,5 +78,9 @@ public class PatientTestDetailProjection {
         this.containerName = containerName;
         this.containerId = containerId;
         this.status = status;
+        this.gender = gender;
+        this.dob = dob;
+        this.patientName = patientName;
+        this.invoiceDate = invoiceDate;
     }
 }

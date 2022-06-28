@@ -98,15 +98,20 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                         qPatientTest.invoiceNcId,
                         qPatientTest.prescriptionNcId,
                         qPatientTest.admissionNcId,
+                        qPatientTest.patientNcId,
                         qTestItem.itemName,
                         qTestItem.id,
                         qTestItem.departmentName,
                         qTestItem.departmentId,
-                        qTestSample.sampleName,
-                        qTestSample.id,
-                        qTestSampleContainer.sampleContainerName,
-                        qTestSampleContainer.id,
-                        qPatientTestDetail.status
+                        qTestItem.testSample.sampleName,
+                        qTestItem.testSample.id,
+                        qTestItem.testSampleContainer.sampleContainerName,
+                        qTestItem.testSampleContainer.id,
+                        qPatientTestDetail.status,
+                        qPatientTest.genderName,
+                        qPatientTest.dob,
+                        qPatientTest.patientName,
+                        qPatientTest.invoiceDate
                 )).fetch();
         return new PageImpl<>(patientTestDetailProjections, pageable, query.fetchCount());
     }
@@ -125,8 +130,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
         patientTestDetailJPAQuery.from(qPatientTestDetail)
                 .leftJoin(qPatientTestDetail.patientTest, qPatientTest)
                 .leftJoin(qTestItem).on(qPatientTestDetail.testItemId.eq(qTestItem.id))
-                .leftJoin(qAnalyzerAttributeAligning).on(qPatientTestDetail.testItemId.eq
-                        (qAnalyzerAttributeAligning.testItemId))
+                .leftJoin(qAnalyzerAttributeAligning).on(qPatientTestDetail.testItemId.eq(qAnalyzerAttributeAligning.testItemId))
                 .leftJoin(qAnalyzer).on(qAnalyzerAttributeAligning.analyzerAttribute.analyzer.id.eq(qAnalyzer.id))
                 .where(predicate)
                 .orderBy(qPatientTestDetail.createdDate.desc())
