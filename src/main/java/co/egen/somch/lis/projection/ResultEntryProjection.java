@@ -1,6 +1,7 @@
 package co.egen.somch.lis.projection;
 
 
+import com.querydsl.core.annotations.QueryProjection;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -21,5 +22,30 @@ public class ResultEntryProjection {
     private String testName;
     private String departmentName;
     private String analyzerName;
-    private String status;
+    private Integer status;
+
+    @QueryProjection
+    public ResultEntryProjection(String id, String patientId, String patientName, String admissionId, String invoiceNo, String testName, String departmentName, String analyzerName, Integer status) {
+        this.id = id;
+        this.patientId = patientId;
+        this.patientName = patientName;
+        this.admissionId = admissionId;
+        this.invoiceNo = invoiceNo;
+        this.testName = testName;
+        this.departmentName = departmentName;
+        this.analyzerName = analyzerName;
+        this.status = status;
+    }
+
+    @QueryProjection
+    public ResultEntryProjection(String patientId, String patientName, String admissionId, String invoiceNo, String testName, String departmentName, String analyzerName, Integer status) {
+        this.patientId = patientId;
+        this.patientName = patientName;
+        this.admissionId = admissionId;
+        this.invoiceNo = invoiceNo;
+        this.testName = testName;
+        this.departmentName = departmentName;
+        this.analyzerName = analyzerName;
+        this.status = status;
+    }
 }
