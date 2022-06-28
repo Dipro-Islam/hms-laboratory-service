@@ -56,6 +56,10 @@ public class PatientTestDetailPredicate {
             b.and(Q_PATIENT_TEST_DETAIL.patientTest.invoiceNcId.containsIgnoreCase(patientTestDetailDto.getInvoiceNcId()));
         }
 
+        if(StringUtils.isNotBlank(patientTestDetailDto.getBarcode())) {
+            b.and(Q_PATIENT_TEST_DETAIL.sampleCollection.barcodeUid.containsIgnoreCase(patientTestDetailDto.getBarcode()));
+        }
+
         if (Objects.nonNull(patientTestDetailDto.getStartDate()) && Objects.nonNull(patientTestDetailDto.getEndDate())) {
             b.and(Q_PATIENT_TEST_DETAIL.createdDate.between(patientTestDetailDto.getStartDate(), patientTestDetailDto.getEndDate()));
         }

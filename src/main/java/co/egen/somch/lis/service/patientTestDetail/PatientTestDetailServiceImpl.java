@@ -10,6 +10,7 @@ import co.egen.somch.lis.entity.QAnalyzer;
 import co.egen.somch.lis.entity.QAnalyzerAttributeAligning;
 import co.egen.somch.lis.entity.QPatientTest;
 import co.egen.somch.lis.entity.QPatientTestDetail;
+import co.egen.somch.lis.entity.QSampleCollection;
 import co.egen.somch.lis.entity.QTestItem;
 import co.egen.somch.lis.entity.QTestSample;
 import co.egen.somch.lis.entity.QTestSampleContainer;
@@ -77,6 +78,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
 
         final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
         final QTestSample qTestSample = QTestSample.testSample;
+        final QSampleCollection qSampleCollection = QSampleCollection.sampleCollection;
         final QTestItem qTestItem = QTestItem.testItem;
         final QTestSampleContainer qTestSampleContainer = QTestSampleContainer.testSampleContainer;
         final QPatientTest qPatientTest = QPatientTest.patientTest;
@@ -115,7 +117,8 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                     qPatientTest.invoiceDate,
                     qPatientTestDetail.urgentFlag,
                     qTestItem.urgentReportTime,
-                    qTestItem.normalReportTime
+                    qTestItem.normalReportTime,
+                    qSampleCollection.barcodeUid
             )).fetch();
         return new PageImpl<>(patientTestDetailProjections, pageable, query.fetchCount());
     }
