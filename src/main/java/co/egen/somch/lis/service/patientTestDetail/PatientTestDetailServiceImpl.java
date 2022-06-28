@@ -112,7 +112,10 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                     qPatientTest.genderName,
                     qPatientTest.dob,
                     qPatientTest.patientName,
-                    qPatientTest.invoiceDate
+                    qPatientTest.invoiceDate,
+                    qPatientTestDetail.urgentFlag,
+                    qTestItem.urgentReportTime,
+                    qTestItem.normalReportTime
             )).fetch();
         return new PageImpl<>(patientTestDetailProjections, pageable, query.fetchCount());
     }

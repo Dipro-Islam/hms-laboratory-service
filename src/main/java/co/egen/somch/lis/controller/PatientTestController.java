@@ -59,7 +59,7 @@ public class PatientTestController {
         return apiResponseEntityFactory.getResponse(patientTestService.getById(id));
     }
 
-    @PostMapping("/search")
+    @PostMapping("/search-patient-test")
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<PatientTestDto>> searchPatientTest(@RequestBody PatientTestDto patientTestDto) {
         return apiResponseEntityFactory.getResponse(patientTestService.searchPatientTest(patientTestDto));
