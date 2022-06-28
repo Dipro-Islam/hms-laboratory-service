@@ -88,23 +88,16 @@ public class PatientTestDetailDto extends SearchDto {
 
     private List<PatientTestResultDto> patientTestResultDtoList;
 
-    private String departmentId;
-
-    private Integer urgentFlag;
-
-    private String patientNcId;
-
-    private String prescriptionNcId;
-
-    private String admissionNcId;
-
-    private String invoiceNcId;
-
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     protected LocalDateTime startDate;
-
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     protected LocalDateTime endDate;
+    private String departmentId;
+    private Integer urgentFlag;
+    private String patientNcId;
+    private String prescriptionNcId;
+    private String admissionNcId;
+    private String invoiceNcId;
 }

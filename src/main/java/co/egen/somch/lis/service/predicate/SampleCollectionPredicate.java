@@ -29,7 +29,7 @@ public class SampleCollectionPredicate {
     public static Predicate getSampleCollection(List<String> ids) {
         BooleanBuilder b = new BooleanBuilder();
 
-        if(ids.size()>0) {
+        if (ids.size() > 0) {
             b.and(Q_SAMPLE_COLLECTION.id.in(ids));
         }
         return b;
