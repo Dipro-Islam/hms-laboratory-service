@@ -2,28 +2,42 @@ package co.egen.somch.lis.service.sampleCollection;
 
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.utill.StringUtil;
+import co.egen.somch.lis.dto.QSampleCollectionBarcodeDto;
+import co.egen.somch.lis.dto.SampleCollectionBarcodeDto;
 import co.egen.somch.lis.dto.SampleCollectionDto;
 import co.egen.somch.lis.dto.projection.PatientTestDetailProjection;
 import co.egen.somch.lis.entity.PatientTestDetail;
+import co.egen.somch.lis.entity.QPatientTest;
 import co.egen.somch.lis.entity.QPatientTestDetail;
 import co.egen.somch.lis.entity.QSampleCollection;
+import co.egen.somch.lis.entity.QTestItem;
 import co.egen.somch.lis.entity.QTestSample;
 import co.egen.somch.lis.entity.QTestSampleContainer;
 import co.egen.somch.lis.entity.SampleCollection;
+import co.egen.somch.lis.entity.TestItem;
 import co.egen.somch.lis.entity.TestSample;
 import co.egen.somch.lis.entity.TestSampleContainer;
 import co.egen.somch.lis.enums.SampleCollectionStatus;
 import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
 import co.egen.somch.lis.repository.SampleCollectionRepository;
+import co.egen.somch.lis.repository.TestItemRepository;
 import co.egen.somch.lis.service.predicate.PatientTestDetailPredicate;
 import co.egen.somch.lis.service.predicate.SampleCollectionPredicate;
+import co.egen.somch.lis.service.predicate.TestItemPredicateService;
 import co.egen.somch.lis.service.transform.SampleCollectionTransformService;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JasperCompileManager;
+import net.sf.jasperreports.engine.JasperExportManager;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.JasperReport;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -33,12 +47,17 @@ import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
+import java.io.InputStream;
 import java.time.LocalDate;
+import java.time.Period;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicReference;
@@ -52,6 +71,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService{
     private final SampleCollectionRepository sampleCollectionRepository;
     private final EntityManager entityManager;
     private final PatientTestDetailRepository patientTestDetailRepository;
+    private final TestItemRepository testItemRepository;
 
     @Override
     public SampleCollectionDto save(SampleCollectionDto sampleCollectionDto) {
@@ -164,6 +184,86 @@ public class SampleCollectionServiceImpl implements SampleCollectionService{
         return null;
     }
 
+    @Override
+    public byte[] generateBarcodeLabel(List<String> barcodes) throws JRException {
+
+        InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/pathology_barcode.jrxml");
+        if(Objects.isNull(reportFile)) {
+            return new byte[0];
+        }
+        List<SampleCollectionBarcodeDto> barcodeList = getSampleCollectionBarcodeReportInfos(barcodes);
+        Map<String, Object> params = new HashMap<>();
+        params.put("barcodeList",barcodeList);
+
+        JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
+        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(barcodeList)));
+
+        return JasperExportManager.exportReportToPdf(jasperPrint);
+    }
+
+    @Override
+    public List<SampleCollectionBarcodeDto> getSampleCollectionBarcodeReportInfos(List<String> barcodes) {
+
+        Predicate predicate = SampleCollectionPredicate.searchSampleCollections(barcodes);
+        final QSampleCollection qSampleCollection = QSampleCollection.sampleCollection;
+        final QTestItem qTestItem = QTestItem.testItem;
+        final QPatientTest qPatientTest = QPatientTest.patientTest;
+        final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
+        final QTestSample qTestSample = QTestSample.testSample;
+        final JPAQuery<SampleCollection> query = new JPAQuery<>(entityManager);
+        query.from(qSampleCollection)
+                .leftJoin(qSampleCollection.testSample, qTestSample)
+                .leftJoin(qPatientTestDetail.sampleCollection, qSampleCollection)
+                .leftJoin(qSampleCollection.patientTest, qPatientTest)
+                .where(predicate)
+                .orderBy(qSampleCollection.createdDate.desc());
+
+        List<SampleCollectionBarcodeDto> sampleCollectionBarcodeDtos =
+                query.select(new QSampleCollectionBarcodeDto(
+                qSampleCollection.id,
+                qSampleCollection.barcodeUid,
+                qPatientTest.patientId,
+                qPatientTest.dob
+        )).fetch();
+
+        List<String> sampleCollectionIds = new ArrayList<>();
+        sampleCollectionBarcodeDtos.forEach((e) -> sampleCollectionIds.add(e.getId()));
+
+        Predicate patientTestDetailPredicate = PatientTestDetailPredicate.getPatientTestDetail(sampleCollectionIds);
+        final JPAQuery<PatientTestDetail> query1 = new JPAQuery<>(entityManager);
+
+        query1.from(qPatientTestDetail)
+                .leftJoin(qPatientTestDetail.testItem, qTestItem)
+                .where(patientTestDetailPredicate)
+                .orderBy(qPatientTestDetail.id.asc());
+
+        List<SampleCollectionBarcodeDto> sampleCollectionBarcodeDtos1 =
+                query1.select(new QSampleCollectionBarcodeDto(
+                        qPatientTestDetail.sampleCollectionId,
+                        qTestItem.testItemCode,
+                        qPatientTestDetail.id
+                )).fetch();
+
+        for(int i=0; i<sampleCollectionBarcodeDtos.size(); i++) {
+            String testName = StringUtils.EMPTY;
+            for (int j= 0; j<sampleCollectionBarcodeDtos1.size(); j++) {
+                if(sampleCollectionBarcodeDtos.get(i).getId().equals(sampleCollectionBarcodeDtos1.get(j).getId())) {
+                    testName+= sampleCollectionBarcodeDtos1.get(j).getTestName() + ", ";
+                    sampleCollectionBarcodeDtos1.remove(j);
+                }
+            }
+            sampleCollectionBarcodeDtos.get(i).setTestShortNameList(testName);
+        }
+
+        return sampleCollectionBarcodeDtos.stream().map(sampleCollectionBarcodeDto -> SampleCollectionBarcodeDto.builder()
+                .barcodeUid(sampleCollectionBarcodeDto.getBarcodeUid())
+                .age(getAge(sampleCollectionBarcodeDto.getDob().toLocalDate()))
+                .patientId(sampleCollectionBarcodeDto.getPatientId())
+                .testShortNameList(sampleCollectionBarcodeDto.getTestShortNameList())
+                .build()
+        ).collect(Collectors.toList());
+    }
+
     public String barcodeGenerator() {
         synchronized (this) {
             LocalDate localDate = LocalDate.now();
@@ -208,4 +308,13 @@ public class SampleCollectionServiceImpl implements SampleCollectionService{
             return seen.putIfAbsent(keys, Boolean.TRUE) == null;
         };
     }
+
+    private static String getAge(LocalDate dob) {
+        Period period = Period.between(dob, LocalDate.now());
+        StringBuilder sb = new StringBuilder().append(period.getYears() + "Y ")
+                .append(period.getMonths() + "M ")
+                .append(period.getDays() + "D");
+        return sb.toString();
+    }
+
 }

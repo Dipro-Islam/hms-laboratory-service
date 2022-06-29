@@ -87,6 +87,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
         query.from(qPatientTestDetail)
                 .leftJoin(qPatientTestDetail.testSample, qTestSample)
                 .leftJoin(qPatientTestDetail.testItem, qTestItem)
+                .leftJoin(qPatientTestDetail.sampleCollection,qSampleCollection)
                 .leftJoin(qPatientTestDetail.testSampleContainer, qTestSampleContainer)
                 .leftJoin(qPatientTestDetail.patientTest, qPatientTest)
                 .where(predicate)
@@ -97,6 +98,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
         List<PatientTestDetailProjection> patientTestDetailProjections =
             query.select(new QPatientTestDetailProjection(
                     qPatientTestDetail.id,
+                    qPatientTest.id,
                     qPatientTest.invoiceNcId,
                     qPatientTest.invoiceId,
                     qPatientTest.prescriptionNcId,

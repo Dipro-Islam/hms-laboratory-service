@@ -6,6 +6,9 @@ import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
 
+import java.util.List;
+import java.util.Objects;
+
 public class TestItemPredicateService {
     private final static QTestItem Q_TEST_ITEM = QTestItem.testItem;
 
@@ -21,6 +24,14 @@ public class TestItemPredicateService {
                     .or(Q_TEST_ITEM.testTemplate.templateName.like("%" + testItemSearchDto.getGlobalText() + "%"))
             ;
             b.and(storeBB);
+        }
+        return b;
+    }
+
+    public static Predicate searchTestItemByIds(List<String> ids) {
+        BooleanBuilder b = new BooleanBuilder();
+        if (Objects.nonNull(ids)) {
+            b.and(Q_TEST_ITEM.id.in(ids));
         }
         return b;
     }

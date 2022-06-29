@@ -2,6 +2,7 @@ package co.egen.somch.lis.service.transform;
 
 import co.egen.somch.lis.dto.SampleCollectionDto;
 import co.egen.somch.lis.dto.projection.PatientTestDetailProjection;
+import co.egen.somch.lis.entity.PatientTest;
 import co.egen.somch.lis.entity.SampleCollection;
 import co.egen.somch.lis.entity.TestSample;
 import co.egen.somch.lis.entity.TestSampleContainer;
@@ -33,6 +34,7 @@ public class SampleCollectionTransformService {
                 .setDepartmentId(patientTestDetailProjection.getDepartmentId())
                 .setSampleContainerId(patientTestDetailProjection.getContainerId())
                 .setSampleId(patientTestDetailProjection.getTestSampleId())
+                .setPatientTest(new PatientTest().setId(patientTestDetailProjection.getPatientTestId()))
                 .setInvoiceId(patientTestDetailProjection.getInvoiceId());
     }
 
