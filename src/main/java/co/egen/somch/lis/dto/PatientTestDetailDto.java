@@ -88,6 +88,8 @@ public class PatientTestDetailDto extends SearchDto {
 
     private List<PatientTestResultDto> patientTestResultDtoList;
 
+    private String barcode;
+
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     protected LocalDateTime startDate;

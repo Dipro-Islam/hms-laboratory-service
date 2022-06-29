@@ -10,6 +10,8 @@ import co.egen.somch.lis.entity.QSampleCollection;
 import co.egen.somch.lis.entity.QTestSample;
 import co.egen.somch.lis.entity.QTestSampleContainer;
 import co.egen.somch.lis.entity.SampleCollection;
+import co.egen.somch.lis.entity.TestSample;
+import co.egen.somch.lis.entity.TestSampleContainer;
 import co.egen.somch.lis.enums.SampleCollectionStatus;
 import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
@@ -94,11 +96,11 @@ public class SampleCollectionServiceImpl implements SampleCollectionService{
                             && patientTestDetailProjections.get(i).getTestSampleId().equalsIgnoreCase(sampleCollectionList.get(j).getSampleId())
                             && patientTestDetailProjections.get(i).getContainerId().equalsIgnoreCase(sampleCollectionList.get(j).getSampleContainerId())) {
 
-                        patientTestDetails.get(i).setSampleCollectionId(sampleCollectionList.get(j).getId());
+                        patientTestDetails.get(i).setSampleCollection(new SampleCollection().setId(sampleCollectionList.get(j).getId()));
                         patientTestDetails.get(i).setStatus(SampleCollectionStatus.SAMPLE_COLLECTION.getValue());
                         patientTestDetails.get(i).setDepartmentId(patientTestDetailProjections.get(i).getDepartmentId());
-                        patientTestDetails.get(i).setSampleId(patientTestDetailProjections.get(i).getTestSampleId());
-                        patientTestDetails.get(i).setSampleContainerId(patientTestDetailProjections.get(i).getContainerId());
+                        patientTestDetails.get(i).setTestSample(new TestSample().setId(patientTestDetailProjections.get(i).getTestSampleId()));
+                        patientTestDetails.get(i).setTestSampleContainer(new TestSampleContainer().setId(patientTestDetailProjections.get(i).getContainerId()));
                     }
                 }
             }
