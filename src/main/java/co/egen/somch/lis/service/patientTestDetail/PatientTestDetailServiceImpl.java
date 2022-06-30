@@ -201,7 +201,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                 int i=0;
                 if(patientTestDetailProjection.getSampleCollectionId().equalsIgnoreCase(patientTestDetailProjection1.getSampleCollectionId()) &&
                     patientTestDetailProjection.getBarcode().equalsIgnoreCase(patientTestDetailProjection1.getBarcode())) {
-                    testNames+= patientTestDetailProjection1.getTestItemCode();
+                    testNames+= StringUtils.isNotBlank(patientTestDetailProjection1.getTestItemCode())? patientTestDetailProjection1.getTestItemCode(): patientTestDetailProjection1.getTestName();
                     if(i<patientTestDetailProjections.size()) {
                         testNames+=", ";
                     }
