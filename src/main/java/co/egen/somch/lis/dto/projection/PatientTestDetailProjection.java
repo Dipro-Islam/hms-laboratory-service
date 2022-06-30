@@ -19,6 +19,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 public class PatientTestDetailProjection {
     private String id;
+    private String patientTestId;
     private String invoiceNo;
     private String invoiceId;
     private String prescriptionId;
@@ -45,10 +46,12 @@ public class PatientTestDetailProjection {
     private Integer urgentReportTime;
     private Integer normalReportTime;
     private String barcode;
+    private String sampleCollectionId;
 
     @QueryProjection
-    public PatientTestDetailProjection(String id, String invoiceNo, String invoiceId, String prescriptionId, String admissionId, String patientId, String testName, String testItemId, String departmentName, String departmentId, String specimen, String testSampleId, String containerName, String containerId, Integer status, String gender, LocalDateTime dob, String patientName, LocalDateTime invoiceDate, Integer urgentFlag, Integer urgentReportTime, Integer normalReportTime, String barcode) {
+    public PatientTestDetailProjection(String id, String patientTestId, String invoiceNo, String invoiceId, String prescriptionId, String admissionId, String patientId, String testName, String testItemId, String departmentName, String departmentId, String specimen, String testSampleId, String containerName, String containerId, Integer status, String gender, LocalDateTime dob, String patientName, LocalDateTime invoiceDate, Integer urgentFlag, Integer urgentReportTime, Integer normalReportTime, String barcode, String sampleCollectionId) {
         this.id = id;
+        this.patientTestId = patientTestId;
         this.invoiceNo = invoiceNo;
         this.invoiceId = invoiceId;
         this.prescriptionId = prescriptionId;
@@ -71,6 +74,7 @@ public class PatientTestDetailProjection {
         this.urgentReportTime= urgentReportTime;
         this.normalReportTime = normalReportTime;
         this.barcode = barcode;
+        this.sampleCollectionId = sampleCollectionId;
     }
 
     @QueryProjection

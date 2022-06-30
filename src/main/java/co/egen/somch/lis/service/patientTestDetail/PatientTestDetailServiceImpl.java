@@ -3,6 +3,7 @@ package co.egen.somch.lis.service.patientTestDetail;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.lis.dto.PatientDetailsSearchDto;
 import co.egen.somch.lis.dto.PatientTestDetailDto;
+import co.egen.somch.lis.dto.SampleCollectionBarcodeDto;
 import co.egen.somch.lis.dto.projection.PatientTestDetailProjection;
 import co.egen.somch.lis.dto.projection.QPatientTestDetailProjection;
 import co.egen.somch.lis.entity.PatientTestDetail;
@@ -19,11 +20,19 @@ import co.egen.somch.lis.projection.ResultEntryProjection;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
 import co.egen.somch.lis.service.predicate.PatientTestDetailPredicate;
 import co.egen.somch.lis.service.transform.PatientTestDetailTransformService;
+import co.egen.somch.lis.utils.Utils;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JasperCompileManager;
+import net.sf.jasperreports.engine.JasperExportManager;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.JasperReport;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -34,7 +43,14 @@ import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.stream.Collectors;
 
 @AllArgsConstructor
 @Slf4j
@@ -87,6 +103,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
         query.from(qPatientTestDetail)
                 .leftJoin(qPatientTestDetail.testSample, qTestSample)
                 .leftJoin(qPatientTestDetail.testItem, qTestItem)
+                .leftJoin(qPatientTestDetail.sampleCollection, qSampleCollection)
                 .leftJoin(qPatientTestDetail.testSampleContainer, qTestSampleContainer)
                 .leftJoin(qPatientTestDetail.patientTest, qPatientTest)
                 .where(predicate)
@@ -95,31 +112,33 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                 .offset(pageable.getOffset());
 
         List<PatientTestDetailProjection> patientTestDetailProjections =
-            query.select(new QPatientTestDetailProjection(
-                    qPatientTestDetail.id,
-                    qPatientTest.invoiceNcId,
-                    qPatientTest.invoiceId,
-                    qPatientTest.prescriptionNcId,
-                    qPatientTest.admissionNcId,
-                    qPatientTest.patientNcId,
-                    qTestItem.itemName,
-                    qTestItem.id,
-                    qTestItem.departmentName,
-                    qTestItem.departmentId,
-                    qTestItem.testSample.sampleName,
-                    qTestItem.testSample.id,
-                    qTestItem.testSampleContainer.sampleContainerName,
-                    qTestItem.testSampleContainer.id,
-                    qPatientTestDetail.status,
-                    qPatientTest.genderName,
-                    qPatientTest.dob,
-                    qPatientTest.patientName,
-                    qPatientTest.invoiceDate,
-                    qPatientTestDetail.urgentFlag,
-                    qTestItem.urgentReportTime,
-                    qTestItem.normalReportTime,
-                    qSampleCollection.barcodeUid
-            )).fetch();
+                query.select(new QPatientTestDetailProjection(
+                        qPatientTestDetail.id,
+                        qPatientTest.id,
+                        qPatientTest.invoiceNcId,
+                        qPatientTest.invoiceId,
+                        qPatientTest.prescriptionNcId,
+                        qPatientTest.admissionNcId,
+                        qPatientTest.patientNcId,
+                        qTestItem.itemName,
+                        qTestItem.id,
+                        qTestItem.departmentName,
+                        qTestItem.departmentId,
+                        qTestItem.testSample.sampleName,
+                        qTestItem.testSample.id,
+                        qTestItem.testSampleContainer.sampleContainerName,
+                        qTestItem.testSampleContainer.id,
+                        qPatientTestDetail.status,
+                        qPatientTest.genderName,
+                        qPatientTest.dob,
+                        qPatientTest.patientName,
+                        qPatientTest.invoiceDate,
+                        qPatientTestDetail.urgentFlag,
+                        qTestItem.urgentReportTime,
+                        qTestItem.normalReportTime,
+                        qSampleCollection.barcodeUid,
+                        qSampleCollection.id
+                )).fetch();
         return new PageImpl<>(patientTestDetailProjections, pageable, query.fetchCount());
     }
 
@@ -159,5 +178,45 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                 )).fetch();
         return new PageImpl<>(resultEntryProjectionList, pageable, patientTestDetailJPAQuery.fetchCount());
 
+    }
+
+    @Override
+    public byte[] generateBarcodeLabel(List<PatientTestDetailProjection> patientTestDetailProjections) throws JRException {
+        InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/pathology_barcode.jrxml");
+        if (Objects.isNull(reportFile)) {
+            return new byte[0];
+        }
+        var patientTestDetailUnique = patientTestDetailProjections.stream().filter(
+                Utils.distinctByKeys(PatientTestDetailProjection::getSampleCollectionId)).collect(Collectors.toList());
+
+        List<SampleCollectionBarcodeDto> barcodeList = new ArrayList<>();
+
+        for (PatientTestDetailProjection patientTestDetailProjection : patientTestDetailUnique) {
+            SampleCollectionBarcodeDto sampleCollectionBarcodeDto = new SampleCollectionBarcodeDto();
+            sampleCollectionBarcodeDto.setBarcodeUid(patientTestDetailProjection.getBarcode());
+            sampleCollectionBarcodeDto.setAge(Utils.getAge(patientTestDetailProjection.getDob().toLocalDate()));
+            sampleCollectionBarcodeDto.setPatientId(patientTestDetailProjection.getPatientId());
+            String testNames = StringUtils.EMPTY;
+            for (PatientTestDetailProjection patientTestDetailProjection1 : patientTestDetailProjections) {
+                int i = 0;
+                if (patientTestDetailProjection.getSampleCollectionId().equalsIgnoreCase(patientTestDetailProjection1.getSampleCollectionId()) &&
+                        patientTestDetailProjection.getBarcode().equalsIgnoreCase(patientTestDetailProjection1.getBarcode())) {
+                    testNames += patientTestDetailProjection1.getTestName();
+                    if (i < patientTestDetailProjections.size()) {
+                        testNames += ", ";
+                    }
+
+                }
+            }
+            sampleCollectionBarcodeDto.setTestShortNameList(testNames);
+            barcodeList.add(sampleCollectionBarcodeDto);
+        }
+        Map<String, Object> params = new HashMap<>();
+        params.put("barcodeList", barcodeList);
+
+        JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
+        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(barcodeList)));
+
+        return JasperExportManager.exportReportToPdf(jasperPrint);
     }
 }

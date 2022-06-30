@@ -16,9 +16,11 @@ import co.egen.somch.lis.enums.SampleCollectionStatus;
 import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
 import co.egen.somch.lis.repository.SampleCollectionRepository;
+import co.egen.somch.lis.repository.TestItemRepository;
 import co.egen.somch.lis.service.predicate.PatientTestDetailPredicate;
 import co.egen.somch.lis.service.predicate.SampleCollectionPredicate;
 import co.egen.somch.lis.service.transform.SampleCollectionTransformService;
+import co.egen.somch.lis.utils.Utils;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -36,13 +38,9 @@ import javax.persistence.EntityManager;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicReference;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 @AllArgsConstructor
@@ -52,6 +50,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService{
     private final SampleCollectionRepository sampleCollectionRepository;
     private final EntityManager entityManager;
     private final PatientTestDetailRepository patientTestDetailRepository;
+    private final TestItemRepository testItemRepository;
 
     @Override
     public SampleCollectionDto save(SampleCollectionDto sampleCollectionDto) {
@@ -62,8 +61,8 @@ public class SampleCollectionServiceImpl implements SampleCollectionService{
     @Override
     public String save(List<PatientTestDetailProjection> patientTestDetailProjections) {
         List<SampleCollection> sampleCollection = SampleCollectionTransformService.toSampleCollectionList(new ArrayList<>(), patientTestDetailProjections);
-        var sampleCollections =sampleCollection.stream().filter(
-                distinctByKeys(SampleCollection::getDepartmentId, SampleCollection::getSampleId, SampleCollection::getSampleContainerId)).collect(Collectors.toList());
+        var sampleCollections = sampleCollection.stream().filter(
+                Utils.distinctByKeys(SampleCollection::getDepartmentId, SampleCollection::getSampleId, SampleCollection::getSampleContainerId)).collect(Collectors.toList());
         List<SampleCollection> sampleCollectionList = new ArrayList<>();
         for(SampleCollection sampleCollection1 : sampleCollections) {
             Predicate sampleCollectionPredicate = SampleCollectionPredicate.searchSampleCollectionByDepartmentIdAndSampleIdAndSampleContainerIdAndInvoiceId(sampleCollection1);
@@ -195,17 +194,4 @@ public class SampleCollectionServiceImpl implements SampleCollectionService{
         }
     }
 
-    private <T> java.util.function.Predicate<T> distinctByKeys(final Function<? super T, ?>... keyExtractors)
-    {
-        final Map<List<?>, Boolean> seen = new ConcurrentHashMap<>();
-
-        return t ->
-        {
-            final List<?> keys = Arrays.stream(keyExtractors)
-                    .map(ke -> ke.apply(t))
-                    .collect(Collectors.toList());
-
-            return seen.putIfAbsent(keys, Boolean.TRUE) == null;
-        };
-    }
 }
