@@ -78,8 +78,8 @@ public class PatientTestDetailPredicate {
         if (StringUtils.isNotBlank(resultEntrySearchDto.getAdmissionId())) {
             booleanBuilder.or(Q_PATIENT_TEST_DETAIL.patientTest.admissionId.eq(resultEntrySearchDto.getAdmissionId()));
         }
-        if (StringUtils.isNotBlank(resultEntrySearchDto.getAdmissionId())) {
-            booleanBuilder.or(Q_PATIENT_TEST_DETAIL.patientTest.admissionId.eq(resultEntrySearchDto.getAdmissionId()));
+        if (StringUtils.isNotBlank(resultEntrySearchDto.getDepartmentName())) {
+            booleanBuilder.or(Q_PATIENT_TEST_DETAIL.testItem.departmentName.eq(resultEntrySearchDto.getDepartmentName()));
         }
         if (StringUtils.isNotBlank(resultEntrySearchDto.getAdmissionId())) {
             booleanBuilder.or(Q_PATIENT_TEST_DETAIL.invoiceDetailId.eq(resultEntrySearchDto.getInvoiceNo()));
