@@ -34,6 +34,8 @@ public class SampleCollectionTransformService {
                 .setDepartmentId(patientTestDetailProjection.getDepartmentId())
                 .setSampleContainerId(patientTestDetailProjection.getContainerId())
                 .setSampleId(patientTestDetailProjection.getTestSampleId())
+                .setBarcodeUid(patientTestDetailProjection.getBarcode())
+                .setId(patientTestDetailProjection.getSampleCollectionId())
                 .setPatientTest(new PatientTest().setId(patientTestDetailProjection.getPatientTestId()))
                 .setInvoiceId(patientTestDetailProjection.getInvoiceId());
     }

@@ -14,7 +14,5 @@ public interface SampleCollectionService {
     SampleCollectionDto update(SampleCollectionDto sampleCollectionDto);
     void delete(String id);
     SampleCollectionDto getById(String id);
-    byte[] generateBarcodeLabel(List<String> barcodes) throws JRException;
-    List<SampleCollectionBarcodeDto> getSampleCollectionBarcodeReportInfos(List<String> barcodes);
     Page<SampleCollectionDto> searchSampleCollectionPage(SampleCollectionDto sampleCollectionDto);
 }

@@ -80,21 +80,4 @@ public class SampleCollectionController {
         return apiResponseEntityFactory.getResponse(sampleCollectionService.searchSampleCollectionPage(sampleCollectionDto));
     }
 
-    @PostMapping("/generate-barcode")
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<List<SampleCollectionBarcodeDto>>> generateBarcode(@Valid @RequestBody List<String> barcodeUids) {
-        return apiResponseEntityFactory.getResponse(sampleCollectionService.getSampleCollectionBarcodeReportInfos(barcodeUids));
-    }
-
-    @PreAuthorize("hasAnyRole('system-admin')")
-    @PostMapping("/generate-test-sample-barcode")
-    public ResponseEntity<?> getDepartmentSerialSlip(@Valid @RequestBody List<String> barcodeUids) throws JRException {
-        String fileName = UUID.randomUUID().toString().concat(".pdf");
-        HttpHeaders headers = new HttpHeaders();
-        headers.setContentType(MediaType.APPLICATION_PDF);
-        headers.setContentDispositionFormData("filename", fileName);
-        return ResponseEntity.status(HttpStatus.OK).headers(headers)
-                .body(sampleCollectionService.generateBarcodeLabel(barcodeUids));
-    }
-
 }
