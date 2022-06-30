@@ -8,6 +8,7 @@ import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
 
 import java.util.List;
+import java.util.Objects;
 
 public class SampleCollectionPredicate {
     private final static QSampleCollection Q_SAMPLE_COLLECTION = QSampleCollection.sampleCollection;
@@ -23,6 +24,14 @@ public class SampleCollectionPredicate {
             b.or(Q_SAMPLE_COLLECTION.barcodeUid.containsIgnoreCase(sampleCollectionDto.getSearchTerm()));
         }
 
+        return b;
+    }
+
+    public static Predicate searchSampleCollections(List<String> barcodes) {
+        BooleanBuilder b = new BooleanBuilder();
+        if(Objects.nonNull(barcodes)) {
+            b.or(Q_SAMPLE_COLLECTION.barcodeUid.in(barcodes));
+        }
         return b;
     }
 

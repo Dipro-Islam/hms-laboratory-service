@@ -4,8 +4,11 @@ import co.egen.somch.lis.dto.PatientTestDetailDto;
 import co.egen.somch.lis.dto.ResultEntrySearchDto;
 import co.egen.somch.lis.dto.projection.PatientTestDetailProjection;
 import co.egen.somch.lis.projection.ResultEntryProjection;
+import net.sf.jasperreports.engine.JRException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+
+import java.util.List;
 
 public interface PatientTestDetailService {
     PatientTestDetailDto save(PatientTestDetailDto patientTestDetailDto);
@@ -19,4 +22,6 @@ public interface PatientTestDetailService {
     Page<PatientTestDetailProjection> searchPatientTestDetailPage(PatientTestDetailDto patientTestDetailDto);
 
     Page<ResultEntryProjection> resultEntryList(ResultEntrySearchDto resultEntrySearchDto, Pageable pageable);
+
+    byte[] generateBarcodeLabel(List<PatientTestDetailProjection> patientTestDetailProjections) throws JRException;
 }

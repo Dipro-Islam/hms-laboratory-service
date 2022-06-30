@@ -54,4 +54,11 @@ public class SampleCollection extends Auditable {
 
     @Column(name = "invoice_id")
     private String invoiceId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "patient_test_id", nullable = false, foreignKey = @ForeignKey(name = "fk_ris_patient_test_detail_patient_test_id"))
+    private PatientTest patientTest;
+
+    @Column(name = "patient_test_id", insertable = false, updatable = false)
+    private String patientTestId;
 }
