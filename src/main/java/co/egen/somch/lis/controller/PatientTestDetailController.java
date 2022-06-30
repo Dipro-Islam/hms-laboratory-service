@@ -2,8 +2,8 @@ package co.egen.somch.lis.controller;
 
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
+import co.egen.somch.lis.dto.PatientDetailsSearchDto;
 import co.egen.somch.lis.dto.PatientTestDetailDto;
-import co.egen.somch.lis.dto.ResultEntrySearchDto;
 import co.egen.somch.lis.dto.projection.PatientTestDetailProjection;
 import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.projection.ResultEntryProjection;
@@ -11,7 +11,6 @@ import co.egen.somch.lis.service.patientTestDetail.PatientTestDetailService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import net.sf.jasperreports.engine.JRException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
@@ -78,10 +77,10 @@ public class PatientTestDetailController {
         return apiResponseEntityFactory.getResponse(patientTestDetailService.searchPatientTestDetailPage(patientTestDetailDto));
     }
 
-    @PostMapping("/result-entry")
+    @PostMapping("/list-search")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<Page<ResultEntryProjection>>> resultEntry(@RequestBody ResultEntrySearchDto resultEntrySearchDto, Pageable pageable) {
-        return apiResponseEntityFactory.getResponse(patientTestDetailService.resultEntryList(resultEntrySearchDto, pageable));
+    public ResponseEntity<ApiResponse<Page<ResultEntryProjection>>> patientDetailsList(@RequestBody PatientDetailsSearchDto patientDetailsSearchDto, Pageable pageable) {
+        return apiResponseEntityFactory.getResponse(patientTestDetailService.patientDetailsList(patientDetailsSearchDto, pageable));
     }
 
     @PreAuthorize("hasAnyRole('system-admin')")

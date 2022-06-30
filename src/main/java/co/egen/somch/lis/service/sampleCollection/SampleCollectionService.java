@@ -1,9 +1,7 @@
 package co.egen.somch.lis.service.sampleCollection;
 
-import co.egen.somch.lis.dto.SampleCollectionBarcodeDto;
 import co.egen.somch.lis.dto.SampleCollectionDto;
 import co.egen.somch.lis.dto.projection.PatientTestDetailProjection;
-import net.sf.jasperreports.engine.JRException;
 import org.springframework.data.domain.Page;
 
 import java.util.List;

@@ -1,20 +1,12 @@
 package co.egen.somch.lis.service.patientTestDetail;
 
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.lis.dto.PatientDetailsSearchDto;
 import co.egen.somch.lis.dto.PatientTestDetailDto;
-import co.egen.somch.lis.dto.ResultEntrySearchDto;
 import co.egen.somch.lis.dto.SampleCollectionBarcodeDto;
 import co.egen.somch.lis.dto.projection.PatientTestDetailProjection;
 import co.egen.somch.lis.dto.projection.QPatientTestDetailProjection;
-import co.egen.somch.lis.entity.PatientTestDetail;
-import co.egen.somch.lis.entity.QAnalyzer;
-import co.egen.somch.lis.entity.QAnalyzerAttributeAligning;
-import co.egen.somch.lis.entity.QPatientTest;
-import co.egen.somch.lis.entity.QPatientTestDetail;
-import co.egen.somch.lis.entity.QSampleCollection;
-import co.egen.somch.lis.entity.QTestItem;
-import co.egen.somch.lis.entity.QTestSample;
-import co.egen.somch.lis.entity.QTestSampleContainer;
+import co.egen.somch.lis.entity.*;
 import co.egen.somch.lis.projection.QResultEntryProjection;
 import co.egen.somch.lis.projection.ResultEntryProjection;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
@@ -26,30 +18,16 @@ import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import net.sf.jasperreports.engine.JRException;
-import net.sf.jasperreports.engine.JasperCompileManager;
-import net.sf.jasperreports.engine.JasperExportManager;
-import net.sf.jasperreports.engine.JasperFillManager;
-import net.sf.jasperreports.engine.JasperPrint;
-import net.sf.jasperreports.engine.JasperReport;
+import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
+import org.springframework.data.domain.*;
 import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
 import java.io.InputStream;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @AllArgsConstructor
@@ -77,8 +55,8 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
 
     @Override
     public PatientTestDetailDto getById(String id) {
-        if(StringUtils.isBlank(id)) {
-            throw new NotFoundException(String.format("patientId cannot be empty [%s]",id));
+        if (StringUtils.isBlank(id)) {
+            throw new NotFoundException(String.format("patientId cannot be empty [%s]", id));
         }
         PatientTestDetail patientTestDetail = patientTestDetailRepository.findById(id).orElseThrow();
         return PatientTestDetailTransformService.toPatientTestDetailDto(patientTestDetail, new PatientTestDetailDto());
@@ -144,8 +122,8 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
     }
 
     @Override
-    public Page<ResultEntryProjection> resultEntryList(ResultEntrySearchDto resultEntrySearchDto, Pageable pageable) {
-        Predicate predicate = PatientTestDetailPredicate.searchPatientTestDetailForResultEntryForm(resultEntrySearchDto);
+    public Page<ResultEntryProjection> patientDetailsList(PatientDetailsSearchDto patientDetailsSearchDto, Pageable pageable) {
+        Predicate predicate = PatientTestDetailPredicate.searchPatientTestDetail(patientDetailsSearchDto);
 
         final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
         final QPatientTest qPatientTest = QPatientTest.patientTest;
@@ -174,6 +152,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                         qTestItem.itemName,
                         qTestItem.departmentName,
                         qAnalyzer.analyzerName,
+                        qPatientTest.prescriptionNcId,
                         qPatientTestDetail.status
                 )).fetch();
         return new PageImpl<>(resultEntryProjectionList, pageable, patientTestDetailJPAQuery.fetchCount());
@@ -183,7 +162,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
     @Override
     public byte[] generateBarcodeLabel(List<PatientTestDetailProjection> patientTestDetailProjections) throws JRException {
         InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/pathology_barcode.jrxml");
-        if(Objects.isNull(reportFile)) {
+        if (Objects.isNull(reportFile)) {
             return new byte[0];
         }
         var patientTestDetailUnique = patientTestDetailProjections.stream().filter(
@@ -191,7 +170,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
 
         List<SampleCollectionBarcodeDto> barcodeList = new ArrayList<>();
 
-        for(PatientTestDetailProjection patientTestDetailProjection : patientTestDetailUnique) {
+        for (PatientTestDetailProjection patientTestDetailProjection : patientTestDetailUnique) {
             SampleCollectionBarcodeDto sampleCollectionBarcodeDto = new SampleCollectionBarcodeDto();
             sampleCollectionBarcodeDto.setBarcodeUid(patientTestDetailProjection.getBarcode());
             sampleCollectionBarcodeDto.setAge(Utils.getAge(patientTestDetailProjection.getDob().toLocalDate()));
@@ -212,7 +191,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
             barcodeList.add(sampleCollectionBarcodeDto);
         }
         Map<String, Object> params = new HashMap<>();
-        params.put("barcodeList",barcodeList);
+        params.put("barcodeList", barcodeList);
 
         JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
         JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(barcodeList)));
