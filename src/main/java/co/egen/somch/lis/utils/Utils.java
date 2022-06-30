@@ -18,8 +18,7 @@ public class Utils {
         return sb.toString();
     }
 
-    public static <T> java.util.function.Predicate<T> distinctByKeys(final Function<? super T, ?>... keyExtractors)
-    {
+    public static <T> java.util.function.Predicate<T> distinctByKeys(final Function<? super T, ?>... keyExtractors) {
         final Map<List<?>, Boolean> seen = new ConcurrentHashMap<>();
 
         return t ->

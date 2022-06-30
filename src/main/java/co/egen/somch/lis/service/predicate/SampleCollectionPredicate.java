@@ -20,7 +20,7 @@ public class SampleCollectionPredicate {
     public static Predicate searchSampleCollection(SampleCollectionDto sampleCollectionDto) {
         BooleanBuilder b = new BooleanBuilder();
 
-        if(StringUtils.isNotBlank(sampleCollectionDto.getSearchTerm())) {
+        if (StringUtils.isNotBlank(sampleCollectionDto.getSearchTerm())) {
             b.or(Q_SAMPLE_COLLECTION.barcodeUid.containsIgnoreCase(sampleCollectionDto.getSearchTerm()));
         }
 
@@ -29,7 +29,7 @@ public class SampleCollectionPredicate {
 
     public static Predicate searchSampleCollections(List<String> barcodes) {
         BooleanBuilder b = new BooleanBuilder();
-        if(Objects.nonNull(barcodes)) {
+        if (Objects.nonNull(barcodes)) {
             b.or(Q_SAMPLE_COLLECTION.barcodeUid.in(barcodes));
         }
         return b;

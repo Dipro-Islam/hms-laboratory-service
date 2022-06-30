@@ -1,8 +1,8 @@
 package co.egen.somch.lis.service.patientTestDetail;
 
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.lis.dto.PatientDetailsSearchDto;
 import co.egen.somch.lis.dto.PatientTestDetailDto;
-import co.egen.somch.lis.dto.ResultEntrySearchDto;
 import co.egen.somch.lis.dto.SampleCollectionBarcodeDto;
 import co.egen.somch.lis.dto.projection.PatientTestDetailProjection;
 import co.egen.somch.lis.dto.projection.QPatientTestDetailProjection;
@@ -77,8 +77,8 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
 
     @Override
     public PatientTestDetailDto getById(String id) {
-        if(StringUtils.isBlank(id)) {
-            throw new NotFoundException(String.format("patientId cannot be empty [%s]",id));
+        if (StringUtils.isBlank(id)) {
+            throw new NotFoundException(String.format("patientId cannot be empty [%s]", id));
         }
         PatientTestDetail patientTestDetail = patientTestDetailRepository.findById(id).orElseThrow();
         return PatientTestDetailTransformService.toPatientTestDetailDto(patientTestDetail, new PatientTestDetailDto());
@@ -103,7 +103,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
         query.from(qPatientTestDetail)
                 .leftJoin(qPatientTestDetail.testSample, qTestSample)
                 .leftJoin(qPatientTestDetail.testItem, qTestItem)
-                .leftJoin(qPatientTestDetail.sampleCollection,qSampleCollection)
+                .leftJoin(qPatientTestDetail.sampleCollection, qSampleCollection)
                 .leftJoin(qPatientTestDetail.testSampleContainer, qTestSampleContainer)
                 .leftJoin(qPatientTestDetail.patientTest, qPatientTest)
                 .where(predicate)
@@ -112,39 +112,39 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                 .offset(pageable.getOffset());
 
         List<PatientTestDetailProjection> patientTestDetailProjections =
-            query.select(new QPatientTestDetailProjection(
-                    qPatientTestDetail.id,
-                    qPatientTest.id,
-                    qPatientTest.invoiceNcId,
-                    qPatientTest.invoiceId,
-                    qPatientTest.prescriptionNcId,
-                    qPatientTest.admissionNcId,
-                    qPatientTest.patientNcId,
-                    qTestItem.itemName,
-                    qTestItem.id,
-                    qTestItem.departmentName,
-                    qTestItem.departmentId,
-                    qTestItem.testSample.sampleName,
-                    qTestItem.testSample.id,
-                    qTestItem.testSampleContainer.sampleContainerName,
-                    qTestItem.testSampleContainer.id,
-                    qPatientTestDetail.status,
-                    qPatientTest.genderName,
-                    qPatientTest.dob,
-                    qPatientTest.patientName,
-                    qPatientTest.invoiceDate,
-                    qPatientTestDetail.urgentFlag,
-                    qTestItem.urgentReportTime,
-                    qTestItem.normalReportTime,
-                    qSampleCollection.barcodeUid,
-                    qSampleCollection.id
-            )).fetch();
+                query.select(new QPatientTestDetailProjection(
+                        qPatientTestDetail.id,
+                        qPatientTest.id,
+                        qPatientTest.invoiceNcId,
+                        qPatientTest.invoiceId,
+                        qPatientTest.prescriptionNcId,
+                        qPatientTest.admissionNcId,
+                        qPatientTest.patientNcId,
+                        qTestItem.itemName,
+                        qTestItem.id,
+                        qTestItem.departmentName,
+                        qTestItem.departmentId,
+                        qTestItem.testSample.sampleName,
+                        qTestItem.testSample.id,
+                        qTestItem.testSampleContainer.sampleContainerName,
+                        qTestItem.testSampleContainer.id,
+                        qPatientTestDetail.status,
+                        qPatientTest.genderName,
+                        qPatientTest.dob,
+                        qPatientTest.patientName,
+                        qPatientTest.invoiceDate,
+                        qPatientTestDetail.urgentFlag,
+                        qTestItem.urgentReportTime,
+                        qTestItem.normalReportTime,
+                        qSampleCollection.barcodeUid,
+                        qSampleCollection.id
+                )).fetch();
         return new PageImpl<>(patientTestDetailProjections, pageable, query.fetchCount());
     }
 
     @Override
-    public Page<ResultEntryProjection> resultEntryList(ResultEntrySearchDto resultEntrySearchDto, Pageable pageable) {
-        Predicate predicate = PatientTestDetailPredicate.searchPatientTestDetailForResultEntryForm(resultEntrySearchDto);
+    public Page<ResultEntryProjection> patientDetailsList(PatientDetailsSearchDto patientDetailsSearchDto, Pageable pageable) {
+        Predicate predicate = PatientTestDetailPredicate.searchPatientTestDetail(patientDetailsSearchDto);
 
         final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
         final QPatientTest qPatientTest = QPatientTest.patientTest;
@@ -173,6 +173,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                         qTestItem.itemName,
                         qTestItem.departmentName,
                         qAnalyzer.analyzerName,
+                        qPatientTest.prescriptionNcId,
                         qPatientTestDetail.status
                 )).fetch();
         return new PageImpl<>(resultEntryProjectionList, pageable, patientTestDetailJPAQuery.fetchCount());
@@ -182,7 +183,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
     @Override
     public byte[] generateBarcodeLabel(List<PatientTestDetailProjection> patientTestDetailProjections) throws JRException {
         InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/pathology_barcode.jrxml");
-        if(Objects.isNull(reportFile)) {
+        if (Objects.isNull(reportFile)) {
             return new byte[0];
         }
         var patientTestDetailUnique = patientTestDetailProjections.stream().filter(
@@ -190,19 +191,19 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
 
         List<SampleCollectionBarcodeDto> barcodeList = new ArrayList<>();
 
-        for(PatientTestDetailProjection patientTestDetailProjection : patientTestDetailUnique) {
+        for (PatientTestDetailProjection patientTestDetailProjection : patientTestDetailUnique) {
             SampleCollectionBarcodeDto sampleCollectionBarcodeDto = new SampleCollectionBarcodeDto();
             sampleCollectionBarcodeDto.setBarcodeUid(patientTestDetailProjection.getBarcode());
             sampleCollectionBarcodeDto.setAge(Utils.getAge(patientTestDetailProjection.getDob().toLocalDate()));
             sampleCollectionBarcodeDto.setPatientId(patientTestDetailProjection.getPatientId());
             String testNames = StringUtils.EMPTY;
-            for (PatientTestDetailProjection patientTestDetailProjection1: patientTestDetailProjections) {
-                int i=0;
-                if(patientTestDetailProjection.getSampleCollectionId().equalsIgnoreCase(patientTestDetailProjection1.getSampleCollectionId()) &&
-                    patientTestDetailProjection.getBarcode().equalsIgnoreCase(patientTestDetailProjection1.getBarcode())) {
-                    testNames+= patientTestDetailProjection1.getTestName();
-                    if(i<patientTestDetailProjections.size()) {
-                        testNames+=", ";
+            for (PatientTestDetailProjection patientTestDetailProjection1 : patientTestDetailProjections) {
+                int i = 0;
+                if (patientTestDetailProjection.getSampleCollectionId().equalsIgnoreCase(patientTestDetailProjection1.getSampleCollectionId()) &&
+                        patientTestDetailProjection.getBarcode().equalsIgnoreCase(patientTestDetailProjection1.getBarcode())) {
+                    testNames += patientTestDetailProjection1.getTestName();
+                    if (i < patientTestDetailProjections.size()) {
+                        testNames += ", ";
                     }
 
                 }
@@ -211,7 +212,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
             barcodeList.add(sampleCollectionBarcodeDto);
         }
         Map<String, Object> params = new HashMap<>();
-        params.put("barcodeList",barcodeList);
+        params.put("barcodeList", barcodeList);
 
         JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
         JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(barcodeList)));

@@ -61,7 +61,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService{
     @Override
     public String save(List<PatientTestDetailProjection> patientTestDetailProjections) {
         List<SampleCollection> sampleCollection = SampleCollectionTransformService.toSampleCollectionList(new ArrayList<>(), patientTestDetailProjections);
-        var sampleCollections =sampleCollection.stream().filter(
+        var sampleCollections = sampleCollection.stream().filter(
                 Utils.distinctByKeys(SampleCollection::getDepartmentId, SampleCollection::getSampleId, SampleCollection::getSampleContainerId)).collect(Collectors.toList());
         List<SampleCollection> sampleCollectionList = new ArrayList<>();
         for(SampleCollection sampleCollection1 : sampleCollections) {
