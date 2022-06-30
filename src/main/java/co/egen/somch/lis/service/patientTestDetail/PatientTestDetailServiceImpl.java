@@ -137,7 +137,8 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                     qTestItem.urgentReportTime,
                     qTestItem.normalReportTime,
                     qSampleCollection.barcodeUid,
-                    qSampleCollection.id
+                    qSampleCollection.id,
+                    qTestItem.testItemCode
             )).fetch();
         return new PageImpl<>(patientTestDetailProjections, pageable, query.fetchCount());
     }
@@ -200,7 +201,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                 int i=0;
                 if(patientTestDetailProjection.getSampleCollectionId().equalsIgnoreCase(patientTestDetailProjection1.getSampleCollectionId()) &&
                     patientTestDetailProjection.getBarcode().equalsIgnoreCase(patientTestDetailProjection1.getBarcode())) {
-                    testNames+= patientTestDetailProjection1.getTestName();
+                    testNames+= patientTestDetailProjection1.getTestItemCode();
                     if(i<patientTestDetailProjections.size()) {
                         testNames+=", ";
                     }

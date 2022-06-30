@@ -47,9 +47,10 @@ public class PatientTestDetailProjection {
     private Integer normalReportTime;
     private String barcode;
     private String sampleCollectionId;
+    private String testItemCode;
 
     @QueryProjection
-    public PatientTestDetailProjection(String id, String patientTestId, String invoiceNo, String invoiceId, String prescriptionId, String admissionId, String patientId, String testName, String testItemId, String departmentName, String departmentId, String specimen, String testSampleId, String containerName, String containerId, Integer status, String gender, LocalDateTime dob, String patientName, LocalDateTime invoiceDate, Integer urgentFlag, Integer urgentReportTime, Integer normalReportTime, String barcode, String sampleCollectionId) {
+    public PatientTestDetailProjection(String id, String patientTestId, String invoiceNo, String invoiceId, String prescriptionId, String admissionId, String patientId, String testName, String testItemId, String departmentName, String departmentId, String specimen, String testSampleId, String containerName, String containerId, Integer status, String gender, LocalDateTime dob, String patientName, LocalDateTime invoiceDate, Integer urgentFlag, Integer urgentReportTime, Integer normalReportTime, String barcode, String sampleCollectionId, String testItemCode) {
         this.id = id;
         this.patientTestId = patientTestId;
         this.invoiceNo = invoiceNo;
@@ -75,6 +76,7 @@ public class PatientTestDetailProjection {
         this.normalReportTime = normalReportTime;
         this.barcode = barcode;
         this.sampleCollectionId = sampleCollectionId;
+        this.testItemCode = testItemCode;
     }
 
     @QueryProjection
