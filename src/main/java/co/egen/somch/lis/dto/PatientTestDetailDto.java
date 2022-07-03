@@ -102,4 +102,7 @@ public class PatientTestDetailDto extends SearchDto {
     private String prescriptionNcId;
     private String admissionNcId;
     private String invoiceNcId;
+
+    private String fromDate;
+    private String toDate;
 }

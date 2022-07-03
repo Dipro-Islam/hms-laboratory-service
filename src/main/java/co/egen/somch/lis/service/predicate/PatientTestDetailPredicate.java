@@ -66,6 +66,17 @@ public class PatientTestDetailPredicate {
             b.and(Q_PATIENT_TEST_DETAIL.createdDate.between(patientTestDetailDto.getStartDate(), patientTestDetailDto.getEndDate()));
         }
 
+        if (null != patientTestDetailDto.getToDate() && null == patientTestDetailDto.getFromDate()) {
+            b.or(Q_PATIENT_TEST_DETAIL.collectedAt.between(ConverterUtils.localDateTimeFromStartOfCounting(),
+                    ConverterUtils.atEndOfDateTimeFromString(patientTestDetailDto.getToDate().split("T")[0], "yyyy-MM-dd")
+            ));
+        }
+        if (null != patientTestDetailDto.getToDate() && null != patientTestDetailDto.getFromDate()) {
+            b.and(Q_PATIENT_TEST_DETAIL.collectedAt.between(ConverterUtils.atStartOfDateTimeFromString(patientTestDetailDto.getFromDate().split("T")[0], "yyyy-MM-dd"),
+                    ConverterUtils.atEndOfDateTimeFromString(patientTestDetailDto.getToDate().split("T")[0], "yyyy-MM-dd")
+            ));
+        }
+
         return b;
     }
 
