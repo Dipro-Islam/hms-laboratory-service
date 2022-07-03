@@ -1,6 +1,7 @@
 package co.egen.somch.lis.service.sampleCollection;
 
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.lis.dto.SampleCollectionDto;
 import co.egen.somch.lis.dto.projection.PatientTestDetailProjection;
@@ -16,7 +17,6 @@ import co.egen.somch.lis.enums.SampleCollectionStatus;
 import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
 import co.egen.somch.lis.repository.SampleCollectionRepository;
-import co.egen.somch.lis.repository.TestItemRepository;
 import co.egen.somch.lis.service.predicate.PatientTestDetailPredicate;
 import co.egen.somch.lis.service.predicate.SampleCollectionPredicate;
 import co.egen.somch.lis.service.transform.SampleCollectionTransformService;
@@ -36,6 +36,7 @@ import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
@@ -50,7 +51,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService{
     private final SampleCollectionRepository sampleCollectionRepository;
     private final EntityManager entityManager;
     private final PatientTestDetailRepository patientTestDetailRepository;
-    private final TestItemRepository testItemRepository;
+    private final CurrentEmployeeProvider currentEmployeeProvider;
 
     @Override
     public SampleCollectionDto save(SampleCollectionDto sampleCollectionDto) {
@@ -100,6 +101,8 @@ public class SampleCollectionServiceImpl implements SampleCollectionService{
                         patientTestDetails.get(i).setDepartmentId(patientTestDetailProjections.get(i).getDepartmentId());
                         patientTestDetails.get(i).setTestSample(new TestSample().setId(patientTestDetailProjections.get(i).getTestSampleId()));
                         patientTestDetails.get(i).setTestSampleContainer(new TestSampleContainer().setId(patientTestDetailProjections.get(i).getContainerId()));
+                        patientTestDetails.get(i).setCollectedAt(LocalDateTime.now());
+                        patientTestDetails.get(i).setCollectedBy(currentEmployeeProvider.getCurrentEmployee().getUserId());
                     }
                 }
             }
