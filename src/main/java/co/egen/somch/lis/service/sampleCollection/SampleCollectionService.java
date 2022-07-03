@@ -12,5 +12,6 @@ public interface SampleCollectionService {
     SampleCollectionDto update(SampleCollectionDto sampleCollectionDto);
     void delete(String id);
     SampleCollectionDto getById(String id);
+    String sampleCollectionReceivedByBarcode(String barcode);
     Page<SampleCollectionDto> searchSampleCollectionPage(SampleCollectionDto sampleCollectionDto);
 }
