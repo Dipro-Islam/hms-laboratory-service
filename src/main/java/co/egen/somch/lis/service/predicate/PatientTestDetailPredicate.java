@@ -30,6 +30,7 @@ public class PatientTestDetailPredicate {
                     .or(Q_PATIENT_TEST_DETAIL.patientTest.invoiceNcId.containsIgnoreCase(patientTestDetailDto.getSearchTerm()))
                     .or(Q_PATIENT_TEST_DETAIL.patientTest.invoiceNcId.containsIgnoreCase(patientTestDetailDto.getSearchTerm()))
                     .or(Q_PATIENT_TEST_DETAIL.patientTest.genderName.containsIgnoreCase(patientTestDetailDto.getSearchTerm()))
+                    .or(Q_PATIENT_TEST_DETAIL.sampleCollection.barcodeUid.containsIgnoreCase(patientTestDetailDto.getBarcode()))
                     .or(Q_PATIENT_TEST_DETAIL.testItem.itemName.containsIgnoreCase(patientTestDetailDto.getSearchTerm()));
 
         }
@@ -48,6 +49,10 @@ public class PatientTestDetailPredicate {
 
         if (StringUtils.isNotBlank(patientTestDetailDto.getPatientNcId())) {
             b.and(Q_PATIENT_TEST_DETAIL.patientTest.patientNcId.containsIgnoreCase(patientTestDetailDto.getPatientNcId()));
+        }
+
+        if (StringUtils.isNotBlank(patientTestDetailDto.getDepartmentId())) {
+            b.or(Q_PATIENT_TEST_DETAIL.testItem.departmentId.eq(patientTestDetailDto.getDepartmentId()));
         }
 
         if (StringUtils.isNotBlank(patientTestDetailDto.getPrescriptionNcId())) {

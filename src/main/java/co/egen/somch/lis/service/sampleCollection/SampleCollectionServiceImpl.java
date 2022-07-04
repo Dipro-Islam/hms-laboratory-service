@@ -40,6 +40,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Collectors;
@@ -140,6 +141,27 @@ public class SampleCollectionServiceImpl implements SampleCollectionService{
             throw new NotFoundException(String.format("sample collection is not found with id [%s]", id));
         }
         return SampleCollectionTransformService.toSampleCollectionDto(new SampleCollectionDto(), sampleCollectionOptional.get());
+    }
+
+    @Override
+    public String sampleCollectionReceivedByBarcode(String barcode) {
+        if(StringUtils.isBlank(barcode)) {
+            throw new IllegalArgumentException("Barcode should not be empty");
+        }
+        SampleCollection sampleCollection = sampleCollectionRepository.findByBarcodeUid(barcode);
+        if(Objects.nonNull(sampleCollection)) {
+            List<PatientTestDetail> patientTestDetails = patientTestDetailRepository.findBySampleCollectionId(sampleCollection.getId());
+            if (patientTestDetails.size() > 0) {
+                for (int i = 0; i < patientTestDetails.size(); i++) {
+                    patientTestDetails.get(i).setReceivedBy(currentEmployeeProvider.getCurrentEmployee().getUserId());
+                    patientTestDetails.get(i).setReceivedAt(LocalDateTime.now());
+                    patientTestDetails.get(i).setStatus(SampleCollectionStatus.SAMPLE_RECEIVED.getValue());
+                }
+                patientTestDetailRepository.saveAll(patientTestDetails);
+                return "Sample Received!";
+            }
+        }
+        return "Data is not found!";
     }
 
     @Override

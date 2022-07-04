@@ -74,4 +74,10 @@ public class SampleCollectionController {
         return apiResponseEntityFactory.getResponse(sampleCollectionService.searchSampleCollectionPage(sampleCollectionDto));
     }
 
+    @GetMapping("/sample-received/{barcode}")
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<String>> sampleCollectionReceived(@PathVariable("barcode") String barcode) {
+        return apiResponseEntityFactory.getResponse(sampleCollectionService.sampleCollectionReceivedByBarcode(barcode));
+    }
+
 }
