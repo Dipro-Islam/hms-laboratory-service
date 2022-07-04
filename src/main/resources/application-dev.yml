@@ -4,7 +4,7 @@
 eureka:
   instance:
     instanceId: lis-service
-    hostname: 116.68.206.155
+    hostname: 116.68.206.156
     preferIpAddress: false
 
   client:
