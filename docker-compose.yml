@@ -5,6 +5,6 @@ services:
     image: shaiful365/lis-service-0.0.1
     container_name: lis-service-1
     ports :
-      - '9014:9014'
+      - '9021:9021'
 
 # sudo docker-compose -f docker-compose.yml up -d

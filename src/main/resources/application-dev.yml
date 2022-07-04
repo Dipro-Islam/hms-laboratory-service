@@ -2,9 +2,27 @@
 #					Eureka Properties			       #
 ########################################################
 eureka:
+  instance:
+    instanceId: opd-service
+    hostname: 116.68.206.155
+    preferIpAddress: false
+
   client:
     serviceUrl:
       defaultZone: http://116.68.206.155:9011/eureka
+
+hystrix:
+  shareSecurityContext: true
+
+feign:
+  hystrix:
+    enabled: true
+  client:
+    config:
+      default:
+        connectTimeout: 15000
+        readTimeout: 15000
+        loggerLevel: basic
 
 ########################################################
 #         KeyCloak Properties                          #
@@ -31,11 +49,13 @@ spring:
       maximum-pool-size: 100
       idle-timeout: 10000
     driver-class-name: org.postgresql.Driver
-    url: jdbc:postgresql://116.68.206.155:5432/somch_registration_dev
-    name: somch_registration_dev
-    username: somch_user
-    password: Keycl0ak_somch_dev
-
+    url: jdbc:postgresql://116.68.206.155:5432/somch_lis_dev_liquibase
+    name: somch_lis_dev_liquibase
+    username: somch_dev_user
+    password: somch_dev@user
+  cloud:
+    config:
+      uri: http://localhost:9014
   jpa:
     hibernate:
       naming:
@@ -46,6 +66,7 @@ spring:
     properties:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
 
   servlet:
     multipart:
@@ -81,17 +102,3 @@ management:
     metrics:
       enabled: true
 
-
-
-hystrix:
-  shareSecurityContext: true
-
-feign:
-  hystrix:
-    enabled: true
-  client:
-    config:
-      default:
-        connectTimeout: 15000
-        readTimeout: 15000
-        loggerLevel: basic
