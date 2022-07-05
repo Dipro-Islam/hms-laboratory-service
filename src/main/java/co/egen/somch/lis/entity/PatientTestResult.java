@@ -5,89 +5,143 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 
-import javax.persistence.*;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.Id;
+import javax.persistence.Table;
+import java.time.Instant;
 
 @Entity
-@Table(name = "lis_patient_test_result")
+@Table(name = "lis_patient_test_result2")
 @Data
 @NoArgsConstructor
 @Accessors(chain = true)
 public class PatientTestResult extends Auditable {
-
     @Id
     @GeneratedValue(generator = "uuid")
     @GenericGenerator(name = "uuid", strategy = "uuid2")
     private String id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "patient_test_detail_id", nullable = false, foreignKey = @ForeignKey(name = "fk_lis_patient_test_result_patient_test_detail_id"))
-    private PatientTestDetail patientTestDetail;
+    @Column(name = "testresult_uid", length = 200)
+    private String testresultUid;
 
-    @Column(name = "patient_test_detail_id", insertable = false, updatable = false)
-    private String patientTestDetailId;
+    @Column(name = "pathinvoicedtl_id")
+    private String pathinvoicedtlId;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "test_template_id", nullable = false, foreignKey = @ForeignKey(name = "fk_lis_patient_test_result_test_template_id"))
-    private TestTemplate testTemplate;
+    @Column(name = "invoice_id")
+    private String invoiceId;
 
-    @Column(name = "test_template_id", insertable = false, updatable = false)
-    private String testTemplateId;
+    @Column(name = "invoicedtl_id")
+    private Long invoicedtlId;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "test_item_id", nullable = false, foreignKey = @ForeignKey(name = "fk_lis_patient_test_result_test_item_id"))
-    private TestItem testItem;
+    @Column(name = "lab_id", length = 200)
+    private String labId;
 
-    @Column(name = "test_item_id", insertable = false, updatable = false)
-    private String testItemId;
+    @Column(name = "item_id")
+    private Long itemId;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "test_item_attribute_id", nullable = false, foreignKey = @ForeignKey(name = "fk_lis_patient_test_result_test_item_attribute_id"))
-    private TestItemAttribute testItemAttribute;
+    @Column(name = "analyzer_id")
+    private Long analyzerId;
 
-    @Column(name = "test_item_attribute_id", insertable = false, updatable = false)
-    private String testItemAttributeId;
+    @Column(name = "test_attribute_id")
+    private Long testAttributeId;
 
     @Column(name = "attribute_serial_no")
     private Integer attributeSerialNo;
 
-    @Column(name = "attribute_name")
+    @Column(name = "attribute_name", length = 4000)
     private String attributeName;
 
-    @Column(name = "attribute_group_serial_no")
-    private Integer attributeGroupSerialNo;
+    @Column(name = "machine_attribute", length = 4000)
+    private String machineAttribute;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "attribute_group_id", nullable = true, foreignKey = @ForeignKey(name = "fk_lis_patient_test_result_attribute_group_id"))
-    private TestItemAttributeGroup testItemAttributeGroup;
+    @Column(name = "analyzer_desc", length = 4000)
+    private String analyzerDesc;
 
-    @Column(name = "attribute_group_id", insertable = false, updatable = false)
-    private String attributeGroupId;
+    @Column(name = "result", length = 4000)
+    private String result;
 
-    @Column(name = "test_result")
-    private String testResult;
+    @Column(name = "result1", length = 4000)
+    private String result1;
 
-    @Column(name = "lis_test_result")
-    private String lisTestResult;
+    @Column(name = "result2", length = 4000)
+    private String result2;
 
-    @Column(name = "result_unit")
-    private String resultUnit;
+    @Column(name = "result3", length = 4000)
+    private String result3;
 
-    @Column(name = "normal_range")
-    private String normalRange;
+    @Column(name = "comments", length = 4000)
+    private String comments;
 
-    @Column(name = "test_method")
-    private String testMethod;
+    @Column(name = "note", length = 4000)
+    private String note;
 
-    @Column(name = "interpretation")
+    @Column(name = "interpretation", length = 4000)
     private String interpretation;
 
-    @Column(name = "report_comment")
-    private String reportComment;
+    @Column(name = "plain_text", length = 4000)
+    private String plainText;
 
-    @Column(name = "show_ind")
-    private Integer showInd;
+    @Column(name = "unit", length = 4000)
+    private String unit;
 
-    @Column(name = "hide_result_ind")
-    private Integer hideResultInd;
+    @Column(name = "test_group_id")
+    private String testGroupId;
+
+    @Column(name = "group_txt", length = 4000)
+    private String groupTxt;
+
+    @Column(name = "referencevalue_id")
+    private String referencevalueId;
+
+    @Column(name = "referencevalue", length = 4000)
+    private String referencevalue;
+
+    @Column(name = "test_method", length = 4000)
+    private String testMethod;
+
+    @Column(name = "show_in_rep")
+    private Integer showInRep;
+
+    @Column(name = "result_type")
+    private Integer resultType;
+
+    @Column(name = "machine_int")
+    private Integer machineInt;
+
+    @Column(name = "machine_val_arrived")
+    private Integer machineValArrived;
+
+    @Column(name = "mac_res_arr_on")
+    private Instant macResArrOn;
+
+    @Column(name = "mac_res_done", length = 4000)
+    private String macResDone;
+
+    @Column(name = "original_result", length = 4000)
+    private String originalResult;
+
+    @Column(name = "factor_value", length = 4000)
+    private String factorValue;
+
+    @Column(name = "group_serial_no")
+    private Integer groupSerialNo;
+
+    @Column(name = "stamp_id")
+    private String stampId;
+
+    @Column(name = "analyzerdtl_id")
+    private String analyzerdtlId;
+
+    @Column(name = "repeat_request_ind")
+    private Integer repeatRequestInd;
+
+    @Column(name = "repeat_done_ind")
+    private Integer repeatDoneInd;
+
+    @Column(name = "repeat_qty")
+    private Double repeatQty;
+
 
 }

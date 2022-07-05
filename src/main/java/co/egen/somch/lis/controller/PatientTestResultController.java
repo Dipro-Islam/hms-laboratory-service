@@ -4,7 +4,6 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.PatientTestResultDto;
 import co.egen.somch.lis.enums.StatusEnum;
-import co.egen.somch.lis.projection.PatientTestResultProjection;
 import co.egen.somch.lis.service.patientTestResult.PatientTestResultService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -50,20 +49,20 @@ public class PatientTestResultController {
 
     @DeleteMapping("/{id}")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
+    public ResponseEntity<ApiResponse<PatientTestResultDto>> delete(@PathVariable("id") String id) {
         patientTestResultService.deletePatientTestResult(id);
         return apiResponseEntityFactory.deleteResponse();
     }
 
     @GetMapping("/{id}")
     @PreAuthorize("hasAnyRole('system-admōin')")
-    public ResponseEntity<ApiResponse<PatientTestResultProjection>> getById(@PathVariable("id") String id) {
+    public ResponseEntity<ApiResponse<PatientTestResultDto>> getById(@PathVariable("id") String id) {
         return apiResponseEntityFactory.getResponse(patientTestResultService.getPatientTestResult(id));
     }
 
     @GetMapping()
     @PreAuthorize("hasAnyRole('system-admōin')")
-    public ResponseEntity<ApiResponse<List<PatientTestResultProjection>>> getAll() {
+    public ResponseEntity<ApiResponse<List<PatientTestResultDto>>> getAll() {
         return apiResponseEntityFactory.getResponse(patientTestResultService.getAllPatientTestResult());
     }
 }

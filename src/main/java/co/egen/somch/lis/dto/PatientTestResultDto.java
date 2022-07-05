@@ -1,38 +1,60 @@
 package co.egen.somch.lis.dto;
 
-import co.egen.somch.lis.entity.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
+
+import java.time.Instant;
+import java.time.LocalDateTime;
 
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 @Accessors(chain = true)
 public class PatientTestResultDto {
-
+    private LocalDateTime createdDate;
+    private String lastModifiedBy;
+    private LocalDateTime lastModifiedDate;
     private String id;
-    private PatientTestDetail patientTestDetail;
-    private String patientTestDetailId;
-    private TestTemplate testTemplate;
-    private String testTemplateId;
-    private TestItem testItem;
-    private String testItemId;
-    private TestItemAttribute testItemAttribute;
-    private String testItemAttributeId;
+    private String testresultUid;
+    private String pathinvoicedtlId;
+    private String invoiceId;
+    private Long invoicedtlId;
+    private String labId;
+    private Long itemId;
+    private Long analyzerId;
+    private Long testAttributeId;
     private Integer attributeSerialNo;
     private String attributeName;
-    private Integer attributeGroupSerialNo;
-    private TestItemAttributeGroup testItemAttributeGroup;
-    private String attributeGroupId;
-    private String testResult;
-    private String lisTestResult;
-    private String resultUnit;
-    private String normalRange;
-    private String testMethod;
+    private String machineAttribute;
+    private String analyzerDesc;
+    private String result;
+    private String result1;
+    private String result2;
+    private String result3;
+    private String comments;
+    private String note;
     private String interpretation;
-    private String reportComment;
-    private Integer showInd;
-    private Integer hideResultInd;
+    private String plainText;
+    private String unit;
+    private String testGroupId;
+    private String groupTxt;
+    private String referencevalueId;
+    private String referencevalue;
+    private String testMethod;
+    private Integer showInRep;
+    private Integer resultType;
+    private Integer machineInt;
+    private Integer machineValArrived;
+    private Instant macResArrOn;
+    private String macResDone;
+    private String originalResult;
+    private String factorValue;
+    private Integer groupSerialNo;
+    private String stampId;
+    private String analyzerdtlId;
+    private Integer repeatRequestInd;
+    private Integer repeatDoneInd;
+    private Double repeatQty;
 }

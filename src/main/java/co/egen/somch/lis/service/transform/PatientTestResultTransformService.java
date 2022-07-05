@@ -2,48 +2,98 @@ package co.egen.somch.lis.service.transform;
 
 import co.egen.somch.lis.dto.PatientTestResultDto;
 import co.egen.somch.lis.entity.PatientTestResult;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class PatientTestResultTransformService {
 
     public static PatientTestResult toPatientTestResult(PatientTestResult patientTestResult, PatientTestResultDto patientTestResultDto) {
         return patientTestResult.setId(patientTestResultDto.getId())
-                .setPatientTestDetail(patientTestResultDto.getPatientTestDetail())
-                .setPatientTestDetailId(patientTestResultDto.getPatientTestDetailId())
-                .setTestTemplateId(patientTestResultDto.getTestTemplateId())
-                .setTestTemplate(patientTestResultDto.getTestTemplate())
-                .setTestItem(patientTestResultDto.getTestItem())
-                .setTestItemId(patientTestResultDto.getTestItemId())
-                .setTestItemAttribute(patientTestResultDto.getTestItemAttribute())
-                .setTestItemAttributeId(patientTestResultDto.getTestItemAttributeId())
-                .setAttributeGroupSerialNo(patientTestResultDto.getAttributeGroupSerialNo())
-                .setTestItemAttributeGroup(patientTestResultDto.getTestItemAttributeGroup())
-                .setAttributeGroupId(patientTestResultDto.getAttributeGroupId())
-                .setTestResult(patientTestResultDto.getTestResult())
-                .setLisTestResult(patientTestResultDto.getLisTestResult())
-                .setResultUnit(patientTestResultDto.getResultUnit())
-                .setTestMethod(patientTestResultDto.getTestMethod())
+                .setTestresultUid(patientTestResultDto.getTestresultUid())
+                .setPathinvoicedtlId(patientTestResultDto.getPathinvoicedtlId())
+                .setInvoicedtlId(patientTestResultDto.getInvoicedtlId())
+                .setLabId(patientTestResultDto.getLabId())
+                .setItemId(patientTestResultDto.getItemId())
+                .setAnalyzerId(patientTestResultDto.getAnalyzerId())
+                .setTestAttributeId(patientTestResultDto.getTestAttributeId())
+                .setAttributeSerialNo(patientTestResultDto.getAttributeSerialNo())
+                .setAttributeName(patientTestResultDto.getAttributeName())
+                .setMachineAttribute(patientTestResultDto.getMachineAttribute())
+                .setAnalyzerDesc(patientTestResultDto.getAnalyzerDesc())
+                .setResult(patientTestResultDto.getResult())
+                .setResult1(patientTestResultDto.getResult1())
+                .setResult2(patientTestResultDto.getResult2())
+                .setResult3(patientTestResultDto.getResult3())
+                .setComments(patientTestResultDto.getComments())
+                .setNote(patientTestResultDto.getNote())
                 .setInterpretation(patientTestResultDto.getInterpretation())
-                .setReportComment(patientTestResultDto.getReportComment())
-                .setShowInd(patientTestResultDto.getShowInd())
-                .setHideResultInd(patientTestResultDto.getHideResultInd());
+                .setPlainText(patientTestResultDto.getPlainText())
+                .setUnit(patientTestResultDto.getUnit())
+                .setTestGroupId(patientTestResultDto.getTestGroupId())
+                .setGroupTxt(patientTestResultDto.getGroupTxt())
+                .setReferencevalueId(patientTestResultDto.getReferencevalueId())
+                .setReferencevalue(patientTestResultDto.getReferencevalue())
+                .setTestMethod(patientTestResultDto.getTestMethod())
+                .setShowInRep(patientTestResultDto.getShowInRep())
+                .setResultType(patientTestResultDto.getResultType())
+                .setMachineInt(patientTestResultDto.getMachineInt())
+                .setMachineValArrived(patientTestResultDto.getMachineValArrived())
+                .setMacResArrOn(patientTestResultDto.getMacResArrOn())
+                .setMacResDone(patientTestResultDto.getMacResDone())
+                .setOriginalResult(patientTestResultDto.getOriginalResult())
+                .setRepeatQty(patientTestResultDto.getRepeatQty());
     }
 
     public static PatientTestResultDto toPatientTestResultDto(PatientTestResult patientTestResult, PatientTestResultDto patientTestResultDto) {
         return patientTestResultDto.setId(patientTestResult.getId())
-                .setPatientTestDetail(patientTestResult.getPatientTestDetail())
-                .setPatientTestDetailId(patientTestResult.getPatientTestDetailId())
-                .setTestTemplateId(patientTestResult.getTestTemplateId())
-                .setTestItemId(patientTestResult.getTestItemId())
-                .setTestItemAttributeId(patientTestResult.getTestItemAttributeId())
-                .setAttributeGroupSerialNo(patientTestResult.getAttributeGroupSerialNo())
-                .setAttributeGroupId(patientTestResult.getAttributeGroupId())
-                .setTestResult(patientTestResult.getTestResult())
-                .setLisTestResult(patientTestResult.getLisTestResult())
-                .setResultUnit(patientTestResult.getResultUnit())
-                .setTestMethod(patientTestResult.getTestMethod())
+                .setTestresultUid(patientTestResult.getTestresultUid())
+                .setPathinvoicedtlId(patientTestResult.getPathinvoicedtlId())
+                .setInvoicedtlId(patientTestResult.getInvoicedtlId())
+                .setLabId(patientTestResult.getLabId())
+                .setItemId(patientTestResult.getItemId())
+                .setAnalyzerId(patientTestResult.getAnalyzerId())
+                .setTestAttributeId(patientTestResult.getTestAttributeId())
+                .setAttributeSerialNo(patientTestResult.getAttributeSerialNo())
+                .setAttributeName(patientTestResult.getAttributeName())
+                .setMachineAttribute(patientTestResult.getMachineAttribute())
+                .setAnalyzerDesc(patientTestResult.getAnalyzerDesc())
+                .setResult(patientTestResult.getResult())
+                .setResult1(patientTestResult.getResult1())
+                .setResult2(patientTestResult.getResult2())
+                .setResult3(patientTestResult.getResult3())
+                .setComments(patientTestResult.getComments())
+                .setNote(patientTestResult.getNote())
                 .setInterpretation(patientTestResult.getInterpretation())
-                .setReportComment(patientTestResult.getReportComment())
-                .setShowInd(patientTestResult.getShowInd())
-                .setHideResultInd(patientTestResult.getHideResultInd());
+                .setPlainText(patientTestResult.getPlainText())
+                .setUnit(patientTestResult.getUnit())
+                .setTestGroupId(patientTestResult.getTestGroupId())
+                .setGroupTxt(patientTestResult.getGroupTxt())
+                .setReferencevalueId(patientTestResult.getReferencevalueId())
+                .setReferencevalue(patientTestResult.getReferencevalue())
+                .setTestMethod(patientTestResult.getTestMethod())
+                .setShowInRep(patientTestResult.getShowInRep())
+                .setResultType(patientTestResult.getResultType())
+                .setMachineInt(patientTestResult.getMachineInt())
+                .setMachineValArrived(patientTestResult.getMachineValArrived())
+                .setMacResArrOn(patientTestResult.getMacResArrOn())
+                .setMacResDone(patientTestResult.getMacResDone())
+                .setOriginalResult(patientTestResult.getOriginalResult())
+                .setRepeatQty(patientTestResult.getRepeatQty());
+    }
+
+    public static List<PatientTestResultDto> toPatientTestResultDtoList(List<PatientTestResult> patientTestResultList, List<PatientTestResultDto> patientTestResultDtoList) {
+        patientTestResultList.forEach(testSample -> {
+            patientTestResultDtoList.add(toPatientTestResultDto(testSample, new PatientTestResultDto()));
+        });
+        return patientTestResultDtoList;
+    }
+
+    public static Page<PatientTestResultDto> toTestSampleDtoPage(Page<PatientTestResult> patientTestResults, Pageable pageable) {
+        List<PatientTestResultDto> patientTestResultDtoArrayList = new ArrayList<>();
+        return new PageImpl<>(toPatientTestResultDtoList(patientTestResults.getContent(), patientTestResultDtoArrayList), pageable, patientTestResults.getTotalElements());
     }
 }

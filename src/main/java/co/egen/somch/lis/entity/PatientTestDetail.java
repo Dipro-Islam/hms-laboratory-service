@@ -15,10 +15,8 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
-import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import java.time.LocalDateTime;
-import java.util.List;
 
 @Entity
 @Table(name = "lis_patient_test_detail")
@@ -155,9 +153,6 @@ public class PatientTestDetail extends Auditable {
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime reportDeliveredAt;
-
-    @OneToMany(mappedBy = "patientTestDetail", fetch = FetchType.LAZY)
-    private List<PatientTestResult> patientTestResultList;
 
     @Column(name = "department_id")
     private String departmentId;

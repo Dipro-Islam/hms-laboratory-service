@@ -1,7 +1,6 @@
 package co.egen.somch.lis.service.patientTestResult;
 
 import co.egen.somch.lis.dto.PatientTestResultDto;
-import co.egen.somch.lis.projection.PatientTestResultProjection;
 
 import java.util.List;
 
@@ -12,7 +11,7 @@ public interface PatientTestResultService {
 
     void deletePatientTestResult(String id);
 
-    PatientTestResultProjection getPatientTestResult(String id);
+    PatientTestResultDto getPatientTestResult(String id);
 
-    List<PatientTestResultProjection> getAllPatientTestResult();
+    List<PatientTestResultDto> getAllPatientTestResult();
 }
