@@ -8,6 +8,8 @@ public enum StatusEnum {
 	DISABLED("DISABLED"),
 	DELETED("DELETED"),
 	SAVE_SUCCESSFULLY("Saved successfully!"),
+	SAMPLE_RECEIVED("Sample Received!"),
+	DATA_IS_NOT_FOUND("Data is not found!"),
 	UPDATE_SUCCESSFULLY("Update successfully!"),
 	ERROR("ERROR!");
 

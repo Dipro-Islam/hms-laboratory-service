@@ -1,5 +1,7 @@
 package co.egen.somch.lis.service.testItem;
 
+import co.egen.somch.lis.dto.TestDetailForPrescriptionDto;
+import co.egen.somch.lis.dto.TestDetailSearchDto;
 import co.egen.somch.lis.dto.TestItemDto;
 import co.egen.somch.lis.dto.TestItemSearchDto;
 import co.egen.somch.lis.entity.QTestItem;
@@ -24,6 +26,7 @@ import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Service
@@ -153,5 +156,17 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
 
     public TestItem getTestItemSetupEntity(String id) {
         return testItemRepository.findById(id).orElseThrow(() -> new NotFoundException("Test id", "id", id));
+    }
+
+    public List<TestDetailForPrescriptionDto> testDetailForPrescription(TestDetailSearchDto search) {
+        JPAQuery<TestItem> query = new JPAQuery<>(entityManager);
+        QTestItem qTestItem = QTestItem.testItem;
+        return query
+                .from(qTestItem)
+                .where(qTestItem.itemName.containsIgnoreCase(search.getSearch()).or(qTestItem.testItemCode.containsIgnoreCase(search.getSearch())).or(qTestItem.departmentName.containsIgnoreCase(search.getSearch())))
+                .fetch()
+                .stream()
+                .map(testItem -> TestItemTransformSetupService.toTestDetailForPrescriptionDto(testItem, new TestDetailForPrescriptionDto()))
+                .collect(Collectors.toList());
     }
 }

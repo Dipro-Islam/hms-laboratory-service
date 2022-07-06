@@ -109,7 +109,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService{
             }
 
         }
-        patientTestDetailRepository.saveAll(patientTestDetails);
+        patientTestDetails = patientTestDetailRepository.saveAll(patientTestDetails);
         return StatusEnum.SAVE_SUCCESSFULLY.getValue();
     }
 
@@ -158,10 +158,10 @@ public class SampleCollectionServiceImpl implements SampleCollectionService{
                     patientTestDetails.get(i).setStatus(SampleCollectionStatus.SAMPLE_RECEIVED.getValue());
                 }
                 patientTestDetailRepository.saveAll(patientTestDetails);
-                return "Sample Received!";
+                return StatusEnum.SAMPLE_RECEIVED.getValue();
             }
         }
-        return "Data is not found!";
+        return StatusEnum.DATA_IS_NOT_FOUND.getValue();
     }
 
     @Override
