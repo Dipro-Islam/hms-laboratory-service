@@ -14,4 +14,6 @@ public interface PatientTestResultService {
     PatientTestResultDto getPatientTestResult(String id);
 
     List<PatientTestResultDto> getAllPatientTestResult();
+
+    List<PatientTestResultDto> getAllPatientTestResult(String patientTestDetailId);
 }
