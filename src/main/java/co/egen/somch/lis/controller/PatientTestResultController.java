@@ -63,6 +63,6 @@ public class PatientTestResultController {
     @GetMapping()
     @PreAuthorize("hasAnyRole('system-admōin')")
     public ResponseEntity<ApiResponse<List<PatientTestResultDto>>> getAll() {
-        return apiResponseEntityFactory.getResponse(patientTestResultService.getAllPatientTestResult());
+        return apiResponseEntityFactory.getResponse(patientTestResultService.getAllPatientTestResultDetail());
     }
 }

@@ -144,7 +144,7 @@ public class PatientTestResult extends Auditable {
     private Double repeatQty;
 
     @Column(name = "patient_test_detail_id")
-    private Double patientTestDetailId;
+    private String patientTestDetailId;
 
 
 }

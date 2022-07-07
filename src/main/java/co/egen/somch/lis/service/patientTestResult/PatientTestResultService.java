@@ -13,7 +13,7 @@ public interface PatientTestResultService {
 
     PatientTestResultDto getPatientTestResult(String id);
 
-    List<PatientTestResultDto> getAllPatientTestResult();
+    List<PatientTestResultDto> getAllPatientTestResultDetail();
 
-    List<PatientTestResultDto> getAllPatientTestResult(String patientTestDetailId);
+    List<PatientTestResultDto> getAllPatientTestResultDetail(String patientTestDetailId);
 }

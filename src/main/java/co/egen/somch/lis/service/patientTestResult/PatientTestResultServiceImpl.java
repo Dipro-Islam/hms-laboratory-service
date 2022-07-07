@@ -45,13 +45,13 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
     }
 
     @Override
-    public List<PatientTestResultDto> getAllPatientTestResult() {
+    public List<PatientTestResultDto> getAllPatientTestResultDetail() {
         List<PatientTestResultDto> patientTestResultRepositoryArrayList = new ArrayList<>();
         return PatientTestResultTransformService.toPatientTestResultDtoList(patientTestResultRepository.findAll(), patientTestResultRepositoryArrayList);
     }
 
     @Override
-    public List<PatientTestResultDto> getAllPatientTestResult(String patientTestDetailId) {
+    public List<PatientTestResultDto> getAllPatientTestResultDetail(String patientTestDetailId) {
         List<PatientTestResultDto> patientTestResultRepositoryArrayList = new ArrayList<>();
         return PatientTestResultTransformService.toPatientTestResultDtoList(patientTestResultRepository.findPatientTestResultByPatientTestDetailId(patientTestDetailId), patientTestResultRepositoryArrayList);
     }
