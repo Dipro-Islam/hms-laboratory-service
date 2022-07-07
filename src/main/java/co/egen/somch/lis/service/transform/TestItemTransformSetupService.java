@@ -1,5 +1,6 @@
 package co.egen.somch.lis.service.transform;
 
+import co.egen.somch.lis.dto.TestDetailForPrescriptionDto;
 import co.egen.somch.lis.dto.TestItemDto;
 import co.egen.somch.lis.entity.TestItem;
 import co.egen.somch.lis.entity.TestSample;
@@ -47,6 +48,16 @@ public class TestItemTransformSetupService {
                 .setItemName(testItemDto.getItemName())
                 .setUrgentReportTime(testItemDto.getUrgentReportTime())
                 .setSampleCollectionNote(testItemDto.getSampleCollectionNote());
+    }
+
+    public static TestDetailForPrescriptionDto toTestDetailForPrescriptionDto(TestItem testItem, TestDetailForPrescriptionDto dto) {
+        return dto.setInvestigationId(testItem.getId())
+                .setInvestigationName(testItem.getItemName())
+                .setInvestigationCode(testItem.getTestItemCode())
+                .setDepartmentType("Pathology")
+                .setDepartmentId(testItem.getDepartmentId())
+                .setDepartmentName(testItem.getDepartmentName())
+                .setBranchId("1");
     }
 
     public static List<TestItemDto> toTestItemDtoList(List<TestItem> TestItemSetups, List<TestItemDto> testItemDtoList) {

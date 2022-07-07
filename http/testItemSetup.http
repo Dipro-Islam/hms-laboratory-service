@@ -1,0 +1,8 @@
+###
+POST http://localhost:9009/api/v1/lis/test-item-setup/search-test-item-for-prescription
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "search": "CBC"
+}

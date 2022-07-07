@@ -1,23 +1,25 @@
 package co.egen.somch.lis.enums;
 
 public enum StatusEnum {
-	
-	INITIALIZED("INITIALIZED"),
-	PENDING("PENDING"),
-	ENABLED("ENABLED"),
-	DISABLED("DISABLED"),
-	DELETED("DELETED"),
-	SAVE_SUCCESSFULLY("Saved successfully!"),
-	UPDATE_SUCCESSFULLY("Update successfully!"),
-	ERROR("ERROR!");
 
-	private final String value;
-	
-	StatusEnum(String value){
-		this.value=value;
-	}
-	
-	public String getValue() {
+    INITIALIZED("INITIALIZED"),
+    PENDING("PENDING"),
+    ENABLED("ENABLED"),
+    DISABLED("DISABLED"),
+    DELETED("DELETED"),
+    SAVE_SUCCESSFULLY("Saved successfully!"),
+    SAMPLE_RECEIVED("Sample Received!"),
+    DATA_IS_NOT_FOUND("Data is not found!"),
+    UPDATE_SUCCESSFULLY("Update successfully!"),
+    ERROR("ERROR!");
+
+    private final String value;
+
+    StatusEnum(String value) {
+        this.value = value;
+    }
+
+    public String getValue() {
 		return value;
 	}
 	
