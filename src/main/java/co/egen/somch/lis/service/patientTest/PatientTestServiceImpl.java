@@ -2,21 +2,29 @@ package co.egen.somch.lis.service.patientTest;
 
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.lis.dto.PatientTestDto;
-import co.egen.somch.lis.entity.PatientTest;
+import co.egen.somch.lis.dto.projection.PatientTestDetailFroResultProjection;
+import co.egen.somch.lis.dto.projection.QPatientTestDetailFroResultProjection;
+import co.egen.somch.lis.entity.*;
 import co.egen.somch.lis.repository.PatientTestRepository;
 import co.egen.somch.lis.service.predicate.PatientTestPredicate;
+import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
+import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 
+import javax.persistence.EntityManager;
+import java.util.List;
+
 @Slf4j
 @AllArgsConstructor
 @Service
 public class PatientTestServiceImpl implements PatientTestService {
     private final PatientTestRepository patientTestRepository;
+    private final EntityManager entityManager;
 
     @Override
     public PatientTestDto save(PatientTestDto patientTestDto) {
@@ -50,5 +58,56 @@ public class PatientTestServiceImpl implements PatientTestService {
         var patientTestDto1= new PatientTestDto();
         BeanUtils.copyProperties(patientTestRepository.findOne(predicate).orElseThrow(), patientTestDto1);
         return patientTestDto1;
+    }
+
+    @Override
+    public List<PatientTestDetailFroResultProjection> searchPatientTestForTestResult(String patientTestId, String testItemId) {
+        final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
+        final QPatientTest qPatientTest = QPatientTest.patientTest;
+        final QTestItem qTestItem = QTestItem.testItem;
+        final QTestItemAttribute qTestItemAttribute = QTestItemAttribute.testItemAttribute;
+        final QTestItemAttributeGroup qTestItemAttributeGroup = QTestItemAttributeGroup.testItemAttributeGroup;
+        final QTestReferenceValue qTestReferenceValue = QTestReferenceValue.testReferenceValue;
+        final QAnalyzerAttributeNew qAnalyzerAttributeNew = QAnalyzerAttributeNew.analyzerAttributeNew;
+        BooleanBuilder booleanBuilder = new BooleanBuilder();
+        booleanBuilder.and(qPatientTest.id.containsIgnoreCase(patientTestId));
+        booleanBuilder.and(qPatientTestDetail.testItem.id.containsIgnoreCase(testItemId));
+
+        final JPAQuery<PatientTest> patientTestJPAQuery = new JPAQuery<>(entityManager);
+
+        patientTestJPAQuery.from(qPatientTest)
+                .join(qPatientTest, qPatientTestDetail.patientTest)
+                .join(qPatientTestDetail.testItem, qTestItem)
+                .join(qTestItemAttribute.testItem, qTestItem)
+                .leftJoin(qTestItemAttribute.testItemAttributeGroup, qTestItemAttributeGroup)
+                .leftJoin(qAnalyzerAttributeNew.testItemAttribute, qTestItemAttribute)
+                .leftJoin(qTestReferenceValue.testItemAttribute, qTestItemAttribute)
+                .where(booleanBuilder);
+
+        List<PatientTestDetailFroResultProjection> patientTestDetailFroResultProjections =
+                patientTestJPAQuery.select(new QPatientTestDetailFroResultProjection(
+                        qPatientTest.id,
+                        qTestItemAttribute.id,
+                        qPatientTest.invoiceId,
+                        qPatientTestDetail.invoiceDetailId,
+                        qPatientTestDetail.testItemId,
+                        qAnalyzerAttributeNew.analyzerNo,
+                        qTestItemAttribute.attributeGroupSerialNo,
+                        qTestItemAttribute.attributeName,
+                        qAnalyzerAttributeNew.machineAttribute,
+                        qAnalyzerAttributeNew.analyzerName,
+                        qTestItemAttribute.resultUnit,
+                        qTestItemAttributeGroup.id,
+                        qTestReferenceValue.id,
+                        qTestReferenceValue.normalResult,
+                        qTestItemAttributeGroup.attributeGroupSerialNo,
+                        qTestItemAttribute.measurementUnit,
+                        qTestItem.departmentId,
+                        qTestItem.departmentName,
+                        qTestItem.urgentReportTime
+                )).fetch();
+
+        return null;
+
     }
 }

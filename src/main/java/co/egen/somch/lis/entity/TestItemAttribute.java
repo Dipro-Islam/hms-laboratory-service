@@ -5,18 +5,10 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.ForeignKey;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
-import javax.persistence.Table;
+import javax.persistence.*;
 
 @Entity
-@Table(name = "lis_test_item_attribute")
+@Table(name = "lis_test_item_attribute2")
 @Data
 @NoArgsConstructor
 @Accessors(chain = true)
@@ -39,6 +31,9 @@ public class TestItemAttribute extends Auditable{
 
     @Column(name = "attribute_name")
     private String attributeName;
+
+    @Column(name = "measurement_unit")
+    private String measurementUnit;
 
     @Column(name = "attribute_group_serial_no")
     private Integer attributeGroupSerialNo;
