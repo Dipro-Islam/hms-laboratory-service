@@ -10,7 +10,7 @@ import lombok.experimental.Accessors;
 @Accessors(chain = true)
 @Getter
 @Setter
-public class PatientTestDetailFroResultProjection {
+public class PatientTestDetailForResultProjection {
     private String patientTestId;
     private String testItemAttributeId;
     private String invoiceId;
@@ -18,6 +18,7 @@ public class PatientTestDetailFroResultProjection {
     private String testItemId;
     private String analyzerId;
     private Integer testItemAttributeSerialNo;
+    private String attributeGroupId;
     private String testItemAttributeName;
     private String machineAttribute;
     private String analyzerName;
@@ -25,14 +26,17 @@ public class PatientTestDetailFroResultProjection {
     private String testGroupId; // attribute_group_id
     private String referenceID;
     private String referenceValue;
-    private Integer groupSerialNo;
+    private Integer attributeGroupSerialNo;
     private String measurementUnit;
     private String departmentId;
     private String departmentName;
     private Integer urgentReportTime;
+    private String patientTestDetailId;
+    private String normalRange;
+    private String testTemplateId;
 
     @QueryProjection
-    public PatientTestDetailFroResultProjection(String patientTestId, String testItemAttributeId, String invoiceId, String invoiceDtlId, String testItemId, String analyzerId, Integer testItemAttributeSerialNo, String testItemAttributeName, String machineAttribute, String analyzerName, String testItemAttributeUnit, String testGroupId, String referenceID, String referenceValue, Integer groupSerialNo, String measurementUnit, String departmentId, String departmentName, Integer urgentReportTime) {
+    public PatientTestDetailForResultProjection(String patientTestId, String testItemAttributeId, String invoiceId, String invoiceDtlId, String testItemId, String analyzerId, Integer testItemAttributeSerialNo, String attributeGroupId,String testItemAttributeName, String machineAttribute, String analyzerName, String testItemAttributeUnit, String testGroupId, String referenceID, String referenceValue, Integer attributeGroupSerialNo, String measurementUnit, String departmentId, String departmentName, Integer urgentReportTime, String patientTestDetailId, String normalRange, String testTemplateId) {
         this.patientTestId = patientTestId;
         this.testItemAttributeId = testItemAttributeId;
         this.invoiceId = invoiceId;
@@ -40,6 +44,7 @@ public class PatientTestDetailFroResultProjection {
         this.testItemId = testItemId;
         this.analyzerId = analyzerId;
         this.testItemAttributeSerialNo = testItemAttributeSerialNo;
+        this.attributeGroupId = attributeGroupId;
         this.testItemAttributeName = testItemAttributeName;
         this.machineAttribute = machineAttribute;
         this.analyzerName = analyzerName;
@@ -47,10 +52,13 @@ public class PatientTestDetailFroResultProjection {
         this.testGroupId = testGroupId;
         this.referenceID = referenceID;
         this.referenceValue = referenceValue;
-        this.groupSerialNo = groupSerialNo;
+        this.attributeGroupSerialNo = attributeGroupSerialNo;
         this.measurementUnit = measurementUnit;
         this.departmentId = departmentId;
         this.departmentName = departmentName;
         this.urgentReportTime = urgentReportTime;
+        this.patientTestDetailId = patientTestDetailId;
+        this.normalRange = normalRange;
+        this.testTemplateId = testTemplateId;
     }
 }

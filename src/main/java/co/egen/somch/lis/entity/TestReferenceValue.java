@@ -19,7 +19,7 @@ public class TestReferenceValue extends Auditable{
     @JoinColumn(name = "lis_test_attribute_id", nullable = true, foreignKey = @ForeignKey(name = "fk_lis_test_item_attribute_id"))
     private TestItemAttribute testItemAttribute;
 
-    @Column(name = "lis_test_attribute_id")
+    @Column(name = "lis_test_attribute_id", insertable = false, updatable = false)
     private String testItemAttributeId; // foreign key test item attribute id
 
     @Column(name = "gender")

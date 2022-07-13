@@ -2,8 +2,8 @@ package co.egen.somch.lis.service.patientTest;
 
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.lis.dto.PatientTestDto;
-import co.egen.somch.lis.dto.projection.PatientTestDetailFroResultProjection;
-import co.egen.somch.lis.dto.projection.QPatientTestDetailFroResultProjection;
+import co.egen.somch.lis.dto.projection.PatientTestDetailForResultProjection;
+import co.egen.somch.lis.dto.projection.QPatientTestDetailForResultProjection;
 import co.egen.somch.lis.entity.*;
 import co.egen.somch.lis.repository.PatientTestRepository;
 import co.egen.somch.lis.service.predicate.PatientTestPredicate;
@@ -61,7 +61,7 @@ public class PatientTestServiceImpl implements PatientTestService {
     }
 
     @Override
-    public List<PatientTestDetailFroResultProjection> searchPatientTestForTestResult(String patientTestId, String testItemId) {
+    public List<PatientTestDetailForResultProjection> searchPatientTestForTestResult(String patientTestId, String testItemId) {
         final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
         final QPatientTest qPatientTest = QPatientTest.patientTest;
         final QTestItem qTestItem = QTestItem.testItem;
@@ -76,16 +76,16 @@ public class PatientTestServiceImpl implements PatientTestService {
         final JPAQuery<PatientTest> patientTestJPAQuery = new JPAQuery<>(entityManager);
 
         patientTestJPAQuery.from(qPatientTest)
-                .join(qPatientTest, qPatientTestDetail.patientTest)
+                .join(qPatientTest.patientTestDetailList, qPatientTestDetail)
                 .join(qPatientTestDetail.testItem, qTestItem)
-                .join(qTestItemAttribute.testItem, qTestItem)
+                .join(qTestItem.testItemAttributeList, qTestItemAttribute)
                 .leftJoin(qTestItemAttribute.testItemAttributeGroup, qTestItemAttributeGroup)
-                .leftJoin(qAnalyzerAttributeNew.testItemAttribute, qTestItemAttribute)
-                .leftJoin(qTestReferenceValue.testItemAttribute, qTestItemAttribute)
+                .leftJoin(qTestItemAttribute.analyzerAttributeNewList, qAnalyzerAttributeNew)
+                .leftJoin(qTestItemAttribute.testReferenceValueList, qTestReferenceValue)
                 .where(booleanBuilder);
 
-        List<PatientTestDetailFroResultProjection> patientTestDetailFroResultProjections =
-                patientTestJPAQuery.select(new QPatientTestDetailFroResultProjection(
+        List<PatientTestDetailForResultProjection> patientTestDetailForResultProjections =
+                patientTestJPAQuery.select(new QPatientTestDetailForResultProjection(
                         qPatientTest.id,
                         qTestItemAttribute.id,
                         qPatientTest.invoiceId,
@@ -93,6 +93,7 @@ public class PatientTestServiceImpl implements PatientTestService {
                         qPatientTestDetail.testItemId,
                         qAnalyzerAttributeNew.analyzerNo,
                         qTestItemAttribute.attributeGroupSerialNo,
+                        qTestItemAttribute.attributeGroupId,
                         qTestItemAttribute.attributeName,
                         qAnalyzerAttributeNew.machineAttribute,
                         qAnalyzerAttributeNew.analyzerName,
@@ -104,10 +105,13 @@ public class PatientTestServiceImpl implements PatientTestService {
                         qTestItemAttribute.measurementUnit,
                         qTestItem.departmentId,
                         qTestItem.departmentName,
-                        qTestItem.urgentReportTime
+                        qTestItem.urgentReportTime,
+                        qPatientTestDetail.id,
+                        qTestReferenceValue.normalResult,
+                        qTestItem.testTemplate.id
                 )).fetch();
 
-        return null;
+        return patientTestDetailForResultProjections;
 
     }
 }

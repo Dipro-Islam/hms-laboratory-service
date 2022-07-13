@@ -15,7 +15,7 @@ import javax.persistence.Table;
 import java.util.List;
 
 @Entity
-@Table(name = "lis_test_item_attribute_group2")
+@Table(name = "lis_test_item_attribute_group")
 @Data
 @NoArgsConstructor
 @Accessors(chain = true)
