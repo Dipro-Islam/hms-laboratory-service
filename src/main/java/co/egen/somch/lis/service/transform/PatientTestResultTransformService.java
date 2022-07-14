@@ -2,7 +2,9 @@ package co.egen.somch.lis.service.transform;
 
 import co.egen.somch.lis.dto.PatientTestResultDto;
 import co.egen.somch.lis.dto.projection.PatientTestDetailForResultProjection;
+import co.egen.somch.lis.entity.PatientTestDetail;
 import co.egen.somch.lis.entity.PatientTestResult;
+import co.egen.somch.lis.entity.TestItemAttributeGroup;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -104,8 +106,8 @@ public class PatientTestResultTransformService {
                 .setAnalyzerId(patientTestDetailForResultProjection.getAnalyzerId())
                 .setAttributeName(patientTestDetailForResultProjection.getTestItemAttributeName())
                 .setAttributeSerialNo(patientTestDetailForResultProjection.getTestItemAttributeSerialNo())
-                .setAttributeGroupId(patientTestDetailForResultProjection.getAttributeGroupId())
-                .setPatientTestDetail(patientTestDetailForResultProjection.getPatientTestDetailId())
+                .setTestItemAttributeGroup(new TestItemAttributeGroup().setId(patientTestDetailForResultProjection.getAttributeGroupId()))
+                .setPatientTestDetail(new PatientTestDetail().setId(patientTestDetailForResultProjection.getPatientTestDetailId()))
                 .setAttributeGroupSerialNo(patientTestDetailForResultProjection.getAttributeGroupSerialNo())
                 .setReferencevalueId(patientTestDetailForResultProjection.getReferenceID())
                 .setUnit(patientTestDetailForResultProjection.getMeasurementUnit())

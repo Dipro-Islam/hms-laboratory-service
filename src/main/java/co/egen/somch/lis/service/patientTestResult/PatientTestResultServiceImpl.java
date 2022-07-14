@@ -1,17 +1,21 @@
 package co.egen.somch.lis.service.patientTestResult;
 
 import co.egen.somch.lis.dto.PatientTestResultDto;
+import co.egen.somch.lis.dto.projection.PatientTestResultProjection;
 import co.egen.somch.lis.entity.PatientTestResult;
 import co.egen.somch.lis.exception.NotFoundException;
 import co.egen.somch.lis.repository.PatientTestResultRepository;
+import co.egen.somch.lis.service.patientTest.PatientTestService;
 import co.egen.somch.lis.service.transform.PatientTestResultTransformService;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import net.sf.jasperreports.engine.*;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
-import java.util.ArrayList;
-import java.util.List;
+import java.io.InputStream;
+import java.util.*;
 
 @Slf4j
 @Service
@@ -19,6 +23,7 @@ import java.util.List;
 public class PatientTestResultServiceImpl implements PatientTestResultService {
     private final PatientTestResultRepository patientTestResultRepository;
     private final EntityManager entityManager;
+    private final PatientTestService patientTestService;
 
     @Override
     public PatientTestResultDto savePatientTestResult(PatientTestResultDto patientTestResultDto) {
@@ -47,6 +52,22 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
     public List<PatientTestResultDto> getAllPatientTestResult() {
         List<PatientTestResultDto> patientTestResultRepositoryArrayList = new ArrayList<>();
         return PatientTestResultTransformService.toPatientTestResultDtoList(patientTestResultRepository.findAll(), patientTestResultRepositoryArrayList);
+    }
+
+    @Override
+    public byte[] generateLaboratoryHematologyReport(String patientTestId, String testItemId) throws JRException {
+        InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/hematology.jrxml");
+        if (Objects.isNull(reportFile)) {
+            return new byte[0];
+        }
+        List<PatientTestResultProjection> patientTestResultProjections = patientTestService.getPatientTestForTestResult(patientTestId, testItemId);
+        Map<String, Object> params = new HashMap<>();
+        params.put("patientTestResultProjections", patientTestResultProjections);
+
+        JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
+        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(patientTestResultProjections)));
+
+        return JasperExportManager.exportReportToPdf(jasperPrint);
     }
 
 

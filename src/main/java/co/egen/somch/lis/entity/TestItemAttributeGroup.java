@@ -34,4 +34,7 @@ public class TestItemAttributeGroup extends Auditable  {
 
     @OneToMany(mappedBy = "testItemAttributeGroup", fetch = FetchType.LAZY)
     private List<TestItemAttribute> TestItemAttributeList;
+
+    @OneToMany(mappedBy = "testItemAttributeGroup", fetch = FetchType.LAZY)
+    private List<PatientTestResult> patientTestResultList;
 }

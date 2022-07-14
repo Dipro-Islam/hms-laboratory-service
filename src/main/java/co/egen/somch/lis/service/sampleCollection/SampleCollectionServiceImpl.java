@@ -91,7 +91,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService{
                 .fetch();
 
         for(int i=0; i<patientTestDetails.size(); i++) {
-            if(patientTestDetails.get(i).getStatus()==0) {
+            if(Objects.equals(patientTestDetails.get(i).getStatus(), SampleCollectionStatus.PENDING.getValue())) {
                 for (int j = 0; j < sampleCollectionList.size(); j++) {
                     if (patientTestDetailProjections.get(i).getDepartmentId().equalsIgnoreCase(sampleCollectionList.get(j).getDepartmentId())
                             && patientTestDetailProjections.get(i).getTestSampleId().equalsIgnoreCase(sampleCollectionList.get(j).getSampleId())
@@ -111,9 +111,12 @@ public class SampleCollectionServiceImpl implements SampleCollectionService{
         }
         patientTestDetails = patientTestDetailRepository.saveAll(patientTestDetails);
         for(PatientTestDetail patientTestDetail: patientTestDetails) {
-            List<PatientTestResult> patientTestResults = PatientTestResultTransformService.toPatientTestResultList( new ArrayList<PatientTestResult>(),patientTestService.searchPatientTestForTestResult(patientTestDetail.getPatientTestId(), patientTestDetail.getTestItemId()));
-            if(patientTestResults.size()>0)
-                patientTestResultRepository.saveAll(patientTestResults);
+            if(Objects.equals(patientTestDetail.getStatus(), SampleCollectionStatus.SAMPLE_COLLECTION.getValue())) {
+                List<PatientTestResult> patientTestResults = PatientTestResultTransformService.toPatientTestResultList(new ArrayList<PatientTestResult>(), patientTestService.searchPatientTestForTestResult(patientTestDetail.getPatientTestId(), patientTestDetail.getTestItemId()));
+                if (patientTestResults.size() > 0)
+                    patientTestResultRepository.saveAll(patientTestResults);
+
+            }
         }
         return StatusEnum.SAVE_SUCCESSFULLY.getValue();
     }

@@ -3,7 +3,9 @@ package co.egen.somch.lis.service.patientTest;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.lis.dto.PatientTestDto;
 import co.egen.somch.lis.dto.projection.PatientTestDetailForResultProjection;
+import co.egen.somch.lis.dto.projection.PatientTestResultProjection;
 import co.egen.somch.lis.dto.projection.QPatientTestDetailForResultProjection;
+import co.egen.somch.lis.dto.projection.QPatientTestResultProjection;
 import co.egen.somch.lis.entity.*;
 import co.egen.somch.lis.repository.PatientTestRepository;
 import co.egen.somch.lis.service.predicate.PatientTestPredicate;
@@ -112,6 +114,53 @@ public class PatientTestServiceImpl implements PatientTestService {
                 )).fetch();
 
         return patientTestDetailForResultProjections;
+
+    }
+
+    @Override
+    public List<PatientTestResultProjection> getPatientTestForTestResult(String patientTestId, String testItemId) {
+        final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
+        final QPatientTest qPatientTest = QPatientTest.patientTest;
+        final QTestItem qTestItem = QTestItem.testItem;
+        final QTestItemAttributeGroup qTestItemAttributeGroup = QTestItemAttributeGroup.testItemAttributeGroup;
+        final QPatientTestResult qPatientTestResult = QPatientTestResult.patientTestResult;
+
+        BooleanBuilder booleanBuilder = new BooleanBuilder();
+        booleanBuilder.and(qPatientTest.id.containsIgnoreCase(patientTestId));
+        booleanBuilder.and(qPatientTestDetail.testItem.id.containsIgnoreCase(testItemId));
+
+        final JPAQuery<PatientTest> patientTestJPAQuery = new JPAQuery<>(entityManager);
+
+        patientTestJPAQuery.from(qPatientTest)
+                .join(qPatientTest.patientTestDetailList, qPatientTestDetail)
+                .join(qPatientTestDetail.testItem, qTestItem)
+                .leftJoin(qPatientTestDetail.patientTestResultList, qPatientTestResult)
+                .leftJoin(qPatientTestResult.testItemAttributeGroup, qTestItemAttributeGroup)
+                .where(booleanBuilder);
+
+        List<PatientTestResultProjection> patientTestResultProjections =
+                patientTestJPAQuery.select(new QPatientTestResultProjection(
+                        qPatientTest.patientName,
+                        null,
+                        qPatientTest.genderName,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        qTestItem.itemName,
+                        qPatientTestResult.result,
+                        qPatientTestResult.unit,
+                        qPatientTestResult.normalRange,
+                        qPatientTestResult.attributeName,
+                        qTestItemAttributeGroup.attributeGroupName,
+                        qTestItem.departmentName
+                )).fetch();
+
+        return patientTestResultProjections;
 
     }
 }

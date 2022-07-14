@@ -1,0 +1,60 @@
+package co.egen.somch.lis.dto.projection;
+
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.querydsl.core.annotations.QueryProjection;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.experimental.Accessors;
+import org.springframework.format.annotation.DateTimeFormat;
+
+import java.time.LocalDateTime;
+
+@Getter
+@Setter
+@Accessors(chain = true)
+@NoArgsConstructor
+public class PatientTestResultProjection {
+    private String name;
+    private String age;
+    private String sex;
+    private String registration;
+    private String wardOpd;
+    private String unit;
+    private String bed;
+    private String clinicalDx;
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime date;
+    private String invReg;
+    private String sigOfDod;
+    private String testItemName;
+    private String result;
+    private String measurement_unit;
+    private String normalRange;
+    private String attributeName;
+    private String attributeGroupName;
+    private String departmentName;
+
+    @QueryProjection
+    public PatientTestResultProjection(String name, String age, String sex, String registration, String wardOpd, String unit, String bed, String clinicalDx, LocalDateTime date, String invReg, String sigOfDod, String testItemName, String result, String measurement_unit, String normalRange, String attributeName, String attributeGroupName, String departmentName) {
+        this.name = name;
+        this.age = age;
+        this.sex = sex;
+        this.registration = registration;
+        this.wardOpd = wardOpd;
+        this.unit = unit;
+        this.bed = bed;
+        this.clinicalDx = clinicalDx;
+        this.date = date;
+        this.invReg = invReg;
+        this.sigOfDod = sigOfDod;
+        this.testItemName = testItemName;
+        this.result = result;
+        this.measurement_unit = measurement_unit;
+        this.normalRange = normalRange;
+        this.attributeName = attributeName;
+        this.attributeGroupName = attributeGroupName;
+        this.departmentName = departmentName;
+    }
+}

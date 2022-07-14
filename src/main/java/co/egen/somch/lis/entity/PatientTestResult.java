@@ -5,11 +5,7 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.Table;
+import javax.persistence.*;
 import java.time.Instant;
 
 @Entity
@@ -47,8 +43,12 @@ public class PatientTestResult extends Auditable {
     @Column(name = "test_attribute_id")
     private Long testAttributeId;
 
-    @Column(name = "attribute_group_id")
-    private String attributeGroupId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "attribute_group_id", nullable = false, foreignKey = @ForeignKey(name = "fk_lis_patient_test_result_attribute_group_id"))
+    private TestItemAttributeGroup testItemAttributeGroup;
+
+    @Column(name = "attribute_group_id", insertable = false, updatable = false)
+    private String testItemAttributeGroupId;
 
     @Column(name = "attribute_serial_no")
     private Integer attributeSerialNo;
@@ -149,8 +149,12 @@ public class PatientTestResult extends Auditable {
     @Column(name = "repeat_qty")
     private Double repeatQty;
 
-    @Column(name = "patient_test_detail_id")
-    private String patientTestDetail;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "patient_test_detail_id", nullable = false, foreignKey = @ForeignKey(name = "fk_lis_patient_test_result_patient_test_detail_id"))
+    private PatientTestDetail patientTestDetail;
+
+    @Column(name = "patient_test_detail_id", insertable = false, updatable = false)
+    private String patientTestDetailId;
 
     @Column(name = "normal_range")
     private String normalRange;
