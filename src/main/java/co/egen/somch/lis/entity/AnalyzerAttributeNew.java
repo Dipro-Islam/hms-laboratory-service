@@ -9,37 +9,37 @@ import javax.persistence.*;
 @Setter
 @Entity
 @Table(name = "lis_analyzer_attribute_new")
-public class AnalyzerAttributeNew {
+public class AnalyzerAttributeNew extends Auditable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false)
     private String id;
 
-    @Column(name = "analyzer_attribute_uid", length = 50)
+    @Column(name = "analyzer_attribute_uid")
     private String analyzerAttributeUid;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "test_attribute_no", nullable = true, foreignKey = @ForeignKey(name = "fk_lis_test_item_attribute_id"))
     private TestItemAttribute testItemAttribute;
 
-    @Column(name = "test_attribute_no")
+    @Column(name = "test_attribute_no", insertable = false, updatable = false)
     private String testItemAttributeId; // foreign key test item attribute id
 
     @Column(name = "analyzer_no")
     private String analyzerNo;
 
-    @Column(name = "machine_attribute", length = 100)
+    @Column(name = "machine_attribute")
     private String machineAttribute;
 
-    @Column(name = "panel_attribute", length = 100)
+    @Column(name = "panel_attribute")
     private String panelAttribute;
 
-    @Column(name = "normal_result", length = 500)
+    @Column(name = "normal_result")
     private String normalResult;
 
-    @Column(name = "measurement_unit", length = 50)
+    @Column(name = "measurement_unit")
     private String measurementUnit;
 
-    @Column(name = "analyzer_name", length = 200)
+    @Column(name = "analyzer_name")
     private String analyzerName;
 }

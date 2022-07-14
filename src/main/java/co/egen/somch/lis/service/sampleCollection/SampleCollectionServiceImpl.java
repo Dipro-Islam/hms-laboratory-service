@@ -5,20 +5,16 @@ import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.lis.dto.SampleCollectionDto;
 import co.egen.somch.lis.dto.projection.PatientTestDetailProjection;
-import co.egen.somch.lis.entity.PatientTestDetail;
-import co.egen.somch.lis.entity.QPatientTestDetail;
-import co.egen.somch.lis.entity.QSampleCollection;
-import co.egen.somch.lis.entity.QTestSample;
-import co.egen.somch.lis.entity.QTestSampleContainer;
-import co.egen.somch.lis.entity.SampleCollection;
-import co.egen.somch.lis.entity.TestSample;
-import co.egen.somch.lis.entity.TestSampleContainer;
+import co.egen.somch.lis.entity.*;
 import co.egen.somch.lis.enums.SampleCollectionStatus;
 import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
+import co.egen.somch.lis.repository.PatientTestResultRepository;
 import co.egen.somch.lis.repository.SampleCollectionRepository;
+import co.egen.somch.lis.service.patientTest.PatientTestService;
 import co.egen.somch.lis.service.predicate.PatientTestDetailPredicate;
 import co.egen.somch.lis.service.predicate.SampleCollectionPredicate;
+import co.egen.somch.lis.service.transform.PatientTestResultTransformService;
 import co.egen.somch.lis.service.transform.SampleCollectionTransformService;
 import co.egen.somch.lis.utils.Utils;
 import com.querydsl.core.types.Predicate;
@@ -33,6 +29,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
 import java.time.LocalDate;
@@ -53,6 +50,8 @@ public class SampleCollectionServiceImpl implements SampleCollectionService{
     private final EntityManager entityManager;
     private final PatientTestDetailRepository patientTestDetailRepository;
     private final CurrentEmployeeProvider currentEmployeeProvider;
+    private final PatientTestService patientTestService;
+    private final PatientTestResultRepository patientTestResultRepository;
 
     @Override
     public SampleCollectionDto save(SampleCollectionDto sampleCollectionDto) {
@@ -60,6 +59,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService{
                 sampleCollectionRepository.save(SampleCollectionTransformService.toSampleCollection(new SampleCollection(), sampleCollectionDto)));
     }
 
+    @Transactional
     @Override
     public String save(List<PatientTestDetailProjection> patientTestDetailProjections) {
         List<SampleCollection> sampleCollection = SampleCollectionTransformService.toSampleCollectionList(new ArrayList<>(), patientTestDetailProjections);
@@ -91,7 +91,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService{
                 .fetch();
 
         for(int i=0; i<patientTestDetails.size(); i++) {
-            if(patientTestDetails.get(i).getStatus()==0) {
+            if(Objects.equals(patientTestDetails.get(i).getStatus(), SampleCollectionStatus.PENDING.getValue())) {
                 for (int j = 0; j < sampleCollectionList.size(); j++) {
                     if (patientTestDetailProjections.get(i).getDepartmentId().equalsIgnoreCase(sampleCollectionList.get(j).getDepartmentId())
                             && patientTestDetailProjections.get(i).getTestSampleId().equalsIgnoreCase(sampleCollectionList.get(j).getSampleId())
@@ -110,6 +110,14 @@ public class SampleCollectionServiceImpl implements SampleCollectionService{
 
         }
         patientTestDetails = patientTestDetailRepository.saveAll(patientTestDetails);
+        for(PatientTestDetail patientTestDetail: patientTestDetails) {
+            if(Objects.equals(patientTestDetail.getStatus(), SampleCollectionStatus.SAMPLE_COLLECTION.getValue())) {
+                List<PatientTestResult> patientTestResults = PatientTestResultTransformService.toPatientTestResultList(new ArrayList<PatientTestResult>(), patientTestService.searchPatientTestForTestResult(patientTestDetail.getPatientTestId(), patientTestDetail.getTestItemId()));
+                if (patientTestResults.size() > 0)
+                    patientTestResultRepository.saveAll(patientTestResults);
+
+            }
+        }
         return StatusEnum.SAVE_SUCCESSFULLY.getValue();
     }
 

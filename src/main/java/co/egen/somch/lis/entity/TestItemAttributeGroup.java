@@ -15,7 +15,7 @@ import javax.persistence.Table;
 import java.util.List;
 
 @Entity
-@Table(name = "lis_test_item_attribute_group2")
+@Table(name = "lis_test_item_attribute_group")
 @Data
 @NoArgsConstructor
 @Accessors(chain = true)
@@ -34,4 +34,7 @@ public class TestItemAttributeGroup extends Auditable  {
 
     @OneToMany(mappedBy = "testItemAttributeGroup", fetch = FetchType.LAZY)
     private List<TestItemAttribute> TestItemAttributeList;
+
+    @OneToMany(mappedBy = "testItemAttributeGroup", fetch = FetchType.LAZY)
+    private List<PatientTestResult> patientTestResultList;
 }
