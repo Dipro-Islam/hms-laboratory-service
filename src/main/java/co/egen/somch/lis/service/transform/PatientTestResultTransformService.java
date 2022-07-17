@@ -1,7 +1,10 @@
 package co.egen.somch.lis.service.transform;
 
 import co.egen.somch.lis.dto.PatientTestResultDto;
+import co.egen.somch.lis.dto.projection.PatientTestDetailForResultProjection;
+import co.egen.somch.lis.entity.PatientTestDetail;
 import co.egen.somch.lis.entity.PatientTestResult;
+import co.egen.somch.lis.entity.TestItemAttributeGroup;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -13,7 +16,7 @@ public class PatientTestResultTransformService {
 
     public static PatientTestResult toPatientTestResult(PatientTestResult patientTestResult, PatientTestResultDto patientTestResultDto) {
         return patientTestResult.setId(patientTestResultDto.getId())
-                .setTestresultUid(patientTestResultDto.getTestresultUid())
+                .setTestResult(patientTestResultDto.getTestResult())
                 .setPathinvoicedtlId(patientTestResultDto.getPathinvoicedtlId())
                 .setInvoicedtlId(patientTestResultDto.getInvoicedtlId())
                 .setLabId(patientTestResultDto.getLabId())
@@ -50,7 +53,7 @@ public class PatientTestResultTransformService {
 
     public static PatientTestResultDto toPatientTestResultDto(PatientTestResult patientTestResult, PatientTestResultDto patientTestResultDto) {
         return patientTestResultDto.setId(patientTestResult.getId())
-                .setTestresultUid(patientTestResult.getTestresultUid())
+                .setTestResult(patientTestResult.getTestResult())
                 .setPathinvoicedtlId(patientTestResult.getPathinvoicedtlId())
                 .setInvoicedtlId(patientTestResult.getInvoicedtlId())
                 .setLabId(patientTestResult.getLabId())
@@ -95,5 +98,33 @@ public class PatientTestResultTransformService {
     public static Page<PatientTestResultDto> toTestSampleDtoPage(Page<PatientTestResult> patientTestResults, Pageable pageable) {
         List<PatientTestResultDto> patientTestResultDtoArrayList = new ArrayList<>();
         return new PageImpl<>(toPatientTestResultDtoList(patientTestResults.getContent(), patientTestResultDtoArrayList), pageable, patientTestResults.getTotalElements());
+    }
+
+    public static PatientTestResult toPatientTestResult(PatientTestResult patientTestResult, PatientTestDetailForResultProjection patientTestDetailForResultProjection) {
+        return patientTestResult.setInvoiceId(patientTestResult.getInvoiceId())
+                .setInvoicedtlId(patientTestDetailForResultProjection.getInvoiceDtlId())
+                .setAnalyzerId(patientTestDetailForResultProjection.getAnalyzerId())
+                .setAttributeName(patientTestDetailForResultProjection.getTestItemAttributeName())
+                .setAttributeSerialNo(patientTestDetailForResultProjection.getTestItemAttributeSerialNo())
+                .setTestItemAttributeGroup(new TestItemAttributeGroup().setId(patientTestDetailForResultProjection.getAttributeGroupId()))
+                .setPatientTestDetail(new PatientTestDetail().setId(patientTestDetailForResultProjection.getPatientTestDetailId()))
+                .setAttributeGroupSerialNo(patientTestDetailForResultProjection.getAttributeGroupSerialNo())
+                .setReferencevalueId(patientTestDetailForResultProjection.getReferenceID())
+                .setUnit(patientTestDetailForResultProjection.getMeasurementUnit())
+                .setTestGroupId(patientTestDetailForResultProjection.getTestGroupId())
+                .setNormalRange(patientTestDetailForResultProjection.getReferenceValue())
+                .setShowInd(1)
+                .setTestItemAttributeId(patientTestDetailForResultProjection.getTestItemAttributeId())
+                .setTestItemId(patientTestDetailForResultProjection.getTestItemId())
+                .setTestTemplateId(patientTestDetailForResultProjection.getTestTemplateId())
+                .setMachineAttribute(patientTestDetailForResultProjection.getMachineAttribute());
+
+    }
+
+    public static List<PatientTestResult> toPatientTestResultList(List<PatientTestResult> patientTestResultList, List<PatientTestDetailForResultProjection> patientTestDetailForResultProjections) {
+        patientTestDetailForResultProjections.forEach(patientTestDetailForResultProjection -> {
+            patientTestResultList.add(toPatientTestResult(new PatientTestResult(), patientTestDetailForResultProjection));
+        });
+        return patientTestResultList;
     }
 }

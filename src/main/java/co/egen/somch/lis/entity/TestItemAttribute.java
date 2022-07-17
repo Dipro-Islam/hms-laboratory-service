@@ -13,7 +13,9 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
+import javax.persistence.OneToMany;
 import javax.persistence.Table;
+import java.util.List;
 
 @Entity
 @Table(name = "lis_test_item_attribute")
@@ -40,6 +42,9 @@ public class TestItemAttribute extends Auditable{
     @Column(name = "attribute_name")
     private String attributeName;
 
+    @Column(name = "measurement_unit")
+    private String measurementUnit;
+
     @Column(name = "attribute_group_serial_no")
     private Integer attributeGroupSerialNo;
 
@@ -64,5 +69,11 @@ public class TestItemAttribute extends Auditable{
 
     @Column(name = "hide_result_ind")
     private Integer hideResultInd;
+
+    @OneToMany(mappedBy = "testItemAttribute", fetch = FetchType.LAZY)
+    private List<AnalyzerAttributeNew> analyzerAttributeNewList;
+
+    @OneToMany(mappedBy = "testItemAttribute", fetch = FetchType.LAZY)
+    private List<TestReferenceValue> testReferenceValueList;
 
 }

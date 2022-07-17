@@ -15,8 +15,10 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
+import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Table(name = "lis_patient_test_detail")
@@ -159,4 +161,7 @@ public class PatientTestDetail extends Auditable {
 
     @Column(name = "urgent_flag")
     private Integer urgentFlag;
+
+    @OneToMany(mappedBy = "patientTestDetail", fetch = FetchType.LAZY)
+    private List<PatientTestResult> patientTestResultList;
 }

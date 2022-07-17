@@ -17,13 +17,13 @@ public class PatientTestResultDto {
     private String lastModifiedBy;
     private LocalDateTime lastModifiedDate;
     private String id;
-    private String testresultUid;
+    private String testResult;
     private String pathinvoicedtlId;
     private String invoiceId;
-    private Long invoicedtlId;
+    private String invoicedtlId;
     private String labId;
     private Long itemId;
-    private Long analyzerId;
+    private String analyzerId;
     private Long testAttributeId;
     private Integer attributeSerialNo;
     private String attributeName;
