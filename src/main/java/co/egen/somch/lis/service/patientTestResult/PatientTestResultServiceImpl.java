@@ -56,7 +56,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
 
     @Override
     public byte[] generateLaboratoryHematologyReport(String patientTestId, String testItemId) throws JRException {
-        InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/hematology.jrxml");
+        InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/pathology_report.jrxml");
         if (Objects.isNull(reportFile)) {
             return new byte[0];
         }

@@ -3,11 +3,16 @@ package co.egen.somch.lis.controller;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.PatientTestResultDto;
+import co.egen.somch.lis.dto.projection.PatientTestDetailProjection;
 import co.egen.somch.lis.enums.StatusEnum;
+import co.egen.somch.lis.request_dto.PathologyReportRequestDto;
 import co.egen.somch.lis.service.patientTestResult.PatientTestResultService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -21,6 +26,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import javax.validation.Valid;
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping(path = "/patient-test-result", produces = {"application/json"})
@@ -64,5 +70,21 @@ public class PatientTestResultController {
     @PreAuthorize("hasAnyRole('system-admōin')")
     public ResponseEntity<ApiResponse<List<PatientTestResultDto>>> getAll() {
         return apiResponseEntityFactory.getResponse(patientTestResultService.getAllPatientTestResult());
+    }
+
+    @PreAuthorize("hasAnyRole('system-admin')")
+    @PostMapping("/generate-pathology-hematology-report")
+    public ResponseEntity<?> generateLaboratoryHematologyReport(@Valid @RequestBody PathologyReportRequestDto pathologyReportRequestDto) {
+        try {
+            String fileName = UUID.randomUUID().toString().concat(".pdf");
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_PDF);
+            headers.setContentDispositionFormData("filename", fileName);
+            return ResponseEntity.status(HttpStatus.OK).headers(headers)
+                    .body(patientTestResultService.generateLaboratoryHematologyReport(pathologyReportRequestDto.getPatientTestId(), pathologyReportRequestDto.getTestItemId()));
+        } catch (Exception ex) {
+            log.error("Error in pathology hematology report {}", ex.getMessage());
+            return apiResponseEntityFactory.errorResponse("Error");
+        }
     }
 }
