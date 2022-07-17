@@ -1,12 +1,18 @@
 package co.egen.somch.lis.service.patientTestResult;
 
 import co.egen.somch.lis.dto.PatientTestResultDto;
+import co.egen.somch.lis.dto.projection.PatientTestResultEntryProjection;
 import co.egen.somch.lis.dto.projection.PatientTestResultProjection;
+import co.egen.somch.lis.dto.projection.QPatientTestResultEntryProjection;
 import co.egen.somch.lis.entity.PatientTestResult;
+import co.egen.somch.lis.entity.QPatientTestResult;
+import co.egen.somch.lis.entity.QTestItemAttributeGroup;
 import co.egen.somch.lis.exception.NotFoundException;
 import co.egen.somch.lis.repository.PatientTestResultRepository;
 import co.egen.somch.lis.service.patientTest.PatientTestService;
 import co.egen.somch.lis.service.transform.PatientTestResultTransformService;
+import com.querydsl.core.BooleanBuilder;
+import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import net.sf.jasperreports.engine.JRException;
@@ -66,9 +72,27 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
     }
 
     @Override
-    public List<PatientTestResultDto> getAllPatientTestResultDetail(String patientTestDetailId) {
-        List<PatientTestResultDto> patientTestResultRepositoryArrayList = new ArrayList<>();
-        return PatientTestResultTransformService.toPatientTestResultDtoList(patientTestResultRepository.findPatientTestResultByPatientTestDetailId(patientTestDetailId), patientTestResultRepositoryArrayList);
+    public List<PatientTestResultEntryProjection> getAllPatientTestResultDetail(String patientTestDetailId) {
+
+        final QPatientTestResult qPatientTestResult = QPatientTestResult.patientTestResult;
+        final QTestItemAttributeGroup qTestItemAttributeGroup = QTestItemAttributeGroup.testItemAttributeGroup;
+        BooleanBuilder booleanBuilder = new BooleanBuilder();
+        booleanBuilder.and(qPatientTestResult.patientTestDetailId.containsIgnoreCase(patientTestDetailId));
+        final JPAQuery<PatientTestResult> patientTestResultJPAQuery = new JPAQuery<>(entityManager);
+
+        patientTestResultJPAQuery.from(qPatientTestResult)
+                .leftJoin(qTestItemAttributeGroup).on(qPatientTestResult.testItemAttributeGroupId.eq(qTestItemAttributeGroup.id))
+                .where(booleanBuilder);
+
+        return patientTestResultJPAQuery.select(new QPatientTestResultEntryProjection(
+                qPatientTestResult.id,
+                qTestItemAttributeGroup.attributeGroupName,
+                qPatientTestResult.attributeName,
+                qPatientTestResult.unit,
+                qPatientTestResult.normalRange,
+                qPatientTestResult.result,
+                qPatientTestResult.showInd
+        )).fetch();
     }
 
     @Override

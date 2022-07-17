@@ -2,7 +2,7 @@ package co.egen.somch.lis.controller;
 
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
-import co.egen.somch.lis.dto.PatientTestResultDto;
+import co.egen.somch.lis.dto.projection.PatientTestResultEntryProjection;
 import co.egen.somch.lis.service.patientTestResult.PatientTestResultService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -29,7 +29,7 @@ public class PatientTestResultDetailController {
 
     @GetMapping("/{id}")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<List<PatientTestResultDto>>> getPatientTestResultDetail(@PathVariable("id") String id) {
+    public ResponseEntity<ApiResponse<List<PatientTestResultEntryProjection>>> getPatientTestResultDetail(@PathVariable("id") String id) {
         return apiResponseEntityFactory.getResponse(patientTestResultService.getAllPatientTestResultDetail(id));
     }
 
