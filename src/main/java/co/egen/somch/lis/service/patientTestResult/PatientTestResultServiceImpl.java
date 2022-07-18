@@ -1,13 +1,16 @@
 package co.egen.somch.lis.service.patientTestResult;
 
 import co.egen.somch.lis.dto.PatientTestResultDto;
+import co.egen.somch.lis.dto.PatientTestResultEntrySaveDto;
 import co.egen.somch.lis.dto.projection.PatientTestResultEntryProjection;
 import co.egen.somch.lis.dto.projection.PatientTestResultProjection;
 import co.egen.somch.lis.dto.projection.QPatientTestResultEntryProjection;
+import co.egen.somch.lis.entity.PatientTestDetail;
 import co.egen.somch.lis.entity.PatientTestResult;
 import co.egen.somch.lis.entity.QPatientTestResult;
 import co.egen.somch.lis.entity.QTestItemAttributeGroup;
 import co.egen.somch.lis.exception.NotFoundException;
+import co.egen.somch.lis.repository.PatientTestDetailRepository;
 import co.egen.somch.lis.repository.PatientTestResultRepository;
 import co.egen.somch.lis.service.patientTest.PatientTestService;
 import co.egen.somch.lis.service.transform.PatientTestResultTransformService;
@@ -26,6 +29,7 @@ import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
 import java.io.InputStream;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -40,6 +44,8 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
     private final PatientTestResultRepository patientTestResultRepository;
     private final EntityManager entityManager;
     private final PatientTestService patientTestService;
+
+    private final PatientTestDetailRepository patientTestDetailRepository;
 
     @Override
     public PatientTestResultDto savePatientTestResult(PatientTestResultDto patientTestResultDto) {
@@ -109,6 +115,37 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(patientTestResultProjections)));
 
         return JasperExportManager.exportReportToPdf(jasperPrint);
+    }
+
+    @Override
+    public Boolean savePatientTestEntry(PatientTestResultEntrySaveDto patientTestResultEntrySaveDto) {
+
+        patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().forEach(patientTestResultEntryItemDto -> {
+            PatientTestResult patientTestResult = patientTestResultRepository.findById(patientTestResultEntryItemDto.getId()).orElseThrow(() -> new NotFoundException("Patient Test Result", "", patientTestResultEntryItemDto.getId()));
+            patientTestResult.setResult(patientTestResultEntryItemDto.getResult());
+            patientTestResult.setUnit(patientTestResultEntryItemDto.getUnit());
+            patientTestResult.setAttributeName(patientTestResultEntryItemDto.getAttributeName());
+            patientTestResult.setNormalRange(patientTestResultEntryItemDto.getNormalRange());
+            patientTestResult.setShowInd(patientTestResultEntryItemDto.getShowInd());
+            patientTestResultRepository.save(patientTestResult);
+        });
+
+        PatientTestDetail patientTestDetail = patientTestResultRepository.findById(patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().get(0).getId()).orElseThrow(() -> new NotFoundException("Patient Test Result", "", patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().get(0))).getPatientTestDetail();
+        patientTestDetail.setVerifiedBy(patientTestResultEntrySaveDto.getVerifiedBy());
+        patientTestDetail.setFinalizedBy(patientTestResultEntrySaveDto.getFinalizedBy());
+        patientTestDetail.setPreparedBy(patientTestResultEntrySaveDto.getPreparedBy());
+        patientTestDetail.setInterpretation(patientTestResultEntrySaveDto.getInterpretation());
+        patientTestDetail.setComment(patientTestResultEntrySaveDto.getComments());
+        if (null != patientTestResultEntrySaveDto.getFinalizedBy())
+            patientTestDetail.setFinalizedAt(LocalDateTime.now());
+        if (null != patientTestResultEntrySaveDto.getPreparedBy())
+            patientTestDetail.setPreparedAt(LocalDateTime.now());
+        if (null != patientTestResultEntrySaveDto.getVerifiedBy())
+            patientTestDetail.setVerifiedAt(LocalDateTime.now());
+
+        patientTestDetailRepository.save(patientTestDetail);
+
+        return true;
     }
 
 

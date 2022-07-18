@@ -1,6 +1,7 @@
 package co.egen.somch.lis.service.patientTestResult;
 
 import co.egen.somch.lis.dto.PatientTestResultDto;
+import co.egen.somch.lis.dto.PatientTestResultEntrySaveDto;
 import co.egen.somch.lis.dto.projection.PatientTestResultEntryProjection;
 import net.sf.jasperreports.engine.JRException;
 
@@ -20,4 +21,6 @@ public interface PatientTestResultService {
     List<PatientTestResultDto> getAllPatientTestResultDetail();
 
     List<PatientTestResultEntryProjection> getAllPatientTestResultDetail(String patientTestDetailId);
+
+    Boolean savePatientTestEntry(PatientTestResultEntrySaveDto patientTestResultEntrySaveDto);
 }

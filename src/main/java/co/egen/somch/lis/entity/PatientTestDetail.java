@@ -164,4 +164,11 @@ public class PatientTestDetail extends Auditable {
 
     @OneToMany(mappedBy = "patientTestDetail", fetch = FetchType.LAZY)
     private List<PatientTestResult> patientTestResultList;
+
+    @Column(name = "interpretation")
+    private String interpretation;
+
+    @Column(name = "comments_text")
+    private String comment;
+
 }
