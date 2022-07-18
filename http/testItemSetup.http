@@ -4,5 +4,5 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "search":"CBC"
+  "search": "CBC"
 }

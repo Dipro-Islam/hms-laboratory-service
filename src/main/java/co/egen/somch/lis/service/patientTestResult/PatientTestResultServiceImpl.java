@@ -3,17 +3,26 @@ package co.egen.somch.lis.service.patientTestResult;
 import co.egen.somch.lis.dto.PatientTestDetailDto;
 import co.egen.somch.lis.dto.PatientTestDto;
 import co.egen.somch.lis.dto.PatientTestResultDto;
+import co.egen.somch.lis.dto.PatientTestResultEntrySaveDto;
+import co.egen.somch.lis.dto.projection.PatientTestResultEntryProjection;
 import co.egen.somch.lis.dto.projection.PatientTestResultProjection;
 import co.egen.somch.lis.entity.PatientTestDetail;
+import co.egen.somch.lis.dto.projection.QPatientTestResultEntryProjection;
+import co.egen.somch.lis.entity.PatientTestDetail;
 import co.egen.somch.lis.entity.PatientTestResult;
+import co.egen.somch.lis.entity.QPatientTestResult;
+import co.egen.somch.lis.entity.QTestItemAttributeGroup;
 import co.egen.somch.lis.exception.NotFoundException;
 import co.egen.somch.lis.projection.TestItemProjection;
+import co.egen.somch.lis.repository.PatientTestDetailRepository;
 import co.egen.somch.lis.repository.PatientTestResultRepository;
 import co.egen.somch.lis.service.patientTest.PatientTestService;
 import co.egen.somch.lis.service.patientTestDetail.PatientTestDetailService;
 import co.egen.somch.lis.service.testItem.TestItemSetupService;
 import co.egen.somch.lis.service.transform.PatientTestResultTransformService;
 import co.egen.somch.lis.utils.Utils;
+import com.querydsl.core.BooleanBuilder;
+import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import net.sf.jasperreports.engine.JRException;
@@ -27,6 +36,7 @@ import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
 import java.io.InputStream;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -43,6 +53,8 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
     private final PatientTestService patientTestService;
     private final TestItemSetupService testItemSetupService;
     private final PatientTestDetailService patientTestDetailService;
+
+    private final PatientTestDetailRepository patientTestDetailRepository;
 
     @Override
     public PatientTestResultDto savePatientTestResult(PatientTestResultDto patientTestResultDto) {
@@ -68,9 +80,34 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
                 new PatientTestResultDto());
     }
 
-    public List<PatientTestResultDto> getAllPatientTestResult() {
+    @Override
+    public List<PatientTestResultDto> getAllPatientTestResultDetail() {
         List<PatientTestResultDto> patientTestResultRepositoryArrayList = new ArrayList<>();
         return PatientTestResultTransformService.toPatientTestResultDtoList(patientTestResultRepository.findAll(), patientTestResultRepositoryArrayList);
+    }
+
+    @Override
+    public List<PatientTestResultEntryProjection> getAllPatientTestResultDetail(String patientTestDetailId) {
+
+        final QPatientTestResult qPatientTestResult = QPatientTestResult.patientTestResult;
+        final QTestItemAttributeGroup qTestItemAttributeGroup = QTestItemAttributeGroup.testItemAttributeGroup;
+        BooleanBuilder booleanBuilder = new BooleanBuilder();
+        booleanBuilder.and(qPatientTestResult.patientTestDetailId.containsIgnoreCase(patientTestDetailId));
+        final JPAQuery<PatientTestResult> patientTestResultJPAQuery = new JPAQuery<>(entityManager);
+
+        patientTestResultJPAQuery.from(qPatientTestResult)
+                .leftJoin(qTestItemAttributeGroup).on(qPatientTestResult.testItemAttributeGroupId.eq(qTestItemAttributeGroup.id))
+                .where(booleanBuilder);
+
+        return patientTestResultJPAQuery.select(new QPatientTestResultEntryProjection(
+                qPatientTestResult.id,
+                qTestItemAttributeGroup.attributeGroupName,
+                qPatientTestResult.attributeName,
+                qPatientTestResult.unit,
+                qPatientTestResult.normalRange,
+                qPatientTestResult.result,
+                qPatientTestResult.showInd
+        )).fetch();
     }
 
     @Override
@@ -96,6 +133,37 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(patientTestDto)));
 
         return JasperExportManager.exportReportToPdf(jasperPrint);
+    }
+
+    @Override
+    public Boolean savePatientTestEntry(PatientTestResultEntrySaveDto patientTestResultEntrySaveDto) {
+
+        patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().forEach(patientTestResultEntryItemDto -> {
+            PatientTestResult patientTestResult = patientTestResultRepository.findById(patientTestResultEntryItemDto.getId()).orElseThrow(() -> new NotFoundException("Patient Test Result", "", patientTestResultEntryItemDto.getId()));
+            patientTestResult.setResult(patientTestResultEntryItemDto.getResult());
+            patientTestResult.setUnit(patientTestResultEntryItemDto.getUnit());
+            patientTestResult.setAttributeName(patientTestResultEntryItemDto.getAttributeName());
+            patientTestResult.setNormalRange(patientTestResultEntryItemDto.getNormalRange());
+            patientTestResult.setShowInd(patientTestResultEntryItemDto.getShowInd());
+            patientTestResultRepository.save(patientTestResult);
+        });
+
+        PatientTestDetail patientTestDetail = patientTestResultRepository.findById(patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().get(0).getId()).orElseThrow(() -> new NotFoundException("Patient Test Result", "", patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().get(0))).getPatientTestDetail();
+        patientTestDetail.setVerifiedBy(patientTestResultEntrySaveDto.getVerifiedBy());
+        patientTestDetail.setFinalizedBy(patientTestResultEntrySaveDto.getFinalizedBy());
+        patientTestDetail.setPreparedBy(patientTestResultEntrySaveDto.getPreparedBy());
+        patientTestDetail.setInterpretation(patientTestResultEntrySaveDto.getInterpretation());
+        patientTestDetail.setComment(patientTestResultEntrySaveDto.getComments());
+        if (null != patientTestResultEntrySaveDto.getFinalizedBy())
+            patientTestDetail.setFinalizedAt(LocalDateTime.now());
+        if (null != patientTestResultEntrySaveDto.getPreparedBy())
+            patientTestDetail.setPreparedAt(LocalDateTime.now());
+        if (null != patientTestResultEntrySaveDto.getVerifiedBy())
+            patientTestDetail.setVerifiedAt(LocalDateTime.now());
+
+        patientTestDetailRepository.save(patientTestDetail);
+
+        return true;
     }
 
 

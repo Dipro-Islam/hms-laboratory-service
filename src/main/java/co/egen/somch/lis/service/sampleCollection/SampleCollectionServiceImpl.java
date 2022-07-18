@@ -5,7 +5,15 @@ import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.lis.dto.SampleCollectionDto;
 import co.egen.somch.lis.dto.projection.PatientTestDetailProjection;
-import co.egen.somch.lis.entity.*;
+import co.egen.somch.lis.entity.PatientTestDetail;
+import co.egen.somch.lis.entity.PatientTestResult;
+import co.egen.somch.lis.entity.QPatientTestDetail;
+import co.egen.somch.lis.entity.QSampleCollection;
+import co.egen.somch.lis.entity.QTestSample;
+import co.egen.somch.lis.entity.QTestSampleContainer;
+import co.egen.somch.lis.entity.SampleCollection;
+import co.egen.somch.lis.entity.TestSample;
+import co.egen.somch.lis.entity.TestSampleContainer;
 import co.egen.somch.lis.enums.SampleCollectionStatus;
 import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
@@ -45,7 +53,7 @@ import java.util.stream.Collectors;
 @AllArgsConstructor
 @Slf4j
 @Service
-public class SampleCollectionServiceImpl implements SampleCollectionService{
+public class SampleCollectionServiceImpl implements SampleCollectionService {
     private final SampleCollectionRepository sampleCollectionRepository;
     private final EntityManager entityManager;
     private final PatientTestDetailRepository patientTestDetailRepository;
@@ -90,8 +98,8 @@ public class SampleCollectionServiceImpl implements SampleCollectionService{
                 .orderBy(qPatientTestDetail.id.asc())
                 .fetch();
 
-        for(int i=0; i<patientTestDetails.size(); i++) {
-            if(Objects.equals(patientTestDetails.get(i).getStatus(), SampleCollectionStatus.PENDING.getValue())) {
+        for(int i = 0; i<patientTestDetails.size(); i++) {
+            if (Objects.equals(patientTestDetails.get(i).getStatus(), SampleCollectionStatus.PENDING.getValue())) {
                 for (int j = 0; j < sampleCollectionList.size(); j++) {
                     if (patientTestDetailProjections.get(i).getDepartmentId().equalsIgnoreCase(sampleCollectionList.get(j).getDepartmentId())
                             && patientTestDetailProjections.get(i).getTestSampleId().equalsIgnoreCase(sampleCollectionList.get(j).getSampleId())
@@ -110,8 +118,8 @@ public class SampleCollectionServiceImpl implements SampleCollectionService{
 
         }
         patientTestDetails = patientTestDetailRepository.saveAll(patientTestDetails);
-        for(PatientTestDetail patientTestDetail: patientTestDetails) {
-            if(Objects.equals(patientTestDetail.getStatus(), SampleCollectionStatus.SAMPLE_COLLECTION.getValue())) {
+        for (PatientTestDetail patientTestDetail : patientTestDetails) {
+            if (Objects.equals(patientTestDetail.getStatus(), SampleCollectionStatus.SAMPLE_COLLECTION.getValue())) {
                 List<PatientTestResult> patientTestResults = PatientTestResultTransformService.toPatientTestResultList(new ArrayList<PatientTestResult>(), patientTestService.searchPatientTestForTestResult(patientTestDetail.getPatientTestId(), patientTestDetail.getTestItemId()));
                 if (patientTestResults.size() > 0)
                     patientTestResultRepository.saveAll(patientTestResults);

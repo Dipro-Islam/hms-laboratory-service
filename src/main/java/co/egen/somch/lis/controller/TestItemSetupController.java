@@ -76,7 +76,7 @@ public class TestItemSetupController {
     @PostMapping("/search-test-item-for-prescription")
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<List<TestDetailForPrescriptionDto>>> testDetailForPrescription(@Valid @RequestBody TestDetailSearchDto search) {
-            return responseFactory.getResponse(testItemSetupService.testDetailForPrescription(search));
+        return responseFactory.getResponse(testItemSetupService.testDetailForPrescription(search));
     }
 
 }

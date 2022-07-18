@@ -4,6 +4,7 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.PatientTestResultDto;
 import co.egen.somch.lis.dto.projection.PatientTestDetailProjection;
+import co.egen.somch.lis.dto.PatientTestResultEntrySaveDto;
 import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.request_dto.PathologyReportRequestDto;
 import co.egen.somch.lis.service.patientTestResult.PatientTestResultService;
@@ -61,15 +62,21 @@ public class PatientTestResultController {
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAnyRole('system-admōin')")
+    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<PatientTestResultDto>> getById(@PathVariable("id") String id) {
         return apiResponseEntityFactory.getResponse(patientTestResultService.getPatientTestResult(id));
     }
 
     @GetMapping()
-    @PreAuthorize("hasAnyRole('system-admōin')")
+    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<List<PatientTestResultDto>>> getAll() {
-        return apiResponseEntityFactory.getResponse(patientTestResultService.getAllPatientTestResult());
+        return apiResponseEntityFactory.getResponse(patientTestResultService.getAllPatientTestResultDetail());
+    }
+
+    @PostMapping("/result-entry")
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<Boolean>> resultEntrySave(@RequestBody PatientTestResultEntrySaveDto patientTestResultEntrySaveDto) {
+        return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), patientTestResultService.savePatientTestEntry(patientTestResultEntrySaveDto));
     }
 
     @PreAuthorize("hasAnyRole('system-admin')")

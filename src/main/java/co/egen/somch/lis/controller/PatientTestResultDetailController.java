@@ -1,0 +1,45 @@
+package co.egen.somch.lis.controller;
+
+import co.egen.somch.common.model.ApiResponse;
+import co.egen.somch.common.model.ApiResponseEntityFactory;
+import co.egen.somch.lis.dto.PatientTestResultEntrySaveDto;
+import co.egen.somch.lis.dto.projection.PatientTestResultEntryProjection;
+import co.egen.somch.lis.service.patientTestResult.PatientTestResultService;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@RestController
+@RequestMapping(path = "/patient-test-result-detail", produces = {"application/json"})
+@Slf4j
+@RequiredArgsConstructor
+@Tag(name = "PatientTestResultController", description = "PatientTestDetailController description")
+public class PatientTestResultDetailController {
+
+    private final ApiResponseEntityFactory apiResponseEntityFactory;
+
+    private final PatientTestResultService patientTestResultService;
+
+    @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<List<PatientTestResultEntryProjection>>> getPatientTestResultDetail(@PathVariable("id") String id) {
+        return apiResponseEntityFactory.getResponse(patientTestResultService.getAllPatientTestResultDetail(id));
+    }
+
+    @PostMapping("/save-entry")
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<List<PatientTestResultEntryProjection>>> saveResultEntry(@RequestBody PatientTestResultEntrySaveDto patientTestResultEntrySaveDto) {
+        return null;
+    }
+
+}

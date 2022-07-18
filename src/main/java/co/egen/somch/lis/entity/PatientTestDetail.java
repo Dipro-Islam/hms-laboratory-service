@@ -7,7 +7,16 @@ import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 import org.springframework.format.annotation.DateTimeFormat;
 
-import javax.persistence.*;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.FetchType;
+import javax.persistence.ForeignKey;
+import javax.persistence.GeneratedValue;
+import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
+import javax.persistence.OneToMany;
+import javax.persistence.Table;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -155,4 +164,11 @@ public class PatientTestDetail extends Auditable {
 
     @OneToMany(mappedBy = "patientTestDetail", fetch = FetchType.LAZY)
     private List<PatientTestResult> patientTestResultList;
+
+    @Column(name = "interpretation")
+    private String interpretation;
+
+    @Column(name = "comments_text")
+    private String comment;
+
 }
