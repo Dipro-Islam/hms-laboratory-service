@@ -131,6 +131,7 @@ public class PatientTestServiceImpl implements PatientTestService {
         BooleanBuilder booleanBuilder = new BooleanBuilder();
         booleanBuilder.and(qPatientTest.id.eq(patientTestId));
         booleanBuilder.and(qTestItem.id.eq(testItemId));
+        booleanBuilder.and(qPatientTestResult.showInd.eq(1));
 
         final JPAQuery<PatientTest> patientTestJPAQuery = new JPAQuery<>(entityManager);
 
@@ -139,36 +140,21 @@ public class PatientTestServiceImpl implements PatientTestService {
                 .join(qPatientTestDetail.testItem, qTestItem)
                 .leftJoin(qTestItem.patientTestResultList, qPatientTestResult)
                 .leftJoin(qPatientTestResult.testItemAttributeGroup, qTestItemAttributeGroup)
-                .where(booleanBuilder);
+                .where(booleanBuilder)
+                .orderBy(qTestItemAttributeGroup.attributeGroupName.asc())
+                .orderBy(qTestItemAttributeGroup.attributeGroupSerialNo.asc());
         try {
             List<PatientTestResultProjection> patientTestResultProjections =
-                    /*patientTestJPAQuery.select(
-                            new QPatientTestResultProjection(
-                            Objects.nonNull(qPatientTest)? qPatientTest.patientName : null,
-                            Objects.nonNull(qPatientTest)? qPatientTest.dob : null,
-                            Objects.nonNull(qPatientTest)? qPatientTest.genderName : null,
-                            Objects.nonNull(qPatientTest)? qPatientTest.patientNcId : null,
-                            null,
-                            null,
-                            null,
-                            null,
-                            null,
-                            Objects.nonNull(qPatientTest)? qPatientTest.invoiceNcId : null,
-                            null,
-                            Objects.nonNull(qTestItem)? qTestItem.itemName : null,
-                            Objects.nonNull(qPatientTestResult)? qPatientTestResult.result : null,
-                            Objects.nonNull(qPatientTestResult)? qPatientTestResult.unit : null,
-                            Objects.nonNull(qPatientTestResult)? qPatientTestResult.normalRange : null,
-                            Objects.nonNull(qPatientTestResult)? qPatientTestResult.attributeName : null,
-                            Objects.nonNull(qTestItemAttributeGroup)? qTestItemAttributeGroup.attributeGroupName : null,
-                            Objects.nonNull(qTestItem)? qTestItem.departmentName : null
-                    )).fetch();*/
+
                     patientTestJPAQuery.select(
                             new QPatientTestResultProjection(
                                     Objects.nonNull(qTestItem)? qTestItem.itemName : null,
                                     Objects.nonNull(qPatientTestResult)? qPatientTestResult.result : null,
                                     Objects.nonNull(qPatientTestResult)? qPatientTestResult.unit : null,
-                                    Objects.nonNull(qPatientTestResult)? qPatientTestResult.normalRange : null
+                                    Objects.nonNull(qPatientTestResult)? qPatientTestResult.normalRange : null,
+                                    Objects.nonNull(qPatientTestResult)? qPatientTestResult.attributeName : null,
+                                    Objects.nonNull(qTestItemAttributeGroup)? qTestItemAttributeGroup.attributeGroupName : null,
+                                    Objects.nonNull(qTestItemAttributeGroup)? qTestItemAttributeGroup.attributeGroupSerialNo : null
 
                             )).fetch();
 

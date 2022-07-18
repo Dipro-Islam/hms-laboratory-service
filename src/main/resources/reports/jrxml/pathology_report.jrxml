@@ -11,6 +11,12 @@
 		<field name="result" class="java.lang.String"/>
 		<field name="measurementUnit" class="java.lang.String"/>
 		<field name="normalRange" class="java.lang.String"/>
+		<field name="attributeName" class="java.lang.String"/>
+		<field name="attributeGroupName" class="java.lang.String"/>
+		<field name="attributeGroupSerialNo" class="java.lang.Integer"/>
+		<group name="Group1">
+			<groupExpression><![CDATA[$F{attributeGroupName}]]></groupExpression>
+		</group>
 	</subDataset>
 	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
 	<parameter name="TEST_RESULTS_DATA" class="java.util.List"/>
@@ -18,6 +24,17 @@
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
+	<field name="patientName" class="java.lang.String"/>
+	<field name="genderName" class="java.lang.String"/>
+	<field name="age" class="java.lang.String"/>
+	<field name="invoiceNcId" class="java.lang.String"/>
+	<field name="admissionNcId" class="java.lang.String"/>
+	<field name="patientNcId" class="java.lang.String"/>
+	<field name="prescriptionNcId" class="java.lang.String"/>
+	<field name="departmentName" class="java.lang.String"/>
+	<field name="sampleName" class="java.lang.String"/>
+	<field name="collectedAt" class="java.time.LocalDateTime"/>
+	<field name="receivedAt" class="java.time.LocalDateTime"/>
 	<background>
 		<band height="11" splitType="Stretch"/>
 	</background>
@@ -32,13 +49,13 @@
 			<componentElement>
 				<reportElement positionType="Float" x="1" y="0" width="139" height="30" uuid="857be1bb-97d5-4367-bb0d-806aa83059a3"/>
 				<jr:Code128 xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" moduleWidth="1.0" textPosition="none" quietZone="1.0" verticalQuietZone="1.0">
-					<jr:codeExpression><![CDATA["64466464"]]></jr:codeExpression>
+					<jr:codeExpression><![CDATA[$F{patientNcId}]]></jr:codeExpression>
 				</jr:Code128>
 			</componentElement>
 			<componentElement>
 				<reportElement positionType="Float" x="406" y="0" width="139" height="30" uuid="8ea7b9ab-8c67-4aaf-bafc-e809691bc95f"/>
 				<jr:Code128 xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" moduleWidth="1.0" textPosition="none" quietZone="1.0" verticalQuietZone="1.0">
-					<jr:codeExpression><![CDATA["454644644"]]></jr:codeExpression>
+					<jr:codeExpression><![CDATA[$F{invoiceNcId}]]></jr:codeExpression>
 				</jr:Code128>
 			</componentElement>
 			<staticText>
@@ -49,7 +66,7 @@
 					<rightPen lineWidth="0.75"/>
 				</box>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9" isBold="true"/>
+					<font fontName="SansSerif" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Patient]]></text>
 			</staticText>
@@ -61,7 +78,7 @@
 					<leftPen lineWidth="0.0"/>
 				</box>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9" isBold="true"/>
+					<font fontName="SansSerif" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Prescription]]></text>
 			</staticText>
@@ -73,7 +90,7 @@
 					<rightPen lineWidth="0.75"/>
 				</box>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9" isBold="true"/>
+					<font fontName="SansSerif" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Service]]></text>
 			</staticText>
@@ -85,22 +102,9 @@
 					<leftPen lineWidth="0.0"/>
 				</box>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9" isBold="true"/>
+					<font fontName="SansSerif" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Collected]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="0" y="108" width="50" height="14" uuid="4d181e6d-a685-49ad-9df8-c7b773e71a7a">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<box>
-					<bottomPen lineWidth="0.0"/>
-					<rightPen lineWidth="0.75"/>
-				</box>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Referrel]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="110" y="76" width="5" height="14" uuid="e7d4ed37-c6b5-46e3-bc0a-6fc6ed885e94">
@@ -108,7 +112,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9" isBold="true"/>
+					<font fontName="SansSerif" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[:]]></text>
 			</staticText>
@@ -118,17 +122,10 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9" isBold="true"/>
+					<font fontName="SansSerif" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[:]]></text>
 			</staticText>
-			<textField>
-				<reportElement x="50" y="108" width="290" height="14" uuid="61f50857-f876-46d3-aca7-9d39253f2184"/>
-				<box leftPadding="2"/>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9"/>
-				</textElement>
-			</textField>
 			<staticText>
 				<reportElement x="110" y="55" width="5" height="14" uuid="b4514c3c-0fed-4ce4-97b2-4c932cb4e1ce">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -136,7 +133,7 @@
 				</reportElement>
 				<box leftPadding="0" rightPadding="0"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9" isBold="true"/>
+					<font fontName="SansSerif" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[:]]></text>
 			</staticText>
@@ -146,7 +143,7 @@
 					<leftPen lineWidth="0.0"/>
 				</box>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9" isBold="true"/>
+					<font fontName="SansSerif" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Sex]]></text>
 			</staticText>
@@ -154,34 +151,36 @@
 				<reportElement x="115" y="76" width="90" height="14" uuid="1702ac0c-7ee2-4884-8646-ab8d3e1793fa"/>
 				<box leftPadding="2"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9"/>
+					<font fontName="SansSerif" size="9"/>
 				</textElement>
+				<textFieldExpression><![CDATA[$F{prescriptionNcId}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="115" y="55" width="90" height="14" uuid="fbefbad1-9a8b-478b-ae0a-e4ada108f8a8"/>
 				<box leftPadding="2" rightPadding="0"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9"/>
+					<font fontName="SansSerif" size="9"/>
 				</textElement>
+				<textFieldExpression><![CDATA[$F{genderName}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="255" y="55" width="5" height="14" uuid="a71b1e59-b386-4d1e-9d2f-720fc0e4ed87">
+				<reportElement x="255" y="41" width="5" height="14" uuid="a71b1e59-b386-4d1e-9d2f-720fc0e4ed87">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box leftPadding="0" rightPadding="0"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9" isBold="true"/>
+					<font fontName="SansSerif" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="205" y="55" width="50" height="14" uuid="8d083fa5-47cb-47d5-8293-2f3d8c257b32"/>
+				<reportElement x="205" y="41" width="50" height="14" uuid="8d083fa5-47cb-47d5-8293-2f3d8c257b32"/>
 				<box leftPadding="0" rightPadding="0">
 					<leftPen lineWidth="0.0"/>
 				</box>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9" isBold="true"/>
+					<font fontName="SansSerif" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Age]]></text>
 			</staticText>
@@ -192,7 +191,7 @@
 				</reportElement>
 				<box leftPadding="0" rightPadding="0"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9" isBold="true"/>
+					<font fontName="SansSerif" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[:]]></text>
 			</staticText>
@@ -202,23 +201,25 @@
 					<leftPen lineWidth="0.0"/>
 				</box>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9" isBold="true"/>
+					<font fontName="SansSerif" size="9" isBold="true"/>
 				</textElement>
-				<text><![CDATA[Service ID]]></text>
+				<text><![CDATA[Patient ID]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="260" y="55" width="80" height="14" uuid="02fd7867-d051-4739-9775-5d9ec47651f6"/>
+				<reportElement x="260" y="41" width="80" height="14" uuid="02fd7867-d051-4739-9775-5d9ec47651f6"/>
 				<box leftPadding="2" rightPadding="0"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9"/>
+					<font fontName="SansSerif" size="9"/>
 				</textElement>
+				<textFieldExpression><![CDATA[$F{age}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="115" y="41" width="90" height="14" uuid="81f86761-7aa5-43b2-a700-cc96067b49fa"/>
 				<box leftPadding="2" rightPadding="0"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9"/>
+					<font fontName="SansSerif" size="9"/>
 				</textElement>
+				<textFieldExpression><![CDATA[$F{patientNcId}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="115" y="90" width="90" height="14" uuid="6b4740b5-ee8c-4a17-bdca-31d0ee5308ad">
@@ -226,8 +227,9 @@
 				</reportElement>
 				<box leftPadding="2"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9"/>
+					<font fontName="SansSerif" size="9"/>
 				</textElement>
+				<textFieldExpression><![CDATA[$F{collectedAt}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="205" y="90" width="50" height="14" uuid="c69eb2f4-93e6-4011-bde7-dcb335167f00">
@@ -238,7 +240,7 @@
 					<leftPen lineWidth="0.0"/>
 				</box>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9" isBold="true"/>
+					<font fontName="SansSerif" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Received]]></text>
 			</staticText>
@@ -249,7 +251,7 @@
 				</reportElement>
 				<box leftPadding="0" rightPadding="0"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9" isBold="true"/>
+					<font fontName="SansSerif" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[:]]></text>
 			</staticText>
@@ -259,8 +261,9 @@
 				</reportElement>
 				<box leftPadding="2" rightPadding="0"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9"/>
+					<font fontName="SansSerif" size="9"/>
 				</textElement>
+				<textFieldExpression><![CDATA[$F{receivedAt}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="340" y="90" width="60" height="14" uuid="0387ff91-f410-4a6b-8f17-463b166ebd16">
@@ -271,7 +274,7 @@
 					<leftPen lineWidth="0.0"/>
 				</box>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9" isBold="true"/>
+					<font fontName="SansSerif" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Result Date]]></text>
 			</staticText>
@@ -282,7 +285,7 @@
 				</reportElement>
 				<box leftPadding="0" rightPadding="0"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9" isBold="true"/>
+					<font fontName="SansSerif" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[:]]></text>
 			</staticText>
@@ -290,8 +293,9 @@
 				<reportElement x="405" y="90" width="140" height="14" uuid="c3d65611-04ab-4a65-af96-8b96e3a1e27f"/>
 				<box leftPadding="2" rightPadding="0"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9"/>
+					<font fontName="SansSerif" size="9"/>
 				</textElement>
+				<textFieldExpression><![CDATA[new Date()]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="400" y="55" width="5" height="14" uuid="264e1508-c9d5-4543-9610-0b941106d86a">
@@ -299,7 +303,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9" isBold="true"/>
+					<font fontName="SansSerif" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[:]]></text>
 			</staticText>
@@ -307,8 +311,9 @@
 				<reportElement x="405" y="55" width="140" height="14" uuid="dc23b2a8-8430-41d2-95e5-f37a932704c2"/>
 				<box leftPadding="2"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9"/>
+					<font fontName="SansSerif" size="9"/>
 				</textElement>
+				<textFieldExpression><![CDATA[$F{departmentName}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="340" y="55" width="60" height="14" uuid="1c09422b-c7f7-4880-9da5-b6592c0e0f16">
@@ -318,16 +323,17 @@
 					<leftPen lineWidth="0.0"/>
 				</box>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9" isBold="true"/>
+					<font fontName="SansSerif" size="9" isBold="true"/>
 				</textElement>
-				<text><![CDATA[Contact No]]></text>
+				<text><![CDATA[Department]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement x="405" y="41" width="140" height="14" uuid="e6a3ad98-bdf4-4aaa-809b-acdf889d368b"/>
 				<box leftPadding="2"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9"/>
+					<font fontName="SansSerif" size="9"/>
 				</textElement>
+				<textFieldExpression><![CDATA[$F{patientName}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="400" y="41" width="5" height="14" uuid="07598ed3-ee85-4961-9452-03b0e11631d3">
@@ -335,7 +341,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9" isBold="true"/>
+					<font fontName="SansSerif" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[:]]></text>
 			</staticText>
@@ -347,38 +353,10 @@
 					<leftPen lineWidth="0.0"/>
 				</box>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9" isBold="true"/>
+					<font fontName="SansSerif" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Patient Name]]></text>
 			</staticText>
-			<staticText>
-				<reportElement x="255" y="41" width="5" height="14" uuid="e68c9cb9-8edd-45c4-840e-d11ca17236bc">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<box leftPadding="0" rightPadding="0"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9" isBold="true"/>
-				</textElement>
-				<text><![CDATA[:]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="205" y="41" width="50" height="14" uuid="9f4ec756-9dde-466c-a2a6-1b756dbe5244"/>
-				<box leftPadding="0" rightPadding="0">
-					<leftPen lineWidth="0.0"/>
-				</box>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Rank]]></text>
-			</staticText>
-			<textField isBlankWhenNull="true">
-				<reportElement x="260" y="41" width="80" height="14" uuid="49a37a1b-909c-497b-8cca-8682982dd2db"/>
-				<box leftPadding="2" rightPadding="0"/>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9"/>
-				</textElement>
-			</textField>
 			<staticText>
 				<reportElement x="205" y="76" width="50" height="14" uuid="a836b945-da71-4a4f-be65-f310b40caaf8">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -387,7 +365,7 @@
 					<leftPen lineWidth="0.0"/>
 				</box>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9" isBold="true"/>
+					<font fontName="SansSerif" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Ward]]></text>
 			</staticText>
@@ -397,7 +375,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9" isBold="true"/>
+					<font fontName="SansSerif" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[:]]></text>
 			</staticText>
@@ -405,11 +383,11 @@
 				<reportElement x="260" y="76" width="285" height="14" uuid="77512515-eade-49c7-a428-44cc92e030c5"/>
 				<box leftPadding="2"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9"/>
+					<font fontName="SansSerif" size="9"/>
 				</textElement>
 			</textField>
 			<staticText>
-				<reportElement x="340" y="108" width="60" height="14" uuid="158d57a6-ecab-454a-a9d8-364a7111c007">
+				<reportElement x="340" y="76" width="60" height="14" uuid="158d57a6-ecab-454a-a9d8-364a7111c007">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -417,27 +395,28 @@
 					<leftPen lineWidth="0.0"/>
 				</box>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9" isBold="true"/>
+					<font fontName="SansSerif" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Specimen]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="400" y="108" width="5" height="14" uuid="5b095d59-5881-4040-88c0-1c852e15b774">
+				<reportElement x="400" y="76" width="5" height="14" uuid="5b095d59-5881-4040-88c0-1c852e15b774">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box leftPadding="0" rightPadding="0"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9" isBold="true"/>
+					<font fontName="SansSerif" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="405" y="108" width="140" height="14" uuid="04a2511b-2e55-42b3-bffb-e17241345de3"/>
+				<reportElement x="405" y="76" width="140" height="14" uuid="04a2511b-2e55-42b3-bffb-e17241345de3"/>
 				<box leftPadding="2" rightPadding="0"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Segoe UI" size="9"/>
+					<font fontName="SansSerif" size="9"/>
 				</textElement>
+				<textFieldExpression><![CDATA[$F{sampleName}]]></textFieldExpression>
 			</textField>
 			<rectangle radius="12">
 				<reportElement mode="Opaque" x="140" y="1" width="250" height="30" backcolor="#D4D4D4" uuid="b87c7343-6f1d-4e36-9866-bfd749fab948"/>
@@ -454,15 +433,15 @@
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle" markup="html">
-					<font fontName="Segoe UI" size="12" isBold="true"/>
+					<font fontName="SansSerif" size="12" isBold="true"/>
 				</textElement>
 			</textField>
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="65" splitType="Stretch">
+		<band height="80" splitType="Stretch">
 			<componentElement>
-				<reportElement stretchType="ElementGroupBottom" x="0" y="0" width="545" height="55" uuid="b9373b3f-4b7a-42d9-b543-4cbaf233f744">
+				<reportElement stretchType="ElementGroupBottom" x="0" y="0" width="545" height="80" uuid="b9373b3f-4b7a-42d9-b543-4cbaf233f744">
 					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
 					<property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
 					<property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
@@ -474,6 +453,18 @@
 					</datasetRun>
 					<jr:columnGroup width="545" uuid="467b3cd0-6ecb-42eb-8118-53028a811f1a">
 						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Columns [3]"/>
+						<jr:groupHeader groupName="Group1">
+							<jr:cell height="30" rowSpan="1">
+								<textField isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="545" height="30" uuid="d2a8c31b-e78c-439d-ba55-2522d778e3e7"/>
+									<box leftPadding="9"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="Segoe UI" size="12" isBold="true" isUnderline="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{attributeGroupName}]]></textFieldExpression>
+								</textField>
+							</jr:cell>
+						</jr:groupHeader>
 						<jr:column width="195" uuid="e5e576ce-f453-4b07-9893-fdf352336823">
 							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column1"/>
 							<jr:columnHeader height="20" rowSpan="1">
@@ -516,7 +507,7 @@
 										<font fontName="Segoe UI" size="10"/>
 										<paragraph lineSpacing="Proportional" leftIndent="5"/>
 									</textElement>
-									<textFieldExpression><![CDATA[$F{testItemName}]]></textFieldExpression>
+									<textFieldExpression><![CDATA[$F{attributeName}]]></textFieldExpression>
 								</textField>
 							</jr:detailCell>
 						</jr:column>
@@ -549,7 +540,7 @@
 									<textElement textAlignment="Left" verticalAlignment="Top">
 										<font fontName="Segoe UI" size="10"/>
 									</textElement>
-									<textFieldExpression><![CDATA[$F{result}+"  "+$F{measurementUnit}]]></textFieldExpression>
+									<textFieldExpression><![CDATA[null!=$F{result} && !$F{result}.isEmpty() ? $F{result}+"  "+$F{measurementUnit} : ""]]></textFieldExpression>
 								</textField>
 							</jr:detailCell>
 						</jr:column>
@@ -598,7 +589,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Right">
-					<font fontName="Segoe UI" size="8" isBold="false"/>
+					<font fontName="SansSerif" size="8" isBold="false"/>
 				</textElement>
 				<text><![CDATA[Powered by eGeneration]]></text>
 			</staticText>
@@ -607,7 +598,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Top">
-					<font fontName="Segoe UI" size="8" isItalic="false"/>
+					<font fontName="SansSerif" size="8" isItalic="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[" Printing Date & Time : "+new SimpleDateFormat("dd/MM/yyyy hh:mm a").format(new Date())]]></textFieldExpression>
 			</textField>
@@ -627,7 +618,7 @@
 					<pen lineWidth="0.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Top">
-					<font fontName="Segoe UI" size="8"/>
+					<font fontName="SansSerif" size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Page No. "+$V{MASTER_CURRENT_PAGE}+" of "+$V{MASTER_TOTAL_PAGES}]]></textFieldExpression>
 			</textField>
@@ -640,7 +631,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Top">
-					<font fontName="Segoe UI" size="8" isItalic="false"/>
+					<font fontName="SansSerif" size="8" isItalic="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[" Printing Date & Time : "+new SimpleDateFormat("dd/MM/yyyy hh:mm a").format(new Date())]]></textFieldExpression>
 			</textField>
@@ -649,7 +640,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Right">
-					<font fontName="Segoe UI" size="8" isBold="false"/>
+					<font fontName="SansSerif" size="8" isBold="false"/>
 				</textElement>
 				<text><![CDATA[Powered by eGeneration]]></text>
 			</staticText>
@@ -661,7 +652,7 @@
 					<pen lineWidth="0.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Top">
-					<font fontName="Segoe UI" size="8"/>
+					<font fontName="SansSerif" size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Page No. "+$V{MASTER_CURRENT_PAGE}+" of "+$V{MASTER_TOTAL_PAGES}]]></textFieldExpression>
 			</textField>
@@ -680,7 +671,7 @@
 				</reportElement>
 				<box padding="0"/>
 				<textElement textAlignment="Left" verticalAlignment="Top" markup="html">
-					<font fontName="Segoe UI" size="9"/>
+					<font fontName="SansSerif" size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Signature Signature Signature Signature Signature Signature"]]></textFieldExpression>
 			</textField>

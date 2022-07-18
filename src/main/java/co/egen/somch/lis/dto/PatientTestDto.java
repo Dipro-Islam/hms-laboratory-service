@@ -39,5 +39,15 @@ public class PatientTestDto extends SearchDto {
 
     private LocalDateTime invoiceDate;
 
+    private String age;
+
+    private String departmentName;
+
+    private String sampleName;
+
+    private LocalDateTime receivedAt;
+
+    private LocalDateTime collectedAt;
+
     List<PatientTestDetailDto> patientTestDetailDtoList;
 }

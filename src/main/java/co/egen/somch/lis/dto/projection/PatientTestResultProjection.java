@@ -36,6 +36,7 @@ public class PatientTestResultProjection {
     private String normalRange;
     private String attributeName;
     private String attributeGroupName;
+    private Integer attributeGroupSerialNo;
     private String departmentName;
 
     @QueryProjection
@@ -66,10 +67,13 @@ public class PatientTestResultProjection {
     }
 
     @QueryProjection
-    public PatientTestResultProjection(String testItemName, String result, String measurementUnit, String normalRange) {
+    public PatientTestResultProjection(String testItemName, String result, String measurementUnit, String normalRange, String attributeName, String attributeGroupName, Integer attributeGroupSerialNo) {
         this.testItemName = testItemName;
         this.result = result;
         this.measurementUnit = measurementUnit;
         this.normalRange = normalRange;
+        this.attributeName = attributeName;
+        this.attributeGroupName = attributeGroupName;
+        this.attributeGroupSerialNo = attributeGroupSerialNo;
     }
 }

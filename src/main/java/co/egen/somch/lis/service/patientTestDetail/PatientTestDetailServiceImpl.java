@@ -63,6 +63,15 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
     }
 
     @Override
+    public PatientTestDetailDto getByTestItemIdAndPatientTestId(String testItemId, String patientTestId) {
+        if (StringUtils.isBlank(testItemId)) {
+            throw new NotFoundException(String.format("testItemId cannot be empty [%s]", testItemId));
+        }
+        PatientTestDetail patientTestDetail = patientTestDetailRepository.findByTestItemIdAndPatientTestId(testItemId,patientTestId).orElseThrow();
+        return PatientTestDetailTransformService.toPatientTestDetailDto(patientTestDetail, new PatientTestDetailDto());
+    }
+
+    @Override
     public Page<PatientTestDetailProjection> searchPatientTestDetailPage(PatientTestDetailDto patientTestDetailDto) {
         if (patientTestDetailDto == null) {
             throw new NotFoundException("patientTestDetailDto cannot be empty!");
