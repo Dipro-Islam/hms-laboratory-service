@@ -19,7 +19,7 @@ import java.util.List;
 @Data
 @NoArgsConstructor
 @Accessors(chain = true)
-public class TestItemAttributeGroup extends Auditable  {
+public class TestItemAttributeGroup extends Auditable {
 
     @Id
     @GeneratedValue(generator = "uuid")

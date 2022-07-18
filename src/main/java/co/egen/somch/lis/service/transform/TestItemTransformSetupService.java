@@ -50,7 +50,7 @@ public class TestItemTransformSetupService {
                 .setSampleCollectionNote(testItemDto.getSampleCollectionNote());
     }
 
-    public static TestDetailForPrescriptionDto toTestDetailForPrescriptionDto(TestItem testItem, TestDetailForPrescriptionDto dto){
+    public static TestDetailForPrescriptionDto toTestDetailForPrescriptionDto(TestItem testItem, TestDetailForPrescriptionDto dto) {
         return dto.setInvestigationId(testItem.getId())
                 .setInvestigationName(testItem.getItemName())
                 .setInvestigationCode(testItem.getTestItemCode())

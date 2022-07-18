@@ -6,7 +6,15 @@ import co.egen.somch.lis.dto.projection.PatientTestDetailForResultProjection;
 import co.egen.somch.lis.dto.projection.PatientTestResultProjection;
 import co.egen.somch.lis.dto.projection.QPatientTestDetailForResultProjection;
 import co.egen.somch.lis.dto.projection.QPatientTestResultProjection;
-import co.egen.somch.lis.entity.*;
+import co.egen.somch.lis.entity.PatientTest;
+import co.egen.somch.lis.entity.QAnalyzerAttributeNew;
+import co.egen.somch.lis.entity.QPatientTest;
+import co.egen.somch.lis.entity.QPatientTestDetail;
+import co.egen.somch.lis.entity.QPatientTestResult;
+import co.egen.somch.lis.entity.QTestItem;
+import co.egen.somch.lis.entity.QTestItemAttribute;
+import co.egen.somch.lis.entity.QTestItemAttributeGroup;
+import co.egen.somch.lis.entity.QTestReferenceValue;
 import co.egen.somch.lis.repository.PatientTestRepository;
 import co.egen.somch.lis.service.predicate.PatientTestPredicate;
 import com.querydsl.core.BooleanBuilder;
@@ -57,7 +65,7 @@ public class PatientTestServiceImpl implements PatientTestService {
     @Override
     public PatientTestDto searchPatientTest(PatientTestDto patientTestDto) {
         Predicate predicate = PatientTestPredicate.searchPatientTest(patientTestDto);
-        var patientTestDto1= new PatientTestDto();
+        var patientTestDto1 = new PatientTestDto();
         BeanUtils.copyProperties(patientTestRepository.findOne(predicate).orElseThrow(), patientTestDto1);
         return patientTestDto1;
     }

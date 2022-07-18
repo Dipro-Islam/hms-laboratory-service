@@ -36,7 +36,7 @@ public class PatientTestDetailForResultProjection {
     private String testTemplateId;
 
     @QueryProjection
-    public PatientTestDetailForResultProjection(String patientTestId, String testItemAttributeId, String invoiceId, String invoiceDtlId, String testItemId, String analyzerId, Integer testItemAttributeSerialNo, String attributeGroupId,String testItemAttributeName, String machineAttribute, String analyzerName, String testItemAttributeUnit, String testGroupId, String referenceID, String referenceValue, Integer attributeGroupSerialNo, String measurementUnit, String departmentId, String departmentName, Integer urgentReportTime, String patientTestDetailId, String normalRange, String testTemplateId) {
+    public PatientTestDetailForResultProjection(String patientTestId, String testItemAttributeId, String invoiceId, String invoiceDtlId, String testItemId, String analyzerId, Integer testItemAttributeSerialNo, String attributeGroupId, String testItemAttributeName, String machineAttribute, String analyzerName, String testItemAttributeUnit, String testGroupId, String referenceID, String referenceValue, Integer attributeGroupSerialNo, String measurementUnit, String departmentId, String departmentName, Integer urgentReportTime, String patientTestDetailId, String normalRange, String testTemplateId) {
         this.patientTestId = patientTestId;
         this.testItemAttributeId = testItemAttributeId;
         this.invoiceId = invoiceId;
