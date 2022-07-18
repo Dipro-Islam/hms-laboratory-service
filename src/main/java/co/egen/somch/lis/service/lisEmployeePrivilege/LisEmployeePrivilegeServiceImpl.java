@@ -3,6 +3,7 @@ package co.egen.somch.lis.service.lisEmployeePrivilege;
 import co.egen.somch.lis.dto.LisEmployeePrivilegeDto;
 import co.egen.somch.lis.entity.LisEmployeePrivilege;
 import co.egen.somch.lis.exception.NotFoundException;
+import co.egen.somch.lis.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.lis.repository.LisEmployeePrivilegeRepository;
 import co.egen.somch.lis.service.transform.LisEmployeePrivilegeTransformService;
 import lombok.AllArgsConstructor;
@@ -19,6 +20,7 @@ import java.util.List;
 public class LisEmployeePrivilegeServiceImpl implements LisEmployeePrivilegeService {
     private final LisEmployeePrivilegeRepository lisEmployeePrivilegeRepository;
     private final EntityManager entityManager;
+    private final RegistrationSupport registrationSupport;
 
     @Override
     public LisEmployeePrivilegeDto saveLisEmployeePrivilege(LisEmployeePrivilegeDto lisEmployeePrivilegeDto) {
