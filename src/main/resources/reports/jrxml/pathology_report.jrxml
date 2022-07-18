@@ -459,7 +459,7 @@
 									<reportElement x="0" y="0" width="545" height="30" uuid="d2a8c31b-e78c-439d-ba55-2522d778e3e7"/>
 									<box leftPadding="9"/>
 									<textElement textAlignment="Left" verticalAlignment="Middle">
-										<font fontName="Segoe UI" size="12" isBold="true" isUnderline="true"/>
+										<font fontName="SansSerif" size="12" isBold="true" isUnderline="true"/>
 									</textElement>
 									<textFieldExpression><![CDATA[$F{attributeGroupName}]]></textFieldExpression>
 								</textField>
@@ -483,7 +483,7 @@
 										<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 									</box>
 									<textElement textAlignment="Left" verticalAlignment="Middle">
-										<font isBold="true"/>
+										<font fontName="SansSerif" isBold="true"/>
 									</textElement>
 									<text><![CDATA[Name of Test]]></text>
 								</staticText>
@@ -504,7 +504,7 @@
 										<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 									</box>
 									<textElement textAlignment="Left" verticalAlignment="Top">
-										<font fontName="Segoe UI" size="10"/>
+										<font fontName="SansSerif" size="10"/>
 										<paragraph lineSpacing="Proportional" leftIndent="5"/>
 									</textElement>
 									<textFieldExpression><![CDATA[$F{attributeName}]]></textFieldExpression>
@@ -523,7 +523,7 @@
 								<staticText>
 									<reportElement mode="Opaque" x="0" y="0" width="150" height="20" backcolor="rgba(217, 217, 217, 0.33333334)" uuid="9f68e0aa-3413-4cf3-91d3-701322bc8c46"/>
 									<textElement textAlignment="Left" verticalAlignment="Middle">
-										<font isBold="true"/>
+										<font fontName="SansSerif" isBold="true"/>
 									</textElement>
 									<text><![CDATA[Result]]></text>
 								</staticText>
@@ -538,7 +538,7 @@
 								<textField isBlankWhenNull="true">
 									<reportElement x="0" y="0" width="150" height="15" uuid="fabd1bb2-8208-466d-9477-1cfb0d70400f"/>
 									<textElement textAlignment="Left" verticalAlignment="Top">
-										<font fontName="Segoe UI" size="10"/>
+										<font fontName="SansSerif" size="10"/>
 									</textElement>
 									<textFieldExpression><![CDATA[null!=$F{result} && !$F{result}.isEmpty() ? $F{result}+"  "+$F{measurementUnit} : ""]]></textFieldExpression>
 								</textField>
@@ -556,7 +556,7 @@
 								<staticText>
 									<reportElement mode="Opaque" x="0" y="0" width="200" height="20" backcolor="rgba(217, 217, 217, 0.33333334)" uuid="64834428-1c1e-4db3-9b8f-afd746d56d22"/>
 									<textElement textAlignment="Left" verticalAlignment="Middle">
-										<font isBold="true"/>
+										<font fontName="SansSerif" isBold="true"/>
 									</textElement>
 									<text><![CDATA[Normal Value]]></text>
 								</staticText>
@@ -571,7 +571,7 @@
 								<textField isBlankWhenNull="true">
 									<reportElement x="0" y="0" width="200" height="15" uuid="a8a70389-4169-4fea-ac41-510bfc8d2b35"/>
 									<textElement textAlignment="Left" verticalAlignment="Top">
-										<font fontName="Segoe UI" size="10"/>
+										<font fontName="SansSerif" size="10"/>
 									</textElement>
 									<textFieldExpression><![CDATA[$F{normalRange}]]></textFieldExpression>
 								</textField>
