@@ -15,9 +15,10 @@ import co.egen.somch.lis.entity.QTestItem;
 import co.egen.somch.lis.entity.QTestItemAttribute;
 import co.egen.somch.lis.entity.QTestItemAttributeGroup;
 import co.egen.somch.lis.entity.QTestReferenceValue;
+import co.egen.somch.lis.entity.QTestSample;
 import co.egen.somch.lis.repository.PatientTestRepository;
+import co.egen.somch.lis.request_dto.PathologyReportRequestDto;
 import co.egen.somch.lis.service.predicate.PatientTestPredicate;
-import co.egen.somch.lis.utils.Utils;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -30,7 +31,6 @@ import org.springframework.stereotype.Service;
 import javax.persistence.EntityManager;
 import java.util.List;
 import java.util.Objects;
-import java.util.stream.Collectors;
 
 @Slf4j
 @AllArgsConstructor
@@ -129,16 +129,20 @@ public class PatientTestServiceImpl implements PatientTestService {
     }
 
     @Override
-    public List<PatientTestResultProjection> getPatientTestForTestResult(String patientTestId, String testItemId) {
+    public List<PatientTestResultProjection> getPatientTestForTestResult(PathologyReportRequestDto pathologyReportRequestDto) {
         final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
         final QPatientTest qPatientTest = QPatientTest.patientTest;
         final QTestItem qTestItem = QTestItem.testItem;
         final QTestItemAttributeGroup qTestItemAttributeGroup = QTestItemAttributeGroup.testItemAttributeGroup;
         final QPatientTestResult qPatientTestResult = QPatientTestResult.patientTestResult;
+        final QTestSample qTestSample = QTestSample.testSample;
 
         BooleanBuilder booleanBuilder = new BooleanBuilder();
-        booleanBuilder.and(qPatientTest.id.eq(patientTestId));
-        booleanBuilder.and(qTestItem.id.eq(testItemId));
+        booleanBuilder.and(qPatientTest.id.eq(pathologyReportRequestDto.getPatientTestId()));
+        booleanBuilder.and(qTestItem.departmentId.eq(pathologyReportRequestDto.getDepartmentId()));
+        booleanBuilder.and(qTestItem.sampleId.eq(pathologyReportRequestDto.getSampleId()));
+        booleanBuilder.and(qTestItem.testTemplateId.eq(pathologyReportRequestDto.getTestTemplateId()));
+        booleanBuilder.and(qTestItem.reportGroup.eq(pathologyReportRequestDto.getReportGroup()));
         booleanBuilder.and(qPatientTestResult.showInd.eq(1));
 
         final JPAQuery<PatientTest> patientTestJPAQuery = new JPAQuery<>(entityManager);
@@ -147,6 +151,7 @@ public class PatientTestServiceImpl implements PatientTestService {
                 .join(qPatientTest.patientTestDetailList, qPatientTestDetail)
                 .join(qPatientTestDetail.testItem, qTestItem)
                 .leftJoin(qTestItem.patientTestResultList, qPatientTestResult)
+                .leftJoin(qTestItem.testSample, qTestSample)
                 .leftJoin(qPatientTestResult.testItemAttributeGroup, qTestItemAttributeGroup)
                 .where(booleanBuilder)
                 .orderBy(qTestItemAttributeGroup.attributeGroupName.asc())
@@ -162,7 +167,10 @@ public class PatientTestServiceImpl implements PatientTestService {
                                     Objects.nonNull(qPatientTestResult)? qPatientTestResult.normalRange : null,
                                     Objects.nonNull(qPatientTestResult)? qPatientTestResult.attributeName : null,
                                     Objects.nonNull(qTestItemAttributeGroup)? qTestItemAttributeGroup.attributeGroupName : null,
-                                    Objects.nonNull(qTestItemAttributeGroup)? qTestItemAttributeGroup.attributeGroupSerialNo : null
+                                    Objects.nonNull(qTestItemAttributeGroup)? qTestItemAttributeGroup.attributeGroupSerialNo : null,
+                                    Objects.nonNull(qTestItem)? qTestItem.departmentName : null,
+                                    Objects.nonNull(qTestSample)? qTestSample.sampleName : null,
+                                    Objects.nonNull(qTestItem)? qTestItem.id : null
 
                             )).fetch();
 

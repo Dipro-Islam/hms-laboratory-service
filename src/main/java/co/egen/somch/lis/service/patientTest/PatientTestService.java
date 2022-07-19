@@ -3,6 +3,7 @@ package co.egen.somch.lis.service.patientTest;
 import co.egen.somch.lis.dto.PatientTestDto;
 import co.egen.somch.lis.dto.projection.PatientTestDetailForResultProjection;
 import co.egen.somch.lis.dto.projection.PatientTestResultProjection;
+import co.egen.somch.lis.request_dto.PathologyReportRequestDto;
 
 import java.util.List;
 
@@ -19,5 +20,5 @@ public interface PatientTestService {
 
     List<PatientTestDetailForResultProjection> searchPatientTestForTestResult(String patientTestId, String testItemId);
 
-    List<PatientTestResultProjection> getPatientTestForTestResult(String patientTestId, String testItemId);
+    List<PatientTestResultProjection> getPatientTestForTestResult(PathologyReportRequestDto pathologyReportRequestDto);
 }

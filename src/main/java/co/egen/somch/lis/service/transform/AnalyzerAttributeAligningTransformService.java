@@ -18,7 +18,7 @@ public class AnalyzerAttributeAligningTransformService {
                 .setId(analyzerAttributeAligningDto.getId())
                 .setAnalyzerAttribute(new AnalyzerAttribute(analyzerAttributeAligningDto.getAnalyzerAttributeDto().getId()))
                 .setAnalyzerAttributeId(analyzerAttributeAligningDto.getAnalyzerAttributeDto().getId())
-                .setTestItem(new TestItem(analyzerAttributeAligningDto.getTestItemDto().getId()))
+                .setTestItem(new TestItem().setId(analyzerAttributeAligningDto.getTestItemDto().getId()))
                 .setTestItemId(analyzerAttributeAligningDto.getTestItemDto().getId());
     }
 

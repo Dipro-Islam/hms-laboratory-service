@@ -77,6 +77,9 @@ public class TestItem extends Auditable {
     @Column(name = "sample_collection_note")
     private String sampleCollectionNote;
 
+    @Column(name = "report_group")
+    private Integer reportGroup;
+
     @OneToMany(mappedBy = "testItem", fetch = FetchType.LAZY)
     private List<TestItemAttribute> testItemAttributeList;
 
@@ -88,8 +91,4 @@ public class TestItem extends Auditable {
 
     @OneToMany(mappedBy = "testItem", fetch = FetchType.LAZY)
     private List<PatientTestResult> patientTestResultList;
-
-    public TestItem(String id) {
-        this.id = id;
-    }
 }
