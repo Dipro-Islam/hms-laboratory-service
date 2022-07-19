@@ -17,6 +17,7 @@ import co.egen.somch.lis.entity.QTestItemAttributeGroup;
 import co.egen.somch.lis.entity.QTestReferenceValue;
 import co.egen.somch.lis.repository.PatientTestRepository;
 import co.egen.somch.lis.service.predicate.PatientTestPredicate;
+import co.egen.somch.lis.utils.Utils;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -28,6 +29,8 @@ import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
 import java.util.List;
+import java.util.Objects;
+import java.util.stream.Collectors;
 
 @Slf4j
 @AllArgsConstructor
@@ -134,41 +137,47 @@ public class PatientTestServiceImpl implements PatientTestService {
         final QPatientTestResult qPatientTestResult = QPatientTestResult.patientTestResult;
 
         BooleanBuilder booleanBuilder = new BooleanBuilder();
-        booleanBuilder.and(qPatientTest.id.containsIgnoreCase(patientTestId));
-        booleanBuilder.and(qPatientTestDetail.testItem.id.containsIgnoreCase(testItemId));
+        booleanBuilder.and(qPatientTest.id.eq(patientTestId));
+        booleanBuilder.and(qTestItem.id.eq(testItemId));
+        booleanBuilder.and(qPatientTestResult.showInd.eq(1));
 
         final JPAQuery<PatientTest> patientTestJPAQuery = new JPAQuery<>(entityManager);
 
         patientTestJPAQuery.from(qPatientTest)
                 .join(qPatientTest.patientTestDetailList, qPatientTestDetail)
                 .join(qPatientTestDetail.testItem, qTestItem)
-                .leftJoin(qPatientTestDetail.patientTestResultList, qPatientTestResult)
+                .leftJoin(qTestItem.patientTestResultList, qPatientTestResult)
                 .leftJoin(qPatientTestResult.testItemAttributeGroup, qTestItemAttributeGroup)
-                .where(booleanBuilder);
+                .where(booleanBuilder)
+                .orderBy(qTestItemAttributeGroup.attributeGroupName.asc())
+                .orderBy(qTestItemAttributeGroup.attributeGroupSerialNo.asc());
+        try {
+            List<PatientTestResultProjection> patientTestResultProjections =
 
-        List<PatientTestResultProjection> patientTestResultProjections =
-                patientTestJPAQuery.select(new QPatientTestResultProjection(
-                        qPatientTest.patientName,
-                        null,
-                        qPatientTest.genderName,
-                        null,
-                        null,
-                        null,
-                        null,
-                        null,
-                        null,
-                        null,
-                        null,
-                        qTestItem.itemName,
-                        qPatientTestResult.result,
-                        qPatientTestResult.unit,
-                        qPatientTestResult.normalRange,
-                        qPatientTestResult.attributeName,
-                        qTestItemAttributeGroup.attributeGroupName,
-                        qTestItem.departmentName
-                )).fetch();
+                    patientTestJPAQuery.select(
+                            new QPatientTestResultProjection(
+                                    Objects.nonNull(qTestItem)? qTestItem.itemName : null,
+                                    Objects.nonNull(qPatientTestResult)? qPatientTestResult.result : null,
+                                    Objects.nonNull(qPatientTestResult)? qPatientTestResult.unit : null,
+                                    Objects.nonNull(qPatientTestResult)? qPatientTestResult.normalRange : null,
+                                    Objects.nonNull(qPatientTestResult)? qPatientTestResult.attributeName : null,
+                                    Objects.nonNull(qTestItemAttributeGroup)? qTestItemAttributeGroup.attributeGroupName : null,
+                                    Objects.nonNull(qTestItemAttributeGroup)? qTestItemAttributeGroup.attributeGroupSerialNo : null
 
-        return patientTestResultProjections;
+                            )).fetch();
+
+
+
+
+
+            /*return patientTestResultProjections.stream().map(patientTestResultProjection ->
+                            patientTestResultProjection.setAge(Utils.getAge(patientTestResultProjection.getDob().toLocalDate())))
+                    .collect(Collectors.toList());*/
+            return patientTestResultProjections;
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
+        throw new RuntimeException("Ex");
 
     }
 }

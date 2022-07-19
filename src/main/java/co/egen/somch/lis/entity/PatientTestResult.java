@@ -170,7 +170,11 @@ public class PatientTestResult extends Auditable {
     @Column(name = "test_item_attribute_id")
     private String testItemAttributeId;
 
-    @Column(name = "test_item_id")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "test_item_id", nullable = false, foreignKey = @ForeignKey(name = "fk_lis_patient_test_result_test_item_id"))
+    private TestItem testItem;
+
+    @Column(name = "test_item_id", insertable = false, updatable = false)
     private String testItemId;
 
     @Column(name = "test_template_id")

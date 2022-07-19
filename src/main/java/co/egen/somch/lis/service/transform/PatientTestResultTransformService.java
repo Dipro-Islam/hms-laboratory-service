@@ -4,6 +4,7 @@ import co.egen.somch.lis.dto.PatientTestResultDto;
 import co.egen.somch.lis.dto.projection.PatientTestDetailForResultProjection;
 import co.egen.somch.lis.entity.PatientTestDetail;
 import co.egen.somch.lis.entity.PatientTestResult;
+import co.egen.somch.lis.entity.TestItem;
 import co.egen.somch.lis.entity.TestItemAttributeGroup;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -115,7 +116,7 @@ public class PatientTestResultTransformService {
                 .setNormalRange(patientTestDetailForResultProjection.getReferenceValue())
                 .setShowInd(1)
                 .setTestItemAttributeId(patientTestDetailForResultProjection.getTestItemAttributeId())
-                .setTestItemId(patientTestDetailForResultProjection.getTestItemId())
+                .setTestItem(new TestItem().setId(patientTestDetailForResultProjection.getTestItemId()))
                 .setTestTemplateId(patientTestDetailForResultProjection.getTestTemplateId())
                 .setMachineAttribute(patientTestDetailForResultProjection.getMachineAttribute());
 

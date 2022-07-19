@@ -19,6 +19,8 @@ public interface PatientTestDetailService {
 
     PatientTestDetailDto getById(String id);
 
+    PatientTestDetailDto getByTestItemIdAndPatientTestId(String testItemId, String patientTestId);
+
     Page<PatientTestDetailProjection> searchPatientTestDetailPage(PatientTestDetailDto patientTestDetailDto);
 
     Page<ResultEntryProjection> patientDetailsList(PatientDetailsSearchDto patientDetailsSearchDto, Pageable pageable);

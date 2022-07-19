@@ -17,6 +17,8 @@ import java.time.LocalDateTime;
 public class PatientTestResultProjection {
     private String name;
     private String age;
+
+    private LocalDateTime dob;
     private String sex;
     private String registration;
     private String wardOpd;
@@ -30,16 +32,17 @@ public class PatientTestResultProjection {
     private String sigOfDod;
     private String testItemName;
     private String result;
-    private String measurement_unit;
+    private String measurementUnit;
     private String normalRange;
     private String attributeName;
     private String attributeGroupName;
+    private Integer attributeGroupSerialNo;
     private String departmentName;
 
     @QueryProjection
-    public PatientTestResultProjection(String name, String age, String sex, String registration, String wardOpd, String unit, String bed, String clinicalDx, LocalDateTime date, String invReg, String sigOfDod, String testItemName, String result, String measurement_unit, String normalRange, String attributeName, String attributeGroupName, String departmentName) {
+    public PatientTestResultProjection(String name, LocalDateTime dob, String sex, String registration, String wardOpd, String unit, String bed, String clinicalDx, LocalDateTime date, String invReg, String sigOfDod, String testItemName, String result, String measurementUnit, String normalRange, String attributeName, String attributeGroupName, String departmentName) {
         this.name = name;
-        this.age = age;
+        this.dob = dob;
         this.sex = sex;
         this.registration = registration;
         this.wardOpd = wardOpd;
@@ -51,10 +54,26 @@ public class PatientTestResultProjection {
         this.sigOfDod = sigOfDod;
         this.testItemName = testItemName;
         this.result = result;
-        this.measurement_unit = measurement_unit;
+        this.measurementUnit = measurementUnit;
         this.normalRange = normalRange;
         this.attributeName = attributeName;
         this.attributeGroupName = attributeGroupName;
         this.departmentName = departmentName;
+    }
+
+    @QueryProjection
+    public PatientTestResultProjection(String name) {
+        this.name = name;
+    }
+
+    @QueryProjection
+    public PatientTestResultProjection(String testItemName, String result, String measurementUnit, String normalRange, String attributeName, String attributeGroupName, Integer attributeGroupSerialNo) {
+        this.testItemName = testItemName;
+        this.result = result;
+        this.measurementUnit = measurementUnit;
+        this.normalRange = normalRange;
+        this.attributeName = attributeName;
+        this.attributeGroupName = attributeGroupName;
+        this.attributeGroupSerialNo = attributeGroupSerialNo;
     }
 }
