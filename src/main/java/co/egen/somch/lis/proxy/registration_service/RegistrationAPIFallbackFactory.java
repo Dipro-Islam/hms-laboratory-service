@@ -1,6 +1,6 @@
 package co.egen.somch.lis.proxy.registration_service;
 
-import co.egen.somch.common.dto.registration_service.EmployeeDto;
+//import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.proxy.registration_service.dto.EmployeeSearchDto;
@@ -13,23 +13,24 @@ import org.springframework.web.bind.annotation.RequestBody;
 
 
 @Component
-public class RegistrationAPIFallbackFactory implements FallbackFactory<RegistrationAPI> {
+public class RegistrationAPIFallbackFactory  {
 
-    @Autowired
-    private ApiResponseEntityFactory responseFactory;
+   /* @Autowired
+    private ApiResponseEntityFactory responseFactory;*/
 
-    @Override
+    /*@Override
     public RegistrationAPI create(Throwable cause) {
-        return new RegistrationAPI() {
+        return null; {
 
-            @Override
+            *//*@Override
             public ResponseEntity<ApiResponse<Page<EmployeeDto>>>
             getEmployeeList(@RequestBody EmployeeSearchDto employeeSearchDto) {
-                return responseFactory.errorResponse("update employee attribute error");
-            }
+                //return responseFactory.errorResponse("update employee attribute error");
+                return null;
+            }*//*
 
         };
-    }
+    }*/
 
 }
 
