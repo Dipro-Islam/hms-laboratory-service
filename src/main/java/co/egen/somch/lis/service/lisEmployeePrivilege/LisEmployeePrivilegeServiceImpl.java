@@ -1,11 +1,16 @@
 package co.egen.somch.lis.service.lisEmployeePrivilege;
 
+import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.lis.dto.EmployeeDto;
+import co.egen.somch.lis.dto.EmployeePrivilegeSearchDto;
 import co.egen.somch.lis.dto.LisEmployeePrivilegeDto;
 import co.egen.somch.lis.entity.LisEmployeePrivilege;
-import co.egen.somch.lis.exception.NotFoundException;
+import co.egen.somch.lis.entity.QLisEmployeePrivilege;
+import co.egen.somch.lis.proxy.registration_service.dto.EmployeeSearchDto;
 import co.egen.somch.lis.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.lis.repository.LisEmployeePrivilegeRepository;
 import co.egen.somch.lis.service.transform.LisEmployeePrivilegeTransformService;
+import com.querydsl.core.BooleanBuilder;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -42,7 +47,7 @@ public class LisEmployeePrivilegeServiceImpl implements LisEmployeePrivilegeServ
     @Override
     public LisEmployeePrivilegeDto getLisEmployeePrivilege(String id) {
         return LisEmployeePrivilegeTransformService.toLisEmployeePrivilegeDto(
-                lisEmployeePrivilegeRepository.findById(id).orElseThrow(() -> new NotFoundException("Test Sample", "id", id)),
+                lisEmployeePrivilegeRepository.findById(id).orElseThrow(() -> new NotFoundException("Test Sample not found for id : " + id)),
                 new LisEmployeePrivilegeDto());
     }
 
@@ -50,6 +55,31 @@ public class LisEmployeePrivilegeServiceImpl implements LisEmployeePrivilegeServ
     public List<LisEmployeePrivilegeDto> getAllLisEmployeePrivilegeDetail() {
         List<LisEmployeePrivilegeDto> LisEmployeePrivilegeRepositoryArrayList = new ArrayList<>();
         return LisEmployeePrivilegeTransformService.toLisEmployeePrivilegeDtoList(lisEmployeePrivilegeRepository.findAll(), LisEmployeePrivilegeRepositoryArrayList);
+    }
+
+    @Override
+    public List<EmployeeDto> getEmployeeListByPrivilege(EmployeePrivilegeSearchDto employeePrivilegeSearchDto) {
+
+        List<String> employeeIdList = new ArrayList<>();
+        QLisEmployeePrivilege qLisEmployeePrivilege = QLisEmployeePrivilege.lisEmployeePrivilege;
+        BooleanBuilder booleanBuilder = new BooleanBuilder();
+        if (null != employeePrivilegeSearchDto.getVerifiedInd())
+            booleanBuilder.and(qLisEmployeePrivilege.verifiedInd.eq(employeePrivilegeSearchDto.getVerifiedInd()));
+        if (null != employeePrivilegeSearchDto.getSubmitedInd())
+            booleanBuilder.and(qLisEmployeePrivilege.submitedInd.eq(employeePrivilegeSearchDto.getSubmitedInd()));
+        if (null != employeePrivilegeSearchDto.getFinalizedInd())
+            booleanBuilder.and(qLisEmployeePrivilege.finalizedInd.eq(employeePrivilegeSearchDto.getFinalizedInd()));
+        Iterable<LisEmployeePrivilege> lisEmployeePrivileges = lisEmployeePrivilegeRepository.findAll(booleanBuilder);
+
+        lisEmployeePrivileges.forEach(lisEmployeePrivilege -> {
+            employeeIdList.add(lisEmployeePrivilege.getRegEmployeeId());
+        });
+        EmployeeSearchDto employeeSearchDto = new EmployeeSearchDto();
+        employeeSearchDto.setEmployeeIdList(employeeIdList);
+        registrationSupport.getEmployeeList(employeeSearchDto);
+//        Page<co.egen.somch.common.dto.registration_service.EmployeeDto> employeeDtos = Objects.requireNonNull(registrationSupport.getEmployeeList(employeeSearchDto).getBody()).getData();
+//        employeeDtos.getContent();
+        return null;
     }
 
 }

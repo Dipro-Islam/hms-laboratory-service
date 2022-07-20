@@ -12,11 +12,12 @@ import javax.persistence.Id;
 import javax.persistence.Table;
 import java.time.Instant;
 
-@Entity
-@Table(name = "lis_employee_privilege")
+
 @Data
 @NoArgsConstructor
 @Accessors(chain = true)
+@Entity
+@Table(name = "lis_employee_privilege")
 public class LisEmployeePrivilege {
     @Id
     @GeneratedValue(generator = "uuid")
