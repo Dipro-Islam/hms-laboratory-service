@@ -15,7 +15,9 @@ import co.egen.somch.lis.entity.QTestItem;
 import co.egen.somch.lis.entity.QTestItemAttribute;
 import co.egen.somch.lis.entity.QTestItemAttributeGroup;
 import co.egen.somch.lis.entity.QTestReferenceValue;
+import co.egen.somch.lis.entity.QTestSample;
 import co.egen.somch.lis.repository.PatientTestRepository;
+import co.egen.somch.lis.request_dto.PathologyReportRequestDto;
 import co.egen.somch.lis.service.predicate.PatientTestPredicate;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
@@ -28,6 +30,7 @@ import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
 import java.util.List;
+import java.util.Objects;
 
 @Slf4j
 @AllArgsConstructor
@@ -126,49 +129,63 @@ public class PatientTestServiceImpl implements PatientTestService {
     }
 
     @Override
-    public List<PatientTestResultProjection> getPatientTestForTestResult(String patientTestId, String testItemId) {
+    public List<PatientTestResultProjection> getPatientTestForTestResult(PathologyReportRequestDto pathologyReportRequestDto) {
         final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
         final QPatientTest qPatientTest = QPatientTest.patientTest;
         final QTestItem qTestItem = QTestItem.testItem;
         final QTestItemAttributeGroup qTestItemAttributeGroup = QTestItemAttributeGroup.testItemAttributeGroup;
         final QPatientTestResult qPatientTestResult = QPatientTestResult.patientTestResult;
+        final QTestSample qTestSample = QTestSample.testSample;
 
         BooleanBuilder booleanBuilder = new BooleanBuilder();
-        booleanBuilder.and(qPatientTest.id.containsIgnoreCase(patientTestId));
-        booleanBuilder.and(qPatientTestDetail.testItem.id.containsIgnoreCase(testItemId));
+        booleanBuilder.and(qPatientTest.id.eq(pathologyReportRequestDto.getPatientTestId()));
+        booleanBuilder.and(qTestItem.departmentId.eq(pathologyReportRequestDto.getDepartmentId()));
+        booleanBuilder.and(qTestItem.sampleId.eq(pathologyReportRequestDto.getSampleId()));
+        booleanBuilder.and(qTestItem.testTemplateId.eq(pathologyReportRequestDto.getTestTemplateId()));
+        booleanBuilder.and(qTestItem.reportGroup.eq(pathologyReportRequestDto.getReportGroup()));
+        booleanBuilder.and(qPatientTestResult.showInd.eq(1));
 
         final JPAQuery<PatientTest> patientTestJPAQuery = new JPAQuery<>(entityManager);
 
         patientTestJPAQuery.from(qPatientTest)
                 .join(qPatientTest.patientTestDetailList, qPatientTestDetail)
                 .join(qPatientTestDetail.testItem, qTestItem)
-                .leftJoin(qPatientTestDetail.patientTestResultList, qPatientTestResult)
+                .leftJoin(qTestItem.patientTestResultList, qPatientTestResult)
+                .leftJoin(qTestItem.testSample, qTestSample)
                 .leftJoin(qPatientTestResult.testItemAttributeGroup, qTestItemAttributeGroup)
-                .where(booleanBuilder);
+                .where(booleanBuilder)
+                .orderBy(qTestItemAttributeGroup.attributeGroupName.asc())
+                .orderBy(qTestItemAttributeGroup.attributeGroupSerialNo.asc());
+        try {
+            List<PatientTestResultProjection> patientTestResultProjections =
 
-        List<PatientTestResultProjection> patientTestResultProjections =
-                patientTestJPAQuery.select(new QPatientTestResultProjection(
-                        qPatientTest.patientName,
-                        null,
-                        qPatientTest.genderName,
-                        null,
-                        null,
-                        null,
-                        null,
-                        null,
-                        null,
-                        null,
-                        null,
-                        qTestItem.itemName,
-                        qPatientTestResult.result,
-                        qPatientTestResult.unit,
-                        qPatientTestResult.normalRange,
-                        qPatientTestResult.attributeName,
-                        qTestItemAttributeGroup.attributeGroupName,
-                        qTestItem.departmentName
-                )).fetch();
+                    patientTestJPAQuery.select(
+                            new QPatientTestResultProjection(
+                                    Objects.nonNull(qTestItem) ? qTestItem.itemName : null,
+                                    Objects.nonNull(qPatientTestResult) ? qPatientTestResult.result : null,
+                                    Objects.nonNull(qPatientTestResult) ? qPatientTestResult.unit : null,
+                                    Objects.nonNull(qPatientTestResult) ? qPatientTestResult.normalRange : null,
+                                    Objects.nonNull(qPatientTestResult) ? qPatientTestResult.attributeName : null,
+                                    Objects.nonNull(qTestItemAttributeGroup) ? qTestItemAttributeGroup.attributeGroupName : null,
+                                    Objects.nonNull(qTestItemAttributeGroup) ? qTestItemAttributeGroup.attributeGroupSerialNo : null,
+                                    Objects.nonNull(qTestItem) ? qTestItem.departmentName : null,
+                                    Objects.nonNull(qTestSample) ? qTestSample.sampleName : null,
+                                    Objects.nonNull(qTestItem) ? qTestItem.id : null
 
-        return patientTestResultProjections;
+                            )).fetch();
+
+
+
+
+
+            /*return patientTestResultProjections.stream().map(patientTestResultProjection ->
+                            patientTestResultProjection.setAge(Utils.getAge(patientTestResultProjection.getDob().toLocalDate())))
+                    .collect(Collectors.toList());*/
+            return patientTestResultProjections;
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
+        throw new RuntimeException("Ex");
 
     }
 }

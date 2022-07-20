@@ -1,5 +1,7 @@
 package co.egen.somch.lis.service.patientTestResult;
 
+import co.egen.somch.lis.dto.PatientTestDetailDto;
+import co.egen.somch.lis.dto.PatientTestDto;
 import co.egen.somch.lis.dto.PatientTestResultDto;
 import co.egen.somch.lis.dto.PatientTestResultEntrySaveDto;
 import co.egen.somch.lis.dto.projection.PatientTestResultEntryProjection;
@@ -9,11 +11,16 @@ import co.egen.somch.lis.entity.PatientTestDetail;
 import co.egen.somch.lis.entity.PatientTestResult;
 import co.egen.somch.lis.entity.QPatientTestResult;
 import co.egen.somch.lis.entity.QTestItemAttributeGroup;
+import co.egen.somch.lis.enums.DepartmentName;
 import co.egen.somch.lis.exception.NotFoundException;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
 import co.egen.somch.lis.repository.PatientTestResultRepository;
+import co.egen.somch.lis.request_dto.PathologyReportRequestDto;
 import co.egen.somch.lis.service.patientTest.PatientTestService;
+import co.egen.somch.lis.service.patientTestDetail.PatientTestDetailService;
+import co.egen.somch.lis.service.testItem.TestItemSetupService;
 import co.egen.somch.lis.service.transform.PatientTestResultTransformService;
+import co.egen.somch.lis.utils.Utils;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
@@ -44,6 +51,8 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
     private final PatientTestResultRepository patientTestResultRepository;
     private final EntityManager entityManager;
     private final PatientTestService patientTestService;
+    private final TestItemSetupService testItemSetupService;
+    private final PatientTestDetailService patientTestDetailService;
 
     private final PatientTestDetailRepository patientTestDetailRepository;
 
@@ -102,17 +111,32 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
     }
 
     @Override
-    public byte[] generateLaboratoryHematologyReport(String patientTestId, String testItemId) throws JRException {
-        InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/hematology.jrxml");
+    public byte[] generateLaboratoryHematologyReport(PathologyReportRequestDto pathologyReportRequestDto) throws JRException {
+        InputStream reportFile = null;
+        if (pathologyReportRequestDto.getDepartmentName().equalsIgnoreCase(DepartmentName.HAEMATOLOGY.getValue())) {
+            reportFile = this.getClass().getResourceAsStream("/reports/jrxml/pathology_report.jrxml");
+        }
         if (Objects.isNull(reportFile)) {
             return new byte[0];
         }
-        List<PatientTestResultProjection> patientTestResultProjections = patientTestService.getPatientTestForTestResult(patientTestId, testItemId);
+        List<PatientTestResultProjection> patientTestResultProjections = patientTestService.getPatientTestForTestResult(pathologyReportRequestDto);
         Map<String, Object> params = new HashMap<>();
         params.put("patientTestResultProjections", patientTestResultProjections);
+        PatientTestDto patientTestDto = patientTestService.getById(pathologyReportRequestDto.getPatientTestId());
+        //TestItemProjection testItemProjection = testItemSetupService.getTestItemSetup(testItemId);
+        PatientTestDetailDto patientTestDetailDto;
+
+        patientTestDto.setAge(Utils.getAge(patientTestDto.getDob().toLocalDate()));
+        if (patientTestResultProjections.size() > 0) {
+            patientTestDto.setDepartmentName(patientTestResultProjections.get(0).getDepartmentName());
+            patientTestDto.setSampleName(patientTestResultProjections.get(0).getTestSampleName());
+            patientTestDetailDto = patientTestDetailService.getByTestItemIdAndPatientTestId(patientTestResultProjections.get(0).getTestItemId(), pathologyReportRequestDto.getPatientTestId());
+            patientTestDto.setCollectedAt(patientTestDetailDto.getCollectedAt());
+            patientTestDto.setReceivedAt(patientTestDetailDto.getReceivedAt());
+        }
 
         JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
-        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(patientTestResultProjections)));
+        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(patientTestDto)));
 
         return JasperExportManager.exportReportToPdf(jasperPrint);
     }
