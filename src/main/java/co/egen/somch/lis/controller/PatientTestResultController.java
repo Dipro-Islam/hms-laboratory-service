@@ -88,7 +88,7 @@ public class PatientTestResultController {
             headers.setContentType(MediaType.APPLICATION_PDF);
             headers.setContentDispositionFormData("filename", fileName);
             return ResponseEntity.status(HttpStatus.OK).headers(headers)
-                    .body(patientTestResultService.generateLaboratoryHematologyReport(pathologyReportRequestDto.getPatientTestId(), pathologyReportRequestDto.getTestItemId()));
+                    .body(patientTestResultService.generateLaboratoryHematologyReport(pathologyReportRequestDto));
         } catch (Exception ex) {
             log.error("Error in pathology hematology report {}", ex.getMessage());
             return apiResponseEntityFactory.errorResponse("Error");

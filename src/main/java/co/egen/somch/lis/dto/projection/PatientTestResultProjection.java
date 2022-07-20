@@ -38,6 +38,8 @@ public class PatientTestResultProjection {
     private String attributeGroupName;
     private Integer attributeGroupSerialNo;
     private String departmentName;
+    private String testSampleName;
+    private String testItemId;
 
     @QueryProjection
     public PatientTestResultProjection(String name, LocalDateTime dob, String sex, String registration, String wardOpd, String unit, String bed, String clinicalDx, LocalDateTime date, String invReg, String sigOfDod, String testItemName, String result, String measurementUnit, String normalRange, String attributeName, String attributeGroupName, String departmentName) {
@@ -67,7 +69,7 @@ public class PatientTestResultProjection {
     }
 
     @QueryProjection
-    public PatientTestResultProjection(String testItemName, String result, String measurementUnit, String normalRange, String attributeName, String attributeGroupName, Integer attributeGroupSerialNo) {
+    public PatientTestResultProjection(String testItemName, String result, String measurementUnit, String normalRange, String attributeName, String attributeGroupName, Integer attributeGroupSerialNo, String departmentName, String testSampleName, String testItemId) {
         this.testItemName = testItemName;
         this.result = result;
         this.measurementUnit = measurementUnit;
@@ -75,5 +77,8 @@ public class PatientTestResultProjection {
         this.attributeName = attributeName;
         this.attributeGroupName = attributeGroupName;
         this.attributeGroupSerialNo = attributeGroupSerialNo;
+        this.departmentName = departmentName;
+        this.testSampleName = testSampleName;
+        this.testItemId = testItemId;
     }
 }

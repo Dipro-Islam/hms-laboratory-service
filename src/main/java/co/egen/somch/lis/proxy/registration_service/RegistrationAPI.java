@@ -2,8 +2,9 @@ package co.egen.somch.lis.proxy.registration_service;
 
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.model.ApiResponse;
+import co.egen.somch.common.service.ProxyConfiguration;
 import co.egen.somch.lis.proxy.registration_service.dto.EmployeeSearchDto;
-import org.hibernate.proxy.ProxyConfiguration;
+
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
