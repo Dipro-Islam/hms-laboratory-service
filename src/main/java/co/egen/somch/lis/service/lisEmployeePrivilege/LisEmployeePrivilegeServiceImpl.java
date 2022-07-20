@@ -6,8 +6,6 @@ import co.egen.somch.lis.dto.EmployeePrivilegeSearchDto;
 import co.egen.somch.lis.dto.LisEmployeePrivilegeDto;
 import co.egen.somch.lis.entity.LisEmployeePrivilege;
 import co.egen.somch.lis.entity.QLisEmployeePrivilege;
-import co.egen.somch.lis.proxy.registration_service.dto.EmployeeSearchDto;
-import co.egen.somch.lis.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.lis.repository.LisEmployeePrivilegeRepository;
 import co.egen.somch.lis.service.transform.LisEmployeePrivilegeTransformService;
 import com.querydsl.core.BooleanBuilder;
@@ -25,7 +23,7 @@ import java.util.List;
 public class LisEmployeePrivilegeServiceImpl implements LisEmployeePrivilegeService {
     private final LisEmployeePrivilegeRepository lisEmployeePrivilegeRepository;
     private final EntityManager entityManager;
-    private final RegistrationSupport registrationSupport;
+   // private final RegistrationSupport registrationSupport;
 
     @Override
     public LisEmployeePrivilegeDto saveLisEmployeePrivilege(LisEmployeePrivilegeDto lisEmployeePrivilegeDto) {
@@ -74,9 +72,9 @@ public class LisEmployeePrivilegeServiceImpl implements LisEmployeePrivilegeServ
         lisEmployeePrivileges.forEach(lisEmployeePrivilege -> {
             employeeIdList.add(lisEmployeePrivilege.getRegEmployeeId());
         });
-        EmployeeSearchDto employeeSearchDto = new EmployeeSearchDto();
-        employeeSearchDto.setEmployeeIdList(employeeIdList);
-        registrationSupport.getEmployeeList(employeeSearchDto);
+//        EmployeeSearchDto employeeSearchDto = new EmployeeSearchDto();
+//        employeeSearchDto.setEmployeeIdList(employeeIdList);
+//        registrationSupport.getEmployeeList(employeeSearchDto);
 //        Page<co.egen.somch.common.dto.registration_service.EmployeeDto> employeeDtos = Objects.requireNonNull(registrationSupport.getEmployeeList(employeeSearchDto).getBody()).getData();
 //        employeeDtos.getContent();
         return null;
