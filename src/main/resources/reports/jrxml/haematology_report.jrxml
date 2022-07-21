@@ -21,6 +21,7 @@
 	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
 	<parameter name="TEST_RESULTS_DATA" class="java.util.List"/>
 	<parameter name="patientTestResultProjections" class="java.util.Collection"/>
+	<parameter name="reportTitle" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -435,6 +436,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle" markup="html">
 					<font fontName="SansSerif" size="12" isBold="true"/>
 				</textElement>
+				<textFieldExpression><![CDATA[$P{reportTitle}]]></textFieldExpression>
 			</textField>
 		</band>
 	</columnHeader>

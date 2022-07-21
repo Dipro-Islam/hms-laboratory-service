@@ -10,7 +10,8 @@ public enum SampleCollectionStatus {
     REPORT_FINALIZED(5),
     REPORT_ADDENUM(6),
     REPORT_PRINTED(7),
-    REPORT_DELIVERED(8);
+    REPORT_RECEIVED(8),
+    REPORT_DELIVERED(9);
 
     private final Integer value;
 

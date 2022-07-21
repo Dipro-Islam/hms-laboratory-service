@@ -34,6 +34,7 @@ import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.JasperReport;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
@@ -117,19 +118,22 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
     public byte[] generateLaboratoryHematologyReport(PathologyReportRequestDto pathologyReportRequestDto) throws JRException {
         TestTemplateDto testTemplateDto = testTemplateSetupService.getTestTemplateSetup(pathologyReportRequestDto.getTestTemplateId());
         InputStream reportFile = null;
-        if(testTemplateDto.getReportTitle().equalsIgnoreCase(PathologyReportName.HAEMATOLOGY.getValue())) {
+        if(testTemplateDto.getTemplateName().equalsIgnoreCase(PathologyReportName.HAEMATOLOGY.getValue())) {
             reportFile = this.getClass().getResourceAsStream("/reports/jrxml/haematology_report.jrxml");
-        } else if(testTemplateDto.getReportTitle().equalsIgnoreCase(PathologyReportName.BIOCHEMISTRY.getValue())) {
+        } else if(testTemplateDto.getReportTitle().equalsIgnoreCase(PathologyReportName.BIOCHEMISTRY.getValue())
+                || testTemplateDto.getReportTitle().equalsIgnoreCase(PathologyReportName.SEROLOGY.getValue())) {
             reportFile = this.getClass().getResourceAsStream("/reports/jrxml/biochemistry_report.jrxml");
         }
         if (Objects.isNull(reportFile)) {
             return new byte[0];
         }
-        List<PatientTestResultProjection> patientTestResultProjections = patientTestService.getPatientTestForTestResult(pathologyReportRequestDto);
+
+        List<PatientTestResultProjection> patientTestResultProjections = getSingleAttributeItemEmpty(patientTestService.getPatientTestForTestResult(pathologyReportRequestDto));
+
         Map<String, Object> params = new HashMap<>();
+        params.put("reportTitle", testTemplateDto.getReportTitle().toUpperCase());
         params.put("patientTestResultProjections", patientTestResultProjections);
         PatientTestDto patientTestDto = patientTestService.getById(pathologyReportRequestDto.getPatientTestId());
-        //TestItemProjection testItemProjection = testItemSetupService.getTestItemSetup(testItemId);
         PatientTestDetailDto patientTestDetailDto;
 
         patientTestDto.setAge(Utils.getAge(patientTestDto.getDob().toLocalDate()));
@@ -176,6 +180,28 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         patientTestDetailRepository.save(patientTestDetail);
 
         return true;
+    }
+
+    List<PatientTestResultProjection> getSingleAttributeItemEmpty(List<PatientTestResultProjection> patientTestResultProjections) {
+        List<PatientTestResultProjection> patientTestResultProjections1 = new ArrayList<>(patientTestResultProjections);
+        for(int i=0; i<patientTestResultProjections.size(); i++) {
+            Integer count = 0;
+            String testItemName = patientTestResultProjections.get(i).getTestItemName();
+            for(int j=0; j<patientTestResultProjections1.size(); j++) {
+                if(testItemName.equals(patientTestResultProjections1.get(j).getTestItemName())) {
+                    count+=1;
+                    if(count>1) {
+                        break;
+                    }
+                    patientTestResultProjections1.remove(j);
+                }
+            }
+            if(count==1) {
+                patientTestResultProjections.get(i).setTestItemName(StringUtils.EMPTY);
+            }
+
+        }
+        return patientTestResultProjections;
     }
 
 

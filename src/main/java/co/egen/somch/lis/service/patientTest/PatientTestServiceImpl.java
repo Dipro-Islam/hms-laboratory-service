@@ -156,23 +156,23 @@ public class PatientTestServiceImpl implements PatientTestService {
                 .where(booleanBuilder)
                 .orderBy(qTestItemAttributeGroup.attributeGroupName.asc())
                 .orderBy(qTestItemAttributeGroup.attributeGroupSerialNo.asc());
-        try {
-            List<PatientTestResultProjection> patientTestResultProjections =
 
-                    patientTestJPAQuery.select(
-                            new QPatientTestResultProjection(
-                                    Objects.nonNull(qTestItem)? qTestItem.itemName : null,
-                                    Objects.nonNull(qPatientTestResult)? qPatientTestResult.result : null,
-                                    Objects.nonNull(qPatientTestResult)? qPatientTestResult.unit : null,
-                                    Objects.nonNull(qPatientTestResult)? qPatientTestResult.normalRange : null,
-                                    Objects.nonNull(qPatientTestResult)? qPatientTestResult.attributeName : null,
-                                    Objects.nonNull(qTestItemAttributeGroup)? qTestItemAttributeGroup.attributeGroupName : null,
-                                    Objects.nonNull(qTestItemAttributeGroup)? qTestItemAttributeGroup.attributeGroupSerialNo : null,
-                                    Objects.nonNull(qTestItem)? qTestItem.departmentName : null,
-                                    Objects.nonNull(qTestSample)? qTestSample.sampleName : null,
-                                    Objects.nonNull(qTestItem)? qTestItem.id : null
+        List<PatientTestResultProjection> patientTestResultProjections =
 
-                            )).fetch();
+                patientTestJPAQuery.select(
+                        new QPatientTestResultProjection(
+                                Objects.nonNull(qTestItem) ? qTestItem.itemName : null,
+                                Objects.nonNull(qPatientTestResult) ? qPatientTestResult.result : null,
+                                Objects.nonNull(qPatientTestResult) ? qPatientTestResult.unit : null,
+                                Objects.nonNull(qPatientTestResult) ? qPatientTestResult.normalRange : null,
+                                Objects.nonNull(qPatientTestResult) ? qPatientTestResult.attributeName : null,
+                                Objects.nonNull(qTestItemAttributeGroup) ? qTestItemAttributeGroup.attributeGroupName : null,
+                                Objects.nonNull(qTestItemAttributeGroup) ? qTestItemAttributeGroup.attributeGroupSerialNo : null,
+                                Objects.nonNull(qTestItem) ? qTestItem.departmentName : null,
+                                Objects.nonNull(qTestSample) ? qTestSample.sampleName : null,
+                                Objects.nonNull(qTestItem) ? qTestItem.id : null
+
+                        )).fetch();
 
 
 
@@ -181,11 +181,7 @@ public class PatientTestServiceImpl implements PatientTestService {
             /*return patientTestResultProjections.stream().map(patientTestResultProjection ->
                             patientTestResultProjection.setAge(Utils.getAge(patientTestResultProjection.getDob().toLocalDate())))
                     .collect(Collectors.toList());*/
-            return patientTestResultProjections;
-        } catch (Exception ex) {
-            ex.printStackTrace();
-        }
-        throw new RuntimeException("Ex");
+        return patientTestResultProjections;
 
     }
 }
