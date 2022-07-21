@@ -10,10 +10,14 @@ import co.egen.somch.lis.dto.projection.PatientTestResultProjection;
 import co.egen.somch.lis.dto.projection.QPatientTestResultEntryProjection;
 import co.egen.somch.lis.entity.PatientTestDetail;
 import co.egen.somch.lis.entity.PatientTestResult;
+import co.egen.somch.lis.entity.QPatientTestDetail;
 import co.egen.somch.lis.entity.QPatientTestResult;
+import co.egen.somch.lis.entity.QTestItem;
 import co.egen.somch.lis.entity.QTestItemAttributeGroup;
 import co.egen.somch.lis.enums.PathologyReportName;
 import co.egen.somch.lis.exception.NotFoundException;
+import co.egen.somch.lis.projection.PathologyReportRequestProjection;
+import co.egen.somch.lis.projection.QPathologyReportRequestProjection;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
 import co.egen.somch.lis.repository.PatientTestResultRepository;
 import co.egen.somch.lis.request_dto.PathologyReportRequestDto;
@@ -114,12 +118,44 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
     }
 
     @Override
+    public PathologyReportRequestDto getPathologyReportRequestByPatientTestDetailId(String patientTestDetailId) throws JRException {
+        final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
+        final QTestItem qTestItem = QTestItem.testItem;
+        final BooleanBuilder booleanBuilder = new BooleanBuilder();
+        booleanBuilder.and(qPatientTestDetail.id.eq(patientTestDetailId));
+
+        final JPAQuery<PatientTestResult> patientTestResultJPAQuery = new JPAQuery<>(entityManager);
+        patientTestResultJPAQuery.from(qPatientTestDetail)
+                .leftJoin(qTestItem).on(qPatientTestDetail.testItemId.eq(qTestItem.id))
+                .where(booleanBuilder);
+
+        PathologyReportRequestDto pathologyReportRequestDto = new PathologyReportRequestDto();
+        PathologyReportRequestProjection pathologyReportRequestProjection =
+                patientTestResultJPAQuery.select(
+                        new QPathologyReportRequestProjection(qPatientTestDetail.patientTestId,
+                                qPatientTestDetail.departmentId,
+                                qTestItem.sampleId,
+                                qTestItem.testTemplateId,
+                                qTestItem.reportGroup
+                        )
+                ).fetchOne();
+
+        pathologyReportRequestDto.setPatientTestId(pathologyReportRequestProjection.getPatientTestId());
+        pathologyReportRequestDto.setDepartmentId(pathologyReportRequestProjection.getDepartmentId());
+        pathologyReportRequestDto.setSampleId(pathologyReportRequestProjection.getSampleId());
+        pathologyReportRequestDto.setReportGroup(pathologyReportRequestProjection.getReportGroup());
+        pathologyReportRequestDto.setTestTemplateId(pathologyReportRequestProjection.getTestTemplateId());
+        return pathologyReportRequestDto;
+
+    }
+
+    @Override
     public byte[] generateLaboratoryHematologyReport(PathologyReportRequestDto pathologyReportRequestDto) throws JRException {
         TestTemplateDto testTemplateDto = testTemplateSetupService.getTestTemplateSetup(pathologyReportRequestDto.getTestTemplateId());
         InputStream reportFile = null;
-        if(testTemplateDto.getReportTitle().equalsIgnoreCase(PathologyReportName.HAEMATOLOGY.getValue())) {
+        if (testTemplateDto.getReportTitle().equalsIgnoreCase(PathologyReportName.HAEMATOLOGY.getValue())) {
             reportFile = this.getClass().getResourceAsStream("/reports/jrxml/haematology_report.jrxml");
-        } else if(testTemplateDto.getReportTitle().equalsIgnoreCase(PathologyReportName.BIOCHEMISTRY.getValue())) {
+        } else if (testTemplateDto.getReportTitle().equalsIgnoreCase(PathologyReportName.BIOCHEMISTRY.getValue())) {
             reportFile = this.getClass().getResourceAsStream("/reports/jrxml/biochemistry_report.jrxml");
         }
         if (Objects.isNull(reportFile)) {
@@ -133,7 +169,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         PatientTestDetailDto patientTestDetailDto;
 
         patientTestDto.setAge(Utils.getAge(patientTestDto.getDob().toLocalDate()));
-        if(patientTestResultProjections.size()>0) {
+        if (patientTestResultProjections.size() > 0) {
             patientTestDto.setDepartmentName(patientTestResultProjections.get(0).getDepartmentName());
             patientTestDto.setSampleName(patientTestResultProjections.get(0).getTestSampleName());
             patientTestDetailDto = patientTestDetailService.getByTestItemIdAndPatientTestId(patientTestResultProjections.get(0).getTestItemId(), pathologyReportRequestDto.getPatientTestId());

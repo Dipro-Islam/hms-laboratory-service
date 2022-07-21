@@ -11,5 +11,6 @@ import java.util.Optional;
 @Repository
 public interface PatientTestDetailRepository extends JpaRepository<PatientTestDetail, String>, QuerydslPredicateExecutor<PatientTestDetail> {
     List<PatientTestDetail> findBySampleCollectionId(String sampleCollectionId);
+
     Optional<PatientTestDetail> findByTestItemIdAndPatientTestId(String testItemId, String patientTestId);
 }

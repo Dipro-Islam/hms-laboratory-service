@@ -161,16 +161,16 @@ public class PatientTestServiceImpl implements PatientTestService {
 
                     patientTestJPAQuery.select(
                             new QPatientTestResultProjection(
-                                    Objects.nonNull(qTestItem)? qTestItem.itemName : null,
-                                    Objects.nonNull(qPatientTestResult)? qPatientTestResult.result : null,
-                                    Objects.nonNull(qPatientTestResult)? qPatientTestResult.unit : null,
-                                    Objects.nonNull(qPatientTestResult)? qPatientTestResult.normalRange : null,
-                                    Objects.nonNull(qPatientTestResult)? qPatientTestResult.attributeName : null,
-                                    Objects.nonNull(qTestItemAttributeGroup)? qTestItemAttributeGroup.attributeGroupName : null,
-                                    Objects.nonNull(qTestItemAttributeGroup)? qTestItemAttributeGroup.attributeGroupSerialNo : null,
-                                    Objects.nonNull(qTestItem)? qTestItem.departmentName : null,
-                                    Objects.nonNull(qTestSample)? qTestSample.sampleName : null,
-                                    Objects.nonNull(qTestItem)? qTestItem.id : null
+                                    Objects.nonNull(qTestItem) ? qTestItem.itemName : null,
+                                    Objects.nonNull(qPatientTestResult) ? qPatientTestResult.result : null,
+                                    Objects.nonNull(qPatientTestResult) ? qPatientTestResult.unit : null,
+                                    Objects.nonNull(qPatientTestResult) ? qPatientTestResult.normalRange : null,
+                                    Objects.nonNull(qPatientTestResult) ? qPatientTestResult.attributeName : null,
+                                    Objects.nonNull(qTestItemAttributeGroup) ? qTestItemAttributeGroup.attributeGroupName : null,
+                                    Objects.nonNull(qTestItemAttributeGroup) ? qTestItemAttributeGroup.attributeGroupSerialNo : null,
+                                    Objects.nonNull(qTestItem) ? qTestItem.departmentName : null,
+                                    Objects.nonNull(qTestSample) ? qTestSample.sampleName : null,
+                                    Objects.nonNull(qTestItem) ? qTestItem.id : null
 
                             )).fetch();
 

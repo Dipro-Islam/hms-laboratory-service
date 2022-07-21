@@ -3,10 +3,10 @@ package co.egen.somch.lis.controller;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.PatientTestResultDto;
-import co.egen.somch.lis.dto.projection.PatientTestDetailProjection;
 import co.egen.somch.lis.dto.PatientTestResultEntrySaveDto;
 import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.request_dto.PathologyReportRequestDto;
+import co.egen.somch.lis.request_dto.PathologyReportRequestPatientTestDetailIdDto;
 import co.egen.somch.lis.service.patientTestResult.PatientTestResultService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -89,6 +89,22 @@ public class PatientTestResultController {
             headers.setContentDispositionFormData("filename", fileName);
             return ResponseEntity.status(HttpStatus.OK).headers(headers)
                     .body(patientTestResultService.generateLaboratoryHematologyReport(pathologyReportRequestDto));
+        } catch (Exception ex) {
+            log.error("Error in pathology hematology report {}", ex.getMessage());
+            return apiResponseEntityFactory.errorResponse("Error");
+        }
+    }
+
+    @PreAuthorize("hasAnyRole('system-admin')")
+    @PostMapping("/generate-pathology-hematology-report-by-patient-test-detail-id")
+    public ResponseEntity<?> generateLaboratoryHematologyReportByPatientTestDetailId(@RequestBody PathologyReportRequestPatientTestDetailIdDto pathologyReportRequestPatientTestDetailIdDto) {
+        try {
+            String fileName = UUID.randomUUID().toString().concat(".pdf");
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_PDF);
+            headers.setContentDispositionFormData("filename", fileName);
+            return ResponseEntity.status(HttpStatus.OK).headers(headers)
+                    .body(patientTestResultService.generateLaboratoryHematologyReport(patientTestResultService.getPathologyReportRequestByPatientTestDetailId(pathologyReportRequestPatientTestDetailIdDto.getPatientTestDetailId())));
         } catch (Exception ex) {
             log.error("Error in pathology hematology report {}", ex.getMessage());
             return apiResponseEntityFactory.errorResponse("Error");
