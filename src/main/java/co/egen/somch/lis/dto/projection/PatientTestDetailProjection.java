@@ -42,6 +42,14 @@ public class PatientTestDetailProjection {
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime invoiceDate;
+
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime deliveryDate;
+
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime finalizationDate;
     private Integer urgentFlag;
     private Integer urgentReportTime;
     private Integer normalReportTime;
@@ -50,14 +58,14 @@ public class PatientTestDetailProjection {
     private String testItemCode;
 
     @QueryProjection
-    public PatientTestDetailProjection(String id, String patientTestId, String invoiceNo, String invoiceId, String prescriptionId, String admissionId, String patientId, String testName, String testItemId, String departmentName, String departmentId, String specimen, String testSampleId, String containerName, String containerId, Integer status, String gender, LocalDateTime dob, String patientName, LocalDateTime invoiceDate, Integer urgentFlag, Integer urgentReportTime, Integer normalReportTime, String barcode, String sampleCollectionId, String testItemCode) {
+    public PatientTestDetailProjection(String id, String patientTestId, String invoiceNo, String invoiceId, String prescriptionId, String admissionId, LocalDateTime dob, String testName, String testItemId, String departmentName, String departmentId, String specimen, String testSampleId, String containerName, String containerId, Integer status, String patientId, String gender, String patientName, LocalDateTime invoiceDate, LocalDateTime deliveryDate, LocalDateTime finalizationDate, Integer urgentFlag, Integer urgentReportTime, Integer normalReportTime, String barcode, String sampleCollectionId, String testItemCode) {
         this.id = id;
         this.patientTestId = patientTestId;
         this.invoiceNo = invoiceNo;
         this.invoiceId = invoiceId;
         this.prescriptionId = prescriptionId;
         this.admissionId = admissionId;
-        this.patientId = patientId;
+        this.dob = dob;
         this.testName = testName;
         this.testItemId = testItemId;
         this.departmentName = departmentName;
@@ -67,25 +75,30 @@ public class PatientTestDetailProjection {
         this.containerName = containerName;
         this.containerId = containerId;
         this.status = status;
+        this.patientId = patientId;
         this.gender = gender;
-        this.dob = dob;
         this.patientName = patientName;
         this.invoiceDate = invoiceDate;
+        this.deliveryDate = deliveryDate;
+        this.finalizationDate = finalizationDate;
         this.urgentFlag = urgentFlag;
-        this.urgentReportTime= urgentReportTime;
+        this.urgentReportTime = urgentReportTime;
         this.normalReportTime = normalReportTime;
         this.barcode = barcode;
         this.sampleCollectionId = sampleCollectionId;
         this.testItemCode = testItemCode;
     }
 
+
     @QueryProjection
-    public PatientTestDetailProjection(String invoiceNo, String invoiceId, String prescriptionId, String admissionId, String patientId, String testName, String testItemId, String departmentName, String departmentId, String specimen, String testSampleId, String containerName, String containerId, Integer status, String gender, LocalDateTime dob, String patientName, LocalDateTime invoiceDate) {
+
+    public PatientTestDetailProjection(String patientTestId, String invoiceNo, String invoiceId, String prescriptionId, String admissionId, LocalDateTime dob, String testName, String testItemId, String departmentName, String departmentId, String specimen, String testSampleId, String containerName, String containerId, Integer status, String patientId, String gender, String patientName, LocalDateTime invoiceDate, LocalDateTime deliveryDate, LocalDateTime finalizationDate, Integer urgentFlag, Integer urgentReportTime, Integer normalReportTime, String barcode, String sampleCollectionId, String testItemCode) {
+        this.patientTestId = patientTestId;
         this.invoiceNo = invoiceNo;
         this.invoiceId = invoiceId;
         this.prescriptionId = prescriptionId;
         this.admissionId = admissionId;
-        this.patientId = patientId;
+        this.dob = dob;
         this.testName = testName;
         this.testItemId = testItemId;
         this.departmentName = departmentName;
@@ -95,9 +108,17 @@ public class PatientTestDetailProjection {
         this.containerName = containerName;
         this.containerId = containerId;
         this.status = status;
+        this.patientId = patientId;
         this.gender = gender;
-        this.dob = dob;
         this.patientName = patientName;
         this.invoiceDate = invoiceDate;
+        this.deliveryDate = deliveryDate;
+        this.finalizationDate = finalizationDate;
+        this.urgentFlag = urgentFlag;
+        this.urgentReportTime = urgentReportTime;
+        this.normalReportTime = normalReportTime;
+        this.barcode = barcode;
+        this.sampleCollectionId = sampleCollectionId;
+        this.testItemCode = testItemCode;
     }
 }
