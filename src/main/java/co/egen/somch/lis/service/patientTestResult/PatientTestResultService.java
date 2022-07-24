@@ -24,4 +24,6 @@ public interface PatientTestResultService {
     List<PatientTestResultEntryProjection> getAllPatientTestResultDetail(String patientTestDetailId);
 
     Boolean savePatientTestEntry(PatientTestResultEntrySaveDto patientTestResultEntrySaveDto);
+
+    PathologyReportRequestDto getPathologyReportRequestByPatientTestDetailId(String patientTestDetailId) throws JRException;
 }
