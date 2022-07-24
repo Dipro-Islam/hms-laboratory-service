@@ -219,23 +219,24 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
     }
 
     List<PatientTestResultProjection> getSingleAttributeItemEmpty(List<PatientTestResultProjection> patientTestResultProjections) {
-        List<PatientTestResultProjection> patientTestResultProjections1 = new ArrayList<>(patientTestResultProjections);
+        String matchValue = StringUtils.EMPTY;
         for(int i=0; i<patientTestResultProjections.size(); i++) {
-            Integer count = 0;
             String testItemName = patientTestResultProjections.get(i).getTestItemName();
-            for(int j=0; j<patientTestResultProjections1.size(); j++) {
-                if(testItemName.equals(patientTestResultProjections1.get(j).getTestItemName())) {
-                    count+=1;
-                    if(count>1) {
-                        break;
-                    }
-                    patientTestResultProjections1.remove(j);
+
+            if(patientTestResultProjections.size()==1) {
+                patientTestResultProjections.get(i).setTestItemName("");
+            }
+            else if (i + 1 == patientTestResultProjections.size() && !matchValue.equals(testItemName)) {
+                patientTestResultProjections.get(i).setTestItemName("");
+            }
+            else if (i + 1 < patientTestResultProjections.size()) {
+                if(!patientTestResultProjections.get(i+1).getTestItemName().equalsIgnoreCase(testItemName) && !testItemName.equalsIgnoreCase(matchValue)) {
+                    patientTestResultProjections.get(i).setTestItemName("");
+                }
+                else {
+                    matchValue = patientTestResultProjections.get(i).getTestItemName();
                 }
             }
-            if(count==1) {
-                patientTestResultProjections.get(i).setTestItemName(StringUtils.EMPTY);
-            }
-
         }
         return patientTestResultProjections;
     }
