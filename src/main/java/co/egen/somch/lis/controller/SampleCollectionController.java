@@ -80,4 +80,10 @@ public class SampleCollectionController {
         return apiResponseEntityFactory.getResponse(sampleCollectionService.sampleCollectionReceivedByBarcode(barcode));
     }
 
+    @GetMapping("/sample-recollect/{patientTestDetailsId}")
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<String>> sampleRecollect(@PathVariable("patientTestDetailsId") String patientTestDetailsId) {
+        return apiResponseEntityFactory.getResponse(sampleCollectionService.sampleRecollect(patientTestDetailsId));
+    }
+
 }

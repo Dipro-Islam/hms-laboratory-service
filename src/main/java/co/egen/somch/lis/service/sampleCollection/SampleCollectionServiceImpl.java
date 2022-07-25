@@ -112,6 +112,11 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
                         patientTestDetails.get(i).setTestSampleContainer(new TestSampleContainer().setId(patientTestDetailProjections.get(i).getContainerId()));
                         patientTestDetails.get(i).setCollectedAt(LocalDateTime.now());
                         patientTestDetails.get(i).setCollectedBy(currentEmployeeProvider.getCurrentEmployee().getUserId());
+                        if(Objects.nonNull(patientTestDetails.get(i).getCollectedCount())) {
+                            patientTestDetails.get(i).setCollectedCount(patientTestDetails.get(i).getCollectedCount()+1);
+                        } else {
+                            patientTestDetails.get(i).setCollectedCount(1);
+                        }
                     }
                 }
             }
@@ -178,6 +183,19 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
             }
         }
         return StatusEnum.DATA_IS_NOT_FOUND.getValue();
+    }
+
+    @Override
+    public String sampleRecollect(String patientDetailsId) {
+        if(StringUtils.isBlank(patientDetailsId)) {
+            throw new IllegalArgumentException("patientDetailsId should not be empty!");
+        }
+        PatientTestDetail patientTestDetail = patientTestDetailRepository.findById(patientDetailsId)
+                .orElseThrow(() -> new NotFoundException(String.format("Patient details is not found with id: [%s]", patientDetailsId)));
+
+        patientTestDetail.setStatus(0);
+        patientTestDetailRepository.save(patientTestDetail);
+        return StatusEnum.SAMPLE_RECOLLECT.getValue();
     }
 
     @Override
