@@ -7,6 +7,7 @@ import co.egen.somch.lis.dto.projection.PatientTestResultProjection;
 import co.egen.somch.lis.dto.projection.QPatientTestDetailForResultProjection;
 import co.egen.somch.lis.dto.projection.QPatientTestResultProjection;
 import co.egen.somch.lis.entity.PatientTest;
+import co.egen.somch.lis.entity.PatientTestDetail;
 import co.egen.somch.lis.entity.QAnalyzerAttributeNew;
 import co.egen.somch.lis.entity.QPatientTest;
 import co.egen.somch.lis.entity.QPatientTestDetail;
@@ -16,6 +17,7 @@ import co.egen.somch.lis.entity.QTestItemAttribute;
 import co.egen.somch.lis.entity.QTestItemAttributeGroup;
 import co.egen.somch.lis.entity.QTestReferenceValue;
 import co.egen.somch.lis.entity.QTestSample;
+import co.egen.somch.lis.repository.PatientTestDetailRepository;
 import co.egen.somch.lis.repository.PatientTestRepository;
 import co.egen.somch.lis.request_dto.PathologyReportRequestDto;
 import co.egen.somch.lis.service.predicate.PatientTestPredicate;
@@ -38,6 +40,7 @@ import java.util.Objects;
 public class PatientTestServiceImpl implements PatientTestService {
     private final PatientTestRepository patientTestRepository;
     private final EntityManager entityManager;
+    private final PatientTestDetailRepository patientTestDetailRepository;
 
     @Override
     public PatientTestDto save(PatientTestDto patientTestDto) {
@@ -56,11 +59,24 @@ public class PatientTestServiceImpl implements PatientTestService {
 
     @Override
     public PatientTestDto getById(String id) {
-        if(StringUtils.isBlank(id)) {
-            throw new NotFoundException(String.format("patientId cannot be empty [%s]",id));
+        if (StringUtils.isBlank(id)) {
+            throw new NotFoundException(String.format("patientId cannot be empty [%s]", id));
         }
         PatientTest patientTest = patientTestRepository.findById(id).orElseThrow();
-        var patientTestDto= new PatientTestDto();
+        var patientTestDto = new PatientTestDto();
+        BeanUtils.copyProperties(patientTest, patientTestDto);
+        return patientTestDto;
+    }
+
+    @Override
+    public PatientTestDto getByTestDetailId(String patientTestDetailId) {
+        PatientTestDetail patientTestDetail = patientTestDetailRepository.findById(patientTestDetailId).orElseThrow(() -> new co.egen.somch.lis.exception.NotFoundException("test detail", "id", patientTestDetailId));
+
+        if (StringUtils.isBlank(patientTestDetail.getPatientTestId())) {
+            throw new NotFoundException(String.format("patientId cannot be empty [%s]", patientTestDetail.getPatientTestId()));
+        }
+        PatientTest patientTest = patientTestRepository.findById(patientTestDetail.getPatientTestId()).orElseThrow(() -> new co.egen.somch.lis.exception.NotFoundException("patientTest", "id", patientTestDetailId));
+        var patientTestDto = new PatientTestDto();
         BeanUtils.copyProperties(patientTest, patientTestDto);
         return patientTestDto;
     }

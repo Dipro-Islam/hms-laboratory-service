@@ -21,4 +21,6 @@ public interface PatientTestService {
     List<PatientTestDetailForResultProjection> searchPatientTestForTestResult(String patientTestId, String testItemId);
 
     List<PatientTestResultProjection> getPatientTestForTestResult(PathologyReportRequestDto pathologyReportRequestDto);
+
+    PatientTestDto getByTestDetailId(String patientTestDetailId);
 }

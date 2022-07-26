@@ -66,8 +66,8 @@ public class PatientTestDetailController {
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAnyRole('system-admōin')")
-    public ResponseEntity<ApiResponse<PatientTestDetailDto>> getById(@PathVariable("id") String id) {
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<PatientTestDetailProjection>> getById(@PathVariable("id") String id) {
         return apiResponseEntityFactory.getResponse(patientTestDetailService.getById(id));
     }
 

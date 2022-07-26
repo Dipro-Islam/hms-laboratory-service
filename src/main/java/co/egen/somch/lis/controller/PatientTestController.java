@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.RestController;
 import javax.validation.Valid;
 
 @RestController
-@RequestMapping(path="/patient-test", produces = {"application/json"})
+@RequestMapping(path = "/patient-test", produces = {"application/json"})
 @Slf4j
 @RequiredArgsConstructor
 @Tag(name = "PatientTestController", description = "PatientTestController description")
@@ -57,6 +57,12 @@ public class PatientTestController {
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<PatientTestDto>> getById(@PathVariable("id") String id) {
         return apiResponseEntityFactory.getResponse(patientTestService.getById(id));
+    }
+
+    @GetMapping("by-test-detail-id/{id}")
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<PatientTestDto>> getByTestDetailId(@PathVariable("id") String id) {
+        return apiResponseEntityFactory.getResponse(patientTestService.getByTestDetailId(id));
     }
 
     @PostMapping("/search-patient-test")
