@@ -14,4 +14,5 @@ public interface SampleCollectionService {
     SampleCollectionDto getById(String id);
     String sampleCollectionReceivedByBarcode(String barcode);
     Page<SampleCollectionDto> searchSampleCollectionPage(SampleCollectionDto sampleCollectionDto);
+    String sampleRecollect(String patientDetailsId);
 }
