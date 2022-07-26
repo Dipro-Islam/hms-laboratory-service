@@ -4,6 +4,7 @@ import co.egen.somch.lis.dto.PatientTestDetailDto;
 import co.egen.somch.lis.dto.PatientTestDto;
 import co.egen.somch.lis.dto.PatientTestResultDto;
 import co.egen.somch.lis.dto.PatientTestResultEntrySaveDto;
+import co.egen.somch.lis.dto.PatientTestResultUpdateStatusDto;
 import co.egen.somch.lis.dto.TestTemplateDto;
 import co.egen.somch.lis.dto.projection.PatientTestResultEntryProjection;
 import co.egen.somch.lis.dto.projection.PatientTestResultProjection;
@@ -15,6 +16,7 @@ import co.egen.somch.lis.entity.QPatientTestResult;
 import co.egen.somch.lis.entity.QTestItem;
 import co.egen.somch.lis.entity.QTestItemAttributeGroup;
 import co.egen.somch.lis.enums.PathologyReportName;
+import co.egen.somch.lis.enums.SampleCollectionStatus;
 import co.egen.somch.lis.exception.NotFoundException;
 import co.egen.somch.lis.projection.PathologyReportRequestProjection;
 import co.egen.somch.lis.projection.QPathologyReportRequestProjection;
@@ -119,6 +121,25 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
     }
 
     @Override
+    public void patientTestDetailStatusUpdate(PatientTestResultUpdateStatusDto patientTestResultUpdateStatusDto) {
+
+        PatientTestDetail patientTestDetail = patientTestDetailRepository.findById(patientTestResultUpdateStatusDto.getPatientTestDetailId())
+                .orElseThrow(() -> new NotFoundException("Patient Test detail", "id", patientTestResultUpdateStatusDto.getPatientTestDetailId()));
+        if (SampleCollectionStatus.RESULT_ENTRY.equals(patientTestResultUpdateStatusDto.getSampleCollectionStatus())) {
+            patientTestDetail.setPreparedAt(LocalDateTime.now());
+//            patientTestDetail.setPreparedBy();
+        } else if (SampleCollectionStatus.REPORT_VERIFIED.equals(patientTestResultUpdateStatusDto.getSampleCollectionStatus())) {
+            patientTestDetail.setVerifiedAt(LocalDateTime.now());
+//            patientTestDetail.setVerifiedBy();
+        } else if (SampleCollectionStatus.REPORT_FINALIZED.equals(patientTestResultUpdateStatusDto.getSampleCollectionStatus())) {
+            patientTestDetail.setFinalizedAt(LocalDateTime.now());
+//            patientTestDetail.setFinalizedBy();
+        }
+        patientTestDetail.setStatus(patientTestResultUpdateStatusDto.getSampleCollectionStatus().getValue());
+        patientTestDetailRepository.save(patientTestDetail);
+    }
+
+    @Override
     public PathologyReportRequestDto getPathologyReportRequestByPatientTestDetailId(String patientTestDetailId) throws JRException {
         final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
         final QTestItem qTestItem = QTestItem.testItem;
@@ -154,9 +175,9 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
     public byte[] generateLaboratoryHematologyReport(PathologyReportRequestDto pathologyReportRequestDto) throws JRException {
         TestTemplateDto testTemplateDto = testTemplateSetupService.getTestTemplateSetup(pathologyReportRequestDto.getTestTemplateId());
         InputStream reportFile = null;
-        if(testTemplateDto.getTemplateName().equalsIgnoreCase(PathologyReportName.HAEMATOLOGY.getValue())) {
+        if (testTemplateDto.getTemplateName().equalsIgnoreCase(PathologyReportName.HAEMATOLOGY.getValue())) {
             reportFile = this.getClass().getResourceAsStream("/reports/jrxml/haematology_report.jrxml");
-        } else if(testTemplateDto.getReportTitle().equalsIgnoreCase(PathologyReportName.BIOCHEMISTRY.getValue())
+        } else if (testTemplateDto.getReportTitle().equalsIgnoreCase(PathologyReportName.BIOCHEMISTRY.getValue())
                 || testTemplateDto.getReportTitle().equalsIgnoreCase(PathologyReportName.SEROLOGY.getValue())) {
             reportFile = this.getClass().getResourceAsStream("/reports/jrxml/biochemistry_report.jrxml");
         }
@@ -206,6 +227,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         patientTestDetail.setPreparedBy(patientTestResultEntrySaveDto.getPreparedBy());
         patientTestDetail.setInterpretation(patientTestResultEntrySaveDto.getInterpretation());
         patientTestDetail.setComment(patientTestResultEntrySaveDto.getComments());
+        patientTestDetail.setStatus(SampleCollectionStatus.RESULT_ENTRY.getValue());
         if (null != patientTestResultEntrySaveDto.getFinalizedBy())
             patientTestDetail.setFinalizedAt(LocalDateTime.now());
         if (null != patientTestResultEntrySaveDto.getPreparedBy())
@@ -220,20 +242,17 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
 
     List<PatientTestResultProjection> getSingleAttributeItemEmpty(List<PatientTestResultProjection> patientTestResultProjections) {
         String matchValue = StringUtils.EMPTY;
-        for(int i=0; i<patientTestResultProjections.size(); i++) {
+        for (int i = 0; i < patientTestResultProjections.size(); i++) {
             String testItemName = patientTestResultProjections.get(i).getTestItemName();
 
-            if(patientTestResultProjections.size()==1) {
+            if (patientTestResultProjections.size() == 1) {
                 patientTestResultProjections.get(i).setTestItemName("");
-            }
-            else if (i + 1 == patientTestResultProjections.size() && !matchValue.equals(testItemName)) {
+            } else if (i + 1 == patientTestResultProjections.size() && !matchValue.equals(testItemName)) {
                 patientTestResultProjections.get(i).setTestItemName("");
-            }
-            else if (i + 1 < patientTestResultProjections.size()) {
-                if(!patientTestResultProjections.get(i+1).getTestItemName().equalsIgnoreCase(testItemName) && !testItemName.equalsIgnoreCase(matchValue)) {
+            } else if (i + 1 < patientTestResultProjections.size()) {
+                if (!patientTestResultProjections.get(i + 1).getTestItemName().equalsIgnoreCase(testItemName) && !testItemName.equalsIgnoreCase(matchValue)) {
                     patientTestResultProjections.get(i).setTestItemName("");
-                }
-                else {
+                } else {
                     matchValue = patientTestResultProjections.get(i).getTestItemName();
                 }
             }
