@@ -21,6 +21,7 @@ import co.egen.somch.lis.repository.PatientTestDetailRepository;
 import co.egen.somch.lis.service.predicate.PatientTestDetailPredicate;
 import co.egen.somch.lis.service.transform.PatientTestDetailTransformService;
 import co.egen.somch.lis.utils.Utils;
+import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -76,12 +77,64 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
     }
 
     @Override
-    public PatientTestDetailDto getById(String id) {
+    public PatientTestDetailProjection getById(String id) {
         if (StringUtils.isBlank(id)) {
             throw new NotFoundException(String.format("patientId cannot be empty [%s]", id));
         }
-        PatientTestDetail patientTestDetail = patientTestDetailRepository.findById(id).orElseThrow();
-        return PatientTestDetailTransformService.toPatientTestDetailDto(patientTestDetail, new PatientTestDetailDto());
+
+
+        final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
+
+        BooleanBuilder booleanBuilder = new BooleanBuilder();
+        booleanBuilder.and(qPatientTestDetail.id.eq(id));
+
+
+        final QTestSample qTestSample = QTestSample.testSample;
+        final QSampleCollection qSampleCollection = QSampleCollection.sampleCollection;
+        final QTestItem qTestItem = QTestItem.testItem;
+        final QTestSampleContainer qTestSampleContainer = QTestSampleContainer.testSampleContainer;
+        final QPatientTest qPatientTest = QPatientTest.patientTest;
+        final JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);
+        Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PatientTestDetail.class));
+        query.from(qPatientTestDetail)
+                .leftJoin(qPatientTestDetail.testSample, qTestSample)
+                .leftJoin(qPatientTestDetail.testItem, qTestItem)
+                .leftJoin(qPatientTestDetail.sampleCollection, qSampleCollection)
+                .leftJoin(qPatientTestDetail.testSampleContainer, qTestSampleContainer)
+                .leftJoin(qPatientTestDetail.patientTest, qPatientTest)
+                .where(booleanBuilder);
+
+
+        return query.select(new QPatientTestDetailProjection(
+                qPatientTestDetail.id,
+                qPatientTest.id,
+                qPatientTest.invoiceNcId,
+                qPatientTest.invoiceId,
+                qPatientTest.prescriptionNcId,
+                qPatientTest.admissionNcId,
+                qPatientTest.dob,
+                qTestItem.itemName,
+                qTestItem.id,
+                qTestItem.departmentName,
+                qTestItem.departmentId,
+                qTestItem.testSample.sampleName,
+                qTestItem.testSample.id,
+                qTestItem.testSampleContainer.sampleContainerName,
+                qTestItem.testSampleContainer.id,
+                qPatientTestDetail.status,
+                qPatientTest.genderName,
+                qPatientTest.patientNcId,
+                qPatientTest.patientName,
+                qPatientTest.invoiceDate,
+                qPatientTest.invoiceDate,
+                qPatientTest.invoiceDate,
+                qPatientTestDetail.urgentFlag,
+                qTestItem.urgentReportTime,
+                qTestItem.normalReportTime,
+                qSampleCollection.barcodeUid,
+                qSampleCollection.id,
+                qTestItem.testItemCode
+        )).fetchFirst();
     }
 
     @Override

@@ -17,7 +17,7 @@ public interface PatientTestDetailService {
 
     void delete(String id);
 
-    PatientTestDetailDto getById(String id);
+    PatientTestDetailProjection getById(String id);
 
     PatientTestDetailDto getByTestItemIdAndPatientTestId(String testItemId, String patientTestId);
 
