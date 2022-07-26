@@ -227,11 +227,12 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
             LocalDate localDate = LocalDate.now();
             String year = localDate.format(DateTimeFormatter.ofPattern("yy"));
             String month = localDate.format(DateTimeFormatter.ofPattern("MM"));
-            String barcodeValue = "S" + "01" + year + month;
+            String date = localDate.format(DateTimeFormatter.ofPattern("dd"));
+            String barcodeValue = "S" + year + month + date;
             var sampleCollectionDb = this.getFirstBarcodeByBarcodeUid(barcodeValue);
             String barcodeAuto;
             if (null != sampleCollectionDb) {
-                barcodeAuto = barcodeValue + StringUtil.joinerStringLastPartIncrement(sampleCollectionDb.getBarcodeUid(), 7, 1);
+                barcodeAuto = barcodeValue + StringUtil.joinerStringLastPartIncrement(sampleCollectionDb.getBarcodeUid(), 8, 1);
             } else {
                 barcodeAuto = barcodeValue + StringUtil.intToZeroAddedString(1, 7);
             }

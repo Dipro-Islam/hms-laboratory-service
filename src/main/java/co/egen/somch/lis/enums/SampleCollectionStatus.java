@@ -8,7 +8,7 @@ public enum SampleCollectionStatus {
     RESULT_ENTRY(3),
     REPORT_VERIFIED(4),
     REPORT_FINALIZED(5),
-    REPORT_ADDENUM(6),
+    REPORT_ADDENDUM(6),
     REPORT_PRINTED(7),
     REPORT_RECEIVED(8),
     REPORT_DELIVERED(9);

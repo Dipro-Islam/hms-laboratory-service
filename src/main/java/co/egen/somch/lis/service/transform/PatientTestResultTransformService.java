@@ -4,6 +4,7 @@ import co.egen.somch.lis.dto.PatientTestResultDto;
 import co.egen.somch.lis.dto.projection.PatientTestDetailForResultProjection;
 import co.egen.somch.lis.entity.PatientTestDetail;
 import co.egen.somch.lis.entity.PatientTestResult;
+import co.egen.somch.lis.entity.PatientTestResultLog;
 import co.egen.somch.lis.entity.TestItem;
 import co.egen.somch.lis.entity.TestItemAttributeGroup;
 import org.springframework.data.domain.Page;
@@ -127,5 +128,49 @@ public class PatientTestResultTransformService {
             patientTestResultList.add(toPatientTestResult(new PatientTestResult(), patientTestDetailForResultProjection));
         });
         return patientTestResultList;
+    }
+
+    public static PatientTestResultLog toPatientTestResultLog(PatientTestResultLog patientTestResultLog, PatientTestResult patientTestResult) {
+        return patientTestResultLog.setId(patientTestResult.getId())
+                .setTestResult(patientTestResult.getTestResult())
+                .setPathinvoicedtlId(patientTestResult.getPathinvoicedtlId())
+                .setInvoicedtlId(patientTestResult.getInvoicedtlId())
+                .setLabId(patientTestResult.getLabId())
+                .setItemId(patientTestResult.getItemId())
+                .setAnalyzerId(patientTestResult.getAnalyzerId())
+                .setTestAttributeId(patientTestResult.getTestAttributeId())
+                .setAttributeSerialNo(patientTestResult.getAttributeSerialNo())
+                .setAttributeName(patientTestResult.getAttributeName())
+                .setMachineAttribute(patientTestResult.getMachineAttribute())
+                .setAnalyzerDesc(patientTestResult.getAnalyzerDesc())
+                .setResult(patientTestResult.getResult())
+                .setResult1(patientTestResult.getResult1())
+                .setResult2(patientTestResult.getResult2())
+                .setResult3(patientTestResult.getResult3())
+                .setComments(patientTestResult.getComments())
+                .setNote(patientTestResult.getNote())
+                .setInterpretation(patientTestResult.getInterpretation())
+                .setPlainText(patientTestResult.getPlainText())
+                .setUnit(patientTestResult.getUnit())
+                .setTestGroupId(patientTestResult.getTestGroupId())
+                .setGroupTxt(patientTestResult.getGroupTxt())
+                .setReferencevalueId(patientTestResult.getReferencevalueId())
+                .setReferencevalue(patientTestResult.getReferencevalue())
+                .setTestMethod(patientTestResult.getTestMethod())
+                .setShowInRep(patientTestResult.getShowInRep())
+                .setResultType(patientTestResult.getResultType())
+                .setMachineInt(patientTestResult.getMachineInt())
+                .setMachineValArrived(patientTestResult.getMachineValArrived())
+                .setMacResArrOn(patientTestResult.getMacResArrOn())
+                .setMacResDone(patientTestResult.getMacResDone())
+                .setOriginalResult(patientTestResult.getOriginalResult())
+                .setRepeatQty(patientTestResult.getRepeatQty());
+    }
+
+    public static List<PatientTestResultLog> toPatientTestResultLogList(List<PatientTestResultLog> patientTestResultLogList, List<PatientTestResult> patientTestResultList) {
+        patientTestResultList.forEach(patientTestResult -> {
+            patientTestResultLogList.add(toPatientTestResultLog(new PatientTestResultLog(), patientTestResult));
+        });
+        return patientTestResultLogList;
     }
 }
