@@ -5,15 +5,7 @@ import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.lis.dto.SampleCollectionDto;
 import co.egen.somch.lis.dto.projection.PatientTestDetailProjection;
-import co.egen.somch.lis.entity.PatientTestDetail;
-import co.egen.somch.lis.entity.PatientTestResult;
-import co.egen.somch.lis.entity.QPatientTestDetail;
-import co.egen.somch.lis.entity.QSampleCollection;
-import co.egen.somch.lis.entity.QTestSample;
-import co.egen.somch.lis.entity.QTestSampleContainer;
-import co.egen.somch.lis.entity.SampleCollection;
-import co.egen.somch.lis.entity.TestSample;
-import co.egen.somch.lis.entity.TestSampleContainer;
+import co.egen.somch.lis.entity.*;
 import co.egen.somch.lis.enums.SampleCollectionStatus;
 import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
@@ -185,6 +177,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
         return StatusEnum.DATA_IS_NOT_FOUND.getValue();
     }
 
+    @Transactional
     @Override
     public String sampleRecollect(String patientDetailsId) {
         if(StringUtils.isBlank(patientDetailsId)) {
@@ -192,7 +185,11 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
         }
         PatientTestDetail patientTestDetail = patientTestDetailRepository.findById(patientDetailsId)
                 .orElseThrow(() -> new NotFoundException(String.format("Patient details is not found with id: [%s]", patientDetailsId)));
-
+        List<PatientTestResult> patientTestResultList = patientTestResultRepository.findPatientTestResultByPatientTestDetailId(patientDetailsId)
+                .orElseThrow(() -> new NotFoundException(String.format("patientTestResultList is not found with id: [%s]", patientDetailsId)));
+        if(patientTestResultList.size()>0) {
+            patientTestResultRepository.deleteAll(patientTestResultList);
+        }
         patientTestDetail.setStatus(0);
         patientTestDetailRepository.save(patientTestDetail);
         return StatusEnum.SAMPLE_RECOLLECT.getValue();
