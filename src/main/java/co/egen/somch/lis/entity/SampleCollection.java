@@ -29,7 +29,7 @@ public class SampleCollection extends Auditable {
     @GenericGenerator(name = "uuid", strategy = "uuid2")
     private String id;
 
-    @Column(name = "barcode_uid")
+    @Column(name = "barcode_uid", unique = true)
     private String barcodeUid;
 
     @ManyToOne(fetch = FetchType.LAZY)
