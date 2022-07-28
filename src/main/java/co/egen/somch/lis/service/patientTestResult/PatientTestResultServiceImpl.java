@@ -4,6 +4,7 @@ import co.egen.somch.lis.dto.PatientTestDetailDto;
 import co.egen.somch.lis.dto.PatientTestDto;
 import co.egen.somch.lis.dto.PatientTestResultDto;
 import co.egen.somch.lis.dto.PatientTestResultEntrySaveDto;
+import co.egen.somch.lis.dto.PatientTestResultPreviewReportDto;
 import co.egen.somch.lis.dto.PatientTestResultUpdateStatusDto;
 import co.egen.somch.lis.dto.TestTemplateDto;
 import co.egen.somch.lis.dto.projection.PatientTestResultEntryProjection;
@@ -32,6 +33,7 @@ import co.egen.somch.lis.utils.Utils;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.extern.slf4j.Slf4j;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperCompileManager;
@@ -206,6 +208,24 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(patientTestDto)));
 
         return JasperExportManager.exportReportToPdf(jasperPrint);
+    }
+
+    @Builder
+    public PatientTestResultPreviewReportDto generateLaboratoryHematologyPreviewReport(PathologyReportRequestDto pathologyReportRequestDto) {
+        TestTemplateDto testTemplateDto = testTemplateSetupService.getTestTemplateSetup(pathologyReportRequestDto.getTestTemplateId());
+        List<PatientTestResultProjection> patientTestResultProjections = getSingleAttributeItemEmpty(patientTestService.getPatientTestForTestResult(pathologyReportRequestDto));
+        PatientTestDto patientTestDto = patientTestService.getById(pathologyReportRequestDto.getPatientTestId());
+        PatientTestDetailDto patientTestDetailDto;
+        patientTestDto.setAge(Utils.getAge(patientTestDto.getDob().toLocalDate()));
+        if (patientTestResultProjections.size() > 0) {
+            patientTestDto.setDepartmentName(patientTestResultProjections.get(0).getDepartmentName());
+            patientTestDto.setSampleName(patientTestResultProjections.get(0).getTestSampleName());
+            patientTestDetailDto = patientTestDetailService.getByTestItemIdAndPatientTestId(patientTestResultProjections.get(0).getTestItemId(), pathologyReportRequestDto.getPatientTestId());
+            patientTestDto.setCollectedAt(patientTestDetailDto.getCollectedAt());
+            patientTestDto.setReceivedAt(patientTestDetailDto.getReceivedAt());
+        }
+        return PatientTestResultPreviewReportDto.builder().patientTestDto(patientTestDto).testTemplateDto(testTemplateDto).patientTestResultProjections(patientTestResultProjections).build();
+
     }
 
     @Override

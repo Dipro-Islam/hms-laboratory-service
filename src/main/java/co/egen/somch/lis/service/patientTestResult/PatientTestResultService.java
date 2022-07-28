@@ -2,6 +2,7 @@ package co.egen.somch.lis.service.patientTestResult;
 
 import co.egen.somch.lis.dto.PatientTestResultDto;
 import co.egen.somch.lis.dto.PatientTestResultEntrySaveDto;
+import co.egen.somch.lis.dto.PatientTestResultPreviewReportDto;
 import co.egen.somch.lis.dto.PatientTestResultUpdateStatusDto;
 import co.egen.somch.lis.dto.projection.PatientTestResultEntryProjection;
 import co.egen.somch.lis.request_dto.PathologyReportRequestDto;
@@ -29,4 +30,6 @@ public interface PatientTestResultService {
     PathologyReportRequestDto getPathologyReportRequestByPatientTestDetailId(String patientTestDetailId) throws JRException;
 
     void patientTestDetailStatusUpdate(PatientTestResultUpdateStatusDto patientTestResultUpdateStatusDto);
+
+    PatientTestResultPreviewReportDto generateLaboratoryHematologyPreviewReport(PathologyReportRequestDto pathologyReportRequestDto);
 }
