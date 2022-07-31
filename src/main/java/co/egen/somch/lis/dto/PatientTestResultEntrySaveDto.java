@@ -21,4 +21,5 @@ public class PatientTestResultEntrySaveDto {
     String comments;
     String interpretation;
     String preparedBy;
+    String patientTestDetailId;
 }

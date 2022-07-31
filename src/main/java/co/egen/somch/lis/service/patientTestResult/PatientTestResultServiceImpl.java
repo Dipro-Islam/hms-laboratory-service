@@ -25,7 +25,7 @@ import co.egen.somch.lis.repository.PatientTestResultRepository;
 import co.egen.somch.lis.request_dto.PathologyReportRequestDto;
 import co.egen.somch.lis.service.patientTest.PatientTestService;
 import co.egen.somch.lis.service.patientTestDetail.PatientTestDetailService;
-import co.egen.somch.lis.service.testItem.TestItemSetupService;
+import co.egen.somch.lis.service.patientTestResultLog.PatientTestResultLogService;
 import co.egen.somch.lis.service.testTemplateSetup.TestTemplateSetupService;
 import co.egen.somch.lis.service.transform.PatientTestResultTransformService;
 import co.egen.somch.lis.utils.Utils;
@@ -42,6 +42,7 @@ import net.sf.jasperreports.engine.JasperReport;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
 import java.io.InputStream;
@@ -52,6 +53,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 
 @Slf4j
 @Service
@@ -60,11 +62,11 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
     private final PatientTestResultRepository patientTestResultRepository;
     private final EntityManager entityManager;
     private final PatientTestService patientTestService;
-    private final TestItemSetupService testItemSetupService;
     private final PatientTestDetailService patientTestDetailService;
     private final TestTemplateSetupService testTemplateSetupService;
 
     private final PatientTestDetailRepository patientTestDetailRepository;
+    private final PatientTestResultLogService patientTestResultLogService;
 
     @Override
     public PatientTestResultDto savePatientTestResult(PatientTestResultDto patientTestResultDto) {
@@ -206,6 +208,24 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(patientTestDto)));
 
         return JasperExportManager.exportReportToPdf(jasperPrint);
+    }
+
+    @Transactional
+    @Override
+    public Boolean resultEntryAddendum(PatientTestResultEntrySaveDto patientTestResultEntrySaveDto) {
+        Optional<List<PatientTestResult>> patientTestResults = patientTestResultRepository.findPatientTestResultByPatientTestDetailId(patientTestResultEntrySaveDto.getPatientTestDetailId());
+        patientTestResults.ifPresentOrElse(patientTestResultLogService::saveLog, () -> { throw new NotFoundException("patientTestResults list is empty", "", patientTestResults);});
+        if(this.savePatientTestEntry(patientTestResultEntrySaveDto)) {
+            Optional<PatientTestDetail> patientTestDetail = patientTestDetailRepository.findById(patientTestResultEntrySaveDto.getPatientTestDetailId());
+            if(patientTestDetail.isPresent()) {
+                patientTestDetail.get().setAddendumStatus(1);
+                patientTestDetail.get().setStatus(SampleCollectionStatus.REPORT_FINALIZED.getValue());
+                patientTestDetailRepository.save(patientTestDetail.get());
+            }
+            return true;
+        } else {
+            return false;
+        }
     }
 
     @Override

@@ -11,6 +11,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -164,7 +165,8 @@ public class PatientTestResultTransformService {
                 .setMacResArrOn(patientTestResult.getMacResArrOn())
                 .setMacResDone(patientTestResult.getMacResDone())
                 .setOriginalResult(patientTestResult.getOriginalResult())
-                .setRepeatQty(patientTestResult.getRepeatQty());
+                .setRepeatQty(patientTestResult.getRepeatQty())
+                .setLogCreatedAt(LocalDateTime.now());
     }
 
     public static List<PatientTestResultLog> toPatientTestResultLogList(List<PatientTestResultLog> patientTestResultLogList, List<PatientTestResult> patientTestResultList) {
