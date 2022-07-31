@@ -80,6 +80,12 @@ public class PatientTestResultController {
         return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), patientTestResultService.savePatientTestEntry(patientTestResultEntrySaveDto));
     }
 
+    @PostMapping("/result-entry-addendum")
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<Boolean>> resultEntryAddendum(@RequestBody PatientTestResultEntrySaveDto patientTestResultEntrySaveDto) {
+        return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), patientTestResultService.resultEntryAddendum(patientTestResultEntrySaveDto));
+    }
+
     @PreAuthorize("hasAnyRole('system-admin')")
     @PostMapping("/generate-pathology-hematology-report")
     public ResponseEntity<?> generateLaboratoryHematologyReport(@Valid @RequestBody PathologyReportRequestDto pathologyReportRequestDto) {
