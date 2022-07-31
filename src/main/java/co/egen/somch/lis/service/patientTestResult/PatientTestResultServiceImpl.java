@@ -214,8 +214,18 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
     @Override
     public Boolean resultEntryAddendum(PatientTestResultEntrySaveDto patientTestResultEntrySaveDto) {
         Optional<List<PatientTestResult>> patientTestResults = patientTestResultRepository.findPatientTestResultByPatientTestDetailId(patientTestResultEntrySaveDto.getPatientTestDetailId());
-        patientTestResults.ifPresentOrElse(patientTestResultLogService::saveLog, () -> { throw new RuntimeException();});
-        return this.savePatientTestEntry(patientTestResultEntrySaveDto);
+        patientTestResults.ifPresentOrElse(patientTestResultLogService::saveLog, () -> { throw new NotFoundException("patientTestResults list is empty", "", patientTestResults);});
+        if(this.savePatientTestEntry(patientTestResultEntrySaveDto)) {
+            Optional<PatientTestDetail> patientTestDetail = patientTestDetailRepository.findById(patientTestResultEntrySaveDto.getPatientTestDetailId());
+            if(patientTestDetail.isPresent()) {
+                patientTestDetail.get().setAddendumStatus(1);
+                patientTestDetail.get().setStatus(SampleCollectionStatus.REPORT_FINALIZED.getValue());
+                patientTestDetailRepository.save(patientTestDetail.get());
+            }
+            return true;
+        } else {
+            return false;
+        }
     }
 
     @Override
