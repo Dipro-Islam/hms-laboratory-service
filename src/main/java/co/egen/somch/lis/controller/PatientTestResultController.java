@@ -4,6 +4,7 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.PatientTestResultDto;
 import co.egen.somch.lis.dto.PatientTestResultEntrySaveDto;
+import co.egen.somch.lis.dto.PatientTestResultPreviewReportDto;
 import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.request_dto.PathologyReportRequestDto;
 import co.egen.somch.lis.request_dto.PathologyReportRequestPatientTestDetailIdDto;
@@ -97,6 +98,17 @@ public class PatientTestResultController {
                     .body(patientTestResultService.generateLaboratoryHematologyReport(pathologyReportRequestDto));
         } catch (Exception ex) {
             log.error("Error in pathology hematology report {}", ex.getMessage());
+            return apiResponseEntityFactory.errorResponse("Error");
+        }
+    }
+
+    @PreAuthorize("hasAnyRole('system-admin')")
+    @PostMapping("/generate-pathology-hematology-report-preview")
+    public ResponseEntity<ApiResponse<PatientTestResultPreviewReportDto>> generateLaboratoryHematologyReportPreview(@Valid @RequestBody PathologyReportRequestDto pathologyReportRequestDto) {
+        try {
+            return apiResponseEntityFactory.getResponse(patientTestResultService.generateLaboratoryHematologyPreviewReport(pathologyReportRequestDto));
+        } catch (Exception ex) {
+            log.error("Error in pathology hematology report preview {}", ex.getMessage());
             return apiResponseEntityFactory.errorResponse("Error");
         }
     }
