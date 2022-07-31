@@ -15,7 +15,10 @@ import co.egen.somch.lis.entity.QSampleCollection;
 import co.egen.somch.lis.entity.QTestItem;
 import co.egen.somch.lis.entity.QTestSample;
 import co.egen.somch.lis.entity.QTestSampleContainer;
+import co.egen.somch.lis.enums.DepartmentCategoryEnum;
+import co.egen.somch.lis.projection.QResultDataForRadiologyReportProjection;
 import co.egen.somch.lis.projection.QResultEntryProjection;
+import co.egen.somch.lis.projection.ResultDataForRadiologyReportProjection;
 import co.egen.somch.lis.projection.ResultEntryProjection;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
 import co.egen.somch.lis.service.predicate.PatientTestDetailPredicate;
@@ -45,8 +48,10 @@ import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
 import java.io.InputStream;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -241,6 +246,61 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                         qPatientTest.prescriptionNcId,
                         qPatientTestDetail.status
                 )).fetch();
+        return new PageImpl<>(resultEntryProjectionList, pageable, patientTestDetailJPAQuery.fetchCount());
+
+    }
+
+    @Override
+    public Page<ResultDataForRadiologyReportProjection> patientDetailsListForRadiology(PatientDetailsSearchDto patientDetailsSearchDto, Pageable pageable) {
+        Predicate predicate = PatientTestDetailPredicate.searchPatientTestDetail(patientDetailsSearchDto);
+
+        final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
+        final QPatientTest qPatientTest = QPatientTest.patientTest;
+        final QTestItem qTestItem = QTestItem.testItem;
+        final QAnalyzerAttributeAligning qAnalyzerAttributeAligning = QAnalyzerAttributeAligning.analyzerAttributeAligning;
+        final QAnalyzer qAnalyzer = QAnalyzer.analyzer;
+
+        final JPAQuery<PatientTestDetail> patientTestDetailJPAQuery = new JPAQuery<>(entityManager);
+        patientTestDetailJPAQuery.from(qPatientTestDetail)
+                .leftJoin(qPatientTestDetail.patientTest, qPatientTest)
+                .leftJoin(qTestItem).on(qPatientTestDetail.testItemId.eq(qTestItem.id))
+                .leftJoin(qAnalyzerAttributeAligning).on(qPatientTestDetail.testItemId.eq(qAnalyzerAttributeAligning.testItemId))
+                .leftJoin(qAnalyzer).on(qAnalyzerAttributeAligning.analyzerAttribute.analyzer.id.eq(qAnalyzer.id))
+                .where(predicate)
+                .orderBy(qPatientTestDetail.createdDate.desc())
+                .limit(pageable.getPageSize())
+                .offset(pageable.getOffset());
+
+        List<ResultDataForRadiologyReportProjection> resultEntryProjectionList =
+                patientTestDetailJPAQuery.select(new QResultDataForRadiologyReportProjection(
+                        qPatientTestDetail.id,
+                        qPatientTest.patientId,
+                        qPatientTest.patientName,
+                        qPatientTest.admissionId,
+                        qPatientTest.invoiceNcId,
+                        qTestItem.itemName,
+                        qTestItem.departmentName,
+                        qAnalyzer.analyzerName,
+                        qPatientTest.prescriptionNcId,
+                        qPatientTestDetail.status,
+                        qPatientTest.admissionNcId,
+                        qPatientTest.admissionNcId,
+                        null,
+                        null,
+                        qPatientTest.invoiceNcId,
+                        qPatientTest.patientNcId,
+                        null,
+                        null
+                )).fetch();
+
+        /** this will be removed after real data came **/
+        resultEntryProjectionList.forEach(resultDataForRadiologyReportProjection -> {
+            resultDataForRadiologyReportProjection.setDepartmentType(DepartmentCategoryEnum.PATHOLOGY.getValue());
+            resultDataForRadiologyReportProjection.setInvoiceDate(new Date().toString());
+            resultDataForRadiologyReportProjection.setPrintedAt(LocalDateTime.now());
+            resultDataForRadiologyReportProjection.setReportNcId("path007");
+        });
+
         return new PageImpl<>(resultEntryProjectionList, pageable, patientTestDetailJPAQuery.fetchCount());
 
     }
