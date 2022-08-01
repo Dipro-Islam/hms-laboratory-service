@@ -2,6 +2,7 @@ package co.egen.somch.lis.service.patientTestDetail;
 
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.lis.dto.PatientDetailsSearchDto;
+import co.egen.somch.lis.dto.PatientDetailsSearchRadiologyDto;
 import co.egen.somch.lis.dto.PatientTestDetailDto;
 import co.egen.somch.lis.dto.SampleCollectionBarcodeDto;
 import co.egen.somch.lis.dto.projection.PatientTestDetailProjection;
@@ -251,8 +252,8 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
     }
 
     @Override
-    public Page<ResultDataForRadiologyReportProjection> patientDetailsListForRadiology(PatientDetailsSearchDto patientDetailsSearchDto, Pageable pageable) {
-        Predicate predicate = PatientTestDetailPredicate.searchPatientTestDetail(patientDetailsSearchDto);
+    public Page<ResultDataForRadiologyReportProjection> patientDetailsListForRadiology(PatientDetailsSearchRadiologyDto patientDetailsSearchRadiologyDto, Pageable pageable) {
+        Predicate predicate = PatientTestDetailPredicate.searchPatientTestDetailRadiology(patientDetailsSearchRadiologyDto);
 
         final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
         final QPatientTest qPatientTest = QPatientTest.patientTest;

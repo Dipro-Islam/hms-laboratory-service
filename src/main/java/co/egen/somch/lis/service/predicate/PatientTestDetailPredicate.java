@@ -1,6 +1,7 @@
 package co.egen.somch.lis.service.predicate;
 
 import co.egen.somch.lis.dto.PatientDetailsSearchDto;
+import co.egen.somch.lis.dto.PatientDetailsSearchRadiologyDto;
 import co.egen.somch.lis.dto.PatientTestDetailDto;
 import co.egen.somch.lis.entity.QPatientTestDetail;
 import co.egen.somch.lis.utils.ConverterUtils;
@@ -117,6 +118,53 @@ public class PatientTestDetailPredicate {
         if (null != patientDetailsSearchDto.getToDate() && null != patientDetailsSearchDto.getFromDate()) {
             booleanBuilder.and(Q_PATIENT_TEST_DETAIL.collectedAt.between(ConverterUtils.atStartOfDateTimeFromString(patientDetailsSearchDto.getFromDate().split("T")[0], "yyyy-MM-dd"),
                     ConverterUtils.atEndOfDateTimeFromString(patientDetailsSearchDto.getToDate().split("T")[0], "yyyy-MM-dd")
+            ));
+        }
+
+        return booleanBuilder;
+    }
+
+    public static Predicate searchPatientTestDetailRadiology(PatientDetailsSearchRadiologyDto patientDetailsSearchRadiologyDto) {
+        BooleanBuilder booleanBuilder = new BooleanBuilder();
+        if (StringUtils.isNotBlank(patientDetailsSearchRadiologyDto.getPatientId())) {
+            booleanBuilder.or(Q_PATIENT_TEST_DETAIL.patientTest.patientId.eq(patientDetailsSearchRadiologyDto.getPatientId()));
+        }
+        if (StringUtils.isNotBlank(patientDetailsSearchRadiologyDto.getPrescriptionId())) {
+            booleanBuilder.or(Q_PATIENT_TEST_DETAIL.patientTest.prescriptionId.eq(patientDetailsSearchRadiologyDto.getPrescriptionId()));
+        }
+        if (StringUtils.isNotBlank(patientDetailsSearchRadiologyDto.getAdmissionId())) {
+            booleanBuilder.or(Q_PATIENT_TEST_DETAIL.patientTest.admissionId.eq(patientDetailsSearchRadiologyDto.getAdmissionId()));
+        }
+        if (StringUtils.isNotBlank(patientDetailsSearchRadiologyDto.getDepartmentName())) {
+            booleanBuilder.or(Q_PATIENT_TEST_DETAIL.testItem.departmentName.eq(patientDetailsSearchRadiologyDto.getDepartmentName()));
+        }
+        if (StringUtils.isNotBlank(patientDetailsSearchRadiologyDto.getAdmissionId())) {
+            booleanBuilder.or(Q_PATIENT_TEST_DETAIL.invoiceDetailId.eq(patientDetailsSearchRadiologyDto.getInvoiceNo()));
+        }
+        if (null != patientDetailsSearchRadiologyDto.getStatus()) {
+            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.status.eq(patientDetailsSearchRadiologyDto.getStatus().getValue()));
+        }
+        if (null != patientDetailsSearchRadiologyDto.getAdmissionNcId()) {
+            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.patientTest.admissionNcId.eq(patientDetailsSearchRadiologyDto.getAdmissionNcId()));
+        }
+        if (null != patientDetailsSearchRadiologyDto.getPatientNcId()) {
+            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.patientTest.patientNcId.eq(patientDetailsSearchRadiologyDto.getPatientNcId()));
+        }
+        if (null != patientDetailsSearchRadiologyDto.getPrescriptionNcId()) {
+            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.patientTest.patientNcId.eq(patientDetailsSearchRadiologyDto.getPrescriptionNcId()));
+        }
+        if (null != patientDetailsSearchRadiologyDto.getFromDate() && null == patientDetailsSearchRadiologyDto.getToDate()) {
+            booleanBuilder.or(Q_PATIENT_TEST_DETAIL.collectedAt.between(ConverterUtils.atStartOfDateTimeFromString(patientDetailsSearchRadiologyDto.getToDate().split("T")[0], "yyyy-MM-dd"),
+                    LocalDateTime.now()));
+        }
+        if (null != patientDetailsSearchRadiologyDto.getToDate() && null == patientDetailsSearchRadiologyDto.getFromDate()) {
+            booleanBuilder.or(Q_PATIENT_TEST_DETAIL.collectedAt.between(ConverterUtils.localDateTimeFromStartOfCounting(),
+                    ConverterUtils.atEndOfDateTimeFromString(patientDetailsSearchRadiologyDto.getToDate().split("T")[0], "yyyy-MM-dd")
+            ));
+        }
+        if (null != patientDetailsSearchRadiologyDto.getToDate() && null != patientDetailsSearchRadiologyDto.getFromDate()) {
+            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.collectedAt.between(ConverterUtils.atStartOfDateTimeFromString(patientDetailsSearchRadiologyDto.getFromDate().split("T")[0], "yyyy-MM-dd"),
+                    ConverterUtils.atEndOfDateTimeFromString(patientDetailsSearchRadiologyDto.getToDate().split("T")[0], "yyyy-MM-dd")
             ));
         }
 
