@@ -1,6 +1,7 @@
 package co.egen.somch.lis.service.patientTestDetail;
 
 import co.egen.somch.lis.dto.PatientDetailsSearchDto;
+import co.egen.somch.lis.dto.PatientDetailsSearchRadiologyDto;
 import co.egen.somch.lis.dto.PatientTestDetailDto;
 import co.egen.somch.lis.dto.projection.PatientTestDetailProjection;
 import co.egen.somch.lis.projection.ResultDataForRadiologyReportProjection;
@@ -28,5 +29,5 @@ public interface PatientTestDetailService {
 
     byte[] generateBarcodeLabel(List<PatientTestDetailProjection> patientTestDetailProjections) throws JRException;
 
-    Page<ResultDataForRadiologyReportProjection> patientDetailsListForRadiology(PatientDetailsSearchDto patientDetailsSearchDto, Pageable pageable);
+    Page<ResultDataForRadiologyReportProjection> patientDetailsListForRadiology(PatientDetailsSearchRadiologyDto patientDetailsSearchRadiologyDto, Pageable pageable);
 }

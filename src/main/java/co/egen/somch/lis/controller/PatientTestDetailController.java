@@ -3,6 +3,7 @@ package co.egen.somch.lis.controller;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.PatientDetailsSearchDto;
+import co.egen.somch.lis.dto.PatientDetailsSearchRadiologyDto;
 import co.egen.somch.lis.dto.PatientTestDetailDto;
 import co.egen.somch.lis.dto.projection.PatientTestDetailProjection;
 import co.egen.somch.lis.enums.StatusEnum;
@@ -86,8 +87,8 @@ public class PatientTestDetailController {
 
     @PostMapping("/list-search-radiology")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<Page<ResultDataForRadiologyReportProjection>>> patientDetailsListRadiology(@RequestBody PatientDetailsSearchDto patientDetailsSearchDto, Pageable pageable) {
-        return apiResponseEntityFactory.getResponse(patientTestDetailService.patientDetailsListForRadiology(patientDetailsSearchDto, pageable));
+    public ResponseEntity<ApiResponse<Page<ResultDataForRadiologyReportProjection>>> patientDetailsListRadiology(@RequestBody PatientDetailsSearchRadiologyDto patientDetailsSearchRadiologyDto, Pageable pageable) {
+        return apiResponseEntityFactory.getResponse(patientTestDetailService.patientDetailsListForRadiology(patientDetailsSearchRadiologyDto, pageable));
     }
 
     @PreAuthorize("hasAnyRole('system-admin')")
