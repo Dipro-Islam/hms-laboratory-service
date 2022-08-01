@@ -49,5 +49,7 @@ public class PatientTestDto extends SearchDto {
 
     private LocalDateTime collectedAt;
 
+    private LocalDateTime finalizedAt;
+
     List<PatientTestDetailDto> patientTestDetailDtoList;
 }
