@@ -4,6 +4,7 @@ import co.egen.somch.lis.dto.PatientTestDetailDto;
 import co.egen.somch.lis.dto.PatientTestDto;
 import co.egen.somch.lis.dto.PatientTestResultDto;
 import co.egen.somch.lis.dto.PatientTestResultEntrySaveDto;
+import co.egen.somch.lis.dto.PatientTestResultPreviewReportDto;
 import co.egen.somch.lis.dto.PatientTestResultUpdateStatusDto;
 import co.egen.somch.lis.dto.TestTemplateDto;
 import co.egen.somch.lis.dto.projection.PatientTestResultEntryProjection;
@@ -32,6 +33,7 @@ import co.egen.somch.lis.utils.Utils;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.extern.slf4j.Slf4j;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperCompileManager;
@@ -211,14 +213,34 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         return JasperExportManager.exportReportToPdf(jasperPrint);
     }
 
+    @Builder
+    public PatientTestResultPreviewReportDto generateLaboratoryHematologyPreviewReport(PathologyReportRequestDto pathologyReportRequestDto) {
+        TestTemplateDto testTemplateDto = testTemplateSetupService.getTestTemplateSetup(pathologyReportRequestDto.getTestTemplateId());
+        List<PatientTestResultProjection> patientTestResultProjections = getSingleAttributeItemEmpty(patientTestService.getPatientTestForTestResult(pathologyReportRequestDto));
+        PatientTestDto patientTestDto = patientTestService.getById(pathologyReportRequestDto.getPatientTestId());
+        PatientTestDetailDto patientTestDetailDto;
+        patientTestDto.setAge(Utils.getAge(patientTestDto.getDob().toLocalDate()));
+        if (patientTestResultProjections.size() > 0) {
+            patientTestDto.setDepartmentName(patientTestResultProjections.get(0).getDepartmentName());
+            patientTestDto.setSampleName(patientTestResultProjections.get(0).getTestSampleName());
+            patientTestDetailDto = patientTestDetailService.getByTestItemIdAndPatientTestId(patientTestResultProjections.get(0).getTestItemId(), pathologyReportRequestDto.getPatientTestId());
+            patientTestDto.setCollectedAt(patientTestDetailDto.getCollectedAt());
+            patientTestDto.setReceivedAt(patientTestDetailDto.getReceivedAt());
+        }
+        return PatientTestResultPreviewReportDto.builder().patientTestDto(patientTestDto).testTemplateDto(testTemplateDto).patientTestResultProjections(patientTestResultProjections).build();
+
+    }
+
     @Transactional
     @Override
     public Boolean resultEntryAddendum(PatientTestResultEntrySaveDto patientTestResultEntrySaveDto) {
         Optional<List<PatientTestResult>> patientTestResults = patientTestResultRepository.findPatientTestResultByPatientTestDetailId(patientTestResultEntrySaveDto.getPatientTestDetailId());
-        patientTestResults.ifPresentOrElse(patientTestResultLogService::saveLog, () -> { throw new NotFoundException("patientTestResults list is empty", "", patientTestResults);});
-        if(this.savePatientTestEntry(patientTestResultEntrySaveDto)) {
+        patientTestResults.ifPresentOrElse(patientTestResultLogService::saveLog, () -> {
+            throw new NotFoundException("patientTestResults list is empty", "", patientTestResults);
+        });
+        if (this.savePatientTestEntry(patientTestResultEntrySaveDto)) {
             Optional<PatientTestDetail> patientTestDetail = patientTestDetailRepository.findById(patientTestResultEntrySaveDto.getPatientTestDetailId());
-            if(patientTestDetail.isPresent()) {
+            if (patientTestDetail.isPresent()) {
                 patientTestDetail.get().setAddendumStatus(1);
                 patientTestDetail.get().setStatus(SampleCollectionStatus.REPORT_FINALIZED.getValue());
                 patientTestDetailRepository.save(patientTestDetail.get());
