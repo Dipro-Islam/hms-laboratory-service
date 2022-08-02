@@ -1,6 +1,5 @@
 package co.egen.somch.lis.service.lisEmployeePrivilege;
 
-import co.egen.somch.lis.dto.EmployeeDto;
 import co.egen.somch.lis.dto.EmployeePrivilegeSearchDto;
 import co.egen.somch.lis.dto.LisEmployeePrivilegeDto;
 import co.egen.somch.lis.entity.LisEmployeePrivilege;
@@ -57,7 +56,7 @@ public class LisEmployeePrivilegeServiceImpl implements LisEmployeePrivilegeServ
     }
 
     @Override
-    public List<EmployeeDto> getEmployeeListByPrivilege(EmployeePrivilegeSearchDto employeePrivilegeSearchDto) {
+    public List<String> getEmployeeIdListByPrivilege(EmployeePrivilegeSearchDto employeePrivilegeSearchDto) {
 
         List<String> employeeIdList = new ArrayList<>();
         QLisEmployeePrivilege qLisEmployeePrivilege = QLisEmployeePrivilege.lisEmployeePrivilege;
@@ -78,7 +77,7 @@ public class LisEmployeePrivilegeServiceImpl implements LisEmployeePrivilegeServ
 //        registrationSupport.getEmployeeList(employeeSearchDto);
 //        Page<co.egen.somch.common.dto.registration_service.EmployeeDto> employeeDtos = Objects.requireNonNull(registrationSupport.getEmployeeList(employeeSearchDto).getBody()).getData();
 //        employeeDtos.getContent();
-        return null;
+        return employeeIdList;
     }
 
 }
