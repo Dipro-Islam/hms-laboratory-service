@@ -2,7 +2,6 @@ package co.egen.somch.lis.controller;
 
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
-import co.egen.somch.lis.dto.EmployeeDto;
 import co.egen.somch.lis.dto.EmployeePrivilegeSearchDto;
 import co.egen.somch.lis.service.lisEmployeePrivilege.LisEmployeePrivilegeService;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -28,9 +27,9 @@ public class LisEmployeePrivilegeController {
 
     @PostMapping("/get-by-privilege")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<List<EmployeeDto>>> getEmployeeListByPrivilege(@RequestBody EmployeePrivilegeSearchDto employeePrivilegeSearchDto) {
+    public ResponseEntity<ApiResponse<List<String>>> getEmployeeListByPrivilege(@RequestBody EmployeePrivilegeSearchDto employeePrivilegeSearchDto) {
         log.info("Getting Employee By Privilege", employeePrivilegeSearchDto);
-        return apiResponseEntityFactory.getResponse(lisEmployeePrivilegeService.getEmployeeListByPrivilege(employeePrivilegeSearchDto));
+        return apiResponseEntityFactory.getResponse(lisEmployeePrivilegeService.getEmployeeIdListByPrivilege(employeePrivilegeSearchDto));
     }
 
 
