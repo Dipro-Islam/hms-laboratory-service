@@ -137,7 +137,8 @@ public class PatientTestServiceImpl implements PatientTestService {
                         qTestItem.urgentReportTime,
                         qPatientTestDetail.id,
                         qTestReferenceValue.normalResult,
-                        qTestItem.testTemplate.id
+                        qTestItem.testTemplate.id,
+                        qTestItemAttribute.showInd
                 )).fetch();
 
         return patientTestDetailForResultProjections;
