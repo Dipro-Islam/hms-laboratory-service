@@ -204,6 +204,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
             patientTestDetailDto = patientTestDetailService.getByTestItemIdAndPatientTestId(patientTestResultProjections.get(0).getTestItemId(), pathologyReportRequestDto.getPatientTestId());
             patientTestDto.setCollectedAt(patientTestDetailDto.getCollectedAt());
             patientTestDto.setReceivedAt(patientTestDetailDto.getReceivedAt());
+            patientTestDetailDto.setFinalizedAt(patientTestDetailDto.getFinalizedAt());
         }
 
         JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);

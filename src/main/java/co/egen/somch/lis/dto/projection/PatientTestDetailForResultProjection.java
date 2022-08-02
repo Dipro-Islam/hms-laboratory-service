@@ -34,9 +34,10 @@ public class PatientTestDetailForResultProjection {
     private String patientTestDetailId;
     private String normalRange;
     private String testTemplateId;
+    private Integer showInd;
 
     @QueryProjection
-    public PatientTestDetailForResultProjection(String patientTestId, String testItemAttributeId, String invoiceId, String invoiceDtlId, String testItemId, String analyzerId, Integer testItemAttributeSerialNo, String attributeGroupId, String testItemAttributeName, String machineAttribute, String analyzerName, String testItemAttributeUnit, String testGroupId, String referenceID, String referenceValue, Integer attributeGroupSerialNo, String measurementUnit, String departmentId, String departmentName, Integer urgentReportTime, String patientTestDetailId, String normalRange, String testTemplateId) {
+    public PatientTestDetailForResultProjection(String patientTestId, String testItemAttributeId, String invoiceId, String invoiceDtlId, String testItemId, String analyzerId, Integer testItemAttributeSerialNo, String attributeGroupId, String testItemAttributeName, String machineAttribute, String analyzerName, String testItemAttributeUnit, String testGroupId, String referenceID, String referenceValue, Integer attributeGroupSerialNo, String measurementUnit, String departmentId, String departmentName, Integer urgentReportTime, String patientTestDetailId, String normalRange, String testTemplateId, Integer showInd) {
         this.patientTestId = patientTestId;
         this.testItemAttributeId = testItemAttributeId;
         this.invoiceId = invoiceId;
@@ -60,5 +61,6 @@ public class PatientTestDetailForResultProjection {
         this.patientTestDetailId = patientTestDetailId;
         this.normalRange = normalRange;
         this.testTemplateId = testTemplateId;
+        this.showInd = showInd;
     }
 }

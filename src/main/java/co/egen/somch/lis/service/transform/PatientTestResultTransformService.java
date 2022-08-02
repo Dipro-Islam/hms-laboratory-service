@@ -116,7 +116,7 @@ public class PatientTestResultTransformService {
                 .setUnit(patientTestDetailForResultProjection.getMeasurementUnit())
                 .setTestGroupId(patientTestDetailForResultProjection.getTestGroupId())
                 .setNormalRange(patientTestDetailForResultProjection.getReferenceValue())
-                .setShowInd(1)
+                .setShowInd(patientTestDetailForResultProjection.getShowInd())
                 .setTestItemAttributeId(patientTestDetailForResultProjection.getTestItemAttributeId())
                 .setTestItem(new TestItem().setId(patientTestDetailForResultProjection.getTestItemId()))
                 .setTestTemplateId(patientTestDetailForResultProjection.getTestTemplateId())

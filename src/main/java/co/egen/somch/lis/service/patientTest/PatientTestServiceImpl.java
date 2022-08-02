@@ -137,7 +137,8 @@ public class PatientTestServiceImpl implements PatientTestService {
                         qTestItem.urgentReportTime,
                         qPatientTestDetail.id,
                         qTestReferenceValue.normalResult,
-                        qTestItem.testTemplate.id
+                        qTestItem.testTemplate.id,
+                        qTestItemAttribute.showInd
                 )).fetch();
 
         return patientTestDetailForResultProjections;
@@ -160,6 +161,7 @@ public class PatientTestServiceImpl implements PatientTestService {
         booleanBuilder.and(qTestItem.testTemplateId.eq(pathologyReportRequestDto.getTestTemplateId()));
         booleanBuilder.and(qTestItem.reportGroup.eq(pathologyReportRequestDto.getReportGroup()));
         booleanBuilder.and(qPatientTestResult.showInd.eq(1));
+        booleanBuilder.and(qPatientTestResult.result.isNotNull());
 
         final JPAQuery<PatientTest> patientTestJPAQuery = new JPAQuery<>(entityManager);
 
