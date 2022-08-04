@@ -1,0 +1,44 @@
+package co.egen.somch.lis.entity;
+
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.experimental.Accessors;
+import org.hibernate.annotations.GenericGenerator;
+
+import javax.persistence.*;
+
+@Entity
+@Table(name = "lis_report_template")
+@Data
+@NoArgsConstructor
+@Accessors(chain = true)
+public class ReportTemplate extends Auditable {
+
+    @Id
+    @GeneratedValue(generator = "uuid")
+    @GenericGenerator(name = "uuid", strategy = "uuid2")
+    private String id;
+
+    @Column(name = "report_template_name")
+    private String reportTemplateName;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "test_item_attribute_id", nullable = false, foreignKey = @ForeignKey(name = "fk_lis_report_template_test_item_attribute_id"))
+    private TestItemAttribute testItemAttribute;
+
+    @Column(name = "test_item_attribute_id", insertable = false, updatable = false)
+    private String testItemAttributeId;
+
+    @Column(name = "report_text")
+    @Lob
+    private String reportText;
+
+    @Column(name = "user_id")
+    private String userId;
+
+    @Column(name = "is_default")
+    private Boolean isDefault;
+
+    @Column(name = "is_sharable")
+    private Boolean isSharable;
+}
