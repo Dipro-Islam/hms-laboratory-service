@@ -17,6 +17,8 @@ import co.egen.somch.lis.entity.QTestItemAttribute;
 import co.egen.somch.lis.entity.QTestItemAttributeGroup;
 import co.egen.somch.lis.entity.QTestReferenceValue;
 import co.egen.somch.lis.entity.QTestSample;
+import co.egen.somch.lis.projection.QTestUUIDGenerateHelperProjection;
+import co.egen.somch.lis.projection.TestUUIDGenerateHelperProjection;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
 import co.egen.somch.lis.repository.PatientTestRepository;
 import co.egen.somch.lis.request_dto.PathologyReportRequestDto;
@@ -174,7 +176,6 @@ public class PatientTestServiceImpl implements PatientTestService {
                 .orderBy(qTestItemAttributeGroup.attributeGroupSerialNo.asc());
 
         List<PatientTestResultProjection> patientTestResultProjections =
-
                 patientTestJPAQuery.select(
                         new QPatientTestResultProjection(
                                 Objects.nonNull(qTestItem) ? qTestItem.itemName : null,
@@ -198,6 +199,31 @@ public class PatientTestServiceImpl implements PatientTestService {
                             patientTestResultProjection.setAge(Utils.getAge(patientTestResultProjection.getDob().toLocalDate())))
                     .collect(Collectors.toList());*/
         return patientTestResultProjections;
+
+    }
+
+    void generatingUUIDForSameDepartmentReports(String patientTestId) {
+        QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
+        QTestItem qTestItem = QTestItem.testItem;
+
+        BooleanBuilder booleanBuilder = new BooleanBuilder();
+        booleanBuilder.and(qPatientTestDetail.patientTestId.eq(patientTestId));
+
+        final JPAQuery<PatientTest> patientTestJPAQuery = new JPAQuery<>(entityManager);
+
+        patientTestJPAQuery.from(qPatientTestDetail)
+                .leftJoin(qPatientTestDetail.testItem, qTestItem)
+                .where(booleanBuilder);
+
+        List<TestUUIDGenerateHelperProjection> testUUIDGenerateHelperProjections =
+                patientTestJPAQuery.select(new QTestUUIDGenerateHelperProjection(
+                        qPatientTestDetail.id,
+                        qPatientTestDetail.departmentId,
+                        qTestItem.testTemplateId,
+                        qTestItem.sampleId,
+                        qPatientTestDetail.patientTestId,
+                        qTestItem.reportGroup
+                )).fetch();
 
     }
 }
