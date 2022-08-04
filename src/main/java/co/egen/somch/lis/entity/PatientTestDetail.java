@@ -174,6 +174,9 @@ public class PatientTestDetail extends Auditable {
     @Column(name = "addendum_status")
     private Integer addendumStatus;
 
+    @Column(name = "report_uid")
+    private String reportUid;
+
     @Column(name = "generate_type")
     private Integer generateType;
 
