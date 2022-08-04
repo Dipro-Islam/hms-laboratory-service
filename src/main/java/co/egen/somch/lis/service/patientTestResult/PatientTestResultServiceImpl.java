@@ -1,5 +1,6 @@
 package co.egen.somch.lis.service.patientTestResult;
 
+import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.lis.dto.PatientTestDetailDto;
 import co.egen.somch.lis.dto.PatientTestDto;
 import co.egen.somch.lis.dto.PatientTestResultDto;
@@ -21,6 +22,7 @@ import co.egen.somch.lis.enums.SampleCollectionStatus;
 import co.egen.somch.lis.exception.NotFoundException;
 import co.egen.somch.lis.projection.PathologyReportRequestProjection;
 import co.egen.somch.lis.projection.QPathologyReportRequestProjection;
+import co.egen.somch.lis.proxy.support.RegistrationSupport;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
 import co.egen.somch.lis.repository.PatientTestResultRepository;
 import co.egen.somch.lis.request_dto.PathologyReportRequestDto;
@@ -69,6 +71,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
 
     private final PatientTestDetailRepository patientTestDetailRepository;
     private final PatientTestResultLogService patientTestResultLogService;
+    private final RegistrationSupport registrationSupport;
 
     @Override
     public PatientTestResultDto savePatientTestResult(PatientTestResultDto patientTestResultDto) {
@@ -188,7 +191,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         if (Objects.isNull(reportFile)) {
             return new byte[0];
         }
-
+        EmployeeDto employeeDto = registrationSupport.getEmployeeById("d88373cf-383f-46cc-8d08-5471b7f8a062");
         List<PatientTestResultProjection> patientTestResultProjections = getSingleAttributeItemEmpty(patientTestService.getPatientTestForTestResult(pathologyReportRequestDto));
 
         Map<String, Object> params = new HashMap<>();
