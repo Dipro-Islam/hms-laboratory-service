@@ -7,7 +7,7 @@ import co.egen.somch.lis.entity.TestItemAttribute;
 
 public class ReportTemplateTransform {
 
-    public static ReportTemplate toReportTemplate(ReportTemplate entity, ReportTemplateDetailDto dto){
+    public static ReportTemplate toReportTemplate(ReportTemplate entity, ReportTemplateDetailDto dto) {
         return entity.setId(dto.getId())
                 .setTestItemAttribute(new TestItemAttribute().setId(dto.getTestAttributeId()))
                 .setReportTemplateName(dto.getReportTemplateName())
@@ -16,7 +16,7 @@ public class ReportTemplateTransform {
                 .setIsSharable(dto.getIsSharable());
     }
 
-    public static ReportTemplateDto toReportTemplateDto(ReportTemplate entity, ReportTemplateDto dto){
+    public static ReportTemplateDto toReportTemplateDto(ReportTemplate entity, ReportTemplateDto dto) {
         return dto.setId(entity.getId())
                 .setReportTemplateName(entity.getReportTemplateName())
                 .setEnabled(entity.getEnabled())
@@ -24,7 +24,7 @@ public class ReportTemplateTransform {
                 .setIsSharable(entity.getIsSharable());
     }
 
-    public static ReportTemplateDetailDto toReportTemplateDetailDto(ReportTemplate entity, ReportTemplateDetailDto dto){
+    public static ReportTemplateDetailDto toReportTemplateDetailDto(ReportTemplate entity, ReportTemplateDetailDto dto) {
         return dto.setId(entity.getId())
                 .setTestAttributeId(entity.getTestItemAttribute().getId())
                 .setReportTemplateName(entity.getReportTemplateName())

@@ -1,7 +1,10 @@
 package co.egen.somch.lis.controller.requestDto;
 
 import co.egen.somch.lis.request_dto.SearchDto;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import lombok.experimental.Accessors;
 
 @Setter

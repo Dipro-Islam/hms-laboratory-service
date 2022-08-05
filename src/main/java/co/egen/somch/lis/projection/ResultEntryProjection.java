@@ -24,9 +24,25 @@ public class ResultEntryProjection {
     private String analyzerName;
     private String prescriptionId;
     private Integer status;
+    private Integer generateType;
 
     @QueryProjection
-    public ResultEntryProjection(String id, String patientId, String patientName, String admissionId, String invoiceNo, String testName, String departmentName, String analyzerName, String prescriptionId, Integer status) {
+    public ResultEntryProjection(String patientId, String patientName, String admissionId, String invoiceNo, String testName, String departmentName, String analyzerName, String prescriptionId, Integer status, Integer generateType) {
+        this.patientId = patientId;
+        this.patientName = patientName;
+        this.admissionId = admissionId;
+        this.invoiceNo = invoiceNo;
+        this.testName = testName;
+        this.departmentName = departmentName;
+        this.analyzerName = analyzerName;
+        this.prescriptionId = prescriptionId;
+        this.status = status;
+        this.generateType = generateType;
+    }
+
+
+    @QueryProjection
+    public ResultEntryProjection(String id, String patientId, String patientName, String admissionId, String invoiceNo, String testName, String departmentName, String analyzerName, String prescriptionId, Integer status, Integer generateType) {
         this.id = id;
         this.patientId = patientId;
         this.patientName = patientName;
@@ -37,18 +53,6 @@ public class ResultEntryProjection {
         this.analyzerName = analyzerName;
         this.prescriptionId = prescriptionId;
         this.status = status;
-    }
-
-    @QueryProjection
-    public ResultEntryProjection(String patientId, String patientName, String admissionId, String invoiceNo, String testName, String departmentName, String analyzerName, String prescriptionId, Integer status) {
-        this.patientId = patientId;
-        this.patientName = patientName;
-        this.admissionId = admissionId;
-        this.invoiceNo = invoiceNo;
-        this.testName = testName;
-        this.departmentName = departmentName;
-        this.analyzerName = analyzerName;
-        this.prescriptionId = prescriptionId;
-        this.status = status;
+        this.generateType = generateType;
     }
 }
