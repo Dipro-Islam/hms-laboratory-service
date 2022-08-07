@@ -23,6 +23,7 @@ import co.egen.somch.lis.repository.PatientTestDetailRepository;
 import co.egen.somch.lis.repository.PatientTestRepository;
 import co.egen.somch.lis.request_dto.PathologyReportRequestDto;
 import co.egen.somch.lis.service.predicate.PatientTestPredicate;
+import co.egen.somch.lis.utils.Utils;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -35,6 +36,8 @@ import org.springframework.stereotype.Service;
 import javax.persistence.EntityManager;
 import java.util.List;
 import java.util.Objects;
+import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Slf4j
 @AllArgsConstructor
@@ -205,6 +208,7 @@ public class PatientTestServiceImpl implements PatientTestService {
     }
 
     void generatingUUIDForSameDepartmentReports(String patientTestId) {
+
         QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
         QTestItem qTestItem = QTestItem.testItem;
 
@@ -226,6 +230,21 @@ public class PatientTestServiceImpl implements PatientTestService {
                         qPatientTestDetail.patientTestId,
                         qTestItem.reportGroup
                 )).fetch();
+
+        var filteredList = testUUIDGenerateHelperProjections.stream().filter(
+                Utils.distinctByKeys(TestUUIDGenerateHelperProjection::getDepartmentId,
+                        TestUUIDGenerateHelperProjection::getTestTemplateId,
+                        TestUUIDGenerateHelperProjection::getSampleId,
+                        TestUUIDGenerateHelperProjection::getPatientTestId,
+                        TestUUIDGenerateHelperProjection::getReportGroup)).collect(Collectors.toList());
+
+
+        UUID uuid = UUID.randomUUID();
+        for (TestUUIDGenerateHelperProjection testUUIDGenerateHelperProjection : filteredList) {
+            PatientTestDetail patientTestDetail = patientTestDetailRepository.findById(testUUIDGenerateHelperProjection.getPatientTestDetailId()).orElseThrow(() -> new co.egen.somch.lis.exception.NotFoundException("UUID Generator", "Patient test id", testUUIDGenerateHelperProjection.getPatientTestDetailId()));
+            patientTestDetail.setReportUUID(uuid.toString());
+            patientTestDetailRepository.save(patientTestDetail);
+        }
 
     }
 }
