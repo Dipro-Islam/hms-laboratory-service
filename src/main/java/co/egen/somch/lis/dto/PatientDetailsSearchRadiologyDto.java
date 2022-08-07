@@ -19,8 +19,8 @@ public class PatientDetailsSearchRadiologyDto {
     private String departmentName;
     private String invoiceNo;
     private SampleCollectionStatus status;
-    private String fromDate;
-    private String toDate;
+    private String dateFrom;
+    private String dateTo;
     private String admissionNcId;
     private String contactNo;
     private String departmentType;
@@ -30,4 +30,5 @@ public class PatientDetailsSearchRadiologyDto {
     private LocalDateTime printedAt;
     private String reportNcId;
     private String prescriptionNcId;
+    private String departmentId;
 }

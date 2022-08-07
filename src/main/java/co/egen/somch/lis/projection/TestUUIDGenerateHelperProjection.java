@@ -1,0 +1,38 @@
+package co.egen.somch.lis.projection;
+
+import com.querydsl.core.annotations.QueryProjection;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.experimental.Accessors;
+
+@Getter
+@Setter
+@Accessors(chain = true)
+@EqualsAndHashCode(of = {"id"})
+@NoArgsConstructor
+
+public class TestUUIDGenerateHelperProjection {
+
+    private String patientTestDetailId;
+    private String departmentId;
+
+    private String testTemplateId;
+
+    private String sampleId;
+
+    private String patientTestId;
+
+    private Integer reportGroup;
+
+    @QueryProjection
+    public TestUUIDGenerateHelperProjection(String patientTestDetailId, String departmentId, String testTemplateId, String sampleId, String patientTestId, Integer reportGroup) {
+        this.patientTestDetailId = patientTestDetailId;
+        this.departmentId = departmentId;
+        this.testTemplateId = testTemplateId;
+        this.sampleId = sampleId;
+        this.patientTestId = patientTestId;
+        this.reportGroup = reportGroup;
+    }
+}

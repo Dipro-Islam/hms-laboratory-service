@@ -245,7 +245,8 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                         qTestItem.departmentName,
                         qAnalyzer.analyzerName,
                         qPatientTest.prescriptionNcId,
-                        qPatientTestDetail.status
+                        qPatientTestDetail.status,
+                        qPatientTestDetail.generateType
                 )).fetch();
         return new PageImpl<>(resultEntryProjectionList, pageable, patientTestDetailJPAQuery.fetchCount());
 
@@ -286,12 +287,9 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                         qPatientTestDetail.status,
                         qPatientTest.admissionNcId,
                         qPatientTest.admissionNcId,
-                        null,
-                        null,
                         qPatientTest.invoiceNcId,
                         qPatientTest.patientNcId,
-                        null,
-                        null
+                        qPatientTestDetail.printedAt
                 )).fetch();
 
         /** this will be removed after real data came **/

@@ -80,6 +80,9 @@ public class TestItem extends Auditable {
     @Column(name = "report_group")
     private Integer reportGroup;
 
+    @Column(name = "report_type")
+    private String reportType;//V=by Value, T=by Text
+
     @OneToMany(mappedBy = "testItem", fetch = FetchType.LAZY)
     private List<TestItemAttribute> testItemAttributeList;
 
