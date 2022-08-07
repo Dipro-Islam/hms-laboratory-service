@@ -129,19 +129,35 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
 
     @Override
     public void patientTestDetailStatusUpdate(PatientTestResultUpdateStatusDto patientTestResultUpdateStatusDto) {
-
+        log.info("Request to update patientTestDetailStatusUpdate");
         PatientTestDetail patientTestDetail = patientTestDetailRepository.findById(patientTestResultUpdateStatusDto.getPatientTestDetailId())
                 .orElseThrow(() -> new NotFoundException("Patient Test detail", "id", patientTestResultUpdateStatusDto.getPatientTestDetailId()));
         if (SampleCollectionStatus.RESULT_ENTRY.equals(patientTestResultUpdateStatusDto.getSampleCollectionStatus())) {
+            log.info("Updating report status to RESULT ENTRY {}", patientTestResultUpdateStatusDto.getPatientTestDetailId());
             patientTestDetail.setPreparedAt(LocalDateTime.now());
-//            patientTestDetail.setPreparedBy();
+            patientTestDetail.setPreparedBy(patientTestResultUpdateStatusDto.getPreparedByEmployeeId());
         } else if (SampleCollectionStatus.REPORT_VERIFIED.equals(patientTestResultUpdateStatusDto.getSampleCollectionStatus())) {
+            log.info("Updating report status to REPORT_VERIFIED{}", patientTestResultUpdateStatusDto.getPatientTestDetailId());
             patientTestDetail.setVerifiedAt(LocalDateTime.now());
-//            patientTestDetail.setVerifiedBy();
+            patientTestDetail.setVerifiedBy(patientTestResultUpdateStatusDto.getVerifiedByEmployeeId());
         } else if (SampleCollectionStatus.REPORT_FINALIZED.equals(patientTestResultUpdateStatusDto.getSampleCollectionStatus())) {
+            log.info("Updating report status to REPORT_FINALIZED{}", patientTestResultUpdateStatusDto.getPatientTestDetailId());
             patientTestDetail.setFinalizedAt(LocalDateTime.now());
-//            patientTestDetail.setFinalizedBy();
+            patientTestDetail.setFinalizedBy(patientTestResultUpdateStatusDto.getFinalizeByEmployeeId());
+        } else if (SampleCollectionStatus.REPORT_RECEIVED.equals(patientTestResultUpdateStatusDto.getSampleCollectionStatus())) {
+            log.info("Updating report status to REPORT_RECEIVED{}", patientTestResultUpdateStatusDto.getPatientTestDetailId());
+            patientTestDetail.setReceivedAt(LocalDateTime.now());
+            patientTestDetail.setFinalizedBy(patientTestResultUpdateStatusDto.getReceivedByEmployeeId());
+        } else if (SampleCollectionStatus.REPORT_PRINTED.equals(patientTestResultUpdateStatusDto.getSampleCollectionStatus())) {
+            log.info("Updating report status to REPORT_PRINTED{}", patientTestResultUpdateStatusDto.getPatientTestDetailId());
+            patientTestDetail.setPrintedAt(LocalDateTime.now());
+            patientTestDetail.setFinalizedBy(patientTestResultUpdateStatusDto.getReportPrintByEmployeeId());
+        } else if (SampleCollectionStatus.REPORT_DELIVERED.equals(patientTestResultUpdateStatusDto.getSampleCollectionStatus())) {
+            log.info("Updating report status to REPORT_DELIVERED{}", patientTestResultUpdateStatusDto.getPatientTestDetailId());
+            patientTestDetail.setReportReceivedAt(LocalDateTime.now());
+            patientTestDetail.setReportDeliveredBy(patientTestResultUpdateStatusDto.getReportDeliveredByEmployeeId());
         }
+        log.info("Setting patient test detail status to " + patientTestResultUpdateStatusDto.getSampleCollectionStatus().getValue());
         patientTestDetail.setStatus(patientTestResultUpdateStatusDto.getSampleCollectionStatus().getValue());
         patientTestDetailRepository.save(patientTestDetail);
     }
