@@ -35,9 +35,7 @@ public class ResultDataForRadiologyReportProjection {
     private LocalDateTime printedAt;
     private String reportNcId;
 
-    @QueryProjection
-    public ResultDataForRadiologyReportProjection(String id, String patientId, String patientName, String admissionId, String invoiceNo, String testName, String departmentName, String analyzerName,
-                                                  String prescriptionId, Integer status, String admissionNcId, String contactNo, String departmentType, String invoiceDate, String invoiceNcId, String patientNcId, LocalDateTime printedAt, String reportNcId) {
+    public ResultDataForRadiologyReportProjection(String id, String patientId, String patientName, String admissionId, String invoiceNo, String testName, String departmentName, String analyzerName, String prescriptionId, Integer status, String admissionNcId, String contactNo, String invoiceNcId, String patientNcId, LocalDateTime printedAt, String reportNcId) {
         this.id = id;
         this.patientId = patientId;
         this.patientName = patientName;
@@ -50,12 +48,31 @@ public class ResultDataForRadiologyReportProjection {
         this.status = status;
         this.admissionNcId = admissionNcId;
         this.contactNo = contactNo;
-        this.departmentType = departmentType;
-        this.invoiceDate = invoiceDate;
         this.invoiceNcId = invoiceNcId;
         this.patientNcId = patientNcId;
         this.printedAt = printedAt;
         this.reportNcId = reportNcId;
+    }
+
+    @QueryProjection
+    public ResultDataForRadiologyReportProjection(String id, String patientId, String patientName, String admissionId, String invoiceNo, String testName, String departmentName, String analyzerName,
+                                                  String prescriptionId, Integer status, String admissionNcId, String contactNo, String invoiceNcId, String patientNcId,
+                                                  LocalDateTime printedAt) {
+        this.id = id;
+        this.patientId = patientId;
+        this.patientName = patientName;
+        this.admissionId = admissionId;
+        this.invoiceNo = invoiceNo;
+        this.testName = testName;
+        this.departmentName = departmentName;
+        this.analyzerName = analyzerName;
+        this.prescriptionId = prescriptionId;
+        this.status = status;
+        this.admissionNcId = admissionNcId;
+        this.contactNo = contactNo;
+        this.invoiceNcId = invoiceNcId;
+        this.patientNcId = patientNcId;
+        this.printedAt = printedAt;
     }
 
     @QueryProjection

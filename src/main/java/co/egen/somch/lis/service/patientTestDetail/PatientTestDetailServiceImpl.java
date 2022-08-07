@@ -287,12 +287,9 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                         qPatientTestDetail.status,
                         qPatientTest.admissionNcId,
                         qPatientTest.admissionNcId,
-                        null,
-                        null,
                         qPatientTest.invoiceNcId,
                         qPatientTest.patientNcId,
-                        null,
-                        null
+                        qPatientTestDetail.printedAt
                 )).fetch();
 
         /** this will be removed after real data came **/
