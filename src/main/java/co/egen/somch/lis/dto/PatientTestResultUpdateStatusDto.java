@@ -16,4 +16,8 @@ public class PatientTestResultUpdateStatusDto {
     String verifiedByEmployeeId;
     String finalizeByEmployeeId;
     String preparedByEmployeeId;
+    String receivedByEmployeeId;
+    String reportDeliveredByEmployeeId;
+    String reportPrintByEmployeeId;
+
 }

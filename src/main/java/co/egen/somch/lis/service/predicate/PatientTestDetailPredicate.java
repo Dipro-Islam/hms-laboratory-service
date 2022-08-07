@@ -153,18 +153,21 @@ public class PatientTestDetailPredicate {
         if (null != patientDetailsSearchRadiologyDto.getPrescriptionNcId()) {
             booleanBuilder.and(Q_PATIENT_TEST_DETAIL.patientTest.patientNcId.eq(patientDetailsSearchRadiologyDto.getPrescriptionNcId()));
         }
-        if (null != patientDetailsSearchRadiologyDto.getFromDate() && null == patientDetailsSearchRadiologyDto.getToDate()) {
-            booleanBuilder.or(Q_PATIENT_TEST_DETAIL.collectedAt.between(ConverterUtils.atStartOfDateTimeFromString(patientDetailsSearchRadiologyDto.getToDate().split("T")[0], "yyyy-MM-dd"),
+        if (null != patientDetailsSearchRadiologyDto.getDepartmentId()) {
+            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.departmentId.eq(patientDetailsSearchRadiologyDto.getDepartmentId()));
+        }
+        if (null != patientDetailsSearchRadiologyDto.getDateFrom() && null == patientDetailsSearchRadiologyDto.getDateTo()) {
+            booleanBuilder.or(Q_PATIENT_TEST_DETAIL.collectedAt.between(ConverterUtils.atStartOfDateTimeFromString(patientDetailsSearchRadiologyDto.getDateTo().split("T")[0], "yyyy-MM-dd"),
                     LocalDateTime.now()));
         }
-        if (null != patientDetailsSearchRadiologyDto.getToDate() && null == patientDetailsSearchRadiologyDto.getFromDate()) {
+        if (null != patientDetailsSearchRadiologyDto.getDateTo() && null == patientDetailsSearchRadiologyDto.getDateFrom()) {
             booleanBuilder.or(Q_PATIENT_TEST_DETAIL.collectedAt.between(ConverterUtils.localDateTimeFromStartOfCounting(),
-                    ConverterUtils.atEndOfDateTimeFromString(patientDetailsSearchRadiologyDto.getToDate().split("T")[0], "yyyy-MM-dd")
+                    ConverterUtils.atEndOfDateTimeFromString(patientDetailsSearchRadiologyDto.getDateTo().split("T")[0], "yyyy-MM-dd")
             ));
         }
-        if (null != patientDetailsSearchRadiologyDto.getToDate() && null != patientDetailsSearchRadiologyDto.getFromDate()) {
-            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.collectedAt.between(ConverterUtils.atStartOfDateTimeFromString(patientDetailsSearchRadiologyDto.getFromDate().split("T")[0], "yyyy-MM-dd"),
-                    ConverterUtils.atEndOfDateTimeFromString(patientDetailsSearchRadiologyDto.getToDate().split("T")[0], "yyyy-MM-dd")
+        if (null != patientDetailsSearchRadiologyDto.getDateTo() && null != patientDetailsSearchRadiologyDto.getDateFrom()) {
+            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.collectedAt.between(ConverterUtils.atStartOfDateTimeFromString(patientDetailsSearchRadiologyDto.getDateFrom().split("T")[0], "yyyy-MM-dd"),
+                    ConverterUtils.atEndOfDateTimeFromString(patientDetailsSearchRadiologyDto.getDateTo().split("T")[0], "yyyy-MM-dd")
             ));
         }
 
