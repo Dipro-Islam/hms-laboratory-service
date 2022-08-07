@@ -72,6 +72,21 @@ public class PatientTest extends Auditable {
     @JsonFormat(pattern = "dd-MM-yyyy")
     private LocalDateTime invoiceDate;
 
+    @Column(name = "contact_no")
+    private String contactNo;
+
+    @Column(name = "doctor_id")
+    private String doctorId;
+
+    @Column(name = "doctor_name")
+    private String doctorName;
+
+    @Column(name = "blood_group_id")
+    private String bloodGroupId;
+
+    @Column(name = "blood_group_name")
+    private String bloodGroupName;
+
     @OneToMany(mappedBy = "patientTest", fetch = FetchType.LAZY)
     private List<PatientTestDetail> patientTestDetailList;
 }
