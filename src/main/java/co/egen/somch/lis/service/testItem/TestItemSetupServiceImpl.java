@@ -1,5 +1,6 @@
 package co.egen.somch.lis.service.testItem;
 
+import co.egen.somch.lis.dto.TestDetailForBillingDto;
 import co.egen.somch.lis.dto.TestDetailForPrescriptionDto;
 import co.egen.somch.lis.dto.TestDetailSearchDto;
 import co.egen.somch.lis.dto.TestItemDto;
@@ -168,5 +169,32 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
                 .stream()
                 .map(testItem -> TestItemTransformSetupService.toTestDetailForPrescriptionDto(testItem, new TestDetailForPrescriptionDto()))
                 .collect(Collectors.toList());
+    }
+
+    public List<TestDetailForBillingDto> testDetailListForBilling(TestDetailSearchDto search) {
+        JPAQuery<TestItem> query = new JPAQuery<>(entityManager);
+        QTestItem ti = QTestItem.testItem;
+
+        return query
+                .from(ti)
+                .where(ti.itemName.containsIgnoreCase(search.getSearch()).or(ti.testItemCode.containsIgnoreCase(search.getSearch())).or(ti.departmentName.containsIgnoreCase(search.getSearch())))
+                .fetch()
+                .stream()
+                .map(testItem -> TestItemTransformSetupService.toTestDetailForBillingDto(testItem, new TestDetailForBillingDto()))
+                .collect(Collectors.toList());
+    }
+
+    public List<TestDetailForBillingDto> testDetailListForBilling(List<String> ids) {
+        JPAQuery<TestItem> query = new JPAQuery<>(entityManager);
+        QTestItem ti = QTestItem.testItem;
+
+        return query
+                .from(ti)
+                .where(ti.id.in(ids))
+                .fetch()
+                .stream()
+                .map(testItem -> TestItemTransformSetupService.toTestDetailForBillingDto(testItem, new TestDetailForBillingDto()))
+                .collect(Collectors.toList());
+
     }
 }

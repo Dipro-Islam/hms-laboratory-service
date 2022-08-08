@@ -1,9 +1,11 @@
 package co.egen.somch.lis.service.transform;
 
+import co.egen.somch.lis.dto.TestDetailForBillingDto;
 import co.egen.somch.lis.dto.TestDetailForPrescriptionDto;
 import co.egen.somch.lis.dto.TestItemDto;
 import co.egen.somch.lis.entity.TestItem;
 import co.egen.somch.lis.entity.TestSample;
+import co.egen.somch.lis.enums.DepartmentCategoryEnum;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -70,5 +72,17 @@ public class TestItemTransformSetupService {
     public static Page<TestItemDto> toTestItemDtoPage(Page<TestItem> testItemPage, Pageable pageable) {
         List<TestItemDto> testItemDtoList = new ArrayList<>();
         return new PageImpl<>(toTestItemDtoList(testItemPage.getContent(), testItemDtoList), pageable, testItemPage.getTotalElements());
+    }
+
+    public static TestDetailForBillingDto toTestDetailForBillingDto(TestItem testItem, TestDetailForBillingDto dto) {
+        return dto.setTestId(testItem.getId())
+                .setTestName(testItem.getItemName())
+                .setTestCode(testItem.getTestItemCode())
+                .setDepartmentType(DepartmentCategoryEnum.PATHOLOGY.getValue())
+                .setDepartmentId(testItem.getDepartmentId())
+                .setDepartmentName(testItem.getDepartmentName())
+                .setTestRate(testItem.getTestItemRate())
+                .setNormalReportHour(testItem.getNormalReportTime())
+                .setAutoApproved(true);
     }
 }
