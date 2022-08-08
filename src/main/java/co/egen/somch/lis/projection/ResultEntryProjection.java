@@ -26,23 +26,12 @@ public class ResultEntryProjection {
     private Integer status;
     private Integer generateType;
 
-    @QueryProjection
-    public ResultEntryProjection(String patientId, String patientName, String admissionId, String invoiceNo, String testName, String departmentName, String analyzerName, String prescriptionId, Integer status, Integer generateType) {
-        this.patientId = patientId;
-        this.patientName = patientName;
-        this.admissionId = admissionId;
-        this.invoiceNo = invoiceNo;
-        this.testName = testName;
-        this.departmentName = departmentName;
-        this.analyzerName = analyzerName;
-        this.prescriptionId = prescriptionId;
-        this.status = status;
-        this.generateType = generateType;
-    }
-
+    String reportUUID;
+    Integer reportGroup;
+    private String departmentId;
 
     @QueryProjection
-    public ResultEntryProjection(String id, String patientId, String patientName, String admissionId, String invoiceNo, String testName, String departmentName, String analyzerName, String prescriptionId, Integer status, Integer generateType) {
+    public ResultEntryProjection(String id, String patientId, String patientName, String admissionId, String invoiceNo, String testName, String departmentName, String analyzerName, String prescriptionId, Integer status, Integer generateType, String departmentId, String reportUUID, Integer reportGroup) {
         this.id = id;
         this.patientId = patientId;
         this.patientName = patientName;
@@ -54,5 +43,8 @@ public class ResultEntryProjection {
         this.prescriptionId = prescriptionId;
         this.status = status;
         this.generateType = generateType;
+        this.departmentId = departmentId;
+        this.reportUUID = reportUUID;
+        this.reportGroup = reportGroup;
     }
 }

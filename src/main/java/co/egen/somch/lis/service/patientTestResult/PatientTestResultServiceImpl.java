@@ -7,6 +7,7 @@ import co.egen.somch.lis.dto.PatientTestResultDto;
 import co.egen.somch.lis.dto.PatientTestResultEntrySaveDto;
 import co.egen.somch.lis.dto.PatientTestResultPreviewReportDto;
 import co.egen.somch.lis.dto.PatientTestResultUpdateStatusDto;
+import co.egen.somch.lis.dto.ResultEntryFetchDto;
 import co.egen.somch.lis.dto.TestTemplateDto;
 import co.egen.somch.lis.dto.projection.PatientTestResultEntryProjection;
 import co.egen.somch.lis.dto.projection.PatientTestResultProjection;
@@ -104,16 +105,21 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
     }
 
     @Override
-    public List<PatientTestResultEntryProjection> getAllPatientTestResultDetail(String patientTestDetailId) {
+    public List<PatientTestResultEntryProjection> getAllPatientTestResultDetail(ResultEntryFetchDto resultEntryFetchDto) {
 
         final QPatientTestResult qPatientTestResult = QPatientTestResult.patientTestResult;
         final QTestItemAttributeGroup qTestItemAttributeGroup = QTestItemAttributeGroup.testItemAttributeGroup;
+        final QTestItem qTestItem = QTestItem.testItem;
         BooleanBuilder booleanBuilder = new BooleanBuilder();
-        booleanBuilder.and(qPatientTestResult.patientTestDetailId.containsIgnoreCase(patientTestDetailId));
+        booleanBuilder.and(qTestItem.departmentId.eq(resultEntryFetchDto.getDepartmentId()));
+        booleanBuilder.and(qTestItem.reportGroup.eq(resultEntryFetchDto.getReportGroup()));
+        booleanBuilder.and(qPatientTestResult.patientTestDetail.reportUUID.eq(resultEntryFetchDto.getReportUUID()));
+
         final JPAQuery<PatientTestResult> patientTestResultJPAQuery = new JPAQuery<>(entityManager);
 
         patientTestResultJPAQuery.from(qPatientTestResult)
                 .leftJoin(qTestItemAttributeGroup).on(qPatientTestResult.testItemAttributeGroupId.eq(qTestItemAttributeGroup.id))
+                .leftJoin(qTestItem).on(qPatientTestResult.testItemId.eq(qTestItem.id))
                 .where(booleanBuilder);
 
         return patientTestResultJPAQuery.select(new QPatientTestResultEntryProjection(
@@ -123,7 +129,9 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
                 qPatientTestResult.unit,
                 qPatientTestResult.normalRange,
                 qPatientTestResult.result,
-                qPatientTestResult.showInd
+                qPatientTestResult.showInd,
+                qTestItem.itemName
+
         )).fetch();
     }
 

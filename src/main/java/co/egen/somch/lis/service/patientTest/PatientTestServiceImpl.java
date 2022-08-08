@@ -25,7 +25,6 @@ import co.egen.somch.lis.repository.PatientTestRepository;
 import co.egen.somch.lis.request_dto.PathologyReportRequestDto;
 import co.egen.somch.lis.service.predicate.PatientTestPredicate;
 import co.egen.somch.lis.service.transform.PatientTestTransformService;
-import co.egen.somch.lis.utils.Utils;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -36,9 +35,11 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
-import java.util.UUID;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 @Slf4j
@@ -238,23 +239,42 @@ public class PatientTestServiceImpl implements PatientTestService {
                         qTestItem.testTemplateId,
                         qTestItem.sampleId,
                         qPatientTestDetail.patientTestId,
-                        qTestItem.reportGroup
+                        qTestItem.reportGroup,
+                        qPatientTestDetail.reportUUID
                 )).fetch();
 
-        var filteredList = testUUIDGenerateHelperProjections.stream().filter(
-                Utils.distinctByKeys(TestUUIDGenerateHelperProjection::getDepartmentId,
-                        TestUUIDGenerateHelperProjection::getTestTemplateId,
-                        TestUUIDGenerateHelperProjection::getSampleId,
-                        TestUUIDGenerateHelperProjection::getPatientTestId,
-                        TestUUIDGenerateHelperProjection::getReportGroup)).collect(Collectors.toList());
+//        var filteredList = testUUIDGenerateHelperProjections.stream().flatMap(testUUIDGenerateHelperProjection ->
+//                Stream.of(testUUIDGenerateHelperProjection.getDepartmentId(),
+//                        testUUIDGenerateHelperProjection.getTestTemplateId(),
+//                        testUUIDGenerateHelperProjection.getSampleId(),
+//                        testUUIDGenerateHelperProjection.getPatientTestId(),
+//                        testUUIDGenerateHelperProjection.getReportGroup())
+//        ).collect(Collectors.toList());
 
+        Function<TestUUIDGenerateHelperProjection, List<Object>> compositeKey = testUUIDGenerateHelperProjection ->
+                Arrays.<Object>asList(testUUIDGenerateHelperProjection.getPatientTestDetailId(),
+                        testUUIDGenerateHelperProjection.getPatientTestId(),
+                        testUUIDGenerateHelperProjection.getTestTemplateId(),
+                        testUUIDGenerateHelperProjection.getDepartmentId(),
+                        testUUIDGenerateHelperProjection.getReportGroup()
+                );
 
-        UUID uuid = UUID.randomUUID();
-        for (TestUUIDGenerateHelperProjection testUUIDGenerateHelperProjection : filteredList) {
-            PatientTestDetail patientTestDetail = patientTestDetailRepository.findById(testUUIDGenerateHelperProjection.getPatientTestDetailId()).orElseThrow(() -> new co.egen.somch.lis.exception.NotFoundException("UUID Generator", "Patient test id", testUUIDGenerateHelperProjection.getPatientTestDetailId()));
-            patientTestDetail.setReportUUID(uuid.toString());
-            patientTestDetailRepository.save(patientTestDetail);
-        }
+        Map<Object, List<TestUUIDGenerateHelperProjection>> map =
+                testUUIDGenerateHelperProjections.stream().collect(Collectors.groupingBy(compositeKey, Collectors.toList()));
+
+//        var filteredList2 = testUUIDGenerateHelperProjections.stream().collect(groupingBy(TestUUIDGenerateHelperProjection::getDepartmentId)).collect(Collectors.toList());
+//
+//
+//        var uniqueKeyLists = filteredList.stream().filter(Utils.distinctByKeys(TestUUIDGenerateHelperProjection::getUniqueId))
+//                .collect(toList());
+//
+//
+//        UUID uuid = UUID.randomUUID();
+//        for (TestUUIDGenerateHelperProjection testUUIDGenerateHelperProjection : filteredList) {
+//            PatientTestDetail patientTestDetail = patientTestDetailRepository.findById(testUUIDGenerateHelperProjection.getPatientTestDetailId()).orElseThrow(() -> new co.egen.somch.lis.exception.NotFoundException("UUID Generator", "Patient test id", testUUIDGenerateHelperProjection.getPatientTestDetailId()));
+//            patientTestDetail.setReportUUID(uuid.toString());
+//            // patientTestDetailRepository.save(patientTestDetail);
+//        }
 
     }
 }
