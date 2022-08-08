@@ -6,3 +6,21 @@ Authorization: Bearer {{access_token}}
 {
   "search": "CBC"
 }
+
+###
+POST http://localhost:9009/api/v1/lis/test-item-setup/search-for-billing
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "search": "CBC"
+}
+
+###
+POST http://localhost:9009/api/v1/lis/test-item-setup/get-all-by-ids-for-billing
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "ids": []
+}
