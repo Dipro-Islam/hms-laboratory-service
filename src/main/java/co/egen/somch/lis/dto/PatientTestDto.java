@@ -3,12 +3,14 @@ package co.egen.somch.lis.dto;
 import co.egen.somch.lis.request_dto.SearchDto;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.experimental.Accessors;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
 @Getter
 @Setter
+@Accessors(chain = true)
 public class PatientTestDto extends SearchDto {
 
     private String id;

@@ -19,10 +19,12 @@ import co.egen.somch.lis.entity.QTestReferenceValue;
 import co.egen.somch.lis.entity.QTestSample;
 import co.egen.somch.lis.projection.QTestUUIDGenerateHelperProjection;
 import co.egen.somch.lis.projection.TestUUIDGenerateHelperProjection;
+import co.egen.somch.lis.proxy.support.BillingSupport;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
 import co.egen.somch.lis.repository.PatientTestRepository;
 import co.egen.somch.lis.request_dto.PathologyReportRequestDto;
 import co.egen.somch.lis.service.predicate.PatientTestPredicate;
+import co.egen.somch.lis.service.transform.PatientTestTransformService;
 import co.egen.somch.lis.utils.Utils;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
@@ -46,10 +48,17 @@ public class PatientTestServiceImpl implements PatientTestService {
     private final PatientTestRepository patientTestRepository;
     private final EntityManager entityManager;
     private final PatientTestDetailRepository patientTestDetailRepository;
+    private final BillingSupport billingSupport;
 
     @Override
     public PatientTestDto save(PatientTestDto patientTestDto) {
-        return null;
+        PatientTest patientTest = billingSupport.getPatientTestInfo(patientTestDto.getInvoiceId());
+        patientTest = patientTestRepository.save(patientTest);
+        for (PatientTestDetail testDetail : patientTest.getPatientTestDetailList()) {
+            testDetail.setPatientTest(new PatientTest().setId(patientTest.getId()));
+        }
+        patientTestDetailRepository.saveAll(patientTest.getPatientTestDetailList());
+        return PatientTestTransformService.toPatientTestDto(patientTest, new PatientTestDto());
     }
 
     @Override
