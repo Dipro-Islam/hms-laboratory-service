@@ -207,7 +207,8 @@ public class PatientTestServiceImpl implements PatientTestService {
 
     }
 
-    void generatingUUIDForSameDepartmentReports(String patientTestId) {
+    @Override
+    public void generatingUUIDForSameDepartmentReports(String patientTestId) {
 
         QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
         QTestItem qTestItem = QTestItem.testItem;
