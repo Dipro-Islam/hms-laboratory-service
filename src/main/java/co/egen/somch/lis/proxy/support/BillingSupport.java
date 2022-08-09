@@ -16,13 +16,13 @@ import java.util.List;
 public class BillingSupport {
     private final BillingApi billingApi;
 
-    public PatientTest getPatientTestInfo(String invoiceId){
+    public PatientTest getPatientTestInfo(String invoiceId) {
         ApiResponse<InvoiceDto> apiResponse = billingApi.getInvoiceInfo(invoiceId).getBody();
         assert apiResponse != null;
         return InvoiceTransform.toPatientTest(apiResponse.getData(), new PatientTest());
     }
 
-    public Boolean approveDraftBillItems(List<String> invoiceDetailIdList){
+    public Boolean approveDraftBillItems(List<String> invoiceDetailIdList) {
         ApiResponse<List<InvoiceDetailDto>> response = billingApi.approveDraftBillItems(invoiceDetailIdList).getBody();
         assert response != null;
         return response.getMessage().contains("Success");

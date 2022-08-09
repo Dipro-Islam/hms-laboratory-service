@@ -246,7 +246,10 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                         qAnalyzer.analyzerName,
                         qPatientTest.prescriptionNcId,
                         qPatientTestDetail.status,
-                        qPatientTestDetail.generateType
+                        qPatientTestDetail.generateType,
+                        qTestItem.departmentId,
+                        qPatientTestDetail.reportUUID,
+                        qTestItem.reportGroup
                 )).fetch();
         return new PageImpl<>(resultEntryProjectionList, pageable, patientTestDetailJPAQuery.fetchCount());
 
