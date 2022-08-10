@@ -25,8 +25,8 @@ public class PatientTestDetailProjection {
     private String invoiceId;
     private String prescriptionId;
     private String admissionId;
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+    @JsonFormat(pattern = "yyyy-MM-dd")
     protected LocalDate dob;
     private String testName;
     private String testItemId;
