@@ -5,7 +5,15 @@ import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.lis.dto.SampleCollectionDto;
 import co.egen.somch.lis.dto.projection.PatientTestDetailProjection;
-import co.egen.somch.lis.entity.*;
+import co.egen.somch.lis.entity.PatientTestDetail;
+import co.egen.somch.lis.entity.PatientTestResult;
+import co.egen.somch.lis.entity.QPatientTestDetail;
+import co.egen.somch.lis.entity.QSampleCollection;
+import co.egen.somch.lis.entity.QTestSample;
+import co.egen.somch.lis.entity.QTestSampleContainer;
+import co.egen.somch.lis.entity.SampleCollection;
+import co.egen.somch.lis.entity.TestSample;
+import co.egen.somch.lis.entity.TestSampleContainer;
 import co.egen.somch.lis.enums.SampleCollectionStatus;
 import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
@@ -66,11 +74,11 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
         var sampleCollections = sampleCollection.stream().filter(
                 Utils.distinctByKeys(SampleCollection::getDepartmentId, SampleCollection::getSampleId, SampleCollection::getSampleContainerId)).collect(Collectors.toList());
         List<SampleCollection> sampleCollectionList = new ArrayList<>();
-        for(SampleCollection sampleCollection1 : sampleCollections) {
+        for (SampleCollection sampleCollection1 : sampleCollections) {
             Predicate sampleCollectionPredicate = SampleCollectionPredicate.searchSampleCollectionByDepartmentIdAndSampleIdAndSampleContainerIdAndInvoiceId(sampleCollection1);
             Optional<SampleCollection> sampleCollectionOptional = sampleCollectionRepository.findOne(sampleCollectionPredicate);
 
-            if(sampleCollectionOptional.isPresent()) {
+            if (sampleCollectionOptional.isPresent()) {
                 sampleCollectionList.add(sampleCollectionOptional.get());
             } else {
                 sampleCollection1.setBarcodeUid(barcodeGenerator());
@@ -90,7 +98,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
                 .orderBy(qPatientTestDetail.id.asc())
                 .fetch();
 
-        for(int i = 0; i<patientTestDetails.size(); i++) {
+        for (int i = 0; i < patientTestDetails.size(); i++) {
             if (Objects.equals(patientTestDetails.get(i).getStatus(), SampleCollectionStatus.PENDING.getValue())) {
                 for (int j = 0; j < sampleCollectionList.size(); j++) {
                     if (patientTestDetailProjections.get(i).getDepartmentId().equalsIgnoreCase(sampleCollectionList.get(j).getDepartmentId())
@@ -104,8 +112,8 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
                         patientTestDetails.get(i).setTestSampleContainer(new TestSampleContainer().setId(patientTestDetailProjections.get(i).getContainerId()));
                         patientTestDetails.get(i).setCollectedAt(LocalDateTime.now());
                         patientTestDetails.get(i).setCollectedBy(currentEmployeeProvider.getCurrentEmployee().getUserId());
-                        if(Objects.nonNull(patientTestDetails.get(i).getCollectedCount())) {
-                            patientTestDetails.get(i).setCollectedCount(patientTestDetails.get(i).getCollectedCount()+1);
+                        if (Objects.nonNull(patientTestDetails.get(i).getCollectedCount())) {
+                            patientTestDetails.get(i).setCollectedCount(patientTestDetails.get(i).getCollectedCount() + 1);
                         } else {
                             patientTestDetails.get(i).setCollectedCount(1);
                         }
@@ -123,17 +131,18 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
 
             }
         }
+        patientTestService.generatingUUIDForSameDepartmentReports(patientTestDetails.get(0).getPatientTestId());
         return StatusEnum.SAVE_SUCCESSFULLY.getValue();
     }
 
     @Override
     public SampleCollectionDto update(SampleCollectionDto sampleCollectionDto) {
         Optional<SampleCollection> sampleCollectionOptional = sampleCollectionRepository.findById(sampleCollectionDto.getId());
-        if(sampleCollectionOptional.isEmpty()) {
+        if (sampleCollectionOptional.isEmpty()) {
             throw new NotFoundException(String.format("Sample Collection is not found with id [%s]", sampleCollectionDto.getId()));
         }
         AtomicReference<SampleCollection> sampleCollectionAtomicReference = new AtomicReference<>();
-        sampleCollectionOptional.ifPresent(analyzer-> {
+        sampleCollectionOptional.ifPresent(analyzer -> {
             sampleCollectionAtomicReference.set(sampleCollectionRepository.save(SampleCollectionTransformService.toSampleCollection(sampleCollectionOptional.get(), sampleCollectionDto)));
         });
         return SampleCollectionTransformService.toSampleCollectionDto(new SampleCollectionDto(), sampleCollectionAtomicReference.get());
@@ -146,11 +155,11 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
 
     @Override
     public SampleCollectionDto getById(String id) {
-        if(StringUtils.isBlank(id)) {
-            throw new IllegalArgumentException(String.format("sample collection Id cannot be empty [%s]",id));
+        if (StringUtils.isBlank(id)) {
+            throw new IllegalArgumentException(String.format("sample collection Id cannot be empty [%s]", id));
         }
         Optional<SampleCollection> sampleCollectionOptional = sampleCollectionRepository.findById(id);
-        if(sampleCollectionOptional.isEmpty()) {
+        if (sampleCollectionOptional.isEmpty()) {
             throw new NotFoundException(String.format("sample collection is not found with id [%s]", id));
         }
         return SampleCollectionTransformService.toSampleCollectionDto(new SampleCollectionDto(), sampleCollectionOptional.get());
@@ -158,11 +167,11 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
 
     @Override
     public String sampleCollectionReceivedByBarcode(String barcode) {
-        if(StringUtils.isBlank(barcode)) {
+        if (StringUtils.isBlank(barcode)) {
             throw new IllegalArgumentException("Barcode should not be empty");
         }
         SampleCollection sampleCollection = sampleCollectionRepository.findByBarcodeUid(barcode);
-        if(Objects.nonNull(sampleCollection)) {
+        if (Objects.nonNull(sampleCollection)) {
             List<PatientTestDetail> patientTestDetails = patientTestDetailRepository.findBySampleCollectionId(sampleCollection.getId());
             if (patientTestDetails.size() > 0) {
                 for (int i = 0; i < patientTestDetails.size(); i++) {
@@ -180,14 +189,14 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
     @Transactional
     @Override
     public String sampleRecollect(String patientDetailsId) {
-        if(StringUtils.isBlank(patientDetailsId)) {
+        if (StringUtils.isBlank(patientDetailsId)) {
             throw new IllegalArgumentException("patientDetailsId should not be empty!");
         }
         PatientTestDetail patientTestDetail = patientTestDetailRepository.findById(patientDetailsId)
                 .orElseThrow(() -> new NotFoundException(String.format("Patient details is not found with id: [%s]", patientDetailsId)));
         List<PatientTestResult> patientTestResultList = patientTestResultRepository.findPatientTestResultByPatientTestDetailId(patientDetailsId)
                 .orElseThrow(() -> new NotFoundException(String.format("patientTestResultList is not found with id: [%s]", patientDetailsId)));
-        if(patientTestResultList.size()>0) {
+        if (patientTestResultList.size() > 0) {
             patientTestResultRepository.deleteAll(patientTestResultList);
         }
         patientTestDetail.setStatus(0);
@@ -197,7 +206,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
 
     @Override
     public Page<SampleCollectionDto> searchSampleCollectionPage(SampleCollectionDto sampleCollectionDto) {
-        if(sampleCollectionDto==null) {
+        if (sampleCollectionDto == null) {
             throw new NotFoundException("sampleCollectionDto cannot be empty!");
         }
         Pageable pageable = PageRequest.of(sampleCollectionDto.getOffset(), sampleCollectionDto.getSize(), Sort.by("id").descending());

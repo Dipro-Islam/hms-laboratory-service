@@ -1,5 +1,6 @@
 package co.egen.somch.lis.service.testItem;
 
+import co.egen.somch.lis.dto.TestDetailForBillingDto;
 import co.egen.somch.lis.dto.TestDetailForPrescriptionDto;
 import co.egen.somch.lis.dto.TestDetailSearchDto;
 import co.egen.somch.lis.dto.TestItemDto;
@@ -27,4 +28,8 @@ public interface TestItemSetupService {
     List<TestItemProjection> getAllTestItemSetup();
 
     List<TestDetailForPrescriptionDto> testDetailForPrescription(TestDetailSearchDto search);
+
+    List<TestDetailForBillingDto> testDetailListForBilling(TestDetailSearchDto search);
+
+    List<TestDetailForBillingDto> testDetailListForBilling(List<String> ids);
 }

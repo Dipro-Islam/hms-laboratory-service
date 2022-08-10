@@ -4,6 +4,7 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.PatientTestResultEntrySaveDto;
 import co.egen.somch.lis.dto.PatientTestResultUpdateStatusDto;
+import co.egen.somch.lis.dto.ResultEntryFetchDto;
 import co.egen.somch.lis.dto.projection.PatientTestResultEntryProjection;
 import co.egen.somch.lis.service.patientTestResult.PatientTestResultService;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -12,8 +13,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -32,10 +31,10 @@ public class PatientTestResultDetailController {
 
     private final PatientTestResultService patientTestResultService;
 
-    @GetMapping("/{id}")
+    @PostMapping("/get-reports")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<List<PatientTestResultEntryProjection>>> getPatientTestResultDetail(@PathVariable("id") String id) {
-        return apiResponseEntityFactory.getResponse(patientTestResultService.getAllPatientTestResultDetail(id));
+    public ResponseEntity<ApiResponse<List<PatientTestResultEntryProjection>>> getPatientTestResultDetail(@RequestBody ResultEntryFetchDto resultEntryFetchDto) {
+        return apiResponseEntityFactory.getResponse(patientTestResultService.getAllPatientTestResultDetail(resultEntryFetchDto));
     }
 
     @PostMapping("/update-test-status")

@@ -27,7 +27,7 @@ public class PatientTestTransformService {
     }
 
     public static List<PatientTestDto> toPatientTestDtoList(List<PatientTest> patientTests, List<PatientTestDto> patientTestDtoList) {
-        patientTests.forEach( patientTestDetail-> {
+        patientTests.forEach(patientTestDetail -> {
             patientTestDtoList.add(toPatientTestDto(patientTestDetail, new PatientTestDto()));
         });
         return patientTestDtoList;
