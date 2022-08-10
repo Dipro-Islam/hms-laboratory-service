@@ -321,7 +321,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
         for (PatientTestDetailProjection patientTestDetailProjection : patientTestDetailUnique) {
             SampleCollectionBarcodeDto sampleCollectionBarcodeDto = new SampleCollectionBarcodeDto();
             sampleCollectionBarcodeDto.setBarcodeUid(patientTestDetailProjection.getBarcode());
-            sampleCollectionBarcodeDto.setAge(Utils.getAge(patientTestDetailProjection.getDob().toLocalDate()));
+            sampleCollectionBarcodeDto.setAge(Utils.getAge(patientTestDetailProjection.getDob()));
             sampleCollectionBarcodeDto.setPatientId(patientTestDetailProjection.getPatientId());
             String testNames = StringUtils.EMPTY;
             for (PatientTestDetailProjection patientTestDetailProjection1 : patientTestDetailProjections) {
