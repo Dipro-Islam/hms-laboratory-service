@@ -77,7 +77,7 @@ public class PatientTestDetailTransformService {
                 .setPatientNcId(entity.getPatientTest().getPatientNcId())
                 .setPatientName(entity.getPatientTest().getPatientName())
                 .setGenderName(entity.getPatientTest().getGenderName())
-                .setPatientAge(entity.getPatientTest().getDob() != null ? AgeUtil.getAge(entity.getPatientTest().getDob().toLocalDate(), LocalDate.now(), AgeUtil.AGE_SHORT_FORMATTER) : "")
+                .setPatientAge(entity.getPatientTest().getDob() != null ? AgeUtil.getAge(entity.getPatientTest().getDob(), LocalDate.now(), AgeUtil.AGE_SHORT_FORMATTER) : "")
                 .setPrescriptionNcId(entity.getPrescriptionNcId())
                 .setAdmissionNcId(entity.getPatientTest().getAdmissionNcId())
                 .setBarcodeNcId(entity.getSampleCollection().getBarcodeUid())
