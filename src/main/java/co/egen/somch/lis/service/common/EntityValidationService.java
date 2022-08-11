@@ -2,7 +2,9 @@ package co.egen.somch.lis.service.common;
 
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.lis.dto.ReportTemplateDetailDto;
+import co.egen.somch.lis.entity.PatientTestDetail;
 import co.egen.somch.lis.entity.ReportTemplate;
+import co.egen.somch.lis.repository.PatientTestDetailRepository;
 import co.egen.somch.lis.repository.ReportTemplateRepository;
 import co.egen.somch.lis.service.predicate.ReportTemplatePredicateService;
 import com.querydsl.core.types.Predicate;
@@ -17,6 +19,7 @@ import java.util.Objects;
 public class EntityValidationService {
 
     private final ReportTemplateRepository reportTemplateRepository;
+    private final PatientTestDetailRepository patientTestDetailRepository;
 
     public Boolean validateDuplicateReportTemplate(ReportTemplateDetailDto search) {
         Predicate predicate = ReportTemplatePredicateService.searchDuplicate(search);
@@ -32,5 +35,12 @@ public class EntityValidationService {
                 .orElseThrow(() -> new NotFoundException(String
                         .format("Template not found with id: [%s]", id)));
 
+    }
+
+    public PatientTestDetail validatePatientTestDetails(String id) {
+        Objects.requireNonNull(id);
+        return patientTestDetailRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException(String
+                        .format("Patient Test not found with id: [%s]", id)));
     }
 }
