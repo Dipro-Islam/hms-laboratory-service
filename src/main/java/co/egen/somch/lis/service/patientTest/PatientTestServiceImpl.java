@@ -202,8 +202,11 @@ public class PatientTestServiceImpl implements PatientTestService {
                                 Objects.nonNull(qTestItemAttributeGroup) ? qTestItemAttributeGroup.attributeGroupSerialNo : null,
                                 Objects.nonNull(qTestItem) ? qTestItem.departmentName : null,
                                 Objects.nonNull(qTestSample) ? qTestSample.sampleName : null,
-                                Objects.nonNull(qTestItem) ? qTestItem.id : null
-
+                                Objects.nonNull(qTestItem) ? qTestItem.id : null,
+                                Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.finalizedBy : null,
+                                Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.verifiedBy : null,
+                                Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.preparedBy : null,
+                                Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.id : null
                         )).fetch();
 
 
