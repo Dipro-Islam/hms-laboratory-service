@@ -130,8 +130,8 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
                 qPatientTestResult.normalRange,
                 qPatientTestResult.result,
                 qPatientTestResult.showInd,
-                qTestItem.itemName
-
+                qTestItem.itemName,
+                qPatientTestResult.patientTestDetailId
         )).fetch();
     }
 
@@ -204,6 +204,9 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
 
     @Override
     public byte[] generateLaboratoryHematologyReport(PathologyReportRequestDto pathologyReportRequestDto) throws JRException {
+        EmployeeDto finalizedByEmployeeDto;
+        EmployeeDto verifiedByEmployeeDto;
+        EmployeeDto preparedByEmployeeDto;
         TestTemplateDto testTemplateDto = testTemplateSetupService.getTestTemplateSetup(pathologyReportRequestDto.getTestTemplateId());
         InputStream reportFile = null;
         if (testTemplateDto.getTemplateName().equalsIgnoreCase(PathologyReportName.HAEMATOLOGY.getValue())) {
@@ -215,8 +218,12 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         if (Objects.isNull(reportFile)) {
             return new byte[0];
         }
-        EmployeeDto employeeDto = registrationSupport.getEmployeeById("d88373cf-383f-46cc-8d08-5471b7f8a062");
         List<PatientTestResultProjection> patientTestResultProjections = getSingleAttributeItemEmpty(patientTestService.getPatientTestForTestResult(pathologyReportRequestDto));
+
+        finalizedByEmployeeDto = null != patientTestResultProjections.get(0).getFinalizedById() ? registrationSupport.getEmployeeById(patientTestResultProjections.get(0).getFinalizedById()) : null;
+        verifiedByEmployeeDto = null != patientTestResultProjections.get(0).getVerifiedById() ? registrationSupport.getEmployeeById(patientTestResultProjections.get(0).getVerifiedById()) : null;
+        preparedByEmployeeDto = null != patientTestResultProjections.get(0).getPreparedById() ? registrationSupport.getEmployeeById(patientTestResultProjections.get(0).getPreparedById()) : null;
+
 
         Map<String, Object> params = new HashMap<>();
         params.put("reportTitle", testTemplateDto.getReportTitle().toUpperCase());
@@ -224,7 +231,8 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         PatientTestDto patientTestDto = patientTestService.getById(pathologyReportRequestDto.getPatientTestId());
         PatientTestDetailDto patientTestDetailDto;
 
-        patientTestDto.setAge(Utils.getAge(patientTestDto.getDob().toLocalDate()));
+        if (null != patientTestDto.getDob())
+            patientTestDto.setAge(Utils.getAge(patientTestDto.getDob().toLocalDate()));
         if (patientTestResultProjections.size() > 0) {
             patientTestDto.setDepartmentName(patientTestResultProjections.get(0).getDepartmentName());
             patientTestDto.setSampleName(patientTestResultProjections.get(0).getTestSampleName());

@@ -40,6 +40,28 @@ public class PatientTestResultProjection {
     private String departmentName;
     private String testSampleName;
     private String testItemId;
+    private String finalizedById;
+    private String verifiedById;
+    private String preparedById;
+    private String patientTestDetailsId;
+
+    @QueryProjection
+    public PatientTestResultProjection(String name, String result, String unit, String normalRange, String attributeName, String attributeGroupName, Integer attributeGroupSerialNo, String departmentName, String testSampleName, String testItemId, String finalizedById, String verifiedById, String preparedById, String patientTestDetailsId) {
+        this.name = name;
+        this.result = result;
+        this.unit = unit;
+        this.normalRange = normalRange;
+        this.attributeName = attributeName;
+        this.attributeGroupName = attributeGroupName;
+        this.attributeGroupSerialNo = attributeGroupSerialNo;
+        this.departmentName = departmentName;
+        this.testSampleName = testSampleName;
+        this.testItemId = testItemId;
+        this.finalizedById = finalizedById;
+        this.verifiedById = verifiedById;
+        this.preparedById = preparedById;
+        this.patientTestDetailsId = patientTestDetailsId;
+    }
 
     @QueryProjection
     public PatientTestResultProjection(String name, LocalDateTime dob, String sex, String registration, String wardOpd, String unit, String bed, String clinicalDx, LocalDateTime date, String invReg, String sigOfDod, String testItemName, String result, String measurementUnit, String normalRange, String attributeName, String attributeGroupName, String departmentName) {
