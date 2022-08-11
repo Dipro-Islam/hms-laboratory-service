@@ -7,16 +7,7 @@ import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 import org.springframework.format.annotation.DateTimeFormat;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.ForeignKey;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
-import javax.persistence.OneToMany;
-import javax.persistence.Table;
+import javax.persistence.*;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -33,7 +24,7 @@ public class PatientTestDetail extends Auditable {
     private String id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "patient_test_id", nullable = false, foreignKey = @ForeignKey(name = "fk_ris_patient_test_detail_patient_test_id"))
+    @JoinColumn(name = "patient_test_id", nullable = false, foreignKey = @ForeignKey(name = "fk_lis_patient_test_detail_patient_test_id"))
     private PatientTest patientTest;
 
     @Column(name = "patient_test_id", insertable = false, updatable = false)
@@ -179,5 +170,21 @@ public class PatientTestDetail extends Auditable {
 
     @Column(name = "generate_type")
     private Integer generateType;
+
+    @Column(name = "report_text")
+    @Lob
+    private String reportText;
+
+    @Column(name = "prescription_id")
+    private String prescriptionId;
+
+    @Column(name = "prescription_ncid")
+    private String prescriptionNcId;
+
+    @Column(name = "doctorId")
+    private String doctorId;
+
+    @Column(name = "doctor_name")
+    private String doctorName;
 
 }

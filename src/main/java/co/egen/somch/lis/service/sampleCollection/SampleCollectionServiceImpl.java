@@ -14,7 +14,7 @@ import co.egen.somch.lis.entity.QTestSampleContainer;
 import co.egen.somch.lis.entity.SampleCollection;
 import co.egen.somch.lis.entity.TestSample;
 import co.egen.somch.lis.entity.TestSampleContainer;
-import co.egen.somch.lis.enums.SampleCollectionStatus;
+import co.egen.somch.lis.enums.PathologyStatusEnum;
 import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
 import co.egen.somch.lis.repository.PatientTestResultRepository;
@@ -99,14 +99,14 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
                 .fetch();
 
         for (int i = 0; i < patientTestDetails.size(); i++) {
-            if (Objects.equals(patientTestDetails.get(i).getStatus(), SampleCollectionStatus.PENDING.getValue())) {
+            if (Objects.equals(patientTestDetails.get(i).getStatus(), PathologyStatusEnum.PENDING.getValue())) {
                 for (int j = 0; j < sampleCollectionList.size(); j++) {
                     if (patientTestDetailProjections.get(i).getDepartmentId().equalsIgnoreCase(sampleCollectionList.get(j).getDepartmentId())
                             && patientTestDetailProjections.get(i).getTestSampleId().equalsIgnoreCase(sampleCollectionList.get(j).getSampleId())
                             && patientTestDetailProjections.get(i).getContainerId().equalsIgnoreCase(sampleCollectionList.get(j).getSampleContainerId())) {
 
                         patientTestDetails.get(i).setSampleCollection(new SampleCollection().setId(sampleCollectionList.get(j).getId()));
-                        patientTestDetails.get(i).setStatus(SampleCollectionStatus.SAMPLE_COLLECTION.getValue());
+                        patientTestDetails.get(i).setStatus(PathologyStatusEnum.SAMPLE_COLLECTION.getValue());
                         patientTestDetails.get(i).setDepartmentId(patientTestDetailProjections.get(i).getDepartmentId());
                         patientTestDetails.get(i).setTestSample(new TestSample().setId(patientTestDetailProjections.get(i).getTestSampleId()));
                         patientTestDetails.get(i).setTestSampleContainer(new TestSampleContainer().setId(patientTestDetailProjections.get(i).getContainerId()));
@@ -124,7 +124,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
         }
         patientTestDetails = patientTestDetailRepository.saveAll(patientTestDetails);
         for (PatientTestDetail patientTestDetail : patientTestDetails) {
-            if (Objects.equals(patientTestDetail.getStatus(), SampleCollectionStatus.SAMPLE_COLLECTION.getValue())) {
+            if (Objects.equals(patientTestDetail.getStatus(), PathologyStatusEnum.SAMPLE_COLLECTION.getValue())) {
                 List<PatientTestResult> patientTestResults = PatientTestResultTransformService.toPatientTestResultList(new ArrayList<PatientTestResult>(), patientTestService.searchPatientTestForTestResult(patientTestDetail.getPatientTestId(), patientTestDetail.getTestItemId()));
                 if (patientTestResults.size() > 0)
                     patientTestResultRepository.saveAll(patientTestResults);
@@ -177,7 +177,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
                 for (int i = 0; i < patientTestDetails.size(); i++) {
                     patientTestDetails.get(i).setReceivedBy(currentEmployeeProvider.getCurrentEmployee().getUserId());
                     patientTestDetails.get(i).setReceivedAt(LocalDateTime.now());
-                    patientTestDetails.get(i).setStatus(SampleCollectionStatus.SAMPLE_RECEIVED.getValue());
+                    patientTestDetails.get(i).setStatus(PathologyStatusEnum.SAMPLE_RECEIVED.getValue());
                 }
                 patientTestDetailRepository.saveAll(patientTestDetails);
                 return StatusEnum.SAMPLE_RECEIVED.getValue();

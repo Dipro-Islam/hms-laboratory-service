@@ -1,6 +1,6 @@
 package co.egen.somch.lis.dto;
 
-import co.egen.somch.lis.enums.SampleCollectionStatus;
+import co.egen.somch.lis.enums.PathologyStatusEnum;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -12,7 +12,7 @@ import lombok.experimental.Accessors;
 @NoArgsConstructor
 public class PatientTestResultUpdateStatusDto {
     String patientTestDetailId;
-    SampleCollectionStatus sampleCollectionStatus;
+    PathologyStatusEnum sampleCollectionStatus;
     String verifiedByEmployeeId;
     String finalizeByEmployeeId;
     String preparedByEmployeeId;

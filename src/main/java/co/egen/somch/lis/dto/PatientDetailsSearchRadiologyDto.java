@@ -1,6 +1,6 @@
 package co.egen.somch.lis.dto;
 
-import co.egen.somch.lis.enums.SampleCollectionStatus;
+import co.egen.somch.lis.enums.PathologyStatusEnum;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -18,7 +18,7 @@ public class PatientDetailsSearchRadiologyDto {
     private String admissionId;
     private String departmentName;
     private String invoiceNo;
-    private SampleCollectionStatus status;
+    private PathologyStatusEnum status;
     private String dateFrom;
     private String dateTo;
     private String admissionNcId;

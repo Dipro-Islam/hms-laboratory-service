@@ -19,7 +19,7 @@ import co.egen.somch.lis.entity.QPatientTestResult;
 import co.egen.somch.lis.entity.QTestItem;
 import co.egen.somch.lis.entity.QTestItemAttributeGroup;
 import co.egen.somch.lis.enums.PathologyReportName;
-import co.egen.somch.lis.enums.SampleCollectionStatus;
+import co.egen.somch.lis.enums.PathologyStatusEnum;
 import co.egen.somch.lis.exception.NotFoundException;
 import co.egen.somch.lis.projection.PathologyReportRequestProjection;
 import co.egen.somch.lis.projection.QPathologyReportRequestProjection;
@@ -130,8 +130,8 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
                 qPatientTestResult.normalRange,
                 qPatientTestResult.result,
                 qPatientTestResult.showInd,
-                qTestItem.itemName
-
+                qTestItem.itemName,
+                qPatientTestResult.patientTestDetailId
         )).fetch();
     }
 
@@ -140,27 +140,27 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         log.info("Request to update patientTestDetailStatusUpdate");
         PatientTestDetail patientTestDetail = patientTestDetailRepository.findById(patientTestResultUpdateStatusDto.getPatientTestDetailId())
                 .orElseThrow(() -> new NotFoundException("Patient Test detail", "id", patientTestResultUpdateStatusDto.getPatientTestDetailId()));
-        if (SampleCollectionStatus.RESULT_ENTRY.equals(patientTestResultUpdateStatusDto.getSampleCollectionStatus())) {
+        if (PathologyStatusEnum.RESULT_ENTRY.equals(patientTestResultUpdateStatusDto.getSampleCollectionStatus())) {
             log.info("Updating report status to RESULT ENTRY {}", patientTestResultUpdateStatusDto.getPatientTestDetailId());
             patientTestDetail.setPreparedAt(LocalDateTime.now());
             patientTestDetail.setPreparedBy(patientTestResultUpdateStatusDto.getPreparedByEmployeeId());
-        } else if (SampleCollectionStatus.REPORT_VERIFIED.equals(patientTestResultUpdateStatusDto.getSampleCollectionStatus())) {
+        } else if (PathologyStatusEnum.REPORT_VERIFIED.equals(patientTestResultUpdateStatusDto.getSampleCollectionStatus())) {
             log.info("Updating report status to REPORT_VERIFIED{}", patientTestResultUpdateStatusDto.getPatientTestDetailId());
             patientTestDetail.setVerifiedAt(LocalDateTime.now());
             patientTestDetail.setVerifiedBy(patientTestResultUpdateStatusDto.getVerifiedByEmployeeId());
-        } else if (SampleCollectionStatus.REPORT_FINALIZED.equals(patientTestResultUpdateStatusDto.getSampleCollectionStatus())) {
+        } else if (PathologyStatusEnum.REPORT_FINALIZED.equals(patientTestResultUpdateStatusDto.getSampleCollectionStatus())) {
             log.info("Updating report status to REPORT_FINALIZED{}", patientTestResultUpdateStatusDto.getPatientTestDetailId());
             patientTestDetail.setFinalizedAt(LocalDateTime.now());
             patientTestDetail.setFinalizedBy(patientTestResultUpdateStatusDto.getFinalizeByEmployeeId());
-        } else if (SampleCollectionStatus.REPORT_RECEIVED.equals(patientTestResultUpdateStatusDto.getSampleCollectionStatus())) {
+        } else if (PathologyStatusEnum.REPORT_RECEIVED.equals(patientTestResultUpdateStatusDto.getSampleCollectionStatus())) {
             log.info("Updating report status to REPORT_RECEIVED{}", patientTestResultUpdateStatusDto.getPatientTestDetailId());
             patientTestDetail.setReceivedAt(LocalDateTime.now());
             patientTestDetail.setFinalizedBy(patientTestResultUpdateStatusDto.getReceivedByEmployeeId());
-        } else if (SampleCollectionStatus.REPORT_PRINTED.equals(patientTestResultUpdateStatusDto.getSampleCollectionStatus())) {
+        } else if (PathologyStatusEnum.REPORT_PRINTED.equals(patientTestResultUpdateStatusDto.getSampleCollectionStatus())) {
             log.info("Updating report status to REPORT_PRINTED{}", patientTestResultUpdateStatusDto.getPatientTestDetailId());
             patientTestDetail.setPrintedAt(LocalDateTime.now());
             patientTestDetail.setFinalizedBy(patientTestResultUpdateStatusDto.getReportPrintByEmployeeId());
-        } else if (SampleCollectionStatus.REPORT_DELIVERED.equals(patientTestResultUpdateStatusDto.getSampleCollectionStatus())) {
+        } else if (PathologyStatusEnum.REPORT_DELIVERED.equals(patientTestResultUpdateStatusDto.getSampleCollectionStatus())) {
             log.info("Updating report status to REPORT_DELIVERED{}", patientTestResultUpdateStatusDto.getPatientTestDetailId());
             patientTestDetail.setReportReceivedAt(LocalDateTime.now());
             patientTestDetail.setReportDeliveredBy(patientTestResultUpdateStatusDto.getReportDeliveredByEmployeeId());
@@ -204,6 +204,9 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
 
     @Override
     public byte[] generateLaboratoryHematologyReport(PathologyReportRequestDto pathologyReportRequestDto) throws JRException {
+        EmployeeDto finalizedByEmployeeDto;
+        EmployeeDto verifiedByEmployeeDto;
+        EmployeeDto preparedByEmployeeDto;
         TestTemplateDto testTemplateDto = testTemplateSetupService.getTestTemplateSetup(pathologyReportRequestDto.getTestTemplateId());
         InputStream reportFile = null;
         if (testTemplateDto.getTemplateName().equalsIgnoreCase(PathologyReportName.HAEMATOLOGY.getValue())) {
@@ -215,8 +218,12 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         if (Objects.isNull(reportFile)) {
             return new byte[0];
         }
-        EmployeeDto employeeDto = registrationSupport.getEmployeeById("d88373cf-383f-46cc-8d08-5471b7f8a062");
         List<PatientTestResultProjection> patientTestResultProjections = getSingleAttributeItemEmpty(patientTestService.getPatientTestForTestResult(pathologyReportRequestDto));
+
+        finalizedByEmployeeDto = null != patientTestResultProjections.get(0).getFinalizedById() ? registrationSupport.getEmployeeById(patientTestResultProjections.get(0).getFinalizedById()) : null;
+        verifiedByEmployeeDto = null != patientTestResultProjections.get(0).getVerifiedById() ? registrationSupport.getEmployeeById(patientTestResultProjections.get(0).getVerifiedById()) : null;
+        preparedByEmployeeDto = null != patientTestResultProjections.get(0).getPreparedById() ? registrationSupport.getEmployeeById(patientTestResultProjections.get(0).getPreparedById()) : null;
+
 
         Map<String, Object> params = new HashMap<>();
         params.put("reportTitle", testTemplateDto.getReportTitle().toUpperCase());
@@ -224,7 +231,8 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         PatientTestDto patientTestDto = patientTestService.getById(pathologyReportRequestDto.getPatientTestId());
         PatientTestDetailDto patientTestDetailDto;
 
-        patientTestDto.setAge(Utils.getAge(patientTestDto.getDob().toLocalDate()));
+        if (null != patientTestDto.getDob())
+            patientTestDto.setAge(Utils.getAge(patientTestDto.getDob().toLocalDate()));
         if (patientTestResultProjections.size() > 0) {
             patientTestDto.setDepartmentName(patientTestResultProjections.get(0).getDepartmentName());
             patientTestDto.setSampleName(patientTestResultProjections.get(0).getTestSampleName());
@@ -269,7 +277,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
             Optional<PatientTestDetail> patientTestDetail = patientTestDetailRepository.findById(patientTestResultEntrySaveDto.getPatientTestDetailId());
             if (patientTestDetail.isPresent()) {
                 patientTestDetail.get().setAddendumStatus(1);
-                patientTestDetail.get().setStatus(SampleCollectionStatus.REPORT_FINALIZED.getValue());
+                patientTestDetail.get().setStatus(PathologyStatusEnum.REPORT_FINALIZED.getValue());
                 patientTestDetailRepository.save(patientTestDetail.get());
             }
             return true;
@@ -297,7 +305,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         patientTestDetail.setPreparedBy(patientTestResultEntrySaveDto.getPreparedBy());
         patientTestDetail.setInterpretation(patientTestResultEntrySaveDto.getInterpretation());
         patientTestDetail.setComment(patientTestResultEntrySaveDto.getComments());
-        patientTestDetail.setStatus(SampleCollectionStatus.RESULT_ENTRY.getValue());
+        patientTestDetail.setStatus(PathologyStatusEnum.RESULT_ENTRY.getValue());
         if (null != patientTestResultEntrySaveDto.getFinalizedBy())
             patientTestDetail.setFinalizedAt(LocalDateTime.now());
         if (null != patientTestResultEntrySaveDto.getPreparedBy())
