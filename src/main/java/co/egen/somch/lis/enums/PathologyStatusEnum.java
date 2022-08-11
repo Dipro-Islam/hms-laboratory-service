@@ -1,6 +1,6 @@
 package co.egen.somch.lis.enums;
 
-public enum SampleCollectionStatus {
+public enum PathologyStatusEnum {
 
     PENDING(0),
     SAMPLE_COLLECTION(1),
@@ -15,7 +15,7 @@ public enum SampleCollectionStatus {
 
     private final Integer value;
 
-    SampleCollectionStatus(Integer value){
+    PathologyStatusEnum(Integer value){
         this.value=value;
     }
 
