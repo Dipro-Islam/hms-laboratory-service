@@ -55,9 +55,12 @@ public class PatientTestServiceImpl implements PatientTestService {
     public PatientTestDto save(PatientTestDto patientTestDto) {
         PatientTest patientTest = billingSupport.getPatientTestInfo(patientTestDto.getInvoiceId());
         patientTest = patientTestRepository.save(patientTest);
-        for (PatientTestDetail testDetail : patientTest.getPatientTestDetailList()) {
-            testDetail.setPatientTest(new PatientTest().setId(patientTest.getId()));
-        }
+        String patientTestId = patientTest.getId();
+
+        patientTest.getPatientTestDetailList().forEach(patientTestDetail -> {
+            patientTestDetail.setPatientTest(new PatientTest().setId(patientTestId));
+        });
+
         patientTestDetailRepository.saveAll(patientTest.getPatientTestDetailList());
         return PatientTestTransformService.toPatientTestDto(patientTest, new PatientTestDto());
     }
