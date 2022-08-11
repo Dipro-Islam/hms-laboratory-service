@@ -7,7 +7,6 @@ import co.egen.somch.lis.dto.InvoiceDto;
 import co.egen.somch.lis.entity.PatientTest;
 import co.egen.somch.lis.entity.PatientTestDetail;
 import co.egen.somch.lis.entity.TestItem;
-import co.egen.somch.lis.utils.Utils;
 import org.apache.commons.lang3.ObjectUtils;
 
 import java.util.stream.Collectors;
@@ -36,6 +35,9 @@ public class InvoiceTransform {
     public static PatientTestDetail toPatientTestDetail(InvoiceDetailDto dto, PatientTestDetail entity) {
         return entity.setInvoiceDetailId(dto.getId())
                 .setTestItem(new TestItem().setId(dto.getItemId()))
+                .setDepartmentId(dto.getDepartmentId())
+                .setReportDeliveredAt(dto.getReportDeliveryDate())
+                .setInvoiceDetailId(dto.getInvoiceId())
                 .setAutoApproved(dto.isApprovedIndicator())
                 .setStatus(0);
     }
