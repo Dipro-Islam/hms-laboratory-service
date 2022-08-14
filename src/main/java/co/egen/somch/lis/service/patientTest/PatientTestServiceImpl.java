@@ -193,6 +193,16 @@ public class PatientTestServiceImpl implements PatientTestService {
                 .orderBy(qTestItemAttributeGroup.attributeGroupName.asc())
                 .orderBy(qTestItemAttributeGroup.attributeGroupSerialNo.asc());
 
+//        patientTestJPAQuery.from(qPatientTest)
+//                .leftJoin(qPatientTestDetail).on(qPatientTestDetail.patientTestId.eq(qPatientTest.id))
+//                .leftJoin(qTestItem).on(qPatientTestDetail.testItemId.eq(qTestItem.id))
+//                .leftJoin(qTestItem.patientTestResultList, qPatientTestResult)
+//                .leftJoin(qTestItem.testSample, qTestSample)
+//                .leftJoin(qPatientTestResult.testItemAttributeGroup, qTestItemAttributeGroup)
+//                .where(booleanBuilder)
+//                .orderBy(qTestItemAttributeGroup.attributeGroupName.asc())
+//                .orderBy(qTestItemAttributeGroup.attributeGroupSerialNo.asc());
+
         List<PatientTestResultProjection> patientTestResultProjections =
                 patientTestJPAQuery.select(
                         new QPatientTestResultProjection(
@@ -252,7 +262,7 @@ public class PatientTestServiceImpl implements PatientTestService {
         var uniquePatientTestResult = testUUIDGenerateHelperProjections.stream().filter(Utils.distinctByKeys(TestUUIDGenerateHelperProjection::getDepartmentId, TestUUIDGenerateHelperProjection::getTestTemplateId,
                 TestUUIDGenerateHelperProjection::getReportGroup, TestUUIDGenerateHelperProjection::getSampleId, TestUUIDGenerateHelperProjection::getPatientTestId)).collect(Collectors.toList());
 
-        for(var testUUIDGenerateHelperProjection: uniquePatientTestResult) {
+        for (var testUUIDGenerateHelperProjection : uniquePatientTestResult) {
             List<String> ids = new ArrayList<>();
             String uuid = StringUtils.EMPTY;
             for (TestUUIDGenerateHelperProjection testUUIDGenerateHelperProjection1 : testUUIDGenerateHelperProjections) {

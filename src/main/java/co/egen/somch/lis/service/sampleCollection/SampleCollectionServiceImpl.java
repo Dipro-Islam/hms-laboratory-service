@@ -2,7 +2,6 @@ package co.egen.somch.lis.service.sampleCollection;
 
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.service.CurrentEmployeeProvider;
-import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.lis.dto.SampleCollectionDto;
 import co.egen.somch.lis.dto.projection.PatientTestDetailProjection;
 import co.egen.somch.lis.entity.PatientTestDetail;
@@ -82,6 +81,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
                 sampleCollectionList.add(sampleCollectionOptional.get());
             } else {
                 sampleCollection1.setBarcodeUid(barcodeGenerator());
+                log.info("barcode for sample collection {}", sampleCollection1.getBarcodeUid());
                 sampleCollectionList.add(sampleCollectionRepository.save(sampleCollection1));
             }
 
@@ -229,21 +229,20 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
     }
 
     public String barcodeGenerator() {
-        synchronized (this) {
-            LocalDate localDate = LocalDate.now();
-            String year = localDate.format(DateTimeFormatter.ofPattern("yy"));
-            String month = localDate.format(DateTimeFormatter.ofPattern("MM"));
-            String date = localDate.format(DateTimeFormatter.ofPattern("dd"));
-            String barcodeValue = "S" + year + month + date;
-            var sampleCollectionDb = this.getFirstBarcodeByBarcodeUid(barcodeValue);
-            String barcodeAuto;
-            if (null != sampleCollectionDb) {
-                barcodeAuto = barcodeValue + StringUtil.joinerStringLastPartIncrement(sampleCollectionDb.getBarcodeUid(), 8, 1);
-            } else {
-                barcodeAuto = barcodeValue + StringUtil.intToZeroAddedString(1, 7);
-            }
-            return barcodeAuto;
+        LocalDate localDate = LocalDate.now();
+        String year = localDate.format(DateTimeFormatter.ofPattern("yy"));
+        String month = localDate.format(DateTimeFormatter.ofPattern("MM"));
+        String date = localDate.format(DateTimeFormatter.ofPattern("dd"));
+        String millis = String.valueOf((System.currentTimeMillis() % 1000));
+        String barcodeValue = "S" + year + month + date;
+        var sampleCollectionDb = this.getFirstBarcodeByBarcodeUid(barcodeValue + millis);
+        String barcodeAuto;
+        if (null != sampleCollectionDb) {
+            barcodeAuto = barcodeValue + String.valueOf((System.currentTimeMillis() % 1000));
+        } else {
+            barcodeAuto = barcodeValue + millis;
         }
+        return barcodeAuto;
     }
 
     private SampleCollection getFirstBarcodeByBarcodeUid(String barcodeValue) {
