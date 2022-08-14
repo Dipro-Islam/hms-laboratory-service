@@ -309,9 +309,8 @@ public class PatientTestServiceImpl implements PatientTestService {
     public List<PatientTestDetail> idWiseUniqueIdSave(List<String> ids) {
         final JPAQuery<PatientTestDetail> patientTestDetailJPAQuery = new JPAQuery<>(entityManager);
         QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
-        List<PatientTestDetail> patientTestDetails = patientTestDetailJPAQuery.from(qPatientTestDetail).where(qPatientTestDetail.id.in(ids)).fetch();
+        return patientTestDetailJPAQuery.from(qPatientTestDetail).where(qPatientTestDetail.id.in(ids)).fetch();
 
-        return patientTestDetails;
     }
 
 }
