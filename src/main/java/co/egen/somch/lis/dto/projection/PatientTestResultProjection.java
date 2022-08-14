@@ -46,10 +46,10 @@ public class PatientTestResultProjection {
     private String patientTestDetailsId;
 
     @QueryProjection
-    public PatientTestResultProjection(String name, String result, String unit, String normalRange, String attributeName, String attributeGroupName, Integer attributeGroupSerialNo, String departmentName, String testSampleName, String testItemId, String finalizedById, String verifiedById, String preparedById, String patientTestDetailsId) {
-        this.name = name;
+    public PatientTestResultProjection(String testItemName, String result, String measurementUnit, String normalRange, String attributeName, String attributeGroupName, Integer attributeGroupSerialNo, String departmentName, String testSampleName, String testItemId, String finalizedById, String verifiedById, String preparedById, String patientTestDetailsId) {
+        this.testItemName = testItemName;
         this.result = result;
-        this.unit = unit;
+        this.measurementUnit = measurementUnit;
         this.normalRange = normalRange;
         this.attributeName = attributeName;
         this.attributeGroupName = attributeGroupName;
