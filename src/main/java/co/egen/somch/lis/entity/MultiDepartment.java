@@ -2,6 +2,7 @@ package co.egen.somch.lis.entity;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
+import lombok.Data;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -15,6 +16,7 @@ import javax.persistence.Table;
 
 @Getter
 @Setter
+@Data
 @Table(name = "lis_multi_department")
 @Entity
 @AllArgsConstructor
@@ -25,7 +27,7 @@ public class MultiDepartment extends Auditable {
     @Id
     @GeneratedValue(generator = "uuid")
     @GenericGenerator(name = "uuid", strategy = "uuid2")
-    private Long id;
+    private String id;
 
     @Column(name = "master_department_id")
     private String masterDepartmentId;

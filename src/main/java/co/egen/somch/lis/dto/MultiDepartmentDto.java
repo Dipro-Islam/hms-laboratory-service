@@ -13,7 +13,7 @@ import lombok.Setter;
 @AllArgsConstructor
 @NoArgsConstructor
 public class MultiDepartmentDto {
-    private Long id;
+    private String id;
 
     private String masterDepartmentId;
 
