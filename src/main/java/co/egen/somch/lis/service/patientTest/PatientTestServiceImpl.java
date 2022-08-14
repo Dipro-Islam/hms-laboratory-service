@@ -286,7 +286,7 @@ public class PatientTestServiceImpl implements PatientTestService {
                 }
             }
             if (ids.size() > 0) {
-                List<PatientTestDetail> patientTestDetails = idWiseUniqueIdSave(ids);
+                List<PatientTestDetail> patientTestDetails = listOfIdWisePatientTestDetail(ids);
                 String finalUuid = uuid;
                 patientTestDetails.forEach(patientTestDetail -> {
                     patientTestDetail.setReportUUID(finalUuid);
@@ -296,7 +296,7 @@ public class PatientTestServiceImpl implements PatientTestService {
             }
         }
         if(groupZeroPatientTestDetailsIds.size()>0) {
-            List<PatientTestDetail> patientTestDetailList = idWiseUniqueIdSave(groupZeroPatientTestDetailsIds);
+            List<PatientTestDetail> patientTestDetailList = listOfIdWisePatientTestDetail(groupZeroPatientTestDetailsIds);
             if (patientTestDetailList.size() > 0) {
                 patientTestDetailList.forEach(patientTestDetail -> {
                     patientTestDetail.setReportUUID(UUID.randomUUID().toString());
@@ -306,7 +306,7 @@ public class PatientTestServiceImpl implements PatientTestService {
         }
     }
 
-    public List<PatientTestDetail> idWiseUniqueIdSave(List<String> ids) {
+    public List<PatientTestDetail> listOfIdWisePatientTestDetail(List<String> ids) {
         final JPAQuery<PatientTestDetail> patientTestDetailJPAQuery = new JPAQuery<>(entityManager);
         QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
         return patientTestDetailJPAQuery.from(qPatientTestDetail).where(qPatientTestDetail.id.in(ids)).fetch();
