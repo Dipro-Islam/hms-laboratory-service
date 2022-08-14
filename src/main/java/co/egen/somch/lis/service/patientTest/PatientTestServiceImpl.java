@@ -259,13 +259,19 @@ public class PatientTestServiceImpl implements PatientTestService {
                         qPatientTestDetail.reportUUID
                 )).fetch();
 
-        var uniquePatientTestResult = testUUIDGenerateHelperProjections.stream().filter(Utils.distinctByKeys(TestUUIDGenerateHelperProjection::getDepartmentId, TestUUIDGenerateHelperProjection::getTestTemplateId,
+        var groupOnePatientTestDetails = testUUIDGenerateHelperProjections.stream().filter(testUUIDGenerateHelperProjection -> testUUIDGenerateHelperProjection.getReportGroup()==1).collect(Collectors.toList());
+        var groupZeroPatientTestDetailsIds = testUUIDGenerateHelperProjections.stream()
+                .filter(testUUIDGenerateHelperProjection -> testUUIDGenerateHelperProjection.getReportGroup()==0)
+                .map(TestUUIDGenerateHelperProjection::getPatientTestDetailId)
+                .collect(Collectors.toList());
+
+        var uniquePatientTestResult = groupOnePatientTestDetails.stream().filter(Utils.distinctByKeys(TestUUIDGenerateHelperProjection::getDepartmentId, TestUUIDGenerateHelperProjection::getTestTemplateId,
                 TestUUIDGenerateHelperProjection::getReportGroup, TestUUIDGenerateHelperProjection::getSampleId, TestUUIDGenerateHelperProjection::getPatientTestId)).collect(Collectors.toList());
 
         for (var testUUIDGenerateHelperProjection : uniquePatientTestResult) {
             List<String> ids = new ArrayList<>();
             String uuid = StringUtils.EMPTY;
-            for (TestUUIDGenerateHelperProjection testUUIDGenerateHelperProjection1 : testUUIDGenerateHelperProjections) {
+            for (TestUUIDGenerateHelperProjection testUUIDGenerateHelperProjection1 : groupOnePatientTestDetails) {
                 if (testUUIDGenerateHelperProjection.getDepartmentId().equalsIgnoreCase(testUUIDGenerateHelperProjection1.getDepartmentId()) &&
                         testUUIDGenerateHelperProjection.getTestTemplateId().equalsIgnoreCase(testUUIDGenerateHelperProjection1.getTestTemplateId()) &&
                         testUUIDGenerateHelperProjection.getSampleId().equalsIgnoreCase(testUUIDGenerateHelperProjection1.getSampleId()) &&
@@ -279,10 +285,8 @@ public class PatientTestServiceImpl implements PatientTestService {
                     ids.add(testUUIDGenerateHelperProjection.getPatientTestDetailId());
                 }
             }
-            ;
             if (ids.size() > 0) {
-                final JPAQuery<PatientTestDetail> patientTestDetailJPAQuery = new JPAQuery<>(entityManager);
-                List<PatientTestDetail> patientTestDetails = patientTestDetailJPAQuery.from(qPatientTestDetail).where(qPatientTestDetail.id.in(ids)).fetch();
+                List<PatientTestDetail> patientTestDetails = listOfIdWisePatientTestDetail(ids);
                 String finalUuid = uuid;
                 patientTestDetails.forEach(patientTestDetail -> {
                     patientTestDetail.setReportUUID(finalUuid);
@@ -291,6 +295,22 @@ public class PatientTestServiceImpl implements PatientTestService {
                     patientTestDetailRepository.saveAll(patientTestDetails);
             }
         }
+        if(groupZeroPatientTestDetailsIds.size()>0) {
+            List<PatientTestDetail> patientTestDetailList = listOfIdWisePatientTestDetail(groupZeroPatientTestDetailsIds);
+            if (patientTestDetailList.size() > 0) {
+                patientTestDetailList.forEach(patientTestDetail -> {
+                    patientTestDetail.setReportUUID(UUID.randomUUID().toString());
+                });
+                patientTestDetailRepository.saveAll(patientTestDetailList);
+            }
+        }
+    }
+
+    public List<PatientTestDetail> listOfIdWisePatientTestDetail(List<String> ids) {
+        final JPAQuery<PatientTestDetail> patientTestDetailJPAQuery = new JPAQuery<>(entityManager);
+        QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
+        return patientTestDetailJPAQuery.from(qPatientTestDetail).where(qPatientTestDetail.id.in(ids)).fetch();
+
     }
 
 }
