@@ -8,6 +8,7 @@ import co.egen.somch.lis.entity.PatientTest;
 import co.egen.somch.lis.entity.PatientTestDetail;
 import co.egen.somch.lis.entity.TestItem;
 import org.apache.commons.lang3.ObjectUtils;
+import org.apache.commons.lang3.StringUtils;
 
 import java.util.stream.Collectors;
 
@@ -22,8 +23,8 @@ public class InvoiceTransform {
                 .setPatientName(dto.getPatientName())
                 .setDob(dto.getDob())
                 .setContactNo(dto.getContactNumber())
-                .setDoctorId(dto.getDoctorId())
-                .setDoctorName(dto.getDoctorName())
+                .setDoctorId(StringUtils.isNotBlank(dto.getInvoiceDetailList().get(0).getDoctorId())? dto.getInvoiceDetailList().get(0).getDoctorId(): null)
+                .setDoctorName(StringUtils.isNotBlank(dto.getInvoiceDetailList().get(0).getDoctorName())? dto.getInvoiceDetailList().get(0).getDoctorName(): null)
                 .setGenderId(dto.getGenderId())
                 .setGenderName(dto.getGenderName())
                 .setBloodGroupId(dto.getBloodGroupId())
