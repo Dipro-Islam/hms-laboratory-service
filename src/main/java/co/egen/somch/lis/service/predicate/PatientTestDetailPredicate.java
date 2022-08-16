@@ -3,19 +3,23 @@ package co.egen.somch.lis.service.predicate;
 import co.egen.somch.lis.dto.PatientDetailsSearchDto;
 import co.egen.somch.lis.dto.PatientDetailsSearchRadiologyDto;
 import co.egen.somch.lis.dto.PatientTestDetailDto;
+import co.egen.somch.lis.entity.QPatientTest;
 import co.egen.somch.lis.entity.QPatientTestDetail;
+import co.egen.somch.lis.enums.PathologyStatusEnum;
 import co.egen.somch.lis.utils.ConverterUtils;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
 
 public class PatientTestDetailPredicate {
     private final static QPatientTestDetail Q_PATIENT_TEST_DETAIL = QPatientTestDetail.patientTestDetail;
+    private final static QPatientTest Q_PATIENT_TEST = QPatientTest.patientTest;
 
     public PatientTestDetailPredicate() {
         super();
@@ -100,11 +104,15 @@ public class PatientTestDetailPredicate {
         if (StringUtils.isNotBlank(patientDetailsSearchDto.getDepartmentName())) {
             booleanBuilder.or(Q_PATIENT_TEST_DETAIL.testItem.departmentName.eq(patientDetailsSearchDto.getDepartmentName()));
         }
-        if (StringUtils.isNotBlank(patientDetailsSearchDto.getAdmissionId())) {
-            booleanBuilder.or(Q_PATIENT_TEST_DETAIL.invoiceDetailId.eq(patientDetailsSearchDto.getInvoiceNo()));
+        if (StringUtils.isNotBlank(patientDetailsSearchDto.getInvoiceNo())) {
+            booleanBuilder.or(Q_PATIENT_TEST.invoiceNcId.eq(patientDetailsSearchDto.getInvoiceNo()));
         }
-        if (null != patientDetailsSearchDto.getStatus()) {
-            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.status.eq(patientDetailsSearchDto.getStatus().getValue()));
+        if (null != patientDetailsSearchDto.getPathologyStatusEnumList() && patientDetailsSearchDto.getPathologyStatusEnumList().size() > 0) {
+            List<Integer> ints = new ArrayList<>();
+            for (PathologyStatusEnum pathologyStatusEnum : patientDetailsSearchDto.getPathologyStatusEnumList()) {
+                ints.add(pathologyStatusEnum.getValue());
+            }
+            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.status.in(ints));
         }
         if (null != patientDetailsSearchDto.getFromDate() && null == patientDetailsSearchDto.getToDate()) {
             booleanBuilder.or(Q_PATIENT_TEST_DETAIL.collectedAt.between(ConverterUtils.atStartOfDateTimeFromString(patientDetailsSearchDto.getToDate().split("T")[0], "yyyy-MM-dd"),

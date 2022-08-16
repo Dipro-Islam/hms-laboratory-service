@@ -239,7 +239,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                         qPatientTestDetail.id,
                         qPatientTest.patientId,
                         qPatientTest.patientName,
-                        qPatientTest.admissionId,
+                        qPatientTest.admissionNcId,
                         qPatientTest.invoiceNcId,
                         qTestItem.itemName,
                         qTestItem.departmentName,
