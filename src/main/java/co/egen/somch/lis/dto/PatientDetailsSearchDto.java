@@ -6,6 +6,8 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 
+import java.util.List;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -16,7 +18,7 @@ public class PatientDetailsSearchDto {
     private String admissionId;
     private String departmentName;
     private String invoiceNo;
-    private PathologyStatusEnum status;
+    private List<PathologyStatusEnum> pathologyStatusEnumList;
     private String fromDate;
     private String toDate;
 }
