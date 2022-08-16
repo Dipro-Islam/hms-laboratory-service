@@ -167,7 +167,6 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
         final QTestSampleContainer qTestSampleContainer = QTestSampleContainer.testSampleContainer;
         final QPatientTest qPatientTest = QPatientTest.patientTest;
         final JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);
-        Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PatientTestDetail.class));
         query.from(qPatientTestDetail)
                 .leftJoin(qPatientTestDetail.testSample, qTestSample)
                 .leftJoin(qPatientTestDetail.testItem, qTestItem)

@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -25,7 +26,7 @@ public class PatientTestDto extends SearchDto {
 
     private String genderName;
 
-    private LocalDateTime dob;
+    private LocalDate dob;
 
     private String prescriptionId;
 
