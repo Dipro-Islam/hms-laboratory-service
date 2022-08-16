@@ -21,4 +21,6 @@ public class PatientDetailsSearchDto {
     private List<PathologyStatusEnum> pathologyStatusEnumList;
     private String fromDate;
     private String toDate;
+    private Integer page;
+    private Integer size = 10;
 }
