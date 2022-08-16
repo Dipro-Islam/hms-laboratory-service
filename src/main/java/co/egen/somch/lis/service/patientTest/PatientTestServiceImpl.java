@@ -103,8 +103,9 @@ public class PatientTestServiceImpl implements PatientTestService {
     public PatientTestDto searchPatientTest(PatientTestDto patientTestDto) {
         Predicate predicate = PatientTestPredicate.searchPatientTest(patientTestDto);
         var patientTestDto1 = new PatientTestDto();
-        BeanUtils.copyProperties(patientTestRepository.findOne(predicate).orElseThrow(), patientTestDto1);
-        return patientTestDto1;
+        PatientTest patientTest = patientTestRepository.findOne(predicate).orElseThrow();
+        BeanUtils.copyProperties(patientTest, patientTestDto1);
+        return patientTestDto1.setAge(Utils.getAge(patientTest.getDob()));
     }
 
     @Override
@@ -259,9 +260,11 @@ public class PatientTestServiceImpl implements PatientTestService {
                         qPatientTestDetail.reportUUID
                 )).fetch();
 
-        var groupOnePatientTestDetails = testUUIDGenerateHelperProjections.stream().filter(testUUIDGenerateHelperProjection -> testUUIDGenerateHelperProjection.getReportGroup()==1).collect(Collectors.toList());
+        var groupOnePatientTestDetails = testUUIDGenerateHelperProjections.stream()
+                .filter(testUUIDGenerateHelperProjection -> null!=testUUIDGenerateHelperProjection.getReportGroup() && testUUIDGenerateHelperProjection.getReportGroup()==1)
+                .collect(Collectors.toList());
         var groupZeroPatientTestDetailsIds = testUUIDGenerateHelperProjections.stream()
-                .filter(testUUIDGenerateHelperProjection -> testUUIDGenerateHelperProjection.getReportGroup()==0)
+                .filter(testUUIDGenerateHelperProjection -> testUUIDGenerateHelperProjection.getReportGroup() == null || testUUIDGenerateHelperProjection.getReportGroup()==0)
                 .map(TestUUIDGenerateHelperProjection::getPatientTestDetailId)
                 .collect(Collectors.toList());
 

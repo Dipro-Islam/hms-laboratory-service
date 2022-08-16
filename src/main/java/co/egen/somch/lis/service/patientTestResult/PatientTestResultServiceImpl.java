@@ -232,7 +232,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         PatientTestDetailDto patientTestDetailDto;
 
         if (null != patientTestDto.getDob())
-            patientTestDto.setAge(Utils.getAge(patientTestDto.getDob().toLocalDate()));
+            patientTestDto.setAge(Utils.getAge(patientTestDto.getDob()));
         if (patientTestResultProjections.size() > 0) {
             patientTestDto.setDepartmentName(patientTestResultProjections.get(0).getDepartmentName());
             patientTestDto.setSampleName(patientTestResultProjections.get(0).getTestSampleName());
@@ -254,7 +254,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         List<PatientTestResultProjection> patientTestResultProjections = getSingleAttributeItemEmpty(patientTestService.getPatientTestForTestResult(pathologyReportRequestDto));
         PatientTestDto patientTestDto = patientTestService.getById(pathologyReportRequestDto.getPatientTestId());
         PatientTestDetailDto patientTestDetailDto;
-        patientTestDto.setAge(Utils.getAge(patientTestDto.getDob().toLocalDate()));
+        patientTestDto.setAge(Utils.getAge(patientTestDto.getDob()));
         if (patientTestResultProjections.size() > 0) {
             patientTestDto.setDepartmentName(patientTestResultProjections.get(0).getDepartmentName());
             patientTestDto.setSampleName(patientTestResultProjections.get(0).getTestSampleName());
