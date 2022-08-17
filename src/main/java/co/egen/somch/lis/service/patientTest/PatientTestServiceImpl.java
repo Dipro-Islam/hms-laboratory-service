@@ -120,6 +120,7 @@ public class PatientTestServiceImpl implements PatientTestService {
         BooleanBuilder booleanBuilder = new BooleanBuilder();
         booleanBuilder.and(qPatientTest.id.containsIgnoreCase(patientTestId));
         booleanBuilder.and(qPatientTestDetail.testItem.id.containsIgnoreCase(testItemId));
+        booleanBuilder.and(qTestItemAttribute.enabled.eq(true));
 
         final JPAQuery<PatientTest> patientTestJPAQuery = new JPAQuery<>(entityManager);
 
@@ -191,6 +192,7 @@ public class PatientTestServiceImpl implements PatientTestService {
                 .leftJoin(qTestItem.testSample, qTestSample)
                 .leftJoin(qPatientTestResult.testItemAttributeGroup, qTestItemAttributeGroup)
                 .where(booleanBuilder)
+                .orderBy(qTestItem.itemName.asc())
                 .orderBy(qTestItemAttributeGroup.attributeGroupName.asc())
                 .orderBy(qTestItemAttributeGroup.attributeGroupSerialNo.asc());
 

@@ -139,7 +139,9 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                 qTestItem.normalReportTime,
                 qSampleCollection.barcodeUid,
                 qSampleCollection.id,
-                qTestItem.testItemCode
+                qTestItem.testItemCode,
+                qPatientTestDetail.collectedAt,
+                qPatientTestDetail.collectedBy
         )).fetchFirst();
     }
 
@@ -201,13 +203,15 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                         qPatientTest.patientName,
                         qPatientTest.invoiceDate,
                         qPatientTest.invoiceDate,
-                        qPatientTest.invoiceDate,
+                        qPatientTestDetail.finalizedAt,
                         qPatientTestDetail.urgentFlag,
                         qTestItem.urgentReportTime,
                         qTestItem.normalReportTime,
                         qSampleCollection.barcodeUid,
                         qSampleCollection.id,
-                        qTestItem.testItemCode
+                        qTestItem.testItemCode,
+                        qPatientTestDetail.collectedAt,
+                        qPatientTestDetail.collectedBy
                 )).fetch();
         return new PageImpl<>(patientTestDetailProjections, pageable, query.fetchCount());
     }
