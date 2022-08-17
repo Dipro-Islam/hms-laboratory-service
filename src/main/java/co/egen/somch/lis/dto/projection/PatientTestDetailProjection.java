@@ -51,6 +51,11 @@ public class PatientTestDetailProjection {
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime finalizationDate;
+
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime collectedDate;
+    private String collectedBy;
     private Integer urgentFlag;
     private Integer urgentReportTime;
     private Integer normalReportTime;
@@ -59,7 +64,7 @@ public class PatientTestDetailProjection {
     private String testItemCode;
 
     @QueryProjection
-    public PatientTestDetailProjection(String id, String patientTestId, String invoiceNo, String invoiceId, String prescriptionId, String admissionId, LocalDate dob, String testName, String testItemId, String departmentName, String departmentId, String specimen, String testSampleId, String containerName, String containerId, Integer status, String patientId, String gender, String patientName, LocalDateTime invoiceDate, LocalDateTime deliveryDate, LocalDateTime finalizationDate, Integer urgentFlag, Integer urgentReportTime, Integer normalReportTime, String barcode, String sampleCollectionId, String testItemCode) {
+    public PatientTestDetailProjection(String id, String patientTestId, String invoiceNo, String invoiceId, String prescriptionId, String admissionId, LocalDate dob, String testName, String testItemId, String departmentName, String departmentId, String specimen, String testSampleId, String containerName, String containerId, Integer status, String patientId, String gender, String patientName, LocalDateTime invoiceDate, LocalDateTime deliveryDate, LocalDateTime finalizationDate, Integer urgentFlag, Integer urgentReportTime, Integer normalReportTime, String barcode, String sampleCollectionId, String testItemCode, LocalDateTime collectedDate, String collectedBy) {
         this.id = id;
         this.patientTestId = patientTestId;
         this.invoiceNo = invoiceNo;
@@ -88,6 +93,8 @@ public class PatientTestDetailProjection {
         this.barcode = barcode;
         this.sampleCollectionId = sampleCollectionId;
         this.testItemCode = testItemCode;
+        this.collectedDate = collectedDate;
+        this.collectedBy = collectedBy;
     }
 
 

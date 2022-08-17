@@ -34,9 +34,9 @@
 	<field name="prescriptionNcId" class="java.lang.String"/>
 	<field name="departmentName" class="java.lang.String"/>
 	<field name="sampleName" class="java.lang.String"/>
-	<field name="collectedAt" class="java.time.LocalDateTime"/>
-	<field name="receivedAt" class="java.time.LocalDateTime"/>
-	<field name="finalizedAt" class="java.time.LocalDateTime"/>
+	<field name="collectedAt" class="java.util.Date"/>
+	<field name="receivedAt" class="java.util.Date"/>
+	<field name="finalizedAt" class="java.util.Date"/>
 	<background>
 		<band height="11" splitType="Stretch"/>
 	</background>
@@ -73,7 +73,7 @@
 				<text><![CDATA[Patient]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="50" y="76" width="60" height="14" uuid="55eb5a4d-6050-4d69-90f3-d00fd1b587ec">
+				<reportElement x="50" y="76" width="90" height="14" uuid="55eb5a4d-6050-4d69-90f3-d00fd1b587ec">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box leftPadding="2">
@@ -147,7 +147,7 @@
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="SansSerif" size="9" isBold="true"/>
 				</textElement>
-                <text><![CDATA[Gender]]></text>
+				<text><![CDATA[Gender]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
 				<reportElement x="115" y="76" width="90" height="14" uuid="1702ac0c-7ee2-4884-8646-ab8d3e1793fa"/>
@@ -223,7 +223,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{patientNcId}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField pattern="dd/MM/yy h:mm a" isBlankWhenNull="true">
 				<reportElement x="115" y="90" width="90" height="14" uuid="6b4740b5-ee8c-4a17-bdca-31d0ee5308ad">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -257,7 +257,7 @@
 				</textElement>
 				<text><![CDATA[:]]></text>
 			</staticText>
-			<textField isBlankWhenNull="true">
+			<textField pattern="dd/MM/yy h:mm a" isBlankWhenNull="true">
 				<reportElement x="260" y="90" width="80" height="14" uuid="4b204afd-afe8-4617-99a0-d738ba24ff32">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -291,13 +291,13 @@
 				</textElement>
 				<text><![CDATA[:]]></text>
 			</staticText>
-			<textField isBlankWhenNull="true">
+			<textField pattern="dd/MM/yy h:mm a" isBlankWhenNull="true">
 				<reportElement x="405" y="90" width="140" height="14" uuid="c3d65611-04ab-4a65-af96-8b96e3a1e27f"/>
 				<box leftPadding="2" rightPadding="0"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="SansSerif" size="9"/>
 				</textElement>
-				<textFieldExpression><![CDATA[new Date()]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{finalizedAt}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="400" y="55" width="5" height="14" uuid="264e1508-c9d5-4543-9610-0b941106d86a">
@@ -318,7 +318,7 @@
 				<textFieldExpression><![CDATA[$F{departmentName}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="340" y="55" width="60" height="14" uuid="1c09422b-c7f7-4880-9da5-b6592c0e0f16">
+				<reportElement x="340" y="55" width="100" height="14" uuid="1c09422b-c7f7-4880-9da5-b6592c0e0f16">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box leftPadding="0">
@@ -429,46 +429,46 @@
 					<property name="net.sf.jasperreports.style.radius" value="50"/>
 				</reportElement>
 				<box>
-                    <topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-                    <leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-                    <bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-                    <rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-                </box>
-                <textElement textAlignment="Center" verticalAlignment="Middle" markup="html">
-                    <font fontName="SansSerif" size="12" isBold="true"/>
-                </textElement>
-                <textFieldExpression><![CDATA[$P{reportTitle}]]></textFieldExpression>
-            </textField>
-            <textField isBlankWhenNull="true">
-                <reportElement x="260" y="55" width="79" height="14" uuid="91050dfb-dc71-4f92-b0dd-e11da351ebef"/>
-                <box leftPadding="2" rightPadding="0"/>
-                <textElement textAlignment="Left" verticalAlignment="Middle">
-                    <font fontName="SansSerif" size="9"/>
-                </textElement>
-                <textFieldExpression><![CDATA[$F{invoiceNcId}]]></textFieldExpression>
-            </textField>
-            <staticText>
-                <reportElement x="255" y="55" width="5" height="14" uuid="730f5a58-ff75-4f01-b621-38655fff6bd1">
-                    <property name="com.jaspersoft.studio.unit.width" value="px"/>
-                    <property name="com.jaspersoft.studio.unit.height" value="px"/>
-                </reportElement>
-                <box leftPadding="0" rightPadding="0"/>
-                <textElement textAlignment="Center" verticalAlignment="Middle">
-                    <font fontName="SansSerif" size="9" isBold="true"/>
-                </textElement>
-                <text><![CDATA[:]]></text>
-            </staticText>
-            <staticText>
-                <reportElement x="204" y="55" width="50" height="14" uuid="62099f42-246d-4b38-a9bc-17b9cbb6e916"/>
-                <box leftPadding="2" rightPadding="0">
-                    <leftPen lineWidth="0.0"/>
-                </box>
-                <textElement textAlignment="Left" verticalAlignment="Middle">
-                    <font fontName="SansSerif" size="9" isBold="true"/>
-                </textElement>
-                <text><![CDATA[Invoice No]]></text>
-            </staticText>
-        </band>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="html">
+					<font fontName="SansSerif" size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{reportTitle}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="260" y="55" width="79" height="14" uuid="91050dfb-dc71-4f92-b0dd-e11da351ebef"/>
+				<box leftPadding="2" rightPadding="0"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{invoiceNcId}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="255" y="55" width="5" height="14" uuid="730f5a58-ff75-4f01-b621-38655fff6bd1">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box leftPadding="0" rightPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="204" y="55" width="86" height="14" uuid="62099f42-246d-4b38-a9bc-17b9cbb6e916"/>
+				<box leftPadding="2" rightPadding="0">
+					<leftPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Invoice No]]></text>
+			</staticText>
+		</band>
 	</columnHeader>
 	<detail>
 		<band height="80" splitType="Stretch">
@@ -489,7 +489,7 @@
 							<jr:cell height="30" rowSpan="1">
 								<textField isBlankWhenNull="true">
 									<reportElement x="0" y="0" width="545" height="30" uuid="d2a8c31b-e78c-439d-ba55-2522d778e3e7"/>
-									<box leftPadding="9"/>
+									<box leftPadding="0"/>
 									<textElement textAlignment="Left" verticalAlignment="Middle">
 										<font fontName="SansSerif" size="12" isBold="true" isUnderline="true"/>
 									</textElement>
@@ -529,7 +529,7 @@
 								</box>
 								<textField isBlankWhenNull="true">
 									<reportElement x="0" y="0" width="195" height="15" uuid="c4be557d-c534-4afc-abd0-3206c8466f44"/>
-									<box>
+									<box leftPadding="10">
 										<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 										<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 										<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>

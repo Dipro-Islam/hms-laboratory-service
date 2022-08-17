@@ -52,8 +52,10 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.persistence.EntityManager;
 import java.io.InputStream;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -204,9 +206,9 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
 
     @Override
     public byte[] generateLaboratoryHematologyReport(PathologyReportRequestDto pathologyReportRequestDto) throws JRException {
-        EmployeeDto finalizedByEmployeeDto;
-        EmployeeDto verifiedByEmployeeDto;
-        EmployeeDto preparedByEmployeeDto;
+        EmployeeDto finalizedByEmployeeDto = null;
+        EmployeeDto verifiedByEmployeeDto = null;
+        EmployeeDto preparedByEmployeeDto = null;
         TestTemplateDto testTemplateDto = testTemplateSetupService.getTestTemplateSetup(pathologyReportRequestDto.getTestTemplateId());
         InputStream reportFile = null;
         if (testTemplateDto.getTemplateName().equalsIgnoreCase(PathologyReportName.HAEMATOLOGY.getValue())) {
@@ -237,15 +239,23 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
             patientTestDto.setDepartmentName(patientTestResultProjections.get(0).getDepartmentName());
             patientTestDto.setSampleName(patientTestResultProjections.get(0).getTestSampleName());
             patientTestDetailDto = patientTestDetailService.getByTestItemIdAndPatientTestId(patientTestResultProjections.get(0).getTestItemId(), pathologyReportRequestDto.getPatientTestId());
-            patientTestDto.setCollectedAt(patientTestDetailDto.getCollectedAt());
-            patientTestDto.setReceivedAt(patientTestDetailDto.getReceivedAt());
-            patientTestDetailDto.setFinalizedAt(patientTestDetailDto.getFinalizedAt());
+            patientTestDto.setCollectedAt(dateTimeConverter(patientTestDetailDto.getCollectedAt()));
+            patientTestDto.setReceivedAt(dateTimeConverter(patientTestDetailDto.getReceivedAt()));
+            patientTestDto.setFinalizedAt(dateTimeConverter(patientTestDetailDto.getFinalizedAt()));
+        }
+
+        if(null!=finalizedByEmployeeDto) {
+            patientTestDto.setFinalizedByName(finalizedByEmployeeDto.getFullName());
         }
 
         JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
         JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(patientTestDto)));
 
         return JasperExportManager.exportReportToPdf(jasperPrint);
+    }
+
+    public Date dateTimeConverter(LocalDateTime localDateTime) {
+        return Objects.nonNull(localDateTime) ? Date.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant()) : null;
     }
 
     @Builder
@@ -259,8 +269,8 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
             patientTestDto.setDepartmentName(patientTestResultProjections.get(0).getDepartmentName());
             patientTestDto.setSampleName(patientTestResultProjections.get(0).getTestSampleName());
             patientTestDetailDto = patientTestDetailService.getByTestItemIdAndPatientTestId(patientTestResultProjections.get(0).getTestItemId(), pathologyReportRequestDto.getPatientTestId());
-            patientTestDto.setCollectedAt(patientTestDetailDto.getCollectedAt());
-            patientTestDto.setReceivedAt(patientTestDetailDto.getReceivedAt());
+            patientTestDto.setCollectedAt(dateTimeConverter(patientTestDetailDto.getCollectedAt()));
+            patientTestDto.setReceivedAt(dateTimeConverter(patientTestDetailDto.getReceivedAt()));
         }
         return PatientTestResultPreviewReportDto.builder().patientTestDto(patientTestDto).testTemplateDto(testTemplateDto).patientTestResultProjections(patientTestResultProjections).build();
 
