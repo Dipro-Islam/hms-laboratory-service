@@ -174,11 +174,11 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
         if (Objects.nonNull(sampleCollection)) {
             List<PatientTestDetail> patientTestDetails = patientTestDetailRepository.findBySampleCollectionId(sampleCollection.getId());
             if (patientTestDetails.size() > 0) {
-                for (int i = 0; i < patientTestDetails.size(); i++) {
-                    patientTestDetails.get(i).setReceivedBy(currentEmployeeProvider.getCurrentEmployee().getUserId());
-                    patientTestDetails.get(i).setReceivedAt(LocalDateTime.now());
-                    patientTestDetails.get(i).setStatus(PathologyStatusEnum.SAMPLE_RECEIVED.getValue());
-                }
+                patientTestDetails.forEach(patientTestDetail -> {
+                    patientTestDetail.setReceivedBy(currentEmployeeProvider.getCurrentEmployee().getUserId());
+                    patientTestDetail.setReceivedAt(LocalDateTime.now());
+                    patientTestDetail.setStatus(PathologyStatusEnum.SAMPLE_RECEIVED.getValue());
+                });
                 patientTestDetailRepository.saveAll(patientTestDetails);
                 return StatusEnum.SAMPLE_RECEIVED.getValue();
             }

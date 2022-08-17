@@ -187,7 +187,7 @@ public class PatientTestServiceImpl implements PatientTestService {
         patientTestJPAQuery.from(qPatientTest)
                 .join(qPatientTest.patientTestDetailList, qPatientTestDetail)
                 .join(qPatientTestDetail.testItem, qTestItem)
-                .leftJoin(qTestItem.patientTestResultList, qPatientTestResult)
+                .leftJoin(qTestItem.patientTestResultList, qPatientTestResult).on(qPatientTestDetail.id.eq(qPatientTestResult.patientTestDetailId))
                 .leftJoin(qTestItem.testSample, qTestSample)
                 .leftJoin(qPatientTestResult.testItemAttributeGroup, qTestItemAttributeGroup)
                 .where(booleanBuilder)
