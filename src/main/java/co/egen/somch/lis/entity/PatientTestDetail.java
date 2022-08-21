@@ -171,10 +171,6 @@ public class PatientTestDetail extends Auditable {
     @Column(name = "generate_type")
     private Integer generateType;
 
-    @Column(name = "report_text")
-    @Lob
-    private String reportText;
-
     @Column(name = "prescription_id")
     private String prescriptionId;
 
