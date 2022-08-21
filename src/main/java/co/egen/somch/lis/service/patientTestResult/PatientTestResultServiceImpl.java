@@ -52,8 +52,10 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.persistence.EntityManager;
 import java.io.InputStream;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -130,8 +132,8 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
                 qPatientTestResult.normalRange,
                 qPatientTestResult.result,
                 qPatientTestResult.showInd,
-                qTestItem.itemName
-
+                qTestItem.itemName,
+                qPatientTestResult.patientTestDetailId
         )).fetch();
     }
 
@@ -204,6 +206,9 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
 
     @Override
     public byte[] generateLaboratoryHematologyReport(PathologyReportRequestDto pathologyReportRequestDto) throws JRException {
+        EmployeeDto finalizedByEmployeeDto = null;
+        EmployeeDto verifiedByEmployeeDto = null;
+        EmployeeDto preparedByEmployeeDto = null;
         TestTemplateDto testTemplateDto = testTemplateSetupService.getTestTemplateSetup(pathologyReportRequestDto.getTestTemplateId());
         InputStream reportFile = null;
         if (testTemplateDto.getTemplateName().equalsIgnoreCase(PathologyReportName.HAEMATOLOGY.getValue())) {
@@ -215,8 +220,12 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         if (Objects.isNull(reportFile)) {
             return new byte[0];
         }
-        EmployeeDto employeeDto = registrationSupport.getEmployeeById("d88373cf-383f-46cc-8d08-5471b7f8a062");
         List<PatientTestResultProjection> patientTestResultProjections = getSingleAttributeItemEmpty(patientTestService.getPatientTestForTestResult(pathologyReportRequestDto));
+
+        finalizedByEmployeeDto = null != patientTestResultProjections.get(0).getFinalizedById() ? registrationSupport.getEmployeeById(patientTestResultProjections.get(0).getFinalizedById()) : null;
+        verifiedByEmployeeDto = null != patientTestResultProjections.get(0).getVerifiedById() ? registrationSupport.getEmployeeById(patientTestResultProjections.get(0).getVerifiedById()) : null;
+        preparedByEmployeeDto = null != patientTestResultProjections.get(0).getPreparedById() ? registrationSupport.getEmployeeById(patientTestResultProjections.get(0).getPreparedById()) : null;
+
 
         Map<String, Object> params = new HashMap<>();
         params.put("reportTitle", testTemplateDto.getReportTitle().toUpperCase());
@@ -224,14 +233,19 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         PatientTestDto patientTestDto = patientTestService.getById(pathologyReportRequestDto.getPatientTestId());
         PatientTestDetailDto patientTestDetailDto;
 
-        patientTestDto.setAge(Utils.getAge(patientTestDto.getDob().toLocalDate()));
+        if (null != patientTestDto.getDob())
+            patientTestDto.setAge(Utils.getAge(patientTestDto.getDob()));
         if (patientTestResultProjections.size() > 0) {
             patientTestDto.setDepartmentName(patientTestResultProjections.get(0).getDepartmentName());
             patientTestDto.setSampleName(patientTestResultProjections.get(0).getTestSampleName());
             patientTestDetailDto = patientTestDetailService.getByTestItemIdAndPatientTestId(patientTestResultProjections.get(0).getTestItemId(), pathologyReportRequestDto.getPatientTestId());
-            patientTestDto.setCollectedAt(patientTestDetailDto.getCollectedAt());
-            patientTestDto.setReceivedAt(patientTestDetailDto.getReceivedAt());
-            patientTestDetailDto.setFinalizedAt(patientTestDetailDto.getFinalizedAt());
+            patientTestDto.setCollectedAt(dateTimeConverter(patientTestDetailDto.getCollectedAt()));
+            patientTestDto.setReceivedAt(dateTimeConverter(patientTestDetailDto.getReceivedAt()));
+            patientTestDto.setFinalizedAt(dateTimeConverter(patientTestDetailDto.getFinalizedAt()));
+        }
+
+        if(null!=finalizedByEmployeeDto) {
+            patientTestDto.setFinalizedByName(finalizedByEmployeeDto.getFullName());
         }
 
         JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
@@ -240,19 +254,23 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         return JasperExportManager.exportReportToPdf(jasperPrint);
     }
 
+    public Date dateTimeConverter(LocalDateTime localDateTime) {
+        return Objects.nonNull(localDateTime) ? Date.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant()) : null;
+    }
+
     @Builder
     public PatientTestResultPreviewReportDto generateLaboratoryHematologyPreviewReport(PathologyReportRequestDto pathologyReportRequestDto) {
         TestTemplateDto testTemplateDto = testTemplateSetupService.getTestTemplateSetup(pathologyReportRequestDto.getTestTemplateId());
         List<PatientTestResultProjection> patientTestResultProjections = getSingleAttributeItemEmpty(patientTestService.getPatientTestForTestResult(pathologyReportRequestDto));
         PatientTestDto patientTestDto = patientTestService.getById(pathologyReportRequestDto.getPatientTestId());
         PatientTestDetailDto patientTestDetailDto;
-        patientTestDto.setAge(Utils.getAge(patientTestDto.getDob().toLocalDate()));
+        patientTestDto.setAge(Utils.getAge(patientTestDto.getDob()));
         if (patientTestResultProjections.size() > 0) {
             patientTestDto.setDepartmentName(patientTestResultProjections.get(0).getDepartmentName());
             patientTestDto.setSampleName(patientTestResultProjections.get(0).getTestSampleName());
             patientTestDetailDto = patientTestDetailService.getByTestItemIdAndPatientTestId(patientTestResultProjections.get(0).getTestItemId(), pathologyReportRequestDto.getPatientTestId());
-            patientTestDto.setCollectedAt(patientTestDetailDto.getCollectedAt());
-            patientTestDto.setReceivedAt(patientTestDetailDto.getReceivedAt());
+            patientTestDto.setCollectedAt(dateTimeConverter(patientTestDetailDto.getCollectedAt()));
+            patientTestDto.setReceivedAt(dateTimeConverter(patientTestDetailDto.getReceivedAt()));
         }
         return PatientTestResultPreviewReportDto.builder().patientTestDto(patientTestDto).testTemplateDto(testTemplateDto).patientTestResultProjections(patientTestResultProjections).build();
 

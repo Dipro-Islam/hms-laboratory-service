@@ -1,11 +1,15 @@
 package co.egen.somch.lis.dto;
 
 import co.egen.somch.lis.request_dto.SearchDto;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
+import org.springframework.format.annotation.DateTimeFormat;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Date;
 import java.util.List;
 
 @Getter
@@ -25,7 +29,7 @@ public class PatientTestDto extends SearchDto {
 
     private String genderName;
 
-    private LocalDateTime dob;
+    private LocalDate dob;
 
     private String prescriptionId;
 
@@ -47,11 +51,13 @@ public class PatientTestDto extends SearchDto {
 
     private String sampleName;
 
-    private LocalDateTime receivedAt;
+    private Date receivedAt;
 
-    private LocalDateTime collectedAt;
+    private Date collectedAt;
 
-    private LocalDateTime finalizedAt;
+    private Date finalizedAt;
+
+    private String finalizedByName;
 
     List<PatientTestDetailDto> patientTestDetailDtoList;
 }

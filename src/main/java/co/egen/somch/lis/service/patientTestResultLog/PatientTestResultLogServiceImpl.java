@@ -29,7 +29,7 @@ public class PatientTestResultLogServiceImpl implements PatientTestResultLogServ
         }
         List<PatientTestResultLog> patientTestResultLogList = PatientTestResultTransformService.toPatientTestResultLogList(new ArrayList<>(), patientTestResultList);
         patientTestResultLogRepository.saveAll(
-                patientTestResultLogList.parallelStream().map(patientTestResultLog ->
+                patientTestResultLogList.stream().map(patientTestResultLog ->
                         patientTestResultLog.setLogCreatedBy(currentEmployeeProvider.getCurrentEmployee().getUserId())).collect(Collectors.toList())
         );
     }

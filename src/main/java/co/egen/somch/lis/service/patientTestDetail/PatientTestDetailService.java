@@ -25,7 +25,7 @@ public interface PatientTestDetailService {
 
     Page<PatientTestDetailProjection> searchPatientTestDetailPage(PatientTestDetailDto patientTestDetailDto);
 
-    Page<ResultEntryProjection> patientDetailsList(PatientDetailsSearchDto patientDetailsSearchDto, Pageable pageable);
+    Page<ResultEntryProjection> patientDetailsList(PatientDetailsSearchDto patientDetailsSearchDto);
 
     byte[] generateBarcodeLabel(List<PatientTestDetailProjection> patientTestDetailProjections) throws JRException;
 

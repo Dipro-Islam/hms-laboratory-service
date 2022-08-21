@@ -139,7 +139,9 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                 qTestItem.normalReportTime,
                 qSampleCollection.barcodeUid,
                 qSampleCollection.id,
-                qTestItem.testItemCode
+                qTestItem.testItemCode,
+                qPatientTestDetail.collectedAt,
+                qPatientTestDetail.collectedBy
         )).fetchFirst();
     }
 
@@ -167,7 +169,6 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
         final QTestSampleContainer qTestSampleContainer = QTestSampleContainer.testSampleContainer;
         final QPatientTest qPatientTest = QPatientTest.patientTest;
         final JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);
-        Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PatientTestDetail.class));
         query.from(qPatientTestDetail)
                 .leftJoin(qPatientTestDetail.testSample, qTestSample)
                 .leftJoin(qPatientTestDetail.testItem, qTestItem)
@@ -202,21 +203,24 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                         qPatientTest.patientName,
                         qPatientTest.invoiceDate,
                         qPatientTest.invoiceDate,
-                        qPatientTest.invoiceDate,
+                        qPatientTestDetail.finalizedAt,
                         qPatientTestDetail.urgentFlag,
                         qTestItem.urgentReportTime,
                         qTestItem.normalReportTime,
                         qSampleCollection.barcodeUid,
                         qSampleCollection.id,
-                        qTestItem.testItemCode
+                        qTestItem.testItemCode,
+                        qPatientTestDetail.collectedAt,
+                        qPatientTestDetail.collectedBy
                 )).fetch();
         return new PageImpl<>(patientTestDetailProjections, pageable, query.fetchCount());
     }
 
     @Override
-    public Page<ResultEntryProjection> patientDetailsList(PatientDetailsSearchDto patientDetailsSearchDto, Pageable pageable) {
+    public Page<ResultEntryProjection> patientDetailsList(PatientDetailsSearchDto patientDetailsSearchDto) {
         Predicate predicate = PatientTestDetailPredicate.searchPatientTestDetail(patientDetailsSearchDto);
-
+        Pageable pageable = PageRequest.of(patientDetailsSearchDto.getPage(), patientDetailsSearchDto.getSize(),
+                Sort.by("createdDate").descending());
         final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
         final QPatientTest qPatientTest = QPatientTest.patientTest;
         final QTestItem qTestItem = QTestItem.testItem;
@@ -239,7 +243,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                         qPatientTestDetail.id,
                         qPatientTest.patientId,
                         qPatientTest.patientName,
-                        qPatientTest.admissionId,
+                        qPatientTest.admissionNcId,
                         qPatientTest.invoiceNcId,
                         qTestItem.itemName,
                         qTestItem.departmentName,

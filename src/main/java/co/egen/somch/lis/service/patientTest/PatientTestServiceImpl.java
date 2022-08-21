@@ -25,6 +25,7 @@ import co.egen.somch.lis.repository.PatientTestRepository;
 import co.egen.somch.lis.request_dto.PathologyReportRequestDto;
 import co.egen.somch.lis.service.predicate.PatientTestPredicate;
 import co.egen.somch.lis.service.transform.PatientTestTransformService;
+import co.egen.somch.lis.utils.Utils;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -35,11 +36,10 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
-import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
-import java.util.function.Function;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Slf4j
@@ -103,8 +103,9 @@ public class PatientTestServiceImpl implements PatientTestService {
     public PatientTestDto searchPatientTest(PatientTestDto patientTestDto) {
         Predicate predicate = PatientTestPredicate.searchPatientTest(patientTestDto);
         var patientTestDto1 = new PatientTestDto();
-        BeanUtils.copyProperties(patientTestRepository.findOne(predicate).orElseThrow(), patientTestDto1);
-        return patientTestDto1;
+        PatientTest patientTest = patientTestRepository.findOne(predicate).orElseThrow();
+        BeanUtils.copyProperties(patientTest, patientTestDto1);
+        return patientTestDto1.setAge(Utils.getAge(patientTest.getDob()));
     }
 
     @Override
@@ -119,6 +120,7 @@ public class PatientTestServiceImpl implements PatientTestService {
         BooleanBuilder booleanBuilder = new BooleanBuilder();
         booleanBuilder.and(qPatientTest.id.containsIgnoreCase(patientTestId));
         booleanBuilder.and(qPatientTestDetail.testItem.id.containsIgnoreCase(testItemId));
+        booleanBuilder.and(qTestItemAttribute.enabled.eq(true));
 
         final JPAQuery<PatientTest> patientTestJPAQuery = new JPAQuery<>(entityManager);
 
@@ -186,12 +188,23 @@ public class PatientTestServiceImpl implements PatientTestService {
         patientTestJPAQuery.from(qPatientTest)
                 .join(qPatientTest.patientTestDetailList, qPatientTestDetail)
                 .join(qPatientTestDetail.testItem, qTestItem)
-                .leftJoin(qTestItem.patientTestResultList, qPatientTestResult)
+                .leftJoin(qTestItem.patientTestResultList, qPatientTestResult).on(qPatientTestDetail.id.eq(qPatientTestResult.patientTestDetailId))
                 .leftJoin(qTestItem.testSample, qTestSample)
                 .leftJoin(qPatientTestResult.testItemAttributeGroup, qTestItemAttributeGroup)
                 .where(booleanBuilder)
+                .orderBy(qTestItem.itemName.asc())
                 .orderBy(qTestItemAttributeGroup.attributeGroupName.asc())
                 .orderBy(qTestItemAttributeGroup.attributeGroupSerialNo.asc());
+
+//        patientTestJPAQuery.from(qPatientTest)
+//                .leftJoin(qPatientTestDetail).on(qPatientTestDetail.patientTestId.eq(qPatientTest.id))
+//                .leftJoin(qTestItem).on(qPatientTestDetail.testItemId.eq(qTestItem.id))
+//                .leftJoin(qTestItem.patientTestResultList, qPatientTestResult)
+//                .leftJoin(qTestItem.testSample, qTestSample)
+//                .leftJoin(qPatientTestResult.testItemAttributeGroup, qTestItemAttributeGroup)
+//                .where(booleanBuilder)
+//                .orderBy(qTestItemAttributeGroup.attributeGroupName.asc())
+//                .orderBy(qTestItemAttributeGroup.attributeGroupSerialNo.asc());
 
         List<PatientTestResultProjection> patientTestResultProjections =
                 patientTestJPAQuery.select(
@@ -205,8 +218,11 @@ public class PatientTestServiceImpl implements PatientTestService {
                                 Objects.nonNull(qTestItemAttributeGroup) ? qTestItemAttributeGroup.attributeGroupSerialNo : null,
                                 Objects.nonNull(qTestItem) ? qTestItem.departmentName : null,
                                 Objects.nonNull(qTestSample) ? qTestSample.sampleName : null,
-                                Objects.nonNull(qTestItem) ? qTestItem.id : null
-
+                                Objects.nonNull(qTestItem) ? qTestItem.id : null,
+                                Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.finalizedBy : null,
+                                Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.verifiedBy : null,
+                                Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.preparedBy : null,
+                                Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.id : null
                         )).fetch();
 
 
@@ -246,38 +262,60 @@ public class PatientTestServiceImpl implements PatientTestService {
                         qPatientTestDetail.reportUUID
                 )).fetch();
 
-//        var filteredList = testUUIDGenerateHelperProjections.stream().flatMap(testUUIDGenerateHelperProjection ->
-//                Stream.of(testUUIDGenerateHelperProjection.getDepartmentId(),
-//                        testUUIDGenerateHelperProjection.getTestTemplateId(),
-//                        testUUIDGenerateHelperProjection.getSampleId(),
-//                        testUUIDGenerateHelperProjection.getPatientTestId(),
-//                        testUUIDGenerateHelperProjection.getReportGroup())
-//        ).collect(Collectors.toList());
+        var groupOnePatientTestDetails = testUUIDGenerateHelperProjections.stream()
+                .filter(testUUIDGenerateHelperProjection -> null!=testUUIDGenerateHelperProjection.getReportGroup() && testUUIDGenerateHelperProjection.getReportGroup()==1)
+                .collect(Collectors.toList());
+        var groupZeroPatientTestDetailsIds = testUUIDGenerateHelperProjections.stream()
+                .filter(testUUIDGenerateHelperProjection -> testUUIDGenerateHelperProjection.getReportGroup() == null || testUUIDGenerateHelperProjection.getReportGroup()==0)
+                .map(TestUUIDGenerateHelperProjection::getPatientTestDetailId)
+                .collect(Collectors.toList());
 
-        Function<TestUUIDGenerateHelperProjection, List<Object>> compositeKey = testUUIDGenerateHelperProjection ->
-                Arrays.<Object>asList(testUUIDGenerateHelperProjection.getPatientTestDetailId(),
-                        testUUIDGenerateHelperProjection.getPatientTestId(),
-                        testUUIDGenerateHelperProjection.getTestTemplateId(),
-                        testUUIDGenerateHelperProjection.getDepartmentId(),
-                        testUUIDGenerateHelperProjection.getReportGroup()
-                );
+        var uniquePatientTestResult = groupOnePatientTestDetails.stream().filter(Utils.distinctByKeys(TestUUIDGenerateHelperProjection::getDepartmentId, TestUUIDGenerateHelperProjection::getTestTemplateId,
+                TestUUIDGenerateHelperProjection::getReportGroup, TestUUIDGenerateHelperProjection::getSampleId, TestUUIDGenerateHelperProjection::getPatientTestId)).collect(Collectors.toList());
 
-        Map<Object, List<TestUUIDGenerateHelperProjection>> map =
-                testUUIDGenerateHelperProjections.stream().collect(Collectors.groupingBy(compositeKey, Collectors.toList()));
+        for (var testUUIDGenerateHelperProjection : uniquePatientTestResult) {
+            List<String> ids = new ArrayList<>();
+            String uuid = StringUtils.EMPTY;
+            for (TestUUIDGenerateHelperProjection testUUIDGenerateHelperProjection1 : groupOnePatientTestDetails) {
+                if (testUUIDGenerateHelperProjection.getDepartmentId().equalsIgnoreCase(testUUIDGenerateHelperProjection1.getDepartmentId()) &&
+                        testUUIDGenerateHelperProjection.getTestTemplateId().equalsIgnoreCase(testUUIDGenerateHelperProjection1.getTestTemplateId()) &&
+                        testUUIDGenerateHelperProjection.getSampleId().equalsIgnoreCase(testUUIDGenerateHelperProjection1.getSampleId()) &&
+                        testUUIDGenerateHelperProjection.getPatientTestId().equalsIgnoreCase(testUUIDGenerateHelperProjection1.getPatientTestId()) &&
+                        testUUIDGenerateHelperProjection.getReportGroup().equals(testUUIDGenerateHelperProjection1.getReportGroup())) {
+                    if (StringUtils.isNotBlank(uuid) && StringUtils.isNotBlank(testUUIDGenerateHelperProjection1.getUniqueId())) {
+                        uuid = testUUIDGenerateHelperProjection1.getUniqueId();
+                    } else if (StringUtils.isBlank(uuid)) {
+                        uuid = UUID.randomUUID().toString();
+                    }
+                    ids.add(testUUIDGenerateHelperProjection.getPatientTestDetailId());
+                }
+            }
+            if (ids.size() > 0) {
+                List<PatientTestDetail> patientTestDetails = listOfIdWisePatientTestDetail(ids);
+                String finalUuid = uuid;
+                patientTestDetails.forEach(patientTestDetail -> {
+                    patientTestDetail.setReportUUID(finalUuid);
+                });
+                if (patientTestDetails.size() > 0)
+                    patientTestDetailRepository.saveAll(patientTestDetails);
+            }
+        }
+        if(groupZeroPatientTestDetailsIds.size()>0) {
+            List<PatientTestDetail> patientTestDetailList = listOfIdWisePatientTestDetail(groupZeroPatientTestDetailsIds);
+            if (patientTestDetailList.size() > 0) {
+                patientTestDetailList.forEach(patientTestDetail -> {
+                    patientTestDetail.setReportUUID(UUID.randomUUID().toString());
+                });
+                patientTestDetailRepository.saveAll(patientTestDetailList);
+            }
+        }
+    }
 
-//        var filteredList2 = testUUIDGenerateHelperProjections.stream().collect(groupingBy(TestUUIDGenerateHelperProjection::getDepartmentId)).collect(Collectors.toList());
-//
-//
-//        var uniqueKeyLists = filteredList.stream().filter(Utils.distinctByKeys(TestUUIDGenerateHelperProjection::getUniqueId))
-//                .collect(toList());
-//
-//
-//        UUID uuid = UUID.randomUUID();
-//        for (TestUUIDGenerateHelperProjection testUUIDGenerateHelperProjection : filteredList) {
-//            PatientTestDetail patientTestDetail = patientTestDetailRepository.findById(testUUIDGenerateHelperProjection.getPatientTestDetailId()).orElseThrow(() -> new co.egen.somch.lis.exception.NotFoundException("UUID Generator", "Patient test id", testUUIDGenerateHelperProjection.getPatientTestDetailId()));
-//            patientTestDetail.setReportUUID(uuid.toString());
-//            // patientTestDetailRepository.save(patientTestDetail);
-//        }
+    public List<PatientTestDetail> listOfIdWisePatientTestDetail(List<String> ids) {
+        final JPAQuery<PatientTestDetail> patientTestDetailJPAQuery = new JPAQuery<>(entityManager);
+        QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
+        return patientTestDetailJPAQuery.from(qPatientTestDetail).where(qPatientTestDetail.id.in(ids)).fetch();
 
     }
+
 }
