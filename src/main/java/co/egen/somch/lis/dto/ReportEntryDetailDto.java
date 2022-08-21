@@ -15,8 +15,8 @@ public class ReportEntryDetailDto {
 
     private String id;
     private String departmentName;
-    private String testAttributeId;
-    private String testAttributeName;
+    private String testItemId;
+    private String itemName;
     private String patientNcId;
     private String patientName;
     private String genderName;

@@ -15,8 +15,8 @@ public class ReportTemplatePredicateService {
         if (StringUtils.isNotEmpty(search.getId())) {
             bb.and(reportTemplate.id.ne(search.getId()));
         }
-        if (StringUtils.isNotEmpty(search.getTestAttributeId())) {
-            bb.and(reportTemplate.testItemAttributeId.eq(search.getTestAttributeId()));
+        if (StringUtils.isNotEmpty(search.getTestItemId())) {
+            bb.and(reportTemplate.testItemId.eq(search.getTestItemId()));
         }
         if (StringUtils.isNotEmpty(search.getReportTemplateName())) {
             bb.and(reportTemplate.reportTemplateName.equalsIgnoreCase(search.getReportTemplateName()));

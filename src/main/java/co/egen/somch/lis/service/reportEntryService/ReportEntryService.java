@@ -7,7 +7,6 @@ import co.egen.somch.lis.entity.*;
 import co.egen.somch.lis.enums.PathologyStatusEnum;
 import co.egen.somch.lis.proxy.support.RegistrationSupport;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
-import co.egen.somch.lis.repository.PatientTestResultRepository;
 import co.egen.somch.lis.service.common.EntityValidationService;
 import co.egen.somch.lis.service.transform.PatientTestDetailTransformService;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -31,32 +30,29 @@ public class ReportEntryService {
     private final RegistrationSupport registrationSupport;
     private final EntityManager entityManager;
     private final PatientTestDetailRepository patientTestDetailRepository;
-    private final PatientTestResultRepository patientTestResultRepository;
 
     @Transactional
     public ReportEntryDetailDto getPatientTest(String id) {
 
-        JPAQuery<PatientTestResult> query = new JPAQuery<>(entityManager);
-        QPatientTest pt = QPatientTest.patientTest;
-        QPatientTestDetail ptd = QPatientTestDetail.patientTestDetail;
-        QTestItem ti = QTestItem.testItem;
-        QSampleCollection sc = QSampleCollection.sampleCollection;
-        QPatientTestResult ptr = QPatientTestResult.patientTestResult;
+        JPAQuery<PatientTestDetail> query=new JPAQuery<>(entityManager);
+        QPatientTest pt=QPatientTest.patientTest;
+        QPatientTestDetail ptd=QPatientTestDetail.patientTestDetail;
+        QTestItem ti=QTestItem.testItem;
+        QSampleCollection sc=QSampleCollection.sampleCollection;
 
 
-        var patientTestResult = query.from(ptr)
-                .innerJoin(ptr.patientTestDetail, ptd)
-                .leftJoin(ptd.patientTest, pt).fetchJoin()
-                .leftJoin(ptd.testItem, ti).fetchJoin()
-                .leftJoin(ptd.sampleCollection, sc).fetchJoin()
+        var patientTestDetail=query.from(ptd)
+                .innerJoin(ptd.patientTest,pt).fetchJoin()
+                .innerJoin(ptd.testItem,ti).fetchJoin()
+                .innerJoin(ptd.sampleCollection,sc).fetchJoin()
                 .where(ptd.id.eq(id))
                 .fetchOne();
 
-        ReportEntryDetailDto dto = PatientTestDetailTransformService.toReportEntryDetailDto(patientTestResult, new ReportEntryDetailDto());
-        dto.setPreparedBy(ObjectUtils.isNotEmpty(dto.getPreparedBy()) ? dto.getPreparedBy() : currentEmployeeProvider.getCurrentEmployee().getUserId());
-        //dto.setPreparedByName(registrationSupport.getEmployeeName(dto.getPreparedBy()));
-        //dto.setVerifiedByName(ObjectUtils.isNotEmpty(dto.getVerifiedBy())?registrationSupport.getEmployeeName(dto.getVerifiedBy()):null);
-        //dto.setFinalizedByName(ObjectUtils.isNotEmpty(dto.getFinalizedBy())?registrationSupport.getEmployeeName(dto.getFinalizedBy()):null);
+        ReportEntryDetailDto dto= PatientTestDetailTransformService.toReportEntryDetailDto(patientTestDetail, new ReportEntryDetailDto());
+        dto.setPreparedBy(ObjectUtils.isNotEmpty(dto.getPreparedBy())?dto.getPreparedBy():currentEmployeeProvider.getCurrentEmployee().getUserId());
+        dto.setPreparedByName(registrationSupport.getEmployeeName(dto.getPreparedBy()));
+        dto.setVerifiedByName(ObjectUtils.isNotEmpty(dto.getVerifiedBy())?registrationSupport.getEmployeeName(dto.getVerifiedBy()):null);
+        dto.setFinalizedByName(ObjectUtils.isNotEmpty(dto.getFinalizedBy())?registrationSupport.getEmployeeName(dto.getFinalizedBy()):null);
         dto.setVerifiedByList(registrationSupport.getEmployeeList());
         dto.setFinalizedByList(registrationSupport.getEmployeeList());
 
@@ -65,25 +61,19 @@ public class ReportEntryService {
 
     public ReportEntryDetailDto saveTestReport(ReportEntryDto request) {
 
-        var patientTestResult = entityValidationService.validatePatientTestResult(request.getId());
-        var patientTestDetail = entityValidationService.validatePatientTestDetails(patientTestResult.getPatientTestDetailId());
+        var testItem = entityValidationService.validatePatientTestDetails(request.getId());
+        testItem.setReportText(request.getReportText())
+                .setPreparedBy(StringUtils.isNotBlank(request.getPreparedBy())?request.getPreparedBy():testItem.getPreparedBy())
+                .setPreparedAt(StringUtils.isNotBlank(request.getPreparedBy())? LocalDateTime.now():testItem.getPreparedAt())
 
-        patientTestDetail
-                .setPreparedBy(StringUtils.isNotBlank(request.getPreparedBy()) ? request.getPreparedBy() : patientTestDetail.getPreparedBy())
-                .setPreparedAt(StringUtils.isNotBlank(request.getPreparedBy()) ? LocalDateTime.now() : patientTestDetail.getPreparedAt())
+                .setVerifiedBy(StringUtils.isNotBlank(request.getVerifiedBy())?request.getVerifiedBy():testItem.getVerifiedBy())
+                .setVerifiedAt(StringUtils.isNotBlank(request.getVerifiedBy())?LocalDateTime.now():testItem.getVerifiedAt())
 
-                .setVerifiedBy(StringUtils.isNotBlank(request.getVerifiedBy()) ? request.getVerifiedBy() : patientTestDetail.getVerifiedBy())
-                .setVerifiedAt(StringUtils.isNotBlank(request.getVerifiedBy()) ? LocalDateTime.now() : patientTestDetail.getVerifiedAt())
+                .setFinalizedBy(StringUtils.isNotBlank(request.getFinalizedBy())?request.getFinalizedBy():testItem.getFinalizedBy())
+                .setFinalizedAt(StringUtils.isNotBlank(request.getFinalizedBy())?LocalDateTime.now():testItem.getFinalizedAt())
 
-                .setFinalizedBy(StringUtils.isNotBlank(request.getFinalizedBy()) ? request.getFinalizedBy() : patientTestDetail.getFinalizedBy())
-                .setFinalizedAt(StringUtils.isNotBlank(request.getFinalizedBy()) ? LocalDateTime.now() : patientTestDetail.getFinalizedAt())
-
-                .setStatus(StringUtils.isNotBlank(request.getFinalizedBy()) ? PathologyStatusEnum.REPORT_FINALIZED.getValue() : (StringUtils.isNotBlank(request.getVerifiedBy()) ? PathologyStatusEnum.REPORT_VERIFIED.getValue() : PathologyStatusEnum.RESULT_ENTRY.getValue()));
-                patientTestDetailRepository.save(patientTestDetail);
-
-        patientTestResult.setReportText(request.getReportText());
-
-        return PatientTestDetailTransformService.toReportEntryDetailDto(patientTestResultRepository.save(patientTestResult), new ReportEntryDetailDto());
+                .setStatus(StringUtils.isNotBlank(request.getFinalizedBy())? PathologyStatusEnum.REPORT_FINALIZED.getValue():(StringUtils.isNotBlank(request.getVerifiedBy())?PathologyStatusEnum.REPORT_VERIFIED.getValue():PathologyStatusEnum.RESULT_ENTRY.getValue()));
+        return PatientTestDetailTransformService.toReportEntryDetailDto(patientTestDetailRepository.save(testItem), new ReportEntryDetailDto());
 
     }
 }

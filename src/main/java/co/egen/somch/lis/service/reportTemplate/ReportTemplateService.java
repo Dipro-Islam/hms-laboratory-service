@@ -64,21 +64,6 @@ public class ReportTemplateService {
         return dtoList;
     }
 
-    public List<TestAttributeDto> getTestAttributeList(String testId) {
-        JPAQuery<TestItemAttribute> query = new JPAQuery<>(entityManager);
-        QTestItemAttribute tia = QTestItemAttribute.testItemAttribute;
-        var tupleList = query
-                .select(tia.id, tia.attributeName)
-                .from(tia)
-                .where(tia.testItem.id.eq(testId).and(tia.enabled.eq(true)))
-                .distinct()
-                .fetch();
-        List<TestAttributeDto> dtoList = new ArrayList<>();
-        tupleList.forEach(tuple -> dtoList.add(new TestAttributeDto(tuple.get(tia.id), tuple.get(tia.attributeName))));
-
-        return dtoList;
-    }
-
     @Transactional
     public Boolean saveReportTemplate(ReportTemplateDetailDto request) {
         if (entityValidationService.validateDuplicateReportTemplate(request)) {
@@ -97,11 +82,13 @@ public class ReportTemplateService {
         JPAQuery<ReportTemplate> query = new JPAQuery<>(entityManager);
         QReportTemplate rt = QReportTemplate.reportTemplate;
 
-        if (Objects.nonNull(search.getPage())) {
+
+
+        if (search.getSize()>0) {
             Pageable pageable = PageRequest.of(search.getPage(), search.getSize());
             var reportTemplateList = query
                     .from(rt)
-                    .where(rt.testItemAttribute.id.eq(search.getTestAttributeId()))
+                    .where(rt.testItem.id.eq(search.getTestItemId()))
                     .limit(pageable.getPageSize())
                     .offset(pageable.getOffset())
                     .fetch()
@@ -112,7 +99,7 @@ public class ReportTemplateService {
         } else {
             var reportTemplateList = query
                     .from(rt)
-                    .where(rt.testItemAttribute.id.eq(search.getTestAttributeId()).and(rt.enabled.eq(true)))
+                    .where(rt.testItem.id.eq(search.getTestItemId()).and(rt.enabled.eq(true)))
                     .fetch()
                     .stream()
                     .map(reportTemplate -> ReportTemplateTransform.toReportTemplateDto(reportTemplate, new ReportTemplateDto()))

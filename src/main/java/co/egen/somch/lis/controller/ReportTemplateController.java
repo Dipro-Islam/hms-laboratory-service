@@ -61,20 +61,6 @@ public class ReportTemplateController {
         }
     }
 
-    @GetMapping("/get-test-attribute/{testId}")
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<List<TestAttributeDto>>> getTestAttributeList(@PathVariable("testId") String testId) {
-        try {
-            return responseFactory.getResponse(reportTemplateService.getTestAttributeList(testId));
-        } catch (NotFoundException e) {
-            log.warn("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            log.error("Error in getting test attribute list by test id {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
-    }
-
     @PostMapping("/save")
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<Object>> saveReportTemplate(@RequestBody ReportTemplateDetailDto request) {

@@ -70,30 +70,28 @@ public class PatientTestDetailTransformService {
                 .setReportDeliveredAt(patientTestDetailDto.getReportDeliveredAt());
     }
 
-    public static ReportEntryDetailDto toReportEntryDetailDto(PatientTestResult entity, ReportEntryDetailDto dto) {
+    public static ReportEntryDetailDto toReportEntryDetailDto(PatientTestDetail entity, ReportEntryDetailDto dto) {
         return dto.setId(entity.getId())
                 .setDepartmentName(entity.getTestItem().getDepartmentName())
-                .setTestAttributeId(entity.getTestItemAttributeId())
-                .setTestAttributeName(entity.getAttributeName())
-                .setPatientNcId(entity.getPatientTestDetail().getPatientTest().getPatientNcId())
-                .setPatientName(entity.getPatientTestDetail().getPatientTest().getPatientName())
-                .setGenderName(entity.getPatientTestDetail().getPatientTest().getGenderName())
-                .setPatientAge(entity.getPatientTestDetail().getPatientTest().getDob() != null ? AgeUtil.getAge(entity.getPatientTestDetail().getPatientTest().getDob(), LocalDate.now(), AgeUtil.AGE_SHORT_FORMATTER) : "")
-                .setPrescriptionNcId(entity.getPatientTestDetail().getPrescriptionNcId())
-                .setAdmissionNcId(entity.getPatientTestDetail().getPatientTest().getAdmissionNcId())
-                .setBarcodeNcId(entity.getPatientTestDetail().getSampleCollection().getBarcodeUid())
-                //.setReportText(entity.getReportText())
-                .setStatus(entity.getPatientTestDetail().getStatus())
-                .setPreparedBy(entity.getPatientTestDetail().getPreparedBy())
-                .setVerifiedBy(entity.getPatientTestDetail().getVerifiedBy())
-                .setFinalizedBy(entity.getPatientTestDetail().getFinalizedBy());
+                .setTestItemId(entity.getTestItem().getId())
+                .setItemName(entity.getTestItem().getItemName())
+                .setPatientNcId(entity.getPatientTest().getPatientNcId())
+                .setPatientName(entity.getPatientTest().getPatientName())
+                .setGenderName(entity.getPatientTest().getGenderName())
+                .setPatientAge(entity.getPatientTest().getDob() != null ? AgeUtil.getAge(entity.getPatientTest().getDob(), LocalDate.now(), AgeUtil.AGE_SHORT_FORMATTER) : "")
+                .setPrescriptionNcId(entity.getPrescriptionNcId())
+                .setAdmissionNcId(entity.getPatientTest().getAdmissionNcId())
+                .setBarcodeNcId(entity.getSampleCollection().getBarcodeUid())
+                .setReportText(entity.getReportText())
+                .setStatus(entity.getStatus())
+                .setPreparedBy(entity.getPreparedBy())
+                .setVerifiedBy(entity.getVerifiedBy())
+                .setFinalizedBy(entity.getFinalizedBy());
     }
 
 
     public static List<PatientTestDetailDto> toPatientTestDetailDtoList(List<PatientTestDetail> patientTestDetails, List<PatientTestDetailDto> patientTestDetailDtoList) {
-        patientTestDetails.forEach( patientTestDetail-> {
-            patientTestDetailDtoList.add(toPatientTestDetailDto(patientTestDetail, new PatientTestDetailDto()));
-        });
+        patientTestDetails.forEach( patientTestDetail-> patientTestDetailDtoList.add(toPatientTestDetailDto(patientTestDetail, new PatientTestDetailDto())));
         return patientTestDetailDtoList;
     }
 
