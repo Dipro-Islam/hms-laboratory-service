@@ -87,19 +87,19 @@ public class PatientTestDetailPredicate {
     public static Predicate searchPatientTestDetail(PatientDetailsSearchDto patientDetailsSearchDto) {
         BooleanBuilder booleanBuilder = new BooleanBuilder();
         if (StringUtils.isNotBlank(patientDetailsSearchDto.getPatientId())) {
-            booleanBuilder.or(Q_PATIENT_TEST_DETAIL.patientTest.patientId.eq(patientDetailsSearchDto.getPatientId()));
+            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.patientTest.patientId.eq(patientDetailsSearchDto.getPatientId()));
         }
         if (StringUtils.isNotBlank(patientDetailsSearchDto.getPrescriptionId())) {
-            booleanBuilder.or(Q_PATIENT_TEST_DETAIL.patientTest.prescriptionId.eq(patientDetailsSearchDto.getPrescriptionId()));
+            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.patientTest.prescriptionId.eq(patientDetailsSearchDto.getPrescriptionId()));
         }
         if (StringUtils.isNotBlank(patientDetailsSearchDto.getAdmissionId())) {
-            booleanBuilder.or(Q_PATIENT_TEST_DETAIL.patientTest.admissionId.eq(patientDetailsSearchDto.getAdmissionId()));
+            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.patientTest.admissionId.eq(patientDetailsSearchDto.getAdmissionId()));
         }
         if (StringUtils.isNotBlank(patientDetailsSearchDto.getDepartmentName())) {
-            booleanBuilder.or(Q_PATIENT_TEST_DETAIL.testItem.departmentName.eq(patientDetailsSearchDto.getDepartmentName()));
+            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.testItem.departmentName.eq(patientDetailsSearchDto.getDepartmentName()));
         }
         if (StringUtils.isNotBlank(patientDetailsSearchDto.getInvoiceNo())) {
-            booleanBuilder.or(Q_PATIENT_TEST.invoiceNcId.eq(patientDetailsSearchDto.getInvoiceNo()));
+            booleanBuilder.and(Q_PATIENT_TEST.invoiceNcId.eq(patientDetailsSearchDto.getInvoiceNo()));
         }
         if (null != patientDetailsSearchDto.getPathologyStatusEnumList() && patientDetailsSearchDto.getPathologyStatusEnumList().size() > 0) {
             List<Integer> ints = new ArrayList<>();
@@ -109,11 +109,11 @@ public class PatientTestDetailPredicate {
             booleanBuilder.and(Q_PATIENT_TEST_DETAIL.status.in(ints));
         }
         if (null != patientDetailsSearchDto.getFromDate() && null == patientDetailsSearchDto.getToDate()) {
-            booleanBuilder.or(Q_PATIENT_TEST_DETAIL.collectedAt.between(ConverterUtils.atStartOfDateTimeFromString(patientDetailsSearchDto.getToDate().split("T")[0], "yyyy-MM-dd"),
+            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.collectedAt.between(ConverterUtils.atStartOfDateTimeFromString(patientDetailsSearchDto.getToDate().split("T")[0], "yyyy-MM-dd"),
                     LocalDateTime.now()));
         }
         if (null != patientDetailsSearchDto.getToDate() && null == patientDetailsSearchDto.getFromDate()) {
-            booleanBuilder.or(Q_PATIENT_TEST_DETAIL.collectedAt.between(ConverterUtils.localDateTimeFromStartOfCounting(),
+            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.collectedAt.between(ConverterUtils.localDateTimeFromStartOfCounting(),
                     ConverterUtils.atEndOfDateTimeFromString(patientDetailsSearchDto.getToDate().split("T")[0], "yyyy-MM-dd")
             ));
         }
