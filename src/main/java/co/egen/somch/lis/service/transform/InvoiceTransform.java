@@ -21,6 +21,7 @@ public class InvoiceTransform {
                 .setPatientId(dto.getPatientId())
                 .setPatientNcId(dto.getPatientRegId())
                 .setPatientName(dto.getPatientName())
+                .setPrescriptionNcId(dto.getPrescriptionNcId())
                 .setDob(dto.getDob())
                 .setContactNo(dto.getContactNumber())
                 .setDoctorId(StringUtils.isNotBlank(dto.getInvoiceDetailList().get(0).getDoctorId())? dto.getInvoiceDetailList().get(0).getDoctorId(): null)
