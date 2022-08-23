@@ -50,9 +50,9 @@ public class ReportEntryService {
 
         ReportEntryDetailDto dto= PatientTestDetailTransformService.toReportEntryDetailDto(patientTestDetail, new ReportEntryDetailDto());
         dto.setPreparedBy(ObjectUtils.isNotEmpty(dto.getPreparedBy())?dto.getPreparedBy():currentEmployeeProvider.getCurrentEmployee().getUserId());
-        //dto.setPreparedByName(registrationSupport.getEmployeeName(dto.getPreparedBy()));
-        //dto.setVerifiedByName(ObjectUtils.isNotEmpty(dto.getVerifiedBy())?registrationSupport.getEmployeeName(dto.getVerifiedBy()):null);
-        //dto.setFinalizedByName(ObjectUtils.isNotEmpty(dto.getFinalizedBy())?registrationSupport.getEmployeeName(dto.getFinalizedBy()):null);
+        dto.setPreparedByName(registrationSupport.getEmployeeName(dto.getPreparedBy()));
+        dto.setVerifiedByName(ObjectUtils.isNotEmpty(dto.getVerifiedBy())?registrationSupport.getEmployeeName(dto.getVerifiedBy()):null);
+        dto.setFinalizedByName(ObjectUtils.isNotEmpty(dto.getFinalizedBy())?registrationSupport.getEmployeeName(dto.getFinalizedBy()):null);
         dto.setVerifiedByList(registrationSupport.getEmployeeList());
         dto.setFinalizedByList(registrationSupport.getEmployeeList());
 

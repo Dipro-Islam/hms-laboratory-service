@@ -12,7 +12,7 @@ import lombok.experimental.Accessors;
 public class ReportTemplateDetailDto {
     private String id;
     private String reportTemplateName;
-    private String testAttributeId;
+    private String testItemId;
     private String reportText;
     private Boolean enabled;
     private Boolean isDefault;

@@ -5,15 +5,7 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.ForeignKey;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
-import javax.persistence.Table;
+import javax.persistence.*;
 import java.time.Instant;
 
 @Entity
@@ -69,6 +61,10 @@ public class PatientTestResult extends Auditable {
 
     @Column(name = "analyzer_desc")
     private String analyzerDesc;
+
+    @Column(name = "report_text")
+    @Lob
+    private String reportText;
 
     @Column(name = "result")
     private String result;

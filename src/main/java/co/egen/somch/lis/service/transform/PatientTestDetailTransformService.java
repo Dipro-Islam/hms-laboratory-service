@@ -4,6 +4,7 @@ import co.egen.somch.common.utill.AgeUtil;
 import co.egen.somch.lis.dto.PatientTestDetailDto;
 import co.egen.somch.lis.dto.ReportEntryDetailDto;
 import co.egen.somch.lis.entity.PatientTestDetail;
+import co.egen.somch.lis.entity.PatientTestResult;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -90,9 +91,7 @@ public class PatientTestDetailTransformService {
 
 
     public static List<PatientTestDetailDto> toPatientTestDetailDtoList(List<PatientTestDetail> patientTestDetails, List<PatientTestDetailDto> patientTestDetailDtoList) {
-        patientTestDetails.forEach( patientTestDetail-> {
-            patientTestDetailDtoList.add(toPatientTestDetailDto(patientTestDetail, new PatientTestDetailDto()));
-        });
+        patientTestDetails.forEach( patientTestDetail-> patientTestDetailDtoList.add(toPatientTestDetailDto(patientTestDetail, new PatientTestDetailDto())));
         return patientTestDetailDtoList;
     }
 

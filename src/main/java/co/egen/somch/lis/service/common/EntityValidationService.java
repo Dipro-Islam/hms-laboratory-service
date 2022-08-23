@@ -3,8 +3,10 @@ package co.egen.somch.lis.service.common;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.lis.dto.ReportTemplateDetailDto;
 import co.egen.somch.lis.entity.PatientTestDetail;
+import co.egen.somch.lis.entity.PatientTestResult;
 import co.egen.somch.lis.entity.ReportTemplate;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
+import co.egen.somch.lis.repository.PatientTestResultRepository;
 import co.egen.somch.lis.repository.ReportTemplateRepository;
 import co.egen.somch.lis.service.predicate.ReportTemplatePredicateService;
 import com.querydsl.core.types.Predicate;
@@ -20,6 +22,7 @@ public class EntityValidationService {
 
     private final ReportTemplateRepository reportTemplateRepository;
     private final PatientTestDetailRepository patientTestDetailRepository;
+    private final PatientTestResultRepository patientTestResultRepository;
 
     public Boolean validateDuplicateReportTemplate(ReportTemplateDetailDto search) {
         Predicate predicate = ReportTemplatePredicateService.searchDuplicate(search);
@@ -42,5 +45,12 @@ public class EntityValidationService {
         return patientTestDetailRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException(String
                         .format("Patient Test not found with id: [%s]", id)));
+    }
+
+    public PatientTestResult validatePatientTestResult(String id) {
+        Objects.requireNonNull(id);
+        return patientTestResultRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException(String
+                        .format("Patient Test Result not found with id: [%s]", id)));
     }
 }

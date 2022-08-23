@@ -3,13 +3,13 @@ package co.egen.somch.lis.service.transform;
 import co.egen.somch.lis.controller.responseDto.ReportTemplateDto;
 import co.egen.somch.lis.dto.ReportTemplateDetailDto;
 import co.egen.somch.lis.entity.ReportTemplate;
-import co.egen.somch.lis.entity.TestItemAttribute;
+import co.egen.somch.lis.entity.TestItem;
 
 public class ReportTemplateTransform {
 
     public static ReportTemplate toReportTemplate(ReportTemplate entity, ReportTemplateDetailDto dto) {
         return entity.setId(dto.getId())
-                .setTestItemAttribute(new TestItemAttribute().setId(dto.getTestAttributeId()))
+                .setTestItem(new TestItem().setId(dto.getTestItemId()))
                 .setReportTemplateName(dto.getReportTemplateName())
                 .setReportText(dto.getReportText())
                 .setIsDefault(dto.getIsDefault())
@@ -26,7 +26,7 @@ public class ReportTemplateTransform {
 
     public static ReportTemplateDetailDto toReportTemplateDetailDto(ReportTemplate entity, ReportTemplateDetailDto dto) {
         return dto.setId(entity.getId())
-                .setTestAttributeId(entity.getTestItemAttribute().getId())
+                .setTestItemId(entity.getTestItem().getId())
                 .setReportTemplateName(entity.getReportTemplateName())
                 .setReportText(entity.getReportText())
                 .setEnabled(entity.getEnabled())

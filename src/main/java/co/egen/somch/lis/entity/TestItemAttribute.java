@@ -76,7 +76,4 @@ public class TestItemAttribute extends Auditable{
     @OneToMany(mappedBy = "testItemAttribute", fetch = FetchType.LAZY)
     private List<TestReferenceValue> testReferenceValueList;
 
-    @OneToMany(mappedBy = "testItemAttribute", fetch = FetchType.LAZY)
-    private List<ReportTemplate> reportTemplateList;
-
 }

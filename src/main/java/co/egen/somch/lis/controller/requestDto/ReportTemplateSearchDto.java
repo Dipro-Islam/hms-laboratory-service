@@ -13,5 +13,5 @@ import lombok.experimental.Accessors;
 @AllArgsConstructor
 @Accessors(chain = true)
 public class ReportTemplateSearchDto extends SearchDto {
-    private String testAttributeId;
+    private String testItemId;
 }
