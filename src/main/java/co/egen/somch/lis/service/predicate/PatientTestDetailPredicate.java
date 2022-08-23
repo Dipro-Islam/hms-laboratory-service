@@ -87,7 +87,7 @@ public class PatientTestDetailPredicate {
     public static Predicate searchPatientTestDetail(PatientDetailsSearchDto patientDetailsSearchDto) {
         BooleanBuilder booleanBuilder = new BooleanBuilder();
         if (StringUtils.isNotBlank(patientDetailsSearchDto.getPatientId())) {
-            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.patientTest.patientId.eq(patientDetailsSearchDto.getPatientId()));
+            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.patientTest.patientNcId.eq(patientDetailsSearchDto.getPatientId()));
         }
         if (StringUtils.isNotBlank(patientDetailsSearchDto.getPrescriptionId())) {
             booleanBuilder.and(Q_PATIENT_TEST_DETAIL.patientTest.prescriptionId.eq(patientDetailsSearchDto.getPrescriptionId()));

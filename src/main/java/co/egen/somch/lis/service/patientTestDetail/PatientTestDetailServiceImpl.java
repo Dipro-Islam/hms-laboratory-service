@@ -241,7 +241,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
         List<ResultEntryProjection> resultEntryProjectionList =
                 patientTestDetailJPAQuery.select(new QResultEntryProjection(
                         qPatientTestDetail.id,
-                        qPatientTest.patientId,
+                        qPatientTest.patientNcId,
                         qPatientTest.patientName,
                         qPatientTest.admissionNcId,
                         qPatientTest.invoiceNcId,
