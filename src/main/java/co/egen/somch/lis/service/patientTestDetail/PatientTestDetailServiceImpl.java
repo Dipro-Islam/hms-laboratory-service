@@ -202,7 +202,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                         qPatientTest.genderName,
                         qPatientTest.patientName,
                         qPatientTest.invoiceDate,
-                        qPatientTest.invoiceDate,
+                        qPatientTestDetail.reportDeliveredAt,
                         qPatientTestDetail.finalizedAt,
                         qPatientTestDetail.urgentFlag,
                         qTestItem.urgentReportTime,
@@ -241,7 +241,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
         List<ResultEntryProjection> resultEntryProjectionList =
                 patientTestDetailJPAQuery.select(new QResultEntryProjection(
                         qPatientTestDetail.id,
-                        qPatientTest.patientId,
+                        qPatientTest.patientNcId,
                         qPatientTest.patientName,
                         qPatientTest.admissionNcId,
                         qPatientTest.invoiceNcId,
