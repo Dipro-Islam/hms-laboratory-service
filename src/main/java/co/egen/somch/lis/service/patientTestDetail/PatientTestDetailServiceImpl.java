@@ -202,7 +202,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                         qPatientTest.genderName,
                         qPatientTest.patientName,
                         qPatientTest.invoiceDate,
-                        qPatientTest.invoiceDate,
+                        qPatientTestDetail.reportDeliveredAt,
                         qPatientTestDetail.finalizedAt,
                         qPatientTestDetail.urgentFlag,
                         qTestItem.urgentReportTime,
