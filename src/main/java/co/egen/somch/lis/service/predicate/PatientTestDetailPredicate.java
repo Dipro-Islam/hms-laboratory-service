@@ -28,19 +28,26 @@ public class PatientTestDetailPredicate {
     public static Predicate searchPatientTestDetail(PatientTestDetailDto patientTestDetailDto) {
         BooleanBuilder b = new BooleanBuilder();
         if (StringUtils.isNotBlank(patientTestDetailDto.getSearchTerm())) {
-            b.or(Q_PATIENT_TEST_DETAIL.testItem.departmentName.containsIgnoreCase(patientTestDetailDto.getSearchTerm()))
+            BooleanBuilder booleanBuilder = new BooleanBuilder();
+            booleanBuilder.or(Q_PATIENT_TEST_DETAIL.testItem.departmentName.containsIgnoreCase(patientTestDetailDto.getSearchTerm()))
                     .or(Q_PATIENT_TEST_DETAIL.testSample.sampleName.containsIgnoreCase(patientTestDetailDto.getSearchTerm()))
                     .or(Q_PATIENT_TEST_DETAIL.patientTest.patientName.containsIgnoreCase(patientTestDetailDto.getSearchTerm()))
                     .or(Q_PATIENT_TEST_DETAIL.patientTest.prescriptionNcId.containsIgnoreCase(patientTestDetailDto.getSearchTerm()))
                     .or(Q_PATIENT_TEST_DETAIL.patientTest.invoiceNcId.containsIgnoreCase(patientTestDetailDto.getSearchTerm()))
                     .or(Q_PATIENT_TEST_DETAIL.patientTest.genderName.containsIgnoreCase(patientTestDetailDto.getSearchTerm()))
-                    .or(Q_PATIENT_TEST_DETAIL.sampleCollection.barcodeUid.containsIgnoreCase(patientTestDetailDto.getBarcode()))
+                    .or(Q_PATIENT_TEST_DETAIL.sampleCollection.barcodeUid.containsIgnoreCase(patientTestDetailDto.getSearchTerm()))
                     .or(Q_PATIENT_TEST_DETAIL.testItem.itemName.containsIgnoreCase(patientTestDetailDto.getSearchTerm()));
+
+            b.and(booleanBuilder);
 
         }
 
         if (Objects.nonNull(patientTestDetailDto.getStatus())) {
             b.and(Q_PATIENT_TEST_DETAIL.status.eq(patientTestDetailDto.getStatus()));
+        }
+
+        if (Objects.nonNull(patientTestDetailDto.getTestItemName())) {
+            b.and(Q_PATIENT_TEST_DETAIL.testItem.itemName.containsIgnoreCase(patientTestDetailDto.getTestItemName()));
         }
 
         if (StringUtils.isNotBlank(patientTestDetailDto.getPatientTestId())) {
@@ -75,6 +82,11 @@ public class PatientTestDetailPredicate {
             b.and(Q_PATIENT_TEST_DETAIL.createdDate.between(patientTestDetailDto.getStartDate(), patientTestDetailDto.getEndDate()));
         }
 
+        if (null != patientTestDetailDto.getToDate() && null != patientTestDetailDto.getFromDate()) {
+            b.and(Q_PATIENT_TEST_DETAIL.collectedAt.between(ConverterUtils.localDateTimeFromStartOfCounting(),
+                    ConverterUtils.atEndOfDateTimeFromString(patientTestDetailDto.getToDate().split("T")[0], "yyyy-MM-dd")
+            ));
+        }
         if (null != patientTestDetailDto.getToDate() && null != patientTestDetailDto.getFromDate()) {
             b.and(Q_PATIENT_TEST_DETAIL.collectedAt.between(ConverterUtils.atStartOfDateTimeFromString(patientTestDetailDto.getFromDate().split("T")[0], "yyyy-MM-dd"),
                     ConverterUtils.atEndOfDateTimeFromString(patientTestDetailDto.getToDate().split("T")[0], "yyyy-MM-dd")
