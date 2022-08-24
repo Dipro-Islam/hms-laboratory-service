@@ -141,7 +141,10 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                 qSampleCollection.id,
                 qTestItem.testItemCode,
                 qPatientTestDetail.collectedAt,
-                qPatientTestDetail.collectedBy
+                qPatientTestDetail.collectedBy,
+                qPatientTestDetail.interpretation,
+                qPatientTestDetail.comment,
+                qPatientTestDetail.comment
         )).fetchFirst();
     }
 
@@ -211,7 +214,10 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                         qSampleCollection.id,
                         qTestItem.testItemCode,
                         qPatientTestDetail.collectedAt,
-                        qPatientTestDetail.collectedBy
+                        qPatientTestDetail.collectedBy,
+                        qPatientTestDetail.interpretation,
+                        qPatientTestDetail.comment,
+                        qPatientTestDetail.comment
                 )).fetch();
         return new PageImpl<>(patientTestDetailProjections, pageable, query.fetchCount());
     }
