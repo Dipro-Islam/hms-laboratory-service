@@ -1,13 +1,15 @@
 package co.egen.somch.lis.utils;
 
+import org.apache.commons.io.IOUtils;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.core.io.Resource;
+
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.Period;
 import java.time.ZoneId;
-import java.util.Arrays;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -38,6 +40,19 @@ public class Utils {
         return dateToConvert.toInstant()
                 .atZone(ZoneId.systemDefault())
                 .toLocalDateTime();
+    }
+
+    public static String getResouceAsBase64String(String filePath) {
+        Resource resource = new ClassPathResource(filePath);
+        try {
+            if (resource.exists() && resource.isFile()) {
+                byte[] bytes = IOUtils.toByteArray(resource.getInputStream());
+                return Base64.getEncoder().encodeToString(bytes);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return null;
     }
 
 }
