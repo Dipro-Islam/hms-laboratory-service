@@ -94,19 +94,19 @@ public class PatientTestDetailPredicate {
     public static Predicate searchPatientTestDetail(PatientDetailsSearchDto patientDetailsSearchDto) {
         BooleanBuilder booleanBuilder = new BooleanBuilder();
         if (StringUtils.isNotBlank(patientDetailsSearchDto.getPatientId())) {
-            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.patientTest.patientNcId.eq(patientDetailsSearchDto.getPatientId()));
+            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.patientTest.patientNcId.containsIgnoreCase(patientDetailsSearchDto.getPatientId()));
         }
         if (StringUtils.isNotBlank(patientDetailsSearchDto.getPrescriptionId())) {
-            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.patientTest.prescriptionId.eq(patientDetailsSearchDto.getPrescriptionId()));
+            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.patientTest.prescriptionId.containsIgnoreCase(patientDetailsSearchDto.getPrescriptionId()));
         }
         if (StringUtils.isNotBlank(patientDetailsSearchDto.getAdmissionId())) {
-            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.patientTest.admissionId.eq(patientDetailsSearchDto.getAdmissionId()));
+            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.patientTest.admissionId.containsIgnoreCase(patientDetailsSearchDto.getAdmissionId()));
         }
         if (StringUtils.isNotBlank(patientDetailsSearchDto.getDepartmentName())) {
-            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.testItem.departmentName.eq(patientDetailsSearchDto.getDepartmentName()));
+            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.testItem.departmentName.containsIgnoreCase(patientDetailsSearchDto.getDepartmentName()));
         }
         if (StringUtils.isNotBlank(patientDetailsSearchDto.getInvoiceNo())) {
-            booleanBuilder.and(Q_PATIENT_TEST.invoiceNcId.eq(patientDetailsSearchDto.getInvoiceNo()));
+            booleanBuilder.and(Q_PATIENT_TEST.invoiceNcId.containsIgnoreCase(patientDetailsSearchDto.getInvoiceNo()));
         }
         if (null != patientDetailsSearchDto.getPathologyStatusEnumList() && patientDetailsSearchDto.getPathologyStatusEnumList().size() > 0) {
             List<Integer> ints = new ArrayList<>();

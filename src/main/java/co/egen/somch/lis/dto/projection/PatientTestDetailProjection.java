@@ -63,8 +63,13 @@ public class PatientTestDetailProjection {
     private String sampleCollectionId;
     private String testItemCode;
 
+    private String interpretation;
+    private String comments;
+    private String testMethod;
+
     @QueryProjection
-    public PatientTestDetailProjection(String id, String patientTestId, String invoiceNo, String invoiceId, String prescriptionId, String admissionId, LocalDate dob, String testName, String testItemId, String departmentName, String departmentId, String specimen, String testSampleId, String containerName, String containerId, Integer status, String patientId, String gender, String patientName, LocalDateTime invoiceDate, LocalDateTime deliveryDate, LocalDateTime finalizationDate, Integer urgentFlag, Integer urgentReportTime, Integer normalReportTime, String barcode, String sampleCollectionId, String testItemCode, LocalDateTime collectedDate, String collectedBy) {
+    public PatientTestDetailProjection(String id, String patientTestId, String invoiceNo, String invoiceId, String prescriptionId, String admissionId, LocalDate dob, String testName, String testItemId, String departmentName, String departmentId, String specimen, String testSampleId, String containerName, String containerId, Integer status, String patientId, String gender, String patientName, LocalDateTime invoiceDate, LocalDateTime deliveryDate, LocalDateTime finalizationDate, Integer urgentFlag, Integer urgentReportTime, Integer normalReportTime, String barcode, String sampleCollectionId, String testItemCode, LocalDateTime collectedDate, String collectedBy,
+                                       String interpretation, String comments, String testMethod) {
         this.id = id;
         this.patientTestId = patientTestId;
         this.invoiceNo = invoiceNo;
@@ -95,6 +100,9 @@ public class PatientTestDetailProjection {
         this.testItemCode = testItemCode;
         this.collectedDate = collectedDate;
         this.collectedBy = collectedBy;
+        this.interpretation = interpretation;
+        this.comments = comments;
+        this.testMethod = testMethod;
     }
 
 
