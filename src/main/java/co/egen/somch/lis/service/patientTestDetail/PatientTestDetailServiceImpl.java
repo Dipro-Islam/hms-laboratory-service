@@ -329,15 +329,14 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
             sampleCollectionBarcodeDto.setPatientId(patientTestDetailProjection.getPatientId());
             String testNames = StringUtils.EMPTY;
             for (PatientTestDetailProjection patientTestDetailProjection1 : patientTestDetailProjections) {
-                int i = 0;
                 if (patientTestDetailProjection.getSampleCollectionId().equalsIgnoreCase(patientTestDetailProjection1.getSampleCollectionId()) &&
                         patientTestDetailProjection.getBarcode().equalsIgnoreCase(patientTestDetailProjection1.getBarcode())) {
-                    testNames += StringUtils.isNotBlank(patientTestDetailProjection1.getTestItemCode()) ? patientTestDetailProjection1.getTestItemCode() : patientTestDetailProjection1.getTestName();
-                    if (i < patientTestDetailProjections.size()) {
-                        testNames += ", ";
-                    }
+                    testNames += StringUtils.isNotBlank(patientTestDetailProjection1.getTestItemCode()) ? patientTestDetailProjection1.getTestItemCode() + ", " : patientTestDetailProjection1.getTestName() + ", ";
 
                 }
+            }
+            if((StringUtils.isNotBlank(testNames) && testNames.length() > 2) && testNames.substring(testNames.length() - 2).equals(", ")) {
+                testNames = testNames.substring(0, testNames.length() - 2);
             }
             sampleCollectionBarcodeDto.setTestShortNameList(testNames);
             barcodeList.add(sampleCollectionBarcodeDto);
