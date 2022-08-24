@@ -28,19 +28,26 @@ public class PatientTestDetailPredicate {
     public static Predicate searchPatientTestDetail(PatientTestDetailDto patientTestDetailDto) {
         BooleanBuilder b = new BooleanBuilder();
         if (StringUtils.isNotBlank(patientTestDetailDto.getSearchTerm())) {
-            b.or(Q_PATIENT_TEST_DETAIL.testItem.departmentName.containsIgnoreCase(patientTestDetailDto.getSearchTerm()))
+            BooleanBuilder booleanBuilder = new BooleanBuilder();
+            booleanBuilder.or(Q_PATIENT_TEST_DETAIL.testItem.departmentName.containsIgnoreCase(patientTestDetailDto.getSearchTerm()))
                     .or(Q_PATIENT_TEST_DETAIL.testSample.sampleName.containsIgnoreCase(patientTestDetailDto.getSearchTerm()))
                     .or(Q_PATIENT_TEST_DETAIL.patientTest.patientName.containsIgnoreCase(patientTestDetailDto.getSearchTerm()))
                     .or(Q_PATIENT_TEST_DETAIL.patientTest.prescriptionNcId.containsIgnoreCase(patientTestDetailDto.getSearchTerm()))
                     .or(Q_PATIENT_TEST_DETAIL.patientTest.invoiceNcId.containsIgnoreCase(patientTestDetailDto.getSearchTerm()))
                     .or(Q_PATIENT_TEST_DETAIL.patientTest.genderName.containsIgnoreCase(patientTestDetailDto.getSearchTerm()))
-                    .or(Q_PATIENT_TEST_DETAIL.sampleCollection.barcodeUid.containsIgnoreCase(patientTestDetailDto.getBarcode()))
+                    .or(Q_PATIENT_TEST_DETAIL.sampleCollection.barcodeUid.containsIgnoreCase(patientTestDetailDto.getSearchTerm()))
                     .or(Q_PATIENT_TEST_DETAIL.testItem.itemName.containsIgnoreCase(patientTestDetailDto.getSearchTerm()));
+
+            b.and(booleanBuilder);
 
         }
 
         if (Objects.nonNull(patientTestDetailDto.getStatus())) {
             b.and(Q_PATIENT_TEST_DETAIL.status.eq(patientTestDetailDto.getStatus()));
+        }
+
+        if (Objects.nonNull(patientTestDetailDto.getTestItemName())) {
+            b.and(Q_PATIENT_TEST_DETAIL.testItem.itemName.containsIgnoreCase(patientTestDetailDto.getTestItemName()));
         }
 
         if (StringUtils.isNotBlank(patientTestDetailDto.getPatientTestId())) {
@@ -76,11 +83,6 @@ public class PatientTestDetailPredicate {
         }
 
         if (null != patientTestDetailDto.getToDate() && null != patientTestDetailDto.getFromDate()) {
-            b.or(Q_PATIENT_TEST_DETAIL.collectedAt.between(ConverterUtils.localDateTimeFromStartOfCounting(),
-                    ConverterUtils.atEndOfDateTimeFromString(patientTestDetailDto.getToDate().split("T")[0], "yyyy-MM-dd")
-            ));
-        }
-        if (null != patientTestDetailDto.getToDate() && null != patientTestDetailDto.getFromDate()) {
             b.and(Q_PATIENT_TEST_DETAIL.collectedAt.between(ConverterUtils.atStartOfDateTimeFromString(patientTestDetailDto.getFromDate().split("T")[0], "yyyy-MM-dd"),
                     ConverterUtils.atEndOfDateTimeFromString(patientTestDetailDto.getToDate().split("T")[0], "yyyy-MM-dd")
             ));
@@ -92,19 +94,19 @@ public class PatientTestDetailPredicate {
     public static Predicate searchPatientTestDetail(PatientDetailsSearchDto patientDetailsSearchDto) {
         BooleanBuilder booleanBuilder = new BooleanBuilder();
         if (StringUtils.isNotBlank(patientDetailsSearchDto.getPatientId())) {
-            booleanBuilder.or(Q_PATIENT_TEST_DETAIL.patientTest.patientId.eq(patientDetailsSearchDto.getPatientId()));
+            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.patientTest.patientNcId.eq(patientDetailsSearchDto.getPatientId()));
         }
         if (StringUtils.isNotBlank(patientDetailsSearchDto.getPrescriptionId())) {
-            booleanBuilder.or(Q_PATIENT_TEST_DETAIL.patientTest.prescriptionId.eq(patientDetailsSearchDto.getPrescriptionId()));
+            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.patientTest.prescriptionId.eq(patientDetailsSearchDto.getPrescriptionId()));
         }
         if (StringUtils.isNotBlank(patientDetailsSearchDto.getAdmissionId())) {
-            booleanBuilder.or(Q_PATIENT_TEST_DETAIL.patientTest.admissionId.eq(patientDetailsSearchDto.getAdmissionId()));
+            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.patientTest.admissionId.eq(patientDetailsSearchDto.getAdmissionId()));
         }
         if (StringUtils.isNotBlank(patientDetailsSearchDto.getDepartmentName())) {
-            booleanBuilder.or(Q_PATIENT_TEST_DETAIL.testItem.departmentName.eq(patientDetailsSearchDto.getDepartmentName()));
+            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.testItem.departmentName.eq(patientDetailsSearchDto.getDepartmentName()));
         }
         if (StringUtils.isNotBlank(patientDetailsSearchDto.getInvoiceNo())) {
-            booleanBuilder.or(Q_PATIENT_TEST.invoiceNcId.eq(patientDetailsSearchDto.getInvoiceNo()));
+            booleanBuilder.and(Q_PATIENT_TEST.invoiceNcId.eq(patientDetailsSearchDto.getInvoiceNo()));
         }
         if (null != patientDetailsSearchDto.getPathologyStatusEnumList() && patientDetailsSearchDto.getPathologyStatusEnumList().size() > 0) {
             List<Integer> ints = new ArrayList<>();
@@ -114,11 +116,11 @@ public class PatientTestDetailPredicate {
             booleanBuilder.and(Q_PATIENT_TEST_DETAIL.status.in(ints));
         }
         if (null != patientDetailsSearchDto.getFromDate() && null == patientDetailsSearchDto.getToDate()) {
-            booleanBuilder.or(Q_PATIENT_TEST_DETAIL.collectedAt.between(ConverterUtils.atStartOfDateTimeFromString(patientDetailsSearchDto.getToDate().split("T")[0], "yyyy-MM-dd"),
+            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.collectedAt.between(ConverterUtils.atStartOfDateTimeFromString(patientDetailsSearchDto.getToDate().split("T")[0], "yyyy-MM-dd"),
                     LocalDateTime.now()));
         }
         if (null != patientDetailsSearchDto.getToDate() && null == patientDetailsSearchDto.getFromDate()) {
-            booleanBuilder.or(Q_PATIENT_TEST_DETAIL.collectedAt.between(ConverterUtils.localDateTimeFromStartOfCounting(),
+            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.collectedAt.between(ConverterUtils.localDateTimeFromStartOfCounting(),
                     ConverterUtils.atEndOfDateTimeFromString(patientDetailsSearchDto.getToDate().split("T")[0], "yyyy-MM-dd")
             ));
         }
