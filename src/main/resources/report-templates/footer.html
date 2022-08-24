@@ -1,0 +1,9 @@
+<div th:fragment="footer">
+    <hr>
+    <div class="float-left">
+      Printing Date & Time : <span th:text="${#dates.format(#dates.createNow(), 'dd MMM yyyy HH:mm')}"> : 01-06- 2019 09:42 AM</span>
+    </div>
+    <div class="page-count">
+        Page <span id="pagenumber"></span> of <span id="pagecount"></span>
+    </div>
+</div>
