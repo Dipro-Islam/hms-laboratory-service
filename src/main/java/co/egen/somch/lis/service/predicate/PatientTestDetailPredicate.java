@@ -82,7 +82,13 @@ public class PatientTestDetailPredicate {
             b.and(Q_PATIENT_TEST_DETAIL.createdDate.between(patientTestDetailDto.getStartDate(), patientTestDetailDto.getEndDate()));
         }
 
-        if (null != patientTestDetailDto.getToDate() && null != patientTestDetailDto.getFromDate()) {
+        if ((null!=patientTestDetailDto.getStatus() && patientTestDetailDto.getStatus().equals(0)) && (null != patientTestDetailDto.getToDate() && null != patientTestDetailDto.getFromDate())) {
+            b.and(Q_PATIENT_TEST_DETAIL.createdDate.between(ConverterUtils.atStartOfDateTimeFromString(patientTestDetailDto.getFromDate().split("T")[0], "yyyy-MM-dd"),
+                    ConverterUtils.atEndOfDateTimeFromString(patientTestDetailDto.getToDate().split("T")[0], "yyyy-MM-dd")
+            ));
+        }
+
+        if ((null!=patientTestDetailDto.getStatus() && !patientTestDetailDto.getStatus().equals(0)) && (null != patientTestDetailDto.getToDate() && null != patientTestDetailDto.getFromDate())) {
             b.and(Q_PATIENT_TEST_DETAIL.collectedAt.between(ConverterUtils.atStartOfDateTimeFromString(patientTestDetailDto.getFromDate().split("T")[0], "yyyy-MM-dd"),
                     ConverterUtils.atEndOfDateTimeFromString(patientTestDetailDto.getToDate().split("T")[0], "yyyy-MM-dd")
             ));
