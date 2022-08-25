@@ -59,5 +59,7 @@ public class PatientTestDto extends SearchDto {
 
     private String finalizedByName;
 
+    private String signatory;
+
     List<PatientTestDetailDto> patientTestDetailDtoList;
 }
