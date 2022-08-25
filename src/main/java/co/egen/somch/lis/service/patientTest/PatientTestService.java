@@ -22,6 +22,8 @@ public interface PatientTestService {
 
     List<PatientTestResultProjection> getPatientTestForTestResult(PathologyReportRequestDto pathologyReportRequestDto);
 
+    List<PatientTestResultProjection> getPatientTestForReportByUUID(PathologyReportRequestDto pathologyReportRequestDto);
+
     PatientTestDto getByTestDetailId(String patientTestDetailId);
 
     void generatingUUIDForSameDepartmentReports(String patientTestId);

@@ -12,5 +12,6 @@ public class PathologyReportRequestDto {
     private String sampleId;
     private String testTemplateId;
     private Integer reportGroup;
+    private String reportUUID;
 
 }
