@@ -223,8 +223,8 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         }
         List<PatientTestResultProjection> patientTestResultProjections = getSingleAttributeItemEmpty(patientTestService.getPatientTestForReportByUUID(pathologyReportRequestDto));
 
-        /*finalizedByEmployeeDto = null != patientTestResultProjections.get(0).getFinalizedById() ? registrationSupport.getEmployeeById(patientTestResultProjections.get(0).getFinalizedById()) : null;
-        verifiedByEmployeeDto = null != patientTestResultProjections.get(0).getVerifiedById() ? registrationSupport.getEmployeeById(patientTestResultProjections.get(0).getVerifiedById()) : null;
+        finalizedByEmployeeDto = null != patientTestResultProjections.get(0).getFinalizedById() ? registrationSupport.getEmployeeById(patientTestResultProjections.get(0).getFinalizedById()) : null;
+        /*verifiedByEmployeeDto = null != patientTestResultProjections.get(0).getVerifiedById() ? registrationSupport.getEmployeeById(patientTestResultProjections.get(0).getVerifiedById()) : null;
         preparedByEmployeeDto = null != patientTestResultProjections.get(0).getPreparedById() ? registrationSupport.getEmployeeById(patientTestResultProjections.get(0).getPreparedById()) : null;*/
 
 
@@ -247,6 +247,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
 
         if (null != finalizedByEmployeeDto) {
             patientTestDto.setFinalizedByName(finalizedByEmployeeDto.getFullName());
+            patientTestDto.setSignatory(finalizedByEmployeeDto.getSignatory());
         }
 
         JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);

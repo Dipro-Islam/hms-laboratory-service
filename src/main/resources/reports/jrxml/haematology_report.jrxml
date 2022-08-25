@@ -37,6 +37,7 @@
 	<field name="collectedAt" class="java.util.Date"/>
 	<field name="receivedAt" class="java.util.Date"/>
 	<field name="finalizedAt" class="java.util.Date"/>
+	<field name="signatory" class="java.lang.String"/>
 	<background>
 		<band height="11" splitType="Stretch"/>
 	</background>
@@ -697,15 +698,15 @@
 				</graphicElement>
 			</line>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Transparent" x="400" y="38" width="146" height="60" uuid="7c519592-a861-42ae-aafb-99971a1db022">
+				<reportElement positionType="Float" mode="Transparent" x="400" y="54" width="145" height="38" uuid="7c519592-a861-42ae-aafb-99971a1db022">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<box padding="0"/>
-				<textElement textAlignment="Left" verticalAlignment="Top" markup="html">
+				<textElement textAlignment="Center" verticalAlignment="Top" markup="html">
 					<font fontName="SansSerif" size="9"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Signature Signature Signature Signature Signature Signature"]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{signatory}]]></textFieldExpression>
 			</textField>
 		</band>
 	</lastPageFooter>
