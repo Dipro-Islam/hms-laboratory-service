@@ -61,5 +61,7 @@ public class PatientTestDto extends SearchDto {
 
     private String signatory;
 
+    private String testItemName;
+
     List<PatientTestDetailDto> patientTestDetailDtoList;
 }

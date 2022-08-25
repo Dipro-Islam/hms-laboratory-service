@@ -245,6 +245,10 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
             patientTestDto.setFinalizedAt(dateTimeConverter(patientTestDetailDto.getFinalizedAt()));
         }
 
+        if (testTemplateDto.getTemplateName().equalsIgnoreCase(PathologyReportName.HAEMATOLOGY.getValue())) {
+            patientTestDto.setTestItemName(patientTestResultProjections.get(0).getTestItemName());
+        }
+
         if (null != finalizedByEmployeeDto) {
             patientTestDto.setFinalizedByName(finalizedByEmployeeDto.getFullName());
             patientTestDto.setSignatory(finalizedByEmployeeDto.getSignatory());
