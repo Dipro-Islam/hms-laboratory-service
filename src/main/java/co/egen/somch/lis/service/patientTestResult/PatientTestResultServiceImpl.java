@@ -191,10 +191,11 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
                                 qPatientTestDetail.departmentId,
                                 qTestItem.sampleId,
                                 qTestItem.testTemplateId,
-                                qTestItem.reportGroup
+                                qTestItem.reportGroup,
+                                qPatientTestDetail.reportUUID
                         )
                 ).fetchOne();
-
+        pathologyReportRequestDto.setReportUUID(pathologyReportRequestProjection.getReportUUID());
         pathologyReportRequestDto.setPatientTestId(pathologyReportRequestProjection.getPatientTestId());
         pathologyReportRequestDto.setDepartmentId(pathologyReportRequestProjection.getDepartmentId());
         pathologyReportRequestDto.setSampleId(pathologyReportRequestProjection.getSampleId());
@@ -220,11 +221,11 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         if (Objects.isNull(reportFile)) {
             return new byte[0];
         }
-        List<PatientTestResultProjection> patientTestResultProjections = getSingleAttributeItemEmpty(patientTestService.getPatientTestForTestResult(pathologyReportRequestDto));
+        List<PatientTestResultProjection> patientTestResultProjections = getSingleAttributeItemEmpty(patientTestService.getPatientTestForReportByUUID(pathologyReportRequestDto));
 
-//        finalizedByEmployeeDto = null != patientTestResultProjections.get(0).getFinalizedById() ? registrationSupport.getEmployeeById(patientTestResultProjections.get(0).getFinalizedById()) : null;
-//        verifiedByEmployeeDto = null != patientTestResultProjections.get(0).getVerifiedById() ? registrationSupport.getEmployeeById(patientTestResultProjections.get(0).getVerifiedById()) : null;
-//        preparedByEmployeeDto = null != patientTestResultProjections.get(0).getPreparedById() ? registrationSupport.getEmployeeById(patientTestResultProjections.get(0).getPreparedById()) : null;
+        /*finalizedByEmployeeDto = null != patientTestResultProjections.get(0).getFinalizedById() ? registrationSupport.getEmployeeById(patientTestResultProjections.get(0).getFinalizedById()) : null;
+        verifiedByEmployeeDto = null != patientTestResultProjections.get(0).getVerifiedById() ? registrationSupport.getEmployeeById(patientTestResultProjections.get(0).getVerifiedById()) : null;
+        preparedByEmployeeDto = null != patientTestResultProjections.get(0).getPreparedById() ? registrationSupport.getEmployeeById(patientTestResultProjections.get(0).getPreparedById()) : null;*/
 
 
         Map<String, Object> params = new HashMap<>();
