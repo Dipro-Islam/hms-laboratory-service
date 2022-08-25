@@ -106,4 +106,10 @@ public class PatientTestDetailController {
             return responseFactory.errorResponse("Error");
         }
     }
+
+    @PutMapping("/update-print")
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<Boolean>> updatePrintStatus(@RequestBody String patientTestDetailId) {
+        return apiResponseEntityFactory.getResponse(patientTestDetailService.updatePrint(patientTestDetailId));
+    }
 }
