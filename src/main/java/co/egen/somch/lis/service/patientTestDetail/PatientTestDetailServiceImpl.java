@@ -362,7 +362,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
         PatientTestDetail patientTestDetail = patientTestDetailRepository.findById(patientTestDetailId).orElseThrow(() -> new NotFoundException("Patient coundn't found " + patientTestDetailId));
         patientTestDetail.setPrintedAt(LocalDateTime.now());
 //        patientTestDetail.setPrintedBy()
-        patientTestDetail.setPrintedCount(null != patientTestDetail.getPrintedCount() ? patientTestDetail.getPrintedCount() + 1 : 0);
+        patientTestDetail.setPrintedCount(null != patientTestDetail.getPrintedCount() ? patientTestDetail.getPrintedCount() + 1 : 1);
         patientTestDetailRepository.save(patientTestDetail);
 
         return true;

@@ -107,7 +107,7 @@ public class PatientTestDetailController {
         }
     }
 
-    @PostMapping("/update-print")
+    @PutMapping("/update-print")
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<Boolean>> updatePrintStatus(@RequestBody String patientTestDetailId) {
         return apiResponseEntityFactory.getResponse(patientTestDetailService.updatePrint(patientTestDetailId));
