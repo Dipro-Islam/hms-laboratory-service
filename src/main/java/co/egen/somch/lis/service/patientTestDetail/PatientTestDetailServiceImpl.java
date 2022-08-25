@@ -17,6 +17,7 @@ import co.egen.somch.lis.entity.QTestItem;
 import co.egen.somch.lis.entity.QTestSample;
 import co.egen.somch.lis.entity.QTestSampleContainer;
 import co.egen.somch.lis.enums.DepartmentCategoryEnum;
+import co.egen.somch.lis.enums.PathologyStatusEnum;
 import co.egen.somch.lis.projection.QResultDataForRadiologyReportProjection;
 import co.egen.somch.lis.projection.QResultEntryProjection;
 import co.egen.somch.lis.projection.ResultDataForRadiologyReportProjection;
@@ -354,5 +355,17 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(barcodeList)));
 
         return JasperExportManager.exportReportToPdf(jasperPrint);
+    }
+
+    @Override
+    public boolean updatePrint(String patientTestDetailId) {
+        PatientTestDetail patientTestDetail = patientTestDetailRepository.findById(patientTestDetailId).orElseThrow(() -> new NotFoundException("Patient couldn't found " + patientTestDetailId));
+        patientTestDetail.setPrintedAt(LocalDateTime.now());
+//        patientTestDetail.setPrintedBy()
+        patientTestDetail.setPrintedCount(null != patientTestDetail.getPrintedCount() ? patientTestDetail.getPrintedCount() + 1 : 1);
+        patientTestDetail.setStatus(PathologyStatusEnum.REPORT_PRINTED.getValue());
+        patientTestDetailRepository.save(patientTestDetail);
+
+        return true;
     }
 }

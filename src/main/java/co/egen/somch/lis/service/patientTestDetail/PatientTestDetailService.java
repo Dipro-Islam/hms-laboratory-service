@@ -30,4 +30,6 @@ public interface PatientTestDetailService {
     byte[] generateBarcodeLabel(List<PatientTestDetailProjection> patientTestDetailProjections) throws JRException;
 
     Page<ResultDataForRadiologyReportProjection> patientDetailsListForRadiology(PatientDetailsSearchRadiologyDto patientDetailsSearchRadiologyDto, Pageable pageable);
+
+    boolean updatePrint(String patientTestDetailId);
 }

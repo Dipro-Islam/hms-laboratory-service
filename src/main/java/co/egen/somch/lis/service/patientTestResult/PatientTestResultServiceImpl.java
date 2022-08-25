@@ -154,14 +154,14 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
             log.info("Updating report status to REPORT_FINALIZED{}", patientTestResultUpdateStatusDto.getPatientTestDetailId());
             patientTestDetail.setFinalizedAt(LocalDateTime.now());
             patientTestDetail.setFinalizedBy(patientTestResultUpdateStatusDto.getFinalizeByEmployeeId());
-        } else if (PathologyStatusEnum.REPORT_RECEIVED.equals(patientTestResultUpdateStatusDto.getSampleCollectionStatus())) {
-            log.info("Updating report status to REPORT_RECEIVED{}", patientTestResultUpdateStatusDto.getPatientTestDetailId());
-            patientTestDetail.setReceivedAt(LocalDateTime.now());
-            patientTestDetail.setFinalizedBy(patientTestResultUpdateStatusDto.getReceivedByEmployeeId());
         } else if (PathologyStatusEnum.REPORT_PRINTED.equals(patientTestResultUpdateStatusDto.getSampleCollectionStatus())) {
             log.info("Updating report status to REPORT_PRINTED{}", patientTestResultUpdateStatusDto.getPatientTestDetailId());
             patientTestDetail.setPrintedAt(LocalDateTime.now());
             patientTestDetail.setFinalizedBy(patientTestResultUpdateStatusDto.getReportPrintByEmployeeId());
+        } else if (PathologyStatusEnum.REPORT_RECEIVED.equals(patientTestResultUpdateStatusDto.getSampleCollectionStatus())) {
+            log.info("Updating report status to REPORT_RECEIVED{}", patientTestResultUpdateStatusDto.getPatientTestDetailId());
+            patientTestDetail.setReceivedAt(LocalDateTime.now());
+            patientTestDetail.setFinalizedBy(patientTestResultUpdateStatusDto.getReceivedByEmployeeId());
         } else if (PathologyStatusEnum.REPORT_DELIVERED.equals(patientTestResultUpdateStatusDto.getSampleCollectionStatus())) {
             log.info("Updating report status to REPORT_DELIVERED{}", patientTestResultUpdateStatusDto.getPatientTestDetailId());
             patientTestDetail.setReportReceivedAt(LocalDateTime.now());
@@ -245,7 +245,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
             patientTestDto.setFinalizedAt(dateTimeConverter(patientTestDetailDto.getFinalizedAt()));
         }
 
-        if(null!=finalizedByEmployeeDto) {
+        if (null != finalizedByEmployeeDto) {
             patientTestDto.setFinalizedByName(finalizedByEmployeeDto.getFullName());
         }
 
