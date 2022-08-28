@@ -38,6 +38,7 @@
 	<field name="receivedAt" class="java.util.Date"/>
 	<field name="finalizedAt" class="java.util.Date"/>
 	<field name="signatory" class="java.lang.String"/>
+	<field name="testItemName" class="java.lang.String"/>
 	<background>
 		<band height="11" splitType="Stretch"/>
 	</background>
@@ -45,7 +46,7 @@
 		<band height="60"/>
 	</pageHeader>
 	<columnHeader>
-		<band height="155" splitType="Stretch">
+		<band height="172" splitType="Stretch">
 			<line>
 				<reportElement x="0" y="40" width="545" height="1" uuid="e0cadf2e-c5a2-46ca-855c-7c29350d46cb"/>
 			</line>
@@ -469,6 +470,20 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{invoiceNcId}]]></textFieldExpression>
 			</textField>
+			<staticText>
+				<reportElement x="1" y="140" width="67" height="20" uuid="b4ef4325-942f-4095-9d2e-e7aab49adfd1"/>
+				<textElement verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Test Name:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="72" y="140" width="118" height="20" uuid="c607144a-484e-40f6-a757-111f72c18362"/>
+				<textElement verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{testItemName}]]></textFieldExpression>
+			</textField>
 		</band>
 	</columnHeader>
 	<detail>
@@ -698,7 +713,7 @@
 				</graphicElement>
 			</line>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Transparent" x="400" y="54" width="145" height="38" uuid="7c519592-a861-42ae-aafb-99971a1db022">
+				<reportElement positionType="Float" mode="Transparent" x="400" y="40" width="145" height="52" uuid="7c519592-a861-42ae-aafb-99971a1db022">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>

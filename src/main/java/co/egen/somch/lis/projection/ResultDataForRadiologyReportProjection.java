@@ -1,6 +1,7 @@
 package co.egen.somch.lis.projection;
 
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.querydsl.core.annotations.QueryProjection;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -29,9 +30,11 @@ public class ResultDataForRadiologyReportProjection {
     private String admissionNcId;
     private String contactNo;
     private String departmentType;
-    private String invoiceDate;
+    @JsonFormat(pattern = "dd/MM/yyyy")
+    private LocalDateTime invoiceDate;
     private String invoiceNcId;
     private String patientNcId;
+    @JsonFormat(pattern = "dd/MM/yyyy")
     private LocalDateTime printedAt;
     private String reportNcId;
 
@@ -77,7 +80,7 @@ public class ResultDataForRadiologyReportProjection {
 
     @QueryProjection
     public ResultDataForRadiologyReportProjection(String patientId, String patientName, String admissionId, String invoiceNo, String testName, String departmentName, String analyzerName, String prescriptionId,
-                                                  Integer status, String admissionNcId, String contactNo, String departmentType, String invoiceDate, String invoiceNcId, String patientNcId, LocalDateTime printedAt, String reportNcId) {
+                                                  Integer status, String admissionNcId, String contactNo, String departmentType, LocalDateTime invoiceDate, String invoiceNcId, String patientNcId, LocalDateTime printedAt, String reportNcId) {
         this.patientId = patientId;
         this.patientName = patientName;
         this.admissionId = admissionId;
