@@ -7,6 +7,7 @@ import co.egen.somch.lis.dto.PatientTestResultDto;
 import co.egen.somch.lis.dto.PatientTestResultEntrySaveDto;
 import co.egen.somch.lis.dto.PatientTestResultPreviewReportDto;
 import co.egen.somch.lis.dto.PatientTestResultUpdateStatusDto;
+import co.egen.somch.lis.dto.ReportStatusUpdateDto;
 import co.egen.somch.lis.dto.ResultEntryFetchDto;
 import co.egen.somch.lis.dto.TestTemplateDto;
 import co.egen.somch.lis.dto.projection.PatientTestResultEntryProjection;
@@ -30,10 +31,12 @@ import co.egen.somch.lis.request_dto.PathologyReportRequestDto;
 import co.egen.somch.lis.service.patientTest.PatientTestService;
 import co.egen.somch.lis.service.patientTestDetail.PatientTestDetailService;
 import co.egen.somch.lis.service.patientTestResultLog.PatientTestResultLogService;
+import co.egen.somch.lis.service.predicate.PatientTestDetailPredicate;
 import co.egen.somch.lis.service.testTemplateSetup.TestTemplateSetupService;
 import co.egen.somch.lis.service.transform.PatientTestResultTransformService;
 import co.egen.somch.lis.utils.Utils;
 import com.querydsl.core.BooleanBuilder;
+import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -170,6 +173,17 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         log.info("Setting patient test detail status to " + patientTestResultUpdateStatusDto.getSampleCollectionStatus().getValue());
         patientTestDetail.setStatus(patientTestResultUpdateStatusDto.getSampleCollectionStatus().getValue());
         patientTestDetailRepository.save(patientTestDetail);
+    }
+
+    @Override
+    @Transactional
+    public boolean reportStatusUpdateByReportUUID(ReportStatusUpdateDto reportStatusUpdateDto) {
+        Predicate predicate = PatientTestDetailPredicate.getPatientTestDetailByUUID(reportStatusUpdateDto.getReportUUID());
+        Iterable<PatientTestDetail> patientTestDetailList = patientTestDetailRepository.findAll(predicate);
+        patientTestDetailList.forEach(patientTestDetail -> {
+            patientTestDetailStatusUpdate(PatientTestResultUpdateStatusDto.builder().patientTestDetailId(patientTestDetail.getId()).sampleCollectionStatus(reportStatusUpdateDto.getSampleCollectionStatus()).build());
+        });
+        return true;
     }
 
     @Override

@@ -4,6 +4,7 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.PatientTestResultEntrySaveDto;
 import co.egen.somch.lis.dto.PatientTestResultUpdateStatusDto;
+import co.egen.somch.lis.dto.ReportStatusUpdateDto;
 import co.egen.somch.lis.dto.ResultEntryFetchDto;
 import co.egen.somch.lis.dto.projection.PatientTestResultEntryProjection;
 import co.egen.somch.lis.service.patientTestResult.PatientTestResultService;
@@ -41,6 +42,13 @@ public class PatientTestResultDetailController {
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> getPatientTestResultDetail(@RequestBody PatientTestResultUpdateStatusDto patientTestResultUpdateStatusDto) {
         patientTestResultService.patientTestDetailStatusUpdate(patientTestResultUpdateStatusDto);
+        return apiResponseEntityFactory.getResponse(HttpStatus.OK);
+    }
+
+    @PostMapping("/update-report-status")
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<?> getPatientTestResultDetail(@RequestBody ReportStatusUpdateDto reportStatusUpdateDto) {
+        patientTestResultService.reportStatusUpdateByReportUUID(reportStatusUpdateDto);
         return apiResponseEntityFactory.getResponse(HttpStatus.OK);
     }
 
