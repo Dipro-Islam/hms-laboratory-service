@@ -54,7 +54,15 @@ public class PatientTestDetailProjection {
 
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime verifiedDate;
+
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime collectedDate;
+
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime preparedDate;
     private String collectedBy;
     private Integer urgentFlag;
     private Integer urgentReportTime;
@@ -66,10 +74,14 @@ public class PatientTestDetailProjection {
     private String interpretation;
     private String comments;
     private String testMethod;
+    private String finalizedBy;
+    private String verifiedBy;
+    private String preparedBy;
 
     @QueryProjection
     public PatientTestDetailProjection(String id, String patientTestId, String invoiceNo, String invoiceId, String prescriptionId, String admissionId, LocalDate dob, String testName, String testItemId, String departmentName, String departmentId, String specimen, String testSampleId, String containerName, String containerId, Integer status, String patientId, String gender, String patientName, LocalDateTime invoiceDate, LocalDateTime deliveryDate, LocalDateTime finalizationDate, Integer urgentFlag, Integer urgentReportTime, Integer normalReportTime, String barcode, String sampleCollectionId, String testItemCode, LocalDateTime collectedDate, String collectedBy,
-                                       String interpretation, String comments, String testMethod) {
+                                       String interpretation, String comments, String testMethod,
+                                       String finalizedBy, String verifiedBy, String preparedBy, LocalDateTime preparedDate, LocalDateTime verifiedDate) {
         this.id = id;
         this.patientTestId = patientTestId;
         this.invoiceNo = invoiceNo;
@@ -103,6 +115,13 @@ public class PatientTestDetailProjection {
         this.interpretation = interpretation;
         this.comments = comments;
         this.testMethod = testMethod;
+        this.verifiedBy = verifiedBy;
+        this.finalizedBy = finalizedBy;
+        this.preparedBy = preparedBy;
+        this.preparedDate = preparedDate;
+        this.verifiedDate = verifiedDate;
+
+
     }
 
 
