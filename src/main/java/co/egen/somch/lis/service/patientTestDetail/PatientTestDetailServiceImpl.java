@@ -53,7 +53,6 @@ import java.io.InputStream;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -145,7 +144,12 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                 qPatientTestDetail.collectedBy,
                 qPatientTestDetail.interpretation,
                 qPatientTestDetail.comment,
-                qPatientTestDetail.comment
+                qPatientTestDetail.comment,
+                qPatientTestDetail.finalizedBy,
+                qPatientTestDetail.verifiedBy,
+                qPatientTestDetail.preparedBy,
+                qPatientTestDetail.preparedAt,
+                qPatientTestDetail.verifiedAt
         )).fetchFirst();
     }
 
@@ -218,7 +222,12 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                         qPatientTestDetail.collectedBy,
                         qPatientTestDetail.interpretation,
                         qPatientTestDetail.comment,
-                        qPatientTestDetail.comment
+                        qPatientTestDetail.comment,
+                        qPatientTestDetail.finalizedBy,
+                        qPatientTestDetail.verifiedBy,
+                        qPatientTestDetail.preparedBy,
+                        qPatientTestDetail.preparedAt,
+                        qPatientTestDetail.verifiedAt
                 )).fetch();
         return new PageImpl<>(patientTestDetailProjections, pageable, query.fetchCount());
     }
@@ -340,7 +349,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
 
                 }
             }
-            if((StringUtils.isNotBlank(testNames) && testNames.length() > 2) && testNames.substring(testNames.length() - 2).equals(", ")) {
+            if ((StringUtils.isNotBlank(testNames) && testNames.length() > 2) && testNames.substring(testNames.length() - 2).equals(", ")) {
                 testNames = testNames.substring(0, testNames.length() - 2);
             }
             sampleCollectionBarcodeDto.setTestShortNameList(testNames);
