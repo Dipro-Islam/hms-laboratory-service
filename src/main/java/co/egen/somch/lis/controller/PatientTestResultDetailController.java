@@ -48,8 +48,7 @@ public class PatientTestResultDetailController {
     @PostMapping("/update-report-status")
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> getPatientTestResultDetail(@RequestBody ReportStatusUpdateDto reportStatusUpdateDto) {
-        patientTestResultService.reportStatusUpdateByReportUUID(reportStatusUpdateDto);
-        return apiResponseEntityFactory.getResponse(HttpStatus.OK);
+        return apiResponseEntityFactory.getResponse(patientTestResultService.reportStatusUpdateByReportUUID(reportStatusUpdateDto));
     }
 
     @PostMapping("/save-entry")

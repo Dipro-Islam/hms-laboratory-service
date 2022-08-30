@@ -37,5 +37,5 @@ public interface PatientTestResultService {
 
     PatientTestResultPreviewReportDto generateLaboratoryHematologyPreviewReport(PathologyReportRequestDto pathologyReportRequestDto);
 
-    boolean reportStatusUpdateByReportUUID(ReportStatusUpdateDto reportStatusUpdateDto);
+    String reportStatusUpdateByReportUUID(ReportStatusUpdateDto reportStatusUpdateDto);
 }
