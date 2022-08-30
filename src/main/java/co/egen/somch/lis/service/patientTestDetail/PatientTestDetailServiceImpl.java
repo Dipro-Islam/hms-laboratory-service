@@ -337,14 +337,16 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
         List<SampleCollectionBarcodeDto> barcodeList = new ArrayList<>();
 
         for (PatientTestDetailProjection patientTestDetailProjection : patientTestDetailUnique) {
-            SampleCollectionBarcodeDto sampleCollectionBarcodeDto = new SampleCollectionBarcodeDto();
-            sampleCollectionBarcodeDto.setBarcodeUid(patientTestDetailProjection.getBarcode());
-            sampleCollectionBarcodeDto.setAge(Utils.getAge(patientTestDetailProjection.getDob()));
-            sampleCollectionBarcodeDto.setPatientId(patientTestDetailProjection.getPatientId());
+            SampleCollectionBarcodeDto sampleCollectionBarcodeDto = SampleCollectionBarcodeDto.builder()
+                    .barcodeUid(patientTestDetailProjection.getBarcode())
+                    .age(Utils.getAge(patientTestDetailProjection.getDob()))
+                    .patientId(patientTestDetailProjection.getPatientId())
+                    .build();
             String testNames = StringUtils.EMPTY;
             for (PatientTestDetailProjection patientTestDetailProjection1 : patientTestDetailProjections) {
-                if (patientTestDetailProjection.getSampleCollectionId().equalsIgnoreCase(patientTestDetailProjection1.getSampleCollectionId()) &&
-                        patientTestDetailProjection.getBarcode().equalsIgnoreCase(patientTestDetailProjection1.getBarcode())) {
+                if (patientTestDetailProjection.getDepartmentId().equals(patientTestDetailProjection1.getDepartmentId()) &&
+                        patientTestDetailProjection.getTestSampleId().equals(patientTestDetailProjection1.getTestSampleId()) &&
+                        patientTestDetailProjection.getContainerId().equals(patientTestDetailProjection1.getContainerId())) {
                     testNames += StringUtils.isNotBlank(patientTestDetailProjection1.getTestItemCode()) ? patientTestDetailProjection1.getTestItemCode() + ", " : patientTestDetailProjection1.getTestName() + ", ";
 
                 }
