@@ -39,6 +39,7 @@
 	<field name="finalizedAt" class="java.util.Date"/>
 	<field name="signatory" class="java.lang.String"/>
 	<field name="testItemName" class="java.lang.String"/>
+	<field name="reportUUID" class="java.lang.String"/>
 	<background>
 		<band height="11" splitType="Stretch"/>
 	</background>
@@ -53,7 +54,7 @@
 			<componentElement>
 				<reportElement positionType="Float" x="1" y="0" width="139" height="30" uuid="857be1bb-97d5-4367-bb0d-806aa83059a3"/>
 				<jr:Code128 xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" moduleWidth="1.0" textPosition="none" quietZone="1.0" verticalQuietZone="1.0">
-					<jr:codeExpression><![CDATA[$F{patientNcId}]]></jr:codeExpression>
+					<jr:codeExpression><![CDATA[$F{reportUUID}]]></jr:codeExpression>
 				</jr:Code128>
 			</componentElement>
 			<componentElement>
@@ -484,6 +485,22 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{testItemName}]]></textFieldExpression>
 			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="27" width="139" height="14" uuid="21025b83-f0d0-4e1b-bcc9-b2920a779d23"/>
+				<box leftPadding="2" rightPadding="0"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{reportUUID}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="404" y="28" width="139" height="14" uuid="2c19c133-a3cf-49ef-98ab-5a360443b479"/>
+				<box leftPadding="2" rightPadding="0"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{invoiceNcId}]]></textFieldExpression>
+			</textField>
 		</band>
 	</columnHeader>
 	<detail>
@@ -669,6 +686,17 @@
 					<font fontName="SansSerif" size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Page No. "+$V{MASTER_CURRENT_PAGE}+" of "+$V{MASTER_TOTAL_PAGES}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Transparent" x="400" y="51" width="144" height="52" uuid="6440ffba-52e1-48fd-b8e6-e4ad83d807e4">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box padding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Top" markup="html">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{signatory}]]></textFieldExpression>
 			</textField>
 		</band>
 	</pageFooter>

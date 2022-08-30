@@ -92,6 +92,8 @@ public class PatientTestDetailDto extends SearchDto {
 
     private String barcode;
 
+    private String reportUUID;
+
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     protected LocalDateTime startDate;
