@@ -180,22 +180,24 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
     public String reportStatusUpdateByReportUUID(ReportStatusUpdateDto reportStatusUpdateDto) {
         Predicate predicate = PatientTestDetailPredicate.getPatientTestDetailByUUID(reportStatusUpdateDto.getReportUUID());
         Iterable<PatientTestDetail> patientTestDetailList = patientTestDetailRepository.findAll(predicate);
-        if (patientTestDetailList.iterator().next().getStatus() == reportStatusUpdateDto.getSampleCollectionStatus().getValue()) {
-            if (patientTestDetailList.iterator().next().getStatus() == PathologyStatusEnum.REPORT_RECEIVED.getValue())
-                return "Report Already Received";
+        if (patientTestDetailList.iterator().hasNext()) {
+            if (Objects.equals(patientTestDetailList.iterator().next().getStatus(), reportStatusUpdateDto.getSampleCollectionStatus().getValue())) {
+                if (Objects.equals(patientTestDetailList.iterator().next().getStatus(), PathologyStatusEnum.REPORT_RECEIVED.getValue()))
+                    return "Report Already Received";
 
-            else if (patientTestDetailList.iterator().next().getStatus() == PathologyStatusEnum.REPORT_DELIVERED.getValue())
-                return "Report Already Delivered";
+                else if (Objects.equals(patientTestDetailList.iterator().next().getStatus(), PathologyStatusEnum.REPORT_DELIVERED.getValue()))
+                    return "Report Already Delivered";
 
+            }
+            patientTestDetailList.forEach(patientTestDetail -> {
+                patientTestDetailStatusUpdate(PatientTestResultUpdateStatusDto.builder().patientTestDetailId(patientTestDetail.getId()).sampleCollectionStatus(reportStatusUpdateDto.getSampleCollectionStatus()).build());
+            });
+            if (Objects.equals(patientTestDetailList.iterator().next().getStatus(), PathologyStatusEnum.REPORT_RECEIVED.getValue()))
+                return "Report Successfully Received";
+
+            else if (Objects.equals(patientTestDetailList.iterator().next().getStatus(), PathologyStatusEnum.REPORT_DELIVERED.getValue()))
+                return "Report Successfully Delivered";
         }
-        patientTestDetailList.forEach(patientTestDetail -> {
-            patientTestDetailStatusUpdate(PatientTestResultUpdateStatusDto.builder().patientTestDetailId(patientTestDetail.getId()).sampleCollectionStatus(reportStatusUpdateDto.getSampleCollectionStatus()).build());
-        });
-        if (patientTestDetailList.iterator().next().getStatus() == PathologyStatusEnum.REPORT_RECEIVED.getValue())
-            return "Report Successfully Received";
-
-        else if (patientTestDetailList.iterator().next().getStatus() == PathologyStatusEnum.REPORT_DELIVERED.getValue())
-            return "Report Successfully Delivered";
         return "No report found with id " + reportStatusUpdateDto.getReportUUID();
     }
 
