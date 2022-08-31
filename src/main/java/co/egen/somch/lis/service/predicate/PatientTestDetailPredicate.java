@@ -153,6 +153,9 @@ public class PatientTestDetailPredicate {
         if (StringUtils.isNotBlank(patientDetailsSearchRadiologyDto.getDepartmentName())) {
             booleanBuilder.or(Q_PATIENT_TEST_DETAIL.testItem.departmentName.eq(patientDetailsSearchRadiologyDto.getDepartmentName()));
         }
+        if (StringUtils.isNotBlank(patientDetailsSearchRadiologyDto.getDepartmentId())) {
+            booleanBuilder.or(Q_PATIENT_TEST_DETAIL.testItem.departmentId.eq(patientDetailsSearchRadiologyDto.getDepartmentId()));
+        }
         if (StringUtils.isNotBlank(patientDetailsSearchRadiologyDto.getAdmissionId())) {
             booleanBuilder.or(Q_PATIENT_TEST_DETAIL.invoiceDetailId.eq(patientDetailsSearchRadiologyDto.getInvoiceNo()));
         }
