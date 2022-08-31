@@ -38,7 +38,8 @@ public class ResultDataForRadiologyReportProjection {
     private LocalDateTime printedAt;
     private String reportNcId;
 
-    public ResultDataForRadiologyReportProjection(String id, String patientId, String patientName, String admissionId, String invoiceNo, String testName, String departmentName, String analyzerName, String prescriptionId, Integer status, String admissionNcId, String contactNo, String invoiceNcId, String patientNcId, LocalDateTime printedAt, String reportNcId) {
+    @QueryProjection
+    public ResultDataForRadiologyReportProjection(String id, String patientId, String patientName, String admissionId, String invoiceNo, String testName, String departmentName, String analyzerName, String prescriptionId, Integer status, String admissionNcId, String contactNo, String invoiceNcId, String patientNcId, LocalDateTime printedAt, String reportNcId, LocalDateTime invoiceDate) {
         this.id = id;
         this.patientId = patientId;
         this.patientName = patientName;
@@ -55,6 +56,7 @@ public class ResultDataForRadiologyReportProjection {
         this.patientNcId = patientNcId;
         this.printedAt = printedAt;
         this.reportNcId = reportNcId;
+        this.invoiceDate = invoiceDate;
     }
 
     @QueryProjection

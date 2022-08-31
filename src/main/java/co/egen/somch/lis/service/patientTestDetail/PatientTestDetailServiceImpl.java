@@ -309,18 +309,18 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                         qPatientTest.prescriptionNcId,
                         qPatientTestDetail.status,
                         qPatientTest.admissionNcId,
-                        qPatientTest.admissionNcId,
+                        qPatientTest.contactNo,
                         qPatientTest.invoiceNcId,
                         qPatientTest.patientNcId,
-                        qPatientTestDetail.printedAt
+                        qPatientTestDetail.printedAt,
+                        qPatientTestDetail.reportUUID,
+                        qPatientTest.invoiceDate
                 )).fetch();
 
         /** this will be removed after real data came **/
         resultEntryProjectionList.forEach(resultDataForRadiologyReportProjection -> {
             resultDataForRadiologyReportProjection.setDepartmentType(DepartmentCategoryEnum.PATHOLOGY.getValue());
-            resultDataForRadiologyReportProjection.setInvoiceDate(LocalDateTime.now());
-            resultDataForRadiologyReportProjection.setPrintedAt(LocalDateTime.now());
-            resultDataForRadiologyReportProjection.setReportNcId("path007");
+
         });
         return new PageImpl<>(resultEntryProjectionList, pageable, patientTestDetailJPAQuery.fetchCount());
     }
