@@ -122,6 +122,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
             }
 
         }
+
         patientTestDetails = patientTestDetailRepository.saveAll(patientTestDetails);
         for (PatientTestDetail patientTestDetail : patientTestDetails) {
             if (Objects.equals(patientTestDetail.getStatus(), PathologyStatusEnum.SAMPLE_COLLECTION.getValue())) {
