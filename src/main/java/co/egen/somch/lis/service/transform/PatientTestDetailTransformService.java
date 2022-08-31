@@ -39,6 +39,7 @@ public class PatientTestDetailTransformService {
                 .setReportReceivedBy(patientTestDetail.getReportReceivedBy())
                 .setReportReceivedAt(patientTestDetail.getReportReceivedAt())
                 .setReportDeliveredBy(patientTestDetail.getReportDeliveredBy())
+                .setReportUUID(patientTestDetail.getReportUUID())
                 .setReportDeliveredAt(patientTestDetail.getReportDeliveredAt());
     }
 

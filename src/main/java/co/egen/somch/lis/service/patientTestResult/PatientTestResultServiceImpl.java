@@ -235,8 +235,6 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
     @Override
     public byte[] generateLaboratoryHematologyReport(PathologyReportRequestDto pathologyReportRequestDto) throws JRException {
         EmployeeDto finalizedByEmployeeDto = null;
-        EmployeeDto verifiedByEmployeeDto = null;
-        EmployeeDto preparedByEmployeeDto = null;
         TestTemplateDto testTemplateDto = testTemplateSetupService.getTestTemplateSetup(pathologyReportRequestDto.getTestTemplateId());
         InputStream reportFile = null;
         if (testTemplateDto.getTemplateName().equalsIgnoreCase(PathologyReportName.HAEMATOLOGY.getValue())) {
@@ -251,9 +249,6 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         List<PatientTestResultProjection> patientTestResultProjections = getSingleAttributeItemEmpty(patientTestService.getPatientTestForReportByUUID(pathologyReportRequestDto));
 
         finalizedByEmployeeDto = null != patientTestResultProjections.get(0).getFinalizedById() ? registrationSupport.getEmployeeById(patientTestResultProjections.get(0).getFinalizedById()) : null;
-        /*verifiedByEmployeeDto = null != patientTestResultProjections.get(0).getVerifiedById() ? registrationSupport.getEmployeeById(patientTestResultProjections.get(0).getVerifiedById()) : null;
-        preparedByEmployeeDto = null != patientTestResultProjections.get(0).getPreparedById() ? registrationSupport.getEmployeeById(patientTestResultProjections.get(0).getPreparedById()) : null;*/
-
 
         Map<String, Object> params = new HashMap<>();
         params.put("reportTitle", testTemplateDto.getReportTitle().toUpperCase());
@@ -270,6 +265,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
             patientTestDto.setCollectedAt(dateTimeConverter(patientTestDetailDto.getCollectedAt()));
             patientTestDto.setReceivedAt(dateTimeConverter(patientTestDetailDto.getReceivedAt()));
             patientTestDto.setFinalizedAt(dateTimeConverter(patientTestDetailDto.getFinalizedAt()));
+            patientTestDto.setReportUUID(patientTestDetailDto.getReportUUID());
         }
 
         if (testTemplateDto.getTemplateName().equalsIgnoreCase(PathologyReportName.HAEMATOLOGY.getValue())) {

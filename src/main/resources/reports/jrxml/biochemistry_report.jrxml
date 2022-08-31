@@ -39,6 +39,7 @@
 	<field name="finalizedAt" class="java.util.Date"/>
 	<field name="finalizedByName" class="java.lang.String"/>
 	<field name="signatory" class="java.lang.String"/>
+	<field name="reportUUID" class="java.lang.String"/>
 	<background>
 		<band height="11" splitType="Stretch"/>
 	</background>
@@ -470,6 +471,22 @@
 				</textElement>
 				<text><![CDATA[Invoice No]]></text>
 			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="404" y="28" width="139" height="14" uuid="fd39ab2d-a19f-4a46-8ba1-9a8e8df32dd4"/>
+				<box leftPadding="2" rightPadding="0"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{invoiceNcId}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="27" width="139" height="14" uuid="fb415a43-94fb-450d-ae0f-c67e9e23a5dc"/>
+				<box leftPadding="2" rightPadding="0"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{reportUUID}]]></textFieldExpression>
+			</textField>
 		</band>
 	</columnHeader>
 	<detail>

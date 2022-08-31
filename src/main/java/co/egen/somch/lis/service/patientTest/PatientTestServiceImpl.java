@@ -36,6 +36,8 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -343,7 +345,7 @@ public class PatientTestServiceImpl implements PatientTestService {
                     if (StringUtils.isNotBlank(uuid) && StringUtils.isNotBlank(testUUIDGenerateHelperProjection1.getUniqueId())) {
                         uuid = testUUIDGenerateHelperProjection1.getUniqueId();
                     } else if (StringUtils.isBlank(uuid)) {
-                        uuid = UUID.randomUUID().toString();
+                        uuid = reportIdGenerator();
                     }
                     ids.add(testUUIDGenerateHelperProjection1.getPatientTestDetailId());
                 }
@@ -374,6 +376,37 @@ public class PatientTestServiceImpl implements PatientTestService {
         QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
         return patientTestDetailJPAQuery.from(qPatientTestDetail).where(qPatientTestDetail.id.in(ids)).fetch();
 
+    }
+
+    public String reportIdGenerator() {
+        LocalDate localDate = LocalDate.now();
+        String year = localDate.format(DateTimeFormatter.ofPattern("yy"));
+        String month = localDate.format(DateTimeFormatter.ofPattern("MM"));
+        String date = localDate.format(DateTimeFormatter.ofPattern("dd"));
+        String millis = String.valueOf((System.currentTimeMillis() % 1000));
+        String reportUUIDValue = "P" + year + month + date;
+        var patientTestDetailDb = this.getFirstReportIdByReportUUID(reportUUIDValue + millis);
+        String reportUUIDAuto;
+        if (null != patientTestDetailDb) {
+            reportUUIDAuto = reportUUIDValue + String.valueOf((System.currentTimeMillis() % 1000));
+        } else {
+            reportUUIDAuto = reportUUIDValue + millis;
+        }
+        return reportUUIDAuto;
+    }
+
+    private PatientTestDetail getFirstReportIdByReportUUID(String barcodeValue) {
+        synchronized (this) {
+            final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
+            final JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);
+
+            return query.from(qPatientTestDetail)
+                    .where(
+                            qPatientTestDetail.reportUUID.like("%" + barcodeValue + "%")
+                    )
+                    .orderBy(qPatientTestDetail.id.desc())
+                    .fetchFirst();
+        }
     }
 
 }
