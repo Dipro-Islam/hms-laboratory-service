@@ -364,7 +364,7 @@ public class PatientTestServiceImpl implements PatientTestService {
             List<PatientTestDetail> patientTestDetailList = listOfIdWisePatientTestDetail(groupZeroPatientTestDetailsIds);
             if (patientTestDetailList.size() > 0) {
                 patientTestDetailList.forEach(patientTestDetail -> {
-                    patientTestDetail.setReportUUID(UUID.randomUUID().toString());
+                    patientTestDetail.setReportUUID(reportIdGenerator());
                 });
                 patientTestDetailRepository.saveAll(patientTestDetailList);
             }
