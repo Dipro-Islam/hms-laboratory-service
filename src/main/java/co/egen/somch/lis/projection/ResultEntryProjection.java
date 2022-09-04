@@ -26,12 +26,14 @@ public class ResultEntryProjection {
     private Integer status;
     private Integer generateType;
 
-    String reportUUID;
-    Integer reportGroup;
+    private String reportUUID;
+    private Integer reportGroup;
     private String departmentId;
 
+    private String barcode;
+
     @QueryProjection
-    public ResultEntryProjection(String id, String patientId, String patientName, String admissionId, String invoiceNo, String testName, String departmentName, String analyzerName, String prescriptionId, Integer status, Integer generateType, String departmentId, String reportUUID, Integer reportGroup) {
+    public ResultEntryProjection(String id, String patientId, String patientName, String admissionId, String invoiceNo, String testName, String departmentName, String analyzerName, String prescriptionId, Integer status, Integer generateType, String departmentId, String reportUUID, Integer reportGroup, String barcode) {
         this.id = id;
         this.patientId = patientId;
         this.patientName = patientName;
@@ -46,5 +48,6 @@ public class ResultEntryProjection {
         this.departmentId = departmentId;
         this.reportUUID = reportUUID;
         this.reportGroup = reportGroup;
+        this.barcode = barcode;
     }
 }
