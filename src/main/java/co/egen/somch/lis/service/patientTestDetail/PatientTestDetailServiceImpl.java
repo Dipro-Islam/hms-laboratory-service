@@ -340,6 +340,8 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
             SampleCollectionBarcodeDto sampleCollectionBarcodeDto = SampleCollectionBarcodeDto.builder()
                     .barcodeUid(patientTestDetailProjection.getBarcode())
                     .age(Utils.getAge(patientTestDetailProjection.getDob()))
+                    .gender(patientTestDetailProjection.getGender())
+                    .specimen(patientTestDetailProjection.getSpecimen())
                     .patientId(patientTestDetailProjection.getPatientId())
                     .build();
             String testNames = StringUtils.EMPTY;
