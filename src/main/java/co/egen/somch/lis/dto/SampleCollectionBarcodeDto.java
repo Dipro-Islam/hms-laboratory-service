@@ -27,6 +27,8 @@ public class SampleCollectionBarcodeDto {
     private String age;
     private String testName;
     private String patientDetailsId;
+    private String gender;
+    private String specimen;
 
     @QueryProjection
     public SampleCollectionBarcodeDto(String id, String barcodeUid, String patientId, LocalDateTime dob) {
