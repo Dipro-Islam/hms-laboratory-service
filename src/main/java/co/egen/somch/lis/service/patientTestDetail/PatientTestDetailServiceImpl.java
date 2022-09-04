@@ -242,11 +242,13 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
         final QTestItem qTestItem = QTestItem.testItem;
         final QAnalyzerAttributeAligning qAnalyzerAttributeAligning = QAnalyzerAttributeAligning.analyzerAttributeAligning;
         final QAnalyzer qAnalyzer = QAnalyzer.analyzer;
+        final QSampleCollection qSampleCollection = QSampleCollection.sampleCollection;
 
         final JPAQuery<PatientTestDetail> patientTestDetailJPAQuery = new JPAQuery<>(entityManager);
         patientTestDetailJPAQuery.from(qPatientTestDetail)
                 .leftJoin(qPatientTestDetail.patientTest, qPatientTest)
                 .leftJoin(qTestItem).on(qPatientTestDetail.testItemId.eq(qTestItem.id))
+                .leftJoin(qSampleCollection).on(qPatientTestDetail.sampleCollectionId.eq(qSampleCollection.id))
                 .leftJoin(qAnalyzerAttributeAligning).on(qPatientTestDetail.testItemId.eq(qAnalyzerAttributeAligning.testItemId))
                 .leftJoin(qAnalyzer).on(qAnalyzerAttributeAligning.analyzerAttribute.analyzer.id.eq(qAnalyzer.id))
                 .where(predicate)
@@ -269,7 +271,8 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                         qPatientTestDetail.generateType,
                         qTestItem.departmentId,
                         qPatientTestDetail.reportUUID,
-                        qTestItem.reportGroup
+                        qTestItem.reportGroup,
+                        qSampleCollection.barcodeUid
                 )).fetch();
         return new PageImpl<>(resultEntryProjectionList, pageable, patientTestDetailJPAQuery.fetchCount());
 
