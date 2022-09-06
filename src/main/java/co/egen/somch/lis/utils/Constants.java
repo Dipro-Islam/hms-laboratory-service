@@ -1,0 +1,7 @@
+package co.egen.somch.lis.utils;
+
+public class Constants {
+    public final static String PATHOLOGY = "Pathology";
+    public final static String BLOOD_BANK = "BloodBank";
+    public final static String LABORATORY = "Laboratory";
+}
