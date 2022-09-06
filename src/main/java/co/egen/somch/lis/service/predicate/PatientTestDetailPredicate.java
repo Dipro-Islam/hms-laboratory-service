@@ -7,6 +7,7 @@ import co.egen.somch.lis.entity.QPatientTest;
 import co.egen.somch.lis.entity.QPatientTestDetail;
 import co.egen.somch.lis.entity.QTestItem;
 import co.egen.somch.lis.enums.PathologyStatusEnum;
+import co.egen.somch.lis.utils.Constants;
 import co.egen.somch.lis.utils.ConverterUtils;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
@@ -43,6 +44,10 @@ public class PatientTestDetailPredicate {
 
             b.and(booleanBuilder);
 
+        }
+
+        if(Objects.nonNull(patientTestDetailDto.getDepartmentInd())) {
+            b.and(Q_PATIENT_TEST_DETAIL.invoiceItemReferenceType.eq(patientTestDetailDto.getDepartmentInd()));
         }
 
         if (Objects.nonNull(patientTestDetailDto.getStatus())) {

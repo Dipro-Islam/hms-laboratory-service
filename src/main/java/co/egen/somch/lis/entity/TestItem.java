@@ -80,6 +80,15 @@ public class TestItem extends Auditable {
     @Column(name = "report_group")
     private Integer reportGroup;
 
+    @Column(name = "pathology_ind")
+    private Integer pathologyInd;
+
+    @Column(name = "laboratory_ind")
+    private Integer laboratoryInd;
+
+    @Column(name = "bloodBank_ind")
+    private Integer bloodBankInd;
+
     @Column(name = "report_type")
     private String reportType;//V=by Value, T=by Text
 

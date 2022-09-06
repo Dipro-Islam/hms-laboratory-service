@@ -2,11 +2,7 @@ package co.egen.somch.lis.controller;
 
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
-import co.egen.somch.lis.dto.TestDetailForBillingDto;
-import co.egen.somch.lis.dto.TestDetailForPrescriptionDto;
-import co.egen.somch.lis.dto.TestDetailSearchDto;
-import co.egen.somch.lis.dto.TestItemDto;
-import co.egen.somch.lis.dto.TestItemSearchDto;
+import co.egen.somch.lis.dto.*;
 import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.projection.TestItemProjection;
 import co.egen.somch.lis.service.testItem.TestItemSetupService;
@@ -50,9 +46,9 @@ public class TestItemSetupController {
     }
 
     @PostMapping("/get-all-by-ids-for-billing")
-    ResponseEntity<ApiResponse<List<TestDetailForBillingDto>>> testDetailForBilling(@Valid @RequestBody List<String> ids) {
-        log.info("req for TestDetailForBillingDto {}", ids);
-        return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), testItemSetupService.testDetailListForBilling(ids));
+    ResponseEntity<ApiResponse<List<TestDetailForBillingDto>>> testDetailForBilling(@Valid @RequestBody TestDetailBillingRequestDto testDetailBillingRequestDto) {
+        log.info("req for TestDetailForBillingDto {}", testDetailBillingRequestDto);
+        return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), testItemSetupService.testDetailListForBilling(testDetailBillingRequestDto));
     }
 
     @PutMapping()

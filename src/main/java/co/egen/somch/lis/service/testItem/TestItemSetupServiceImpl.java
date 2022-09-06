@@ -1,10 +1,7 @@
 package co.egen.somch.lis.service.testItem;
 
-import co.egen.somch.lis.dto.TestDetailForBillingDto;
-import co.egen.somch.lis.dto.TestDetailForPrescriptionDto;
-import co.egen.somch.lis.dto.TestDetailSearchDto;
-import co.egen.somch.lis.dto.TestItemDto;
-import co.egen.somch.lis.dto.TestItemSearchDto;
+import co.egen.somch.common.enums.billing_service.LisDepartmentEnum;
+import co.egen.somch.lis.dto.*;
 import co.egen.somch.lis.entity.QTestItem;
 import co.egen.somch.lis.entity.QTestSample;
 import co.egen.somch.lis.entity.QTestSampleContainer;
@@ -16,6 +13,8 @@ import co.egen.somch.lis.projection.TestItemProjection;
 import co.egen.somch.lis.repository.TestItemRepository;
 import co.egen.somch.lis.service.predicate.TestItemPredicateService;
 import co.egen.somch.lis.service.transform.TestItemTransformSetupService;
+import co.egen.somch.lis.utils.Constants;
+import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
@@ -184,13 +183,27 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
                 .collect(Collectors.toList());
     }
 
-    public List<TestDetailForBillingDto> testDetailListForBilling(List<String> ids) {
+    public List<TestDetailForBillingDto> testDetailListForBilling(TestDetailBillingRequestDto testDetailBillingRequestDto) {
         JPAQuery<TestItem> query = new JPAQuery<>(entityManager);
         QTestItem ti = QTestItem.testItem;
+        BooleanBuilder booleanBuilder = new BooleanBuilder();
+        if (!testDetailBillingRequestDto.getLisDepartmentEnums().isEmpty()) {
+            for (LisDepartmentEnum lisDepartmentEnum : testDetailBillingRequestDto.getLisDepartmentEnums()) {
+                if (lisDepartmentEnum.getValue().equals(Constants.LABORATORY)) {
+                    booleanBuilder.or(ti.laboratoryInd.eq(1));
+                } else if (lisDepartmentEnum.getValue().equals(Constants.PATHOLOGY)) {
+                    booleanBuilder.or(ti.pathologyInd.eq(1));
+                } else if (lisDepartmentEnum.getValue().equals(Constants.BLOOD_BANK)) {
+                    booleanBuilder.or(ti.bloodBankInd.eq(1));
+                }
+            }
+        }
+
+        booleanBuilder.and(ti.id.in(testDetailBillingRequestDto.getIds()));
 
         return query
                 .from(ti)
-                .where(ti.id.in(ids))
+                .where(booleanBuilder)
                 .fetch()
                 .stream()
                 .map(testItem -> TestItemTransformSetupService.toTestDetailForBillingDto(testItem, new TestDetailForBillingDto()))

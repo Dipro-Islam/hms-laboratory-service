@@ -41,6 +41,7 @@ public class InvoiceTransform {
                 .setReportDeliveredAt(dto.getReportDeliveryDate())
                 .setInvoiceDetailId(dto.getInvoiceId())
                 .setAutoApproved(dto.isApprovedIndicator())
+                .setInvoiceItemReferenceType(dto.getItemReferenceType())
                 .setStatus(0);
     }
 }
