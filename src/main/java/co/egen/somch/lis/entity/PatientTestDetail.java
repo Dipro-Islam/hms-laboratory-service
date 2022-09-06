@@ -1,5 +1,6 @@
 package co.egen.somch.lis.entity;
 
+import co.egen.somch.common.enums.billing_service.InvoiceItemReferenceType;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -186,5 +187,8 @@ public class PatientTestDetail extends Auditable {
 
     @Column(name = "doctor_name")
     private String doctorName;
+
+    @Column(name = "department_ind")
+    private InvoiceItemReferenceType invoiceItemReferenceType;
 
 }
