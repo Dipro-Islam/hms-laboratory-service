@@ -1,6 +1,5 @@
 package co.egen.somch.lis.dto;
 
-import co.egen.somch.common.enums.billing_service.InvoiceItemReferenceType;
 import co.egen.somch.lis.request_dto.SearchDto;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
@@ -94,7 +93,7 @@ public class PatientTestDetailDto extends SearchDto {
     private String barcode;
 
     private String reportUUID;
-    private InvoiceItemReferenceType departmentInd;
+    private String departmentInd;
 
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")

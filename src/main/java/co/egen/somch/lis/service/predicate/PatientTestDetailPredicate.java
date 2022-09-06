@@ -47,7 +47,7 @@ public class PatientTestDetailPredicate {
         }
 
         if(Objects.nonNull(patientTestDetailDto.getDepartmentInd())) {
-            b.and(Q_PATIENT_TEST_DETAIL.invoiceItemReferenceType.eq(patientTestDetailDto.getDepartmentInd()));
+            b.and(Q_PATIENT_TEST_DETAIL.departmentInd.equalsIgnoreCase(patientTestDetailDto.getDepartmentInd()));
         }
 
         if (Objects.nonNull(patientTestDetailDto.getStatus())) {
