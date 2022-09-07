@@ -253,7 +253,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         finalizedByEmployeeDto = null != patientTestResultProjections.get(0).getFinalizedById() ? registrationSupport.getEmployeeById(patientTestResultProjections.get(0).getFinalizedById()) : null;
 
         Map<String, Object> params = new HashMap<>();
-        params.put("reportTitle", testTemplateDto.getReportTitle().toUpperCase());
+        params.put("reportTitle", patientTestResultProjections.get(0).getDepartmentName().toUpperCase());
         params.put("patientTestResultProjections", patientTestResultProjections);
         PatientTestDto patientTestDto = patientTestService.getById(pathologyReportRequestDto.getPatientTestId());
         PatientTestDetailDto patientTestDetailDto;
