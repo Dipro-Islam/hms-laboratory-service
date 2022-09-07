@@ -23,4 +23,5 @@ public class PatientDetailsSearchDto {
     private String toDate;
     private Integer page;
     private Integer size = 10;
+    private String departmentInd;
 }

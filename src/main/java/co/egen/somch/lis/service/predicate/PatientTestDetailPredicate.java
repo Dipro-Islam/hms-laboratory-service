@@ -7,7 +7,6 @@ import co.egen.somch.lis.entity.QPatientTest;
 import co.egen.somch.lis.entity.QPatientTestDetail;
 import co.egen.somch.lis.entity.QTestItem;
 import co.egen.somch.lis.enums.PathologyStatusEnum;
-import co.egen.somch.lis.utils.Constants;
 import co.egen.somch.lis.utils.ConverterUtils;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
@@ -46,7 +45,7 @@ public class PatientTestDetailPredicate {
 
         }
 
-        if(Objects.nonNull(patientTestDetailDto.getDepartmentInd())) {
+        if (Objects.nonNull(patientTestDetailDto.getDepartmentInd())) {
             b.and(Q_PATIENT_TEST_DETAIL.departmentInd.equalsIgnoreCase(patientTestDetailDto.getDepartmentInd()));
         }
 
@@ -107,6 +106,9 @@ public class PatientTestDetailPredicate {
 
     public static Predicate searchPatientTestDetail(PatientDetailsSearchDto patientDetailsSearchDto) {
         BooleanBuilder booleanBuilder = new BooleanBuilder();
+        if (Objects.nonNull(patientDetailsSearchDto.getDepartmentInd())) {
+            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.departmentInd.equalsIgnoreCase(patientDetailsSearchDto.getDepartmentInd()));
+        }
         if (StringUtils.isNotBlank(patientDetailsSearchDto.getPatientId())) {
             booleanBuilder.and(Q_PATIENT_TEST_DETAIL.patientTest.patientNcId.containsIgnoreCase(patientDetailsSearchDto.getPatientId()));
         }
