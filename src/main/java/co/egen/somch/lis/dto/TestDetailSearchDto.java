@@ -1,9 +1,12 @@
 package co.egen.somch.lis.dto;
 
+import co.egen.somch.common.enums.billing_service.LisDepartmentEnum;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
+
+import java.util.List;
 
 @Data
 @NoArgsConstructor
@@ -12,4 +15,5 @@ import lombok.experimental.Accessors;
 public class TestDetailSearchDto {
 
     private String search;
+    private List<LisDepartmentEnum> lisDepartmentEnums;
 }

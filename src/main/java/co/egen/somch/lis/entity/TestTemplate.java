@@ -50,6 +50,9 @@ public class TestTemplate extends Auditable  {
     @Column(name = "report_comment")
     private String reportComment;
 
+    @Column(name = "parent_id")
+    private String parentId;
+
     @OneToMany(mappedBy = "testTemplate", fetch = FetchType.LAZY)
     private List<TestItem> testItemList;
 

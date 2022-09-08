@@ -14,14 +14,17 @@ public class PathologyReportRequestProjection {
     private Integer reportGroup;
     private String reportUUID;
 
+    private String subTemplateId;
+
     @QueryProjection
-    public PathologyReportRequestProjection(String patientTestId, String departmentId, String sampleId, String testTemplateId, Integer reportGroup, String reportUUID) {
+    public PathologyReportRequestProjection(String patientTestId, String departmentId, String sampleId, String testTemplateId, Integer reportGroup, String reportUUID, String subTemplateId) {
         this.patientTestId = patientTestId;
         this.departmentId = departmentId;
         this.sampleId = sampleId;
         this.testTemplateId = testTemplateId;
         this.reportGroup = reportGroup;
         this.reportUUID = reportUUID;
+        this.subTemplateId = subTemplateId;
     }
 
 }

@@ -174,9 +174,24 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
         JPAQuery<TestItem> query = new JPAQuery<>(entityManager);
         QTestItem ti = QTestItem.testItem;
 
+        BooleanBuilder booleanBuilder = new BooleanBuilder();
+        if (!search.getLisDepartmentEnums().isEmpty()) {
+            for (LisDepartmentEnum lisDepartmentEnum : search.getLisDepartmentEnums()) {
+                if (lisDepartmentEnum.getValue().equals(Constants.LABORATORY)) {
+                    booleanBuilder.or(ti.laboratoryInd.eq(1));
+                } else if (lisDepartmentEnum.getValue().equals(Constants.PATHOLOGY)) {
+                    booleanBuilder.or(ti.pathologyInd.eq(1));
+                } else if (lisDepartmentEnum.getValue().equals(Constants.BLOOD_BANK)) {
+                    booleanBuilder.or(ti.bloodBankInd.eq(1));
+                }
+            }
+        }
+
+        booleanBuilder.and(ti.itemName.containsIgnoreCase(search.getSearch()).or(ti.testItemCode.containsIgnoreCase(search.getSearch())).or(ti.departmentName.containsIgnoreCase(search.getSearch())));
+
         return query
                 .from(ti)
-                .where(ti.itemName.containsIgnoreCase(search.getSearch()).or(ti.testItemCode.containsIgnoreCase(search.getSearch())).or(ti.departmentName.containsIgnoreCase(search.getSearch())))
+                .where(booleanBuilder)
                 .fetch()
                 .stream()
                 .map(testItem -> TestItemTransformSetupService.toTestDetailForBillingDto(testItem, new TestDetailForBillingDto()))
