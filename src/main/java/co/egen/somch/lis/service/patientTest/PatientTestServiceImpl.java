@@ -213,6 +213,8 @@ public class PatientTestServiceImpl implements PatientTestService {
                         new QPatientTestResultProjection(
                                 Objects.nonNull(qTestItem) ? qTestItem.itemName : null,
                                 Objects.nonNull(qPatientTestResult) ? qPatientTestResult.result : null,
+                                Objects.nonNull(qPatientTestResult) ? qPatientTestResult.result1 : null,
+                                Objects.nonNull(qPatientTestResult) ? qPatientTestResult.result2 : null,
                                 Objects.nonNull(qPatientTestResult) ? qPatientTestResult.unit : null,
                                 Objects.nonNull(qPatientTestResult) ? qPatientTestResult.normalRange : null,
                                 Objects.nonNull(qPatientTestResult) ? qPatientTestResult.attributeName : null,
@@ -272,6 +274,8 @@ public class PatientTestServiceImpl implements PatientTestService {
                         new QPatientTestResultProjection(
                                 Objects.nonNull(qTestItem) ? qTestItem.itemName : null,
                                 Objects.nonNull(qPatientTestResult) ? qPatientTestResult.result : null,
+                                Objects.nonNull(qPatientTestResult) ? qPatientTestResult.result1 : null,
+                                Objects.nonNull(qPatientTestResult) ? qPatientTestResult.result2 : null,
                                 Objects.nonNull(qPatientTestResult) ? qPatientTestResult.unit : null,
                                 Objects.nonNull(qPatientTestResult) ? qPatientTestResult.normalRange : null,
                                 Objects.nonNull(qPatientTestResult) ? qPatientTestResult.attributeName : null,

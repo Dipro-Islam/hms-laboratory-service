@@ -4,7 +4,8 @@ public enum PathologyReportName {
     HAEMATOLOGY("haematology"),
     SEROLOGY("serology"),
     BIOCHEMISTRY("biochemistry"),
-    IMMUNOLOGY("immunology");
+    IMMUNOLOGY("immunology"),
+    MICROBIOLOGY("microbiology");
 
     private final String value;
 
