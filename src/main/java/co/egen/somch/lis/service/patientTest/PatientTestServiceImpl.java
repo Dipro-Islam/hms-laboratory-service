@@ -253,6 +253,7 @@ public class PatientTestServiceImpl implements PatientTestService {
         booleanBuilder.and(qPatientTestResult.showInd.eq(1));
         booleanBuilder.and(qPatientTestResult.result.isNotNull());
 
+
         final JPAQuery<PatientTest> patientTestJPAQuery = new JPAQuery<>(entityManager);
 
         patientTestJPAQuery.from(qPatientTest)
@@ -319,7 +320,8 @@ public class PatientTestServiceImpl implements PatientTestService {
                         qTestItem.sampleId,
                         qPatientTestDetail.patientTestId,
                         qTestItem.reportGroup,
-                        qPatientTestDetail.reportUUID
+                        qPatientTestDetail.reportUUID,
+                        qTestItem.subTemplateId
                 )).fetch();
 
         var groupOnePatientTestDetails = testUUIDGenerateHelperProjections.stream()
@@ -341,7 +343,8 @@ public class PatientTestServiceImpl implements PatientTestService {
                         testUUIDGenerateHelperProjection.getTestTemplateId().equalsIgnoreCase(testUUIDGenerateHelperProjection1.getTestTemplateId()) &&
                         testUUIDGenerateHelperProjection.getSampleId().equalsIgnoreCase(testUUIDGenerateHelperProjection1.getSampleId()) &&
                         testUUIDGenerateHelperProjection.getPatientTestId().equalsIgnoreCase(testUUIDGenerateHelperProjection1.getPatientTestId()) &&
-                        testUUIDGenerateHelperProjection.getReportGroup().equals(testUUIDGenerateHelperProjection1.getReportGroup())) {
+                        testUUIDGenerateHelperProjection.getReportGroup().equals(testUUIDGenerateHelperProjection1.getReportGroup()) &&
+                        testUUIDGenerateHelperProjection.getSubTemplateId().equals(testUUIDGenerateHelperProjection1.getSubTemplateId())) {
                     if (StringUtils.isNotBlank(uuid) && StringUtils.isNotBlank(testUUIDGenerateHelperProjection1.getUniqueId())) {
                         uuid = testUUIDGenerateHelperProjection1.getUniqueId();
                     } else if (StringUtils.isBlank(uuid)) {

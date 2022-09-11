@@ -221,7 +221,8 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
                                 qTestItem.sampleId,
                                 qTestItem.testTemplateId,
                                 qTestItem.reportGroup,
-                                qPatientTestDetail.reportUUID
+                                qPatientTestDetail.reportUUID,
+                                qTestItem.subTemplateId
                         )
                 ).fetchOne();
         pathologyReportRequestDto.setReportUUID(pathologyReportRequestProjection.getReportUUID());
@@ -230,6 +231,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         pathologyReportRequestDto.setSampleId(pathologyReportRequestProjection.getSampleId());
         pathologyReportRequestDto.setReportGroup(pathologyReportRequestProjection.getReportGroup());
         pathologyReportRequestDto.setTestTemplateId(pathologyReportRequestProjection.getTestTemplateId());
+        pathologyReportRequestDto.setSubTemplateId(pathologyReportRequestProjection.getSubTemplateId());
         return pathologyReportRequestDto;
 
     }
