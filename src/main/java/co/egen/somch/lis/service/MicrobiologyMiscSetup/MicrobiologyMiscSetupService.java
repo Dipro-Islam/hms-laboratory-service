@@ -14,4 +14,8 @@ public interface MicrobiologyMiscSetupService {
     MicrobiologyMiscSetupDto getMicrobiologyMiscSetup(String id);
 
     List<MicrobiologyMiscSetupDto> getAllMicrobiologyMiscSetup();
+
+    List<MicrobiologyMiscSetupDto> getMicrobiologyMiscSetupByKey(String key);
+
+    List<MicrobiologyMiscSetupDto> getMicrobiologyMiscSetupByIndicator(String key);
 }

@@ -33,6 +33,13 @@ public class MicrobiologyMiscSetupTransformService {
         return microbiologyMiscSetupDtoList;
     }
 
+    public static List<MicrobiologyMiscSetupDto> toMicrobiologyMiscSetupDtoList(Iterable<MicrobiologyMiscSetup> microbiologyMiscSetupList, List<MicrobiologyMiscSetupDto> microbiologyMiscSetupDtoList) {
+        microbiologyMiscSetupList.forEach(microbiologyMiscSetup -> {
+            microbiologyMiscSetupDtoList.add(toMicrobiologyMiscSetupDto(microbiologyMiscSetup, new MicrobiologyMiscSetupDto()));
+        });
+        return microbiologyMiscSetupDtoList;
+    }
+
     public static Page<MicrobiologyMiscSetupDto> totoMicrobiologyMiscSetupDtoPage(Page<MicrobiologyMiscSetup> microbiologyMiscSetups, Pageable pageable) {
         List<MicrobiologyMiscSetupDto> microbiologyMiscSetupDtoArrayList = new ArrayList<>();
         return new PageImpl<>(toMicrobiologyMiscSetupDtoList(microbiologyMiscSetups.getContent(), microbiologyMiscSetupDtoArrayList), pageable, microbiologyMiscSetups.getTotalElements());
