@@ -134,6 +134,9 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
                 qPatientTestResult.unit,
                 qPatientTestResult.normalRange,
                 qPatientTestResult.result,
+                qPatientTestResult.result1,
+                qPatientTestResult.result2,
+                qPatientTestResult.result3,
                 qPatientTestResult.showInd,
                 qTestItem.itemName,
                 qPatientTestResult.patientTestDetailId
