@@ -338,6 +338,9 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().forEach(patientTestResultEntryItemDto -> {
             PatientTestResult patientTestResult = patientTestResultRepository.findById(patientTestResultEntryItemDto.getId()).orElseThrow(() -> new NotFoundException("Patient Test Result", "", patientTestResultEntryItemDto.getId()));
             patientTestResult.setResult(patientTestResultEntryItemDto.getResult());
+            patientTestResult.setResult1(patientTestResultEntryItemDto.getResult1());
+            patientTestResult.setResult2(patientTestResultEntryItemDto.getResult2());
+            patientTestResult.setResult3(patientTestResultEntryItemDto.getResult3());
             patientTestResult.setUnit(patientTestResultEntryItemDto.getUnit());
             patientTestResult.setAttributeName(patientTestResultEntryItemDto.getAttributeName());
             patientTestResult.setNormalRange(patientTestResultEntryItemDto.getNormalRange());

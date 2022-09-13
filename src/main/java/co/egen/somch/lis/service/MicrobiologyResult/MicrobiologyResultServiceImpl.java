@@ -1,18 +1,9 @@
 package co.egen.somch.lis.service.MicrobiologyResult;
 
 import co.egen.somch.lis.dto.MicrobiologyResultDto;
-import co.egen.somch.lis.entity.AnalyzerAttributeAligning;
 import co.egen.somch.lis.entity.MicrobiologyResult;
-import co.egen.somch.lis.entity.QMicrobiologyMiscSetup;
-import co.egen.somch.lis.entity.QMicrobiologyResult;
-import co.egen.somch.lis.entity.QPatientTestDetail;
-import co.egen.somch.lis.projection.MicrobiologyReportProjection;
-import co.egen.somch.lis.projection.QMicrobiologyReportProjection;
 import co.egen.somch.lis.repository.MicrobiologyResultRepository;
-import co.egen.somch.lis.service.predicate.MicrobiologyResultPredicate;
 import co.egen.somch.lis.service.transform.MicrobiologyResultTransformService;
-import com.querydsl.core.types.Predicate;
-import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -45,36 +36,44 @@ public class MicrobiologyResultServiceImpl implements MicrobiologyResultService 
     }
 
     @Override
-    public MicrobiologyReportProjection getMicrobiologyResultByPatientTestDetailId(String id) {
+    public MicrobiologyResult getMicrobiologyResultByPatientTestDetailId(String id) {
         log.info("getMicrobiologyResultByPatientTestDetailId {} ", id);
         if (null == id) {
             throw new IllegalArgumentException("patient test details id  cannot be empty!");
         }
-        Predicate byPatientTestDetailId = MicrobiologyResultPredicate.findByPatientTestDetailId(id);
-
-        final QMicrobiologyMiscSetup qMicrobiologyMiscSetup = QMicrobiologyMiscSetup.microbiologyMiscSetup;
-        final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
-        final QMicrobiologyResult qMicrobiologyResult = QMicrobiologyResult.microbiologyResult;
-        final JPAQuery<AnalyzerAttributeAligning> query = new JPAQuery<>(entityManager);
-
-        query.from(qMicrobiologyResult)
-                .leftJoin(qMicrobiologyMiscSetup).on(qMicrobiologyMiscSetup.id.eq(qMicrobiologyResult.growthNoGrowthMethod.id))
-                .leftJoin(qPatientTestDetail).on(qPatientTestDetail.id.eq(qMicrobiologyResult.patientTestDetail.id))
-                .where(byPatientTestDetailId);
-
-        return query.select(new QMicrobiologyReportProjection(
-                qMicrobiologyResult.id,
-                qMicrobiologyResult.growthNoGrowthMethod,
-                qMicrobiologyResult.incubation,
-                qMicrobiologyResult.growthNoGrowthText,
-                qMicrobiologyResult.growthShowA,
-                qMicrobiologyResult.growthUnitA,
-                qMicrobiologyResult.growthShowB,
-                qMicrobiologyResult.growthUnitB,
-                qMicrobiologyResult.growthShowC,
-                qMicrobiologyResult.growthUnitC,
-                qPatientTestDetail
-        )).fetchFirst();
+//        Predicate byPatientTestDetailId = MicrobiologyResultPredicate.findByPatientTestDetailId(id);
+//
+//        final QMicrobiologyMiscSetup qMicrobiologyMiscSetup = QMicrobiologyMiscSetup.microbiologyMiscSetup;
+//        final QMicrobiologyResult qMicrobiologyResult = QMicrobiologyResult.microbiologyResult;
+//        final JPAQuery<MicrobiologyResult> query = new JPAQuery<>(entityManager);
+//
+//        query.from(qMicrobiologyResult)
+//                .leftJoin(qMicrobiologyMiscSetup).on(qMicrobiologyMiscSetup.id.eq(qMicrobiologyResult.growthNoGrowthMethod.id))
+//                .leftJoin(qMicrobiologyMiscSetup).on(qMicrobiologyMiscSetup.id.eq(qMicrobiologyResult.incubation.id))
+//                .leftJoin(qMicrobiologyMiscSetup).on(qMicrobiologyMiscSetup.id.eq(qMicrobiologyResult.growthNoGrowthText.id))
+//                .leftJoin(qMicrobiologyMiscSetup).on(qMicrobiologyMiscSetup.id.eq(qMicrobiologyResult.growthShowA.id))
+//                .leftJoin(qMicrobiologyMiscSetup).on(qMicrobiologyMiscSetup.id.eq(qMicrobiologyResult.growthUnitA.id))
+//                .leftJoin(qMicrobiologyMiscSetup).on(qMicrobiologyMiscSetup.id.eq(qMicrobiologyResult.growthShowB.id))
+//                .leftJoin(qMicrobiologyMiscSetup).on(qMicrobiologyMiscSetup.id.eq(qMicrobiologyResult.growthUnitB.id))
+//                .leftJoin(qMicrobiologyMiscSetup).on(qMicrobiologyMiscSetup.id.eq(qMicrobiologyResult.growthShowC.id))
+//                .leftJoin(qMicrobiologyMiscSetup).on(qMicrobiologyMiscSetup.id.eq(qMicrobiologyResult.growthUnitC.id))
+//
+//                .where(byPatientTestDetailId);
+//
+//        return query.select(new QMicrobiologyReportProjection(
+//                qMicrobiologyResult.id,
+//                qMicrobiologyResult.growthNoGrowthMethod,
+//                qMicrobiologyResult.incubation,
+//                qMicrobiologyResult.growthNoGrowthText,
+//                qMicrobiologyResult.growthShowA,
+//                qMicrobiologyResult.growthUnitA,
+//                qMicrobiologyResult.growthShowB,
+//                qMicrobiologyResult.growthUnitB,
+//                qMicrobiologyResult.growthShowC,
+//                qMicrobiologyResult.growthUnitC,
+//                qMicrobiologyResult.patientTestDetail
+//        )).fetchFirst();
+        return microbiologyResultRepository.getMicrobiologyResultByPatientTestDetailsId(id);
     }
 
 

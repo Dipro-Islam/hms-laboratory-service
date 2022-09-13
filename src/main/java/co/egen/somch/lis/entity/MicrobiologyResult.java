@@ -7,7 +7,6 @@ import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 
 import javax.persistence.Entity;
-import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
@@ -62,7 +61,7 @@ public class MicrobiologyResult extends Auditable {
     @JoinColumn(name = "growth_unit_c")
     private MicrobiologyMiscSetup growthUnitC;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     @JoinColumn(name = "patient_test_detail_id", nullable = false)
     private PatientTestDetail patientTestDetail;
 

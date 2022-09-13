@@ -18,5 +18,8 @@ public class PatientTestResultEntryItemDto {
     String unit;
     String normalRange;
     String result;
+    String result1;
+    String result2;
+    String result3;
     Integer showInd;
 }

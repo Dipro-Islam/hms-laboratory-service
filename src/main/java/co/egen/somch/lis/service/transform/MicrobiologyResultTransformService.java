@@ -14,9 +14,8 @@ public class MicrobiologyResultTransformService {
                 .setGrowthShowB(microbiologyResult.getGrowthShowB())
                 .setGrowthUnitB(microbiologyResult.getGrowthUnitB())
                 .setGrowthShowC(microbiologyResult.getGrowthShowC())
-                .setGrowthUnitC(microbiologyResult.getGrowthUnitC());
-
-
+                .setGrowthUnitC(microbiologyResult.getGrowthUnitC())
+                .setPatientTestDetail(microbiologyResult.getPatientTestDetail());
     }
 
     public static MicrobiologyResult toMicrobiologyResult(MicrobiologyResult microbiologyResult, MicrobiologyResultDto microbiologyResultDto) {
@@ -29,8 +28,7 @@ public class MicrobiologyResultTransformService {
                 .setGrowthShowB(microbiologyResultDto.getGrowthShowB())
                 .setGrowthUnitB(microbiologyResultDto.getGrowthUnitB())
                 .setGrowthShowC(microbiologyResultDto.getGrowthShowC())
-                .setGrowthUnitC(microbiologyResultDto.getGrowthUnitC());
-
-
+                .setGrowthUnitC(microbiologyResultDto.getGrowthUnitC())
+                .setPatientTestDetail(microbiologyResultDto.getPatientTestDetail());
     }
 }

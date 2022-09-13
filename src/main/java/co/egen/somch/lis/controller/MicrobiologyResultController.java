@@ -3,8 +3,8 @@ package co.egen.somch.lis.controller;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.MicrobiologyResultDto;
+import co.egen.somch.lis.entity.MicrobiologyResult;
 import co.egen.somch.lis.enums.StatusEnum;
-import co.egen.somch.lis.projection.MicrobiologyReportProjection;
 import co.egen.somch.lis.service.MicrobiologyResult.MicrobiologyResultService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -38,7 +38,7 @@ public class MicrobiologyResultController {
     }
 
     @GetMapping("/by-patient-test-detail/{id}")
-    ResponseEntity<ApiResponse<MicrobiologyReportProjection>> getMicrobiologyResultByPatientTestDetail(@PathVariable String id) {
+    ResponseEntity<ApiResponse<MicrobiologyResult>> getMicrobiologyResultByPatientTestDetail(@PathVariable String id) {
         log.info("req get getMicrobiologyResultByPatientTestDetail by id  {} : ", id);
         return apiResponseEntityFactory.getResponse(microbiologyResultService.getMicrobiologyResultByPatientTestDetailId(id));
     }
