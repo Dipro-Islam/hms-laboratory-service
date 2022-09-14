@@ -88,4 +88,10 @@ public class TestItemSetupController {
         return responseFactory.getResponse(testItemSetupService.testDetailForPrescription(search));
     }
 
+    @PostMapping("/search-by-prescription")
+    ResponseEntity<ApiResponse<List<TestDetailForPrescriptionDto>>> testDetailByPrescription(@RequestBody TestDetailSearchDto testDetailSearchDto) {
+        log.info("req for testDetailByPrescription {}", testDetailSearchDto.toString());
+        return apiResponseEntityFactory.getResponse(testItemSetupService.testDetailByPrescription(testDetailSearchDto));
+    }
+
 }

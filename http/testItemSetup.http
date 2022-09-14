@@ -7,6 +7,16 @@ Authorization: Bearer {{access_token}}
   "search": "CBC"
 }
 
+
+####
+POST http://localhost:9009/api/v1/lis/test-item-setup/search-by-prescription
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "prescriptionNcId": "P0122090000035"
+}
+
 ###
 POST http://localhost:9009/api/v1/lis/test-item-setup/search-for-billing
 Content-Type: application/json
