@@ -249,6 +249,8 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         } else if (testTemplateDto.getReportTitle().equalsIgnoreCase(PathologyReportName.BIOCHEMISTRY.getValue())
                 || testTemplateDto.getReportTitle().equalsIgnoreCase(PathologyReportName.SEROLOGY.getValue())) {
             reportFile = this.getClass().getResourceAsStream("/reports/jrxml/biochemistry_report.jrxml");
+        } else if(testTemplateDto.getTemplateName().equalsIgnoreCase(PathologyReportName.MICROBIOLOGY.getValue())) {
+            reportFile = this.getClass().getResourceAsStream("/reports/jrxml/microbiology_report.jrxml");
         }
         if (Objects.isNull(reportFile)) {
             return new byte[0];
