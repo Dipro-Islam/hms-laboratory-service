@@ -28,7 +28,8 @@ public class MicrobiologyResultController {
     @PostMapping()
     ResponseEntity<ApiResponse<MicrobiologyResultDto>> saveMicrobiologyResult(@RequestBody MicrobiologyResultDto microbiologyResultDto) {
         log.info("req for saveMicrobiologyResult {}", microbiologyResultDto.toString());
-        return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), microbiologyResultService.saveMicrobiologyResult(microbiologyResultDto));
+        MicrobiologyResultDto microbiologyResultDto1 = microbiologyResultService.saveMicrobiologyResult(microbiologyResultDto);
+        return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), microbiologyResultDto1);
     }
 
     @PutMapping()
