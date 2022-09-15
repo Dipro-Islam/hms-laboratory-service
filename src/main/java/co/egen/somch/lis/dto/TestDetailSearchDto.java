@@ -16,4 +16,5 @@ public class TestDetailSearchDto {
 
     private String search;
     private List<LisDepartmentEnum> lisDepartmentEnums;
+    private String prescriptionNcId;
 }

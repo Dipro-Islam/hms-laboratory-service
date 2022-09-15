@@ -1,6 +1,7 @@
 package co.egen.somch.lis.service.patientTest;
 
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.lis.dto.PatientTestDto;
 import co.egen.somch.lis.dto.projection.PatientTestDetailForResultProjection;
 import co.egen.somch.lis.dto.projection.PatientTestResultProjection;
@@ -389,15 +390,15 @@ public class PatientTestServiceImpl implements PatientTestService {
         LocalDate localDate = LocalDate.now();
         String year = localDate.format(DateTimeFormatter.ofPattern("yy"));
         String month = localDate.format(DateTimeFormatter.ofPattern("MM"));
-        String date = localDate.format(DateTimeFormatter.ofPattern("dd"));
-        String millis = String.valueOf((System.currentTimeMillis() % 1000));
-        String reportUUIDValue = "P" + year + month + date;
-        var patientTestDetailDb = this.getFirstReportIdByReportUUID(reportUUIDValue + millis);
+        //String date = localDate.format(DateTimeFormatter.ofPattern("dd"));
+        //String millis = String.valueOf((System.currentTimeMillis() % 1000));
+        String reportUUIDValue = "P" + "01" + year + month;
+        var patientTestDetailDb = this.getFirstReportIdByReportUUID(reportUUIDValue);
         String reportUUIDAuto;
         if (null != patientTestDetailDb) {
-            reportUUIDAuto = reportUUIDValue + String.valueOf((System.currentTimeMillis() % 1000));
+            reportUUIDAuto = reportUUIDValue + StringUtil.joinerStringLastPartIncrement(patientTestDetailDb.getReportUUID(), 6, 1);
         } else {
-            reportUUIDAuto = reportUUIDValue + millis;
+            reportUUIDAuto = reportUUIDValue + StringUtil.intToZeroAddedString(1, 6);
         }
         return reportUUIDAuto;
     }
@@ -409,9 +410,9 @@ public class PatientTestServiceImpl implements PatientTestService {
 
             return query.from(qPatientTestDetail)
                     .where(
-                            qPatientTestDetail.reportUUID.like("%" + barcodeValue + "%")
+                            qPatientTestDetail.reportUUID.startsWith(barcodeValue)
                     )
-                    .orderBy(qPatientTestDetail.id.desc())
+                    .orderBy(qPatientTestDetail.reportUUID.desc())
                     .fetchFirst();
         }
     }

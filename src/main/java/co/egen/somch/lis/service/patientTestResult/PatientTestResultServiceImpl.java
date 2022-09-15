@@ -34,6 +34,7 @@ import co.egen.somch.lis.service.patientTestResultLog.PatientTestResultLogServic
 import co.egen.somch.lis.service.predicate.PatientTestDetailPredicate;
 import co.egen.somch.lis.service.testTemplateSetup.TestTemplateSetupService;
 import co.egen.somch.lis.service.transform.PatientTestResultTransformService;
+import co.egen.somch.lis.utils.Constants;
 import co.egen.somch.lis.utils.Utils;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
@@ -245,7 +246,11 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         TestTemplateDto testTemplateDto = testTemplateSetupService.getTestTemplateSetup(pathologyReportRequestDto.getTestTemplateId());
         InputStream reportFile = null;
         if (testTemplateDto.getTemplateName().equalsIgnoreCase(PathologyReportName.HAEMATOLOGY.getValue())) {
-            reportFile = this.getClass().getResourceAsStream("/reports/jrxml/haematology_report.jrxml");
+            if(pathologyReportRequestDto.getReportGroup().equals(Constants.ONE)) {
+                reportFile = this.getClass().getResourceAsStream("/reports/jrxml/haematology_report_one.jrxml");
+            } else {
+                reportFile = this.getClass().getResourceAsStream("/reports/jrxml/haematology_report_zero.jrxml");
+            }
         } else if (testTemplateDto.getReportTitle().equalsIgnoreCase(PathologyReportName.BIOCHEMISTRY.getValue())
                 || testTemplateDto.getReportTitle().equalsIgnoreCase(PathologyReportName.SEROLOGY.getValue())) {
             reportFile = this.getClass().getResourceAsStream("/reports/jrxml/biochemistry_report.jrxml");

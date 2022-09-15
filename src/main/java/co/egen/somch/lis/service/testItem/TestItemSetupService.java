@@ -28,4 +28,6 @@ public interface TestItemSetupService {
     List<TestDetailForBillingDto> testDetailListForBilling(TestDetailSearchDto search);
 
     List<TestDetailForBillingDto> testDetailListForBilling(TestDetailBillingRequestDto testDetailBillingRequestDto);
+
+    List<TestDetailForPrescriptionDto> testDetailByPrescription(TestDetailSearchDto search);
 }
