@@ -4,4 +4,6 @@ public class Constants {
     public final static String PATHOLOGY = "Pathology";
     public final static String BLOOD_BANK = "BloodBank";
     public final static String LABORATORY = "Laboratory";
+    public final static Integer ONE = 1;
+    public final static Integer ZERO = 0;
 }

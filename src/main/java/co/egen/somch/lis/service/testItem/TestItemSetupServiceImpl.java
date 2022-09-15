@@ -2,11 +2,7 @@ package co.egen.somch.lis.service.testItem;
 
 import co.egen.somch.common.enums.billing_service.LisDepartmentEnum;
 import co.egen.somch.lis.dto.*;
-import co.egen.somch.lis.entity.QTestItem;
-import co.egen.somch.lis.entity.QTestSample;
-import co.egen.somch.lis.entity.QTestSampleContainer;
-import co.egen.somch.lis.entity.QTestTemplate;
-import co.egen.somch.lis.entity.TestItem;
+import co.egen.somch.lis.entity.*;
 import co.egen.somch.lis.exception.NotFoundException;
 import co.egen.somch.lis.projection.QTestItemProjection;
 import co.egen.somch.lis.projection.TestItemProjection;
@@ -195,6 +191,22 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
                 .fetch()
                 .stream()
                 .map(testItem -> TestItemTransformSetupService.toTestDetailForBillingDto(testItem, new TestDetailForBillingDto()))
+                .collect(Collectors.toList());
+    }
+
+    public List<TestDetailForPrescriptionDto> testDetailByPrescription(TestDetailSearchDto search) {
+        JPAQuery<TestItem> query = new JPAQuery<>(entityManager);
+        QPatientTest qPatientTest = QPatientTest.patientTest;
+        QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
+        QTestItem qTestItem = QTestItem.testItem;
+        return query
+                .from(qTestItem)
+                .join(qPatientTestDetail).on(qPatientTestDetail.testItemId.eq(qTestItem.id))
+                .join(qPatientTest).on(qPatientTestDetail.patientTestId.eq(qPatientTest.id))
+                .where(qPatientTest.prescriptionNcId.eq(search.getPrescriptionNcId()))
+                .fetch()
+                .stream()
+                .map(testItem -> TestItemTransformSetupService.toTestDetailForPrescriptionDto(testItem, new TestDetailForPrescriptionDto()))
                 .collect(Collectors.toList());
     }
 
