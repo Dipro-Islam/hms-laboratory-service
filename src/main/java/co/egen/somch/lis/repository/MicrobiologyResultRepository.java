@@ -11,4 +11,6 @@ import org.springframework.stereotype.Repository;
 public interface MicrobiologyResultRepository extends JpaRepository<MicrobiologyResult, String>, QuerydslPredicateExecutor<MicrobiologyResult> {
     @Query("select microbiologyResult from MicrobiologyResult microbiologyResult where microbiologyResult.patientTestDetail.id = :id")
     MicrobiologyResult getMicrobiologyResultByPatientTestDetailsId(@Param("id") String id);
+
+    MicrobiologyResult findMicrobiologyResultByPatientTestDetailId(String patientTestDetailId);
 }
