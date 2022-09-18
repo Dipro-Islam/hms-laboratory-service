@@ -11,7 +11,7 @@ import lombok.experimental.Accessors;
 @NoArgsConstructor
 @AllArgsConstructor
 @Accessors(chain = true)
-public class MicrobiologyResultSaveDto {
+public class MicrobiologyResultDto {
     private String id;
     private MicrobiologyMiscSetup growthNoGrowthMethod;
     private MicrobiologyMiscSetup incubation;

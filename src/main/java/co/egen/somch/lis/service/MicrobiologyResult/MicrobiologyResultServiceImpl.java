@@ -1,6 +1,6 @@
 package co.egen.somch.lis.service.MicrobiologyResult;
 
-import co.egen.somch.lis.dto.MicrobiologyResultSaveDto;
+import co.egen.somch.lis.dto.MicrobiologyResultDto;
 import co.egen.somch.lis.entity.MicrobiologyResult;
 import co.egen.somch.lis.entity.QMicrobiologyResult;
 import co.egen.somch.lis.projection.MicrobiologyReportProjection;
@@ -24,23 +24,23 @@ public class MicrobiologyResultServiceImpl implements MicrobiologyResultService 
     private final EntityManager entityManager;
 
     @Override
-    public MicrobiologyResultSaveDto saveMicrobiologyResult(MicrobiologyResultSaveDto microbiologyResultSaveDto) {
+    public MicrobiologyResultDto saveMicrobiologyResult(MicrobiologyResultDto microbiologyResultDto) {
         log.info("save MicrobiologyResult");
         MicrobiologyResult microbiologyResult = new MicrobiologyResult();
-        if (null != microbiologyResultSaveDto.getId())
-            return updateMicrobiologyResult(microbiologyResultSaveDto);
+        if (null != microbiologyResultDto.getId())
+            return updateMicrobiologyResult(microbiologyResultDto);
         return MicrobiologyResultTransformService.toMicrobiologyResultReturnDTO(
-                microbiologyResultRepository.save(MicrobiologyResultTransformService.toMicrobiologyResult(microbiologyResult, microbiologyResultSaveDto)),
-                microbiologyResultSaveDto);
+                microbiologyResultRepository.save(MicrobiologyResultTransformService.toMicrobiologyResult(microbiologyResult, microbiologyResultDto)),
+                microbiologyResultDto);
     }
 
     @Override
-    public MicrobiologyResultSaveDto updateMicrobiologyResult(MicrobiologyResultSaveDto microbiologyResultSaveDto) {
+    public MicrobiologyResultDto updateMicrobiologyResult(MicrobiologyResultDto microbiologyResultDto) {
         log.info("updateMicrobiologyResult");
         MicrobiologyResult microbiologyResult = new MicrobiologyResult();
         return MicrobiologyResultTransformService.toMicrobiologyResultReturnDTO(
-                microbiologyResultRepository.save(MicrobiologyResultTransformService.toMicrobiologyResult(microbiologyResult, microbiologyResultSaveDto)),
-                microbiologyResultSaveDto);
+                microbiologyResultRepository.save(MicrobiologyResultTransformService.toMicrobiologyResult(microbiologyResult, microbiologyResultDto)),
+                microbiologyResultDto);
     }
 
     @Override
