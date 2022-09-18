@@ -245,6 +245,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         EmployeeDto finalizedByEmployeeDto = null;
         TestTemplateDto testTemplateDto = testTemplateSetupService.getTestTemplateSetup(pathologyReportRequestDto.getTestTemplateId());
         InputStream reportFile = null;
+        List<PatientTestResultProjection> patientTestResultProjections = null;
         if (testTemplateDto.getTemplateName().equalsIgnoreCase(PathologyReportName.HAEMATOLOGY.getValue())) {
             if(pathologyReportRequestDto.getReportGroup().equals(Constants.ONE)) {
                 reportFile = this.getClass().getResourceAsStream("/reports/jrxml/haematology_report_one.jrxml");
@@ -260,8 +261,11 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         if (Objects.isNull(reportFile)) {
             return new byte[0];
         }
-        List<PatientTestResultProjection> patientTestResultProjections = getSingleAttributeItemEmpty(patientTestService.getPatientTestForReportByUUID(pathologyReportRequestDto));
-
+        if(testTemplateDto.getTemplateName().equalsIgnoreCase(PathologyReportName.MICROBIOLOGY.getValue())) {
+            patientTestResultProjections = getSingleAttributeItemEmpty(patientTestService.getPatientTestByReportByUUIDForMicrobiology(pathologyReportRequestDto));
+        } else {
+            patientTestResultProjections = getSingleAttributeItemEmpty(patientTestService.getPatientTestForReportByUUID(pathologyReportRequestDto));
+        }
         finalizedByEmployeeDto = null != patientTestResultProjections.get(0).getFinalizedById() ? registrationSupport.getEmployeeById(patientTestResultProjections.get(0).getFinalizedById()) : null;
 
         Map<String, Object> params = new HashMap<>();
