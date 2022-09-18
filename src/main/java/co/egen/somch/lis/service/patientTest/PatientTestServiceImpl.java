@@ -303,6 +303,58 @@ public class PatientTestServiceImpl implements PatientTestService {
     }
 
     @Override
+    public List<PatientTestResultProjection> getPatientTestByReportByUUIDForMicrobiology(PathologyReportRequestDto pathologyReportRequestDto) {
+        final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
+        final QPatientTest qPatientTest = QPatientTest.patientTest;
+        final QTestItem qTestItem = QTestItem.testItem;
+        final QTestItemAttributeGroup qTestItemAttributeGroup = QTestItemAttributeGroup.testItemAttributeGroup;
+        final QPatientTestResult qPatientTestResult = QPatientTestResult.patientTestResult;
+        final QTestSample qTestSample = QTestSample.testSample;
+
+        BooleanBuilder booleanBuilder = new BooleanBuilder();
+        booleanBuilder.and(qPatientTestDetail.reportUUID.eq(pathologyReportRequestDto.getReportUUID()));
+        booleanBuilder.and(qTestItem.reportGroup.eq(pathologyReportRequestDto.getReportGroup()));
+        booleanBuilder.and(qPatientTestResult.showInd.eq(1));
+
+
+        final JPAQuery<PatientTest> patientTestJPAQuery = new JPAQuery<>(entityManager);
+
+        patientTestJPAQuery.from(qPatientTest)
+                .join(qPatientTest.patientTestDetailList, qPatientTestDetail)
+                .join(qPatientTestDetail.testItem, qTestItem)
+                .leftJoin(qTestItem.patientTestResultList, qPatientTestResult).on(qPatientTestDetail.id.eq(qPatientTestResult.patientTestDetailId))
+                .leftJoin(qTestItem.testSample, qTestSample)
+                .leftJoin(qPatientTestResult.testItemAttributeGroup, qTestItemAttributeGroup)
+                .where(booleanBuilder)
+                .orderBy(qTestItem.itemName.asc())
+                .orderBy(qTestItemAttributeGroup.attributeGroupName.asc())
+                .orderBy(qTestItemAttributeGroup.attributeGroupSerialNo.asc());
+
+        List<PatientTestResultProjection> patientTestResultProjections =
+                patientTestJPAQuery.select(
+                        new QPatientTestResultProjection(
+                                Objects.nonNull(qTestItem) ? qTestItem.itemName : null,
+                                Objects.nonNull(qPatientTestResult) ? qPatientTestResult.result1 : null,
+                                Objects.nonNull(qPatientTestResult) ? qPatientTestResult.result2 : null,
+                                Objects.nonNull(qPatientTestResult) ? qPatientTestResult.result3 : null,
+                                Objects.nonNull(qPatientTestResult) ? qPatientTestResult.unit : null,
+                                Objects.nonNull(qPatientTestResult) ? qPatientTestResult.normalRange : null,
+                                Objects.nonNull(qPatientTestResult) ? qPatientTestResult.attributeName : null,
+                                Objects.nonNull(qTestItemAttributeGroup) ? qTestItemAttributeGroup.attributeGroupName : null,
+                                Objects.nonNull(qTestItemAttributeGroup) ? qTestItemAttributeGroup.attributeGroupSerialNo : null,
+                                Objects.nonNull(qTestItem) ? qTestItem.departmentName : null,
+                                Objects.nonNull(qTestSample) ? qTestSample.sampleName : null,
+                                Objects.nonNull(qTestItem) ? qTestItem.id : null,
+                                Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.finalizedBy : null,
+                                Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.verifiedBy : null,
+                                Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.preparedBy : null,
+                                Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.id : null
+                        )).fetch();
+        return patientTestResultProjections;
+
+    }
+
+    @Override
     public void generatingUUIDForSameDepartmentReports(String patientTestId) {
 
         QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
