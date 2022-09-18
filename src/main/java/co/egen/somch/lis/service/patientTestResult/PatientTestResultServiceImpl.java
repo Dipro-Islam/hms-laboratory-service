@@ -135,6 +135,9 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
                 qPatientTestResult.unit,
                 qPatientTestResult.normalRange,
                 qPatientTestResult.result,
+                qPatientTestResult.result1,
+                qPatientTestResult.result2,
+                qPatientTestResult.result3,
                 qPatientTestResult.showInd,
                 qTestItem.itemName,
                 qPatientTestResult.patientTestDetailId
@@ -262,7 +265,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         finalizedByEmployeeDto = null != patientTestResultProjections.get(0).getFinalizedById() ? registrationSupport.getEmployeeById(patientTestResultProjections.get(0).getFinalizedById()) : null;
 
         Map<String, Object> params = new HashMap<>();
-        params.put("reportTitle", testTemplateDto.getReportTitle().toUpperCase());
+        params.put("reportTitle", patientTestResultProjections.get(0).getDepartmentName().toUpperCase());
         params.put("patientTestResultProjections", patientTestResultProjections);
         PatientTestDto patientTestDto = patientTestService.getById(pathologyReportRequestDto.getPatientTestId());
         PatientTestDetailDto patientTestDetailDto;
@@ -342,6 +345,9 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().forEach(patientTestResultEntryItemDto -> {
             PatientTestResult patientTestResult = patientTestResultRepository.findById(patientTestResultEntryItemDto.getId()).orElseThrow(() -> new NotFoundException("Patient Test Result", "", patientTestResultEntryItemDto.getId()));
             patientTestResult.setResult(patientTestResultEntryItemDto.getResult());
+            patientTestResult.setResult1(patientTestResultEntryItemDto.getResult1());
+            patientTestResult.setResult2(patientTestResultEntryItemDto.getResult2());
+            patientTestResult.setResult3(patientTestResultEntryItemDto.getResult3());
             patientTestResult.setUnit(patientTestResultEntryItemDto.getUnit());
             patientTestResult.setAttributeName(patientTestResultEntryItemDto.getAttributeName());
             patientTestResult.setNormalRange(patientTestResultEntryItemDto.getNormalRange());

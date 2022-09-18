@@ -1,0 +1,73 @@
+package co.egen.somch.lis.service.MicrobiologyMiscSetup;
+
+import co.egen.somch.lis.dto.MicrobiologyMiscSetupDto;
+import co.egen.somch.lis.entity.MicrobiologyMiscSetup;
+import co.egen.somch.lis.exception.NotFoundException;
+import co.egen.somch.lis.repository.MicrobiologyMiscSetupRepository;
+import co.egen.somch.lis.service.predicate.MicrobiologyMiscSetupPredicate;
+import co.egen.somch.lis.service.transform.MicrobiologyMiscSetupTransformService;
+import com.querydsl.core.types.Predicate;
+import lombok.AllArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Slf4j
+@Service
+@AllArgsConstructor
+public class MicrobiologyMiscSetupServiceImpl implements MicrobiologyMiscSetupService {
+    private final MicrobiologyMiscSetupRepository microbiologyMiscSetupRepository;
+
+
+    @Override
+    public MicrobiologyMiscSetupDto saveMicrobiologyMiscSetup(MicrobiologyMiscSetupDto microbiologyMiscSetupDto) {
+        log.info("save MicrobiologyMiscSetup");
+        MicrobiologyMiscSetup microbiologyMiscSetup = new MicrobiologyMiscSetup();
+        return MicrobiologyMiscSetupTransformService.toMicrobiologyMiscSetupDto(microbiologyMiscSetupRepository.save(MicrobiologyMiscSetupTransformService.toMicrobiologyMiscSetup(microbiologyMiscSetup, microbiologyMiscSetupDto)), microbiologyMiscSetupDto);
+    }
+
+    @Override
+    public MicrobiologyMiscSetupDto updateMicrobiologyMiscSetup(MicrobiologyMiscSetupDto microbiologyMiscSetupDto) {
+        log.info("updateMicrobiologyMiscSetup");
+        MicrobiologyMiscSetup microbiologyMiscSetup = new MicrobiologyMiscSetup();
+        return MicrobiologyMiscSetupTransformService.toMicrobiologyMiscSetupDto(microbiologyMiscSetupRepository.save(MicrobiologyMiscSetupTransformService.toMicrobiologyMiscSetup(microbiologyMiscSetup, microbiologyMiscSetupDto)), microbiologyMiscSetupDto);
+    }
+
+    @Override
+    public void deleteMicrobiologyMiscSetup(String id) {
+        log.info("deleteMicrobiologyMiscSetup");
+        microbiologyMiscSetupRepository.deleteById(id);
+    }
+
+    @Override
+    public List<MicrobiologyMiscSetupDto> getAllMicrobiologyMiscSetup() {
+        log.info("getAllMicrobiologyMiscSetup");
+        List<MicrobiologyMiscSetupDto> microbiologyMiscSetupDtoArrayList = new ArrayList<>();
+        return MicrobiologyMiscSetupTransformService.toMicrobiologyMiscSetupDtoList(microbiologyMiscSetupRepository.findAll(), microbiologyMiscSetupDtoArrayList);
+    }
+
+    @Override
+    public List<MicrobiologyMiscSetupDto> getMicrobiologyMiscSetupByKey(String key) {
+        log.info("getAllMicrobiologyMiscSetup");
+        List<MicrobiologyMiscSetupDto> microbiologyMiscSetupDtoArrayList = new ArrayList<>();
+        Predicate microbiologySetupByKeySearchPredicate = MicrobiologyMiscSetupPredicate.findByKey(key);
+        return MicrobiologyMiscSetupTransformService.toMicrobiologyMiscSetupDtoList(microbiologyMiscSetupRepository.findAll(microbiologySetupByKeySearchPredicate), microbiologyMiscSetupDtoArrayList);
+    }
+
+    @Override
+    public List<MicrobiologyMiscSetupDto> getMicrobiologyMiscSetupByIndicator(String key) {
+        log.info("getAllMicrobiologyMiscSetup");
+        List<MicrobiologyMiscSetupDto> microbiologyMiscSetupDtoArrayList = new ArrayList<>();
+        Predicate microbiologySetupByIndicatorSearchPredicate = MicrobiologyMiscSetupPredicate.findByIndicator(key);
+        return MicrobiologyMiscSetupTransformService.toMicrobiologyMiscSetupDtoList(microbiologyMiscSetupRepository.findAll(microbiologySetupByIndicatorSearchPredicate), microbiologyMiscSetupDtoArrayList);
+    }
+
+    @Override
+    public MicrobiologyMiscSetupDto getMicrobiologyMiscSetup(String id) {
+        log.info("getMicrobiologyMiscSetup");
+        MicrobiologyMiscSetupDto testTemplateDto = new MicrobiologyMiscSetupDto();
+        return MicrobiologyMiscSetupTransformService.toMicrobiologyMiscSetupDto(microbiologyMiscSetupRepository.findById(id).orElseThrow(() -> new NotFoundException("MicrobiologyMiscSetup", "id", id)), testTemplateDto);
+    }
+}
