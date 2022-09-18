@@ -29,7 +29,7 @@ public class MicrobiologyResultServiceImpl implements MicrobiologyResultService 
         MicrobiologyResult microbiologyResult = new MicrobiologyResult();
         if (null != microbiologyResultDto.getId())
             return updateMicrobiologyResult(microbiologyResultDto);
-        return MicrobiologyResultTransformService.toMicrobiologyResultDTO(
+        return MicrobiologyResultTransformService.toMicrobiologyResultReturnDTO(
                 microbiologyResultRepository.save(MicrobiologyResultTransformService.toMicrobiologyResult(microbiologyResult, microbiologyResultDto)),
                 microbiologyResultDto);
     }
@@ -38,7 +38,7 @@ public class MicrobiologyResultServiceImpl implements MicrobiologyResultService 
     public MicrobiologyResultDto updateMicrobiologyResult(MicrobiologyResultDto microbiologyResultDto) {
         log.info("updateMicrobiologyResult");
         MicrobiologyResult microbiologyResult = new MicrobiologyResult();
-        return MicrobiologyResultTransformService.toMicrobiologyResultDTO(
+        return MicrobiologyResultTransformService.toMicrobiologyResultReturnDTO(
                 microbiologyResultRepository.save(MicrobiologyResultTransformService.toMicrobiologyResult(microbiologyResult, microbiologyResultDto)),
                 microbiologyResultDto);
     }
