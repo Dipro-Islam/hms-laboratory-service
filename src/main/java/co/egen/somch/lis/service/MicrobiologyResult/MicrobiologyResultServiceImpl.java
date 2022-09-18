@@ -3,7 +3,6 @@ package co.egen.somch.lis.service.MicrobiologyResult;
 import co.egen.somch.lis.dto.MicrobiologyResultDto;
 import co.egen.somch.lis.entity.MicrobiologyResult;
 import co.egen.somch.lis.entity.QMicrobiologyResult;
-import co.egen.somch.lis.entity.QPatientTestDetail;
 import co.egen.somch.lis.projection.MicrobiologyReportProjection;
 import co.egen.somch.lis.projection.QMicrobiologyReportProjection;
 import co.egen.somch.lis.repository.MicrobiologyResultRepository;
@@ -28,6 +27,8 @@ public class MicrobiologyResultServiceImpl implements MicrobiologyResultService 
     public MicrobiologyResultDto saveMicrobiologyResult(MicrobiologyResultDto microbiologyResultDto) {
         log.info("save MicrobiologyResult");
         MicrobiologyResult microbiologyResult = new MicrobiologyResult();
+        if (null != microbiologyResultDto.getId())
+            return updateMicrobiologyResult(microbiologyResultDto);
         return MicrobiologyResultTransformService.toMicrobiologyResultDTO(
                 microbiologyResultRepository.save(MicrobiologyResultTransformService.toMicrobiologyResult(microbiologyResult, microbiologyResultDto)),
                 microbiologyResultDto);
@@ -49,7 +50,6 @@ public class MicrobiologyResultServiceImpl implements MicrobiologyResultService 
             throw new IllegalArgumentException("patient test details id  cannot be empty!");
         }
         Predicate byPatientTestDetailId = MicrobiologyResultPredicate.findByPatientTestDetailId(id);
-        final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
         final QMicrobiologyResult qMicrobiologyResult = QMicrobiologyResult.microbiologyResult;
         final JPAQuery<MicrobiologyResult> query = new JPAQuery<>(entityManager);
 
@@ -58,15 +58,15 @@ public class MicrobiologyResultServiceImpl implements MicrobiologyResultService 
 
         return query.select(new QMicrobiologyReportProjection(
                 qMicrobiologyResult.id,
-                qMicrobiologyResult.growthNoGrowthMethod,
-                qMicrobiologyResult.incubation,
-                qMicrobiologyResult.growthNoGrowthText,
-                qMicrobiologyResult.growthShowA,
-                qMicrobiologyResult.growthUnitA,
-                qMicrobiologyResult.growthShowB,
-                qMicrobiologyResult.growthUnitB,
-                qMicrobiologyResult.growthShowC,
-                qMicrobiologyResult.growthUnitC
+                qMicrobiologyResult.growthNoGrowthMethod.id,
+                qMicrobiologyResult.incubation.id,
+                qMicrobiologyResult.growthNoGrowthText.id,
+                qMicrobiologyResult.growthShowA.id,
+                qMicrobiologyResult.growthUnitA.id,
+                qMicrobiologyResult.growthShowB.id,
+                qMicrobiologyResult.growthUnitB.id,
+                qMicrobiologyResult.growthShowC.id,
+                qMicrobiologyResult.growthUnitC.id
         )).fetchFirst();
 
     }
