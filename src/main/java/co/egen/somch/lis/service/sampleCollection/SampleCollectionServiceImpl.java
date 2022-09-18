@@ -235,7 +235,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
         String month = localDate.format(DateTimeFormatter.ofPattern("MM"));
         String date = localDate.format(DateTimeFormatter.ofPattern("dd"));
         String millis = String.valueOf((System.currentTimeMillis() % 1000));
-        String barcodeValue = "S" + year + month + date;
+        String barcodeValue = "S" +"1"+ year + month + date;
         var sampleCollectionDb = this.getFirstBarcodeByBarcodeUid(barcodeValue + millis);
         String barcodeAuto;
         if (null != sampleCollectionDb) {
