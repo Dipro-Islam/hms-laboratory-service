@@ -1,12 +1,12 @@
 package co.egen.somch.lis.service.MicrobiologyResult;
 
-import co.egen.somch.lis.dto.MicrobiologyResultDto;
+import co.egen.somch.lis.dto.MicrobiologyResultSaveDto;
 import co.egen.somch.lis.projection.MicrobiologyReportProjection;
 
 public interface MicrobiologyResultService {
-    MicrobiologyResultDto saveMicrobiologyResult(MicrobiologyResultDto microbiologyResultDto);
+    MicrobiologyResultSaveDto saveMicrobiologyResult(MicrobiologyResultSaveDto microbiologyResultSaveDto);
 
-    MicrobiologyResultDto updateMicrobiologyResult(MicrobiologyResultDto microbiologyResultDto);
+    MicrobiologyResultSaveDto updateMicrobiologyResult(MicrobiologyResultSaveDto microbiologyResultSaveDto);
 
     MicrobiologyReportProjection getMicrobiologyResultByPatientTestDetailId(String id);
 }
