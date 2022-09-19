@@ -1,7 +1,10 @@
 package co.egen.somch.lis.service.MicrobiologyResult;
 
 import co.egen.somch.lis.dto.MicrobiologyResultDto;
+import co.egen.somch.lis.projection.MicrobiologyReportObjProjection;
 import co.egen.somch.lis.projection.MicrobiologyReportProjection;
+
+import java.util.List;
 
 public interface MicrobiologyResultService {
     MicrobiologyResultDto saveMicrobiologyResult(MicrobiologyResultDto microbiologyResultDto);
@@ -9,4 +12,6 @@ public interface MicrobiologyResultService {
     MicrobiologyResultDto updateMicrobiologyResult(MicrobiologyResultDto microbiologyResultDto);
 
     MicrobiologyReportProjection getMicrobiologyResultByPatientTestDetailId(String id);
+
+    MicrobiologyReportObjProjection getMicrobiologyResultObjByPatientTestDetailId(String patientDetailsId);
 }
