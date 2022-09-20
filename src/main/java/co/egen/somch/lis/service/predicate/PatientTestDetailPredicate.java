@@ -113,7 +113,7 @@ public class PatientTestDetailPredicate {
             booleanBuilder.and(Q_PATIENT_TEST_DETAIL.patientTest.patientNcId.containsIgnoreCase(patientDetailsSearchDto.getPatientId()));
         }
         if (StringUtils.isNotBlank(patientDetailsSearchDto.getPrescriptionId())) {
-            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.patientTest.prescriptionId.containsIgnoreCase(patientDetailsSearchDto.getPrescriptionId()));
+            booleanBuilder.and(Q_PATIENT_TEST.prescriptionNcId.containsIgnoreCase(patientDetailsSearchDto.getPrescriptionId()));
         }
         if (StringUtils.isNotBlank(patientDetailsSearchDto.getAdmissionId())) {
             booleanBuilder.and(Q_PATIENT_TEST_DETAIL.patientTest.admissionId.containsIgnoreCase(patientDetailsSearchDto.getAdmissionId()));
