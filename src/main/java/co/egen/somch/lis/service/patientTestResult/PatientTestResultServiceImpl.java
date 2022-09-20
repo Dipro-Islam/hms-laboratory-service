@@ -209,26 +209,26 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
     public PathologyReportRequestDto getPathologyReportRequestByPatientTestDetailId(String patientTestDetailId) throws JRException {
         final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
         final QTestItem qTestItem = QTestItem.testItem;
-        final BooleanBuilder booleanBuilder = new BooleanBuilder();
-        booleanBuilder.and(qPatientTestDetail.id.eq(patientTestDetailId));
+
 
         final JPAQuery<PatientTestResult> patientTestResultJPAQuery = new JPAQuery<>(entityManager);
-        patientTestResultJPAQuery.from(qPatientTestDetail)
-                .leftJoin(qTestItem).on(qPatientTestDetail.testItemId.eq(qTestItem.id))
-                .where(booleanBuilder);
+
 
         PathologyReportRequestDto pathologyReportRequestDto = new PathologyReportRequestDto();
         PathologyReportRequestProjection pathologyReportRequestProjection =
                 patientTestResultJPAQuery.select(
-                        new QPathologyReportRequestProjection(qPatientTestDetail.patientTestId,
-                                qPatientTestDetail.departmentId,
-                                qTestItem.sampleId,
-                                qTestItem.testTemplateId,
-                                qTestItem.reportGroup,
-                                qPatientTestDetail.reportUUID,
-                                qTestItem.subTemplateId
-                        )
-                ).fetchOne();
+                                new QPathologyReportRequestProjection(qPatientTestDetail.patientTestId,
+                                        qPatientTestDetail.departmentId,
+                                        qTestItem.sampleId,
+                                        qTestItem.testTemplateId,
+                                        qTestItem.reportGroup,
+                                        qPatientTestDetail.reportUUID,
+                                        qTestItem.subTemplateId
+                                )
+                        ).from(qPatientTestDetail)
+                        .leftJoin(qTestItem).on(qPatientTestDetail.testItemId.eq(qTestItem.id))
+                        .where(qPatientTestDetail.id.eq(patientTestDetailId)).fetchOne();
+
         pathologyReportRequestDto.setReportUUID(pathologyReportRequestProjection.getReportUUID());
         pathologyReportRequestDto.setPatientTestId(pathologyReportRequestProjection.getPatientTestId());
         pathologyReportRequestDto.setDepartmentId(pathologyReportRequestProjection.getDepartmentId());

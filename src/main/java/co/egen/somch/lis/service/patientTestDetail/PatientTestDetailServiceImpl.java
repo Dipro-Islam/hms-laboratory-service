@@ -272,7 +272,8 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                         qTestItem.departmentId,
                         qPatientTestDetail.reportUUID,
                         qTestItem.reportGroup,
-                        qSampleCollection.barcodeUid
+                        qSampleCollection.barcodeUid,
+                        qPatientTestDetail.departmentInd
                 )).fetch();
         return new PageImpl<>(resultEntryProjectionList, pageable, patientTestDetailJPAQuery.fetchCount());
 
@@ -320,10 +321,9 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                         qPatientTest.invoiceDate
                 )).fetch();
 
-        /** this will be removed after real data came **/
+        /**todo this will be removed after real data came **/
         resultEntryProjectionList.forEach(resultDataForRadiologyReportProjection -> {
             resultDataForRadiologyReportProjection.setDepartmentType(DepartmentCategoryEnum.PATHOLOGY.getValue());
-
         });
         return new PageImpl<>(resultEntryProjectionList, pageable, patientTestDetailJPAQuery.fetchCount());
     }

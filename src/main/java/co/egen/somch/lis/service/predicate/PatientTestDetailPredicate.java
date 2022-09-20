@@ -11,6 +11,7 @@ import co.egen.somch.lis.utils.ConverterUtils;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.util.CollectionUtils;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -29,6 +30,7 @@ public class PatientTestDetailPredicate {
     }
 
     public static Predicate searchPatientTestDetail(PatientTestDetailDto patientTestDetailDto) {
+
         BooleanBuilder b = new BooleanBuilder();
         if (StringUtils.isNotBlank(patientTestDetailDto.getSearchTerm())) {
             BooleanBuilder booleanBuilder = new BooleanBuilder();
@@ -40,72 +42,60 @@ public class PatientTestDetailPredicate {
                     .or(Q_PATIENT_TEST_DETAIL.patientTest.genderName.containsIgnoreCase(patientTestDetailDto.getSearchTerm()))
                     .or(Q_PATIENT_TEST_DETAIL.sampleCollection.barcodeUid.containsIgnoreCase(patientTestDetailDto.getSearchTerm()))
                     .or(Q_PATIENT_TEST_DETAIL.testItem.itemName.containsIgnoreCase(patientTestDetailDto.getSearchTerm()));
-
             b.and(booleanBuilder);
-
         }
-
         if (Objects.nonNull(patientTestDetailDto.getDepartmentInd())) {
             b.and(Q_PATIENT_TEST_DETAIL.departmentInd.equalsIgnoreCase(patientTestDetailDto.getDepartmentInd()));
         }
-
         if (Objects.nonNull(patientTestDetailDto.getStatus())) {
             b.and(Q_PATIENT_TEST_DETAIL.status.eq(patientTestDetailDto.getStatus()));
         }
-
         if (Objects.nonNull(patientTestDetailDto.getTestItemName())) {
             b.and(Q_PATIENT_TEST_DETAIL.testItem.itemName.containsIgnoreCase(patientTestDetailDto.getTestItemName()));
         }
-
         if (StringUtils.isNotBlank(patientTestDetailDto.getPatientTestId())) {
             b.and(Q_PATIENT_TEST_DETAIL.patientTestId.containsIgnoreCase(patientTestDetailDto.getPatientTestId()));
         }
-
         if (StringUtils.isNotBlank(patientTestDetailDto.getAdmissionNcId())) {
             b.and(Q_PATIENT_TEST_DETAIL.patientTest.admissionNcId.containsIgnoreCase(patientTestDetailDto.getAdmissionNcId()));
         }
-
         if (StringUtils.isNotBlank(patientTestDetailDto.getPatientNcId())) {
             b.and(Q_PATIENT_TEST_DETAIL.patientTest.patientNcId.containsIgnoreCase(patientTestDetailDto.getPatientNcId()));
         }
-
         if (StringUtils.isNotBlank(patientTestDetailDto.getDepartmentId())) {
             b.and(Q_PATIENT_TEST_DETAIL.testItem.departmentId.eq(patientTestDetailDto.getDepartmentId()));
         }
-
         if (StringUtils.isNotBlank(patientTestDetailDto.getPrescriptionNcId())) {
             b.and(Q_PATIENT_TEST_DETAIL.patientTest.prescriptionNcId.containsIgnoreCase(patientTestDetailDto.getPrescriptionNcId()));
         }
-
         if (StringUtils.isNotBlank(patientTestDetailDto.getInvoiceNcId())) {
             b.and(Q_PATIENT_TEST.invoiceNcId.containsIgnoreCase(patientTestDetailDto.getInvoiceNcId()));
         }
-
         if (StringUtils.isNotBlank(patientTestDetailDto.getBarcode())) {
             b.and(Q_PATIENT_TEST_DETAIL.sampleCollection.barcodeUid.containsIgnoreCase(patientTestDetailDto.getBarcode()));
         }
-
         if (Objects.nonNull(patientTestDetailDto.getStartDate()) && Objects.nonNull(patientTestDetailDto.getEndDate())) {
             b.and(Q_PATIENT_TEST_DETAIL.createdDate.between(patientTestDetailDto.getStartDate(), patientTestDetailDto.getEndDate()));
         }
-
         if ((null != patientTestDetailDto.getStatus() && patientTestDetailDto.getStatus().equals(0)) && (null != patientTestDetailDto.getToDate() && null != patientTestDetailDto.getFromDate())) {
             b.and(Q_PATIENT_TEST_DETAIL.createdDate.between(ConverterUtils.atStartOfDateTimeFromString(patientTestDetailDto.getFromDate().split("T")[0], "yyyy-MM-dd"),
                     ConverterUtils.atEndOfDateTimeFromString(patientTestDetailDto.getToDate().split("T")[0], "yyyy-MM-dd")
             ));
         }
-
         if ((null != patientTestDetailDto.getStatus() && !patientTestDetailDto.getStatus().equals(0)) && (null != patientTestDetailDto.getToDate() && null != patientTestDetailDto.getFromDate())) {
             b.and(Q_PATIENT_TEST_DETAIL.collectedAt.between(ConverterUtils.atStartOfDateTimeFromString(patientTestDetailDto.getFromDate().split("T")[0], "yyyy-MM-dd"),
                     ConverterUtils.atEndOfDateTimeFromString(patientTestDetailDto.getToDate().split("T")[0], "yyyy-MM-dd")
             ));
         }
-
         return b;
     }
 
     public static Predicate searchPatientTestDetail(PatientDetailsSearchDto patientDetailsSearchDto) {
+
         BooleanBuilder booleanBuilder = new BooleanBuilder();
+        if (!CollectionUtils.isEmpty(patientDetailsSearchDto.getDepartmentIndList())) {
+            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.departmentInd.in(patientDetailsSearchDto.getDepartmentIndList()));
+        }
         if (Objects.nonNull(patientDetailsSearchDto.getDepartmentInd())) {
             booleanBuilder.and(Q_PATIENT_TEST_DETAIL.departmentInd.equalsIgnoreCase(patientDetailsSearchDto.getDepartmentInd()));
         }
@@ -145,7 +135,6 @@ public class PatientTestDetailPredicate {
                     ConverterUtils.atEndOfDateTimeFromString(patientDetailsSearchDto.getToDate().split("T")[0], "yyyy-MM-dd")
             ));
         }
-
         return booleanBuilder;
     }
 
