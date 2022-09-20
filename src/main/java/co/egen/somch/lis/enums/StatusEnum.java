@@ -12,7 +12,8 @@ public enum StatusEnum {
     SAMPLE_RECOLLECT("Sample Recollect update!"),
     DATA_IS_NOT_FOUND("Data is not found!"),
     UPDATE_SUCCESSFULLY("Update successfully!"),
-    ERROR("ERROR!");
+    ERROR("ERROR!"),
+    ONLY_LAB_ID_IS_WORKING_HERE("Only lab id is working here!");
 
     private final String value;
 

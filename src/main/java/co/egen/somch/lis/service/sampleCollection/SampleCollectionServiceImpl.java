@@ -184,7 +184,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
                 return StatusEnum.SAMPLE_RECEIVED.getValue();
             }
         }
-        return StatusEnum.DATA_IS_NOT_FOUND.getValue();
+        return StatusEnum.ONLY_LAB_ID_IS_WORKING_HERE.getValue();
     }
 
     @Transactional
