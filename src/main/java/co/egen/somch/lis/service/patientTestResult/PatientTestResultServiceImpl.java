@@ -287,6 +287,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
             patientTestDetailDto = patientTestDetailService.getByTestItemIdAndPatientTestId(patientTestResultProjections.get(0).getTestItemId(), pathologyReportRequestDto.getPatientTestId());
             if(testTemplateDto.getTemplateName().equalsIgnoreCase(PathologyReportName.MICROBIOLOGY.getValue())) {
                 microbiologyReportObjProjection = microbiologyResultService.getMicrobiologyResultObjByPatientTestDetailId(patientTestDetailDto.getId());
+                patientTestDto.setMicrobiologyResult(microbiologyReportObjProjection);
                 params.put("microbiologyResult", microbiologyReportObjProjection);
             }
             patientTestDto.setCollectedAt(dateTimeConverter(patientTestDetailDto.getCollectedAt()));
