@@ -1,5 +1,6 @@
 package co.egen.somch.lis.dto;
 
+import co.egen.somch.lis.projection.MicrobiologyReportObjProjection;
 import co.egen.somch.lis.request_dto.SearchDto;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Getter;
@@ -66,4 +67,6 @@ public class PatientTestDto extends SearchDto {
     private String reportUUID;
 
     List<PatientTestDetailDto> patientTestDetailDtoList;
+
+    MicrobiologyReportObjProjection microbiologyResult;
 }

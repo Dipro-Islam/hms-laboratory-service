@@ -24,4 +24,5 @@ public class PatientDetailsSearchDto {
     private Integer page;
     private Integer size = 10;
     private String departmentInd;
+    private List<String> departmentIndList;
 }

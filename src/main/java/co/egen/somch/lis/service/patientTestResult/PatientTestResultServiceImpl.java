@@ -22,12 +22,14 @@ import co.egen.somch.lis.entity.QTestItemAttributeGroup;
 import co.egen.somch.lis.enums.PathologyReportName;
 import co.egen.somch.lis.enums.PathologyStatusEnum;
 import co.egen.somch.lis.exception.NotFoundException;
+import co.egen.somch.lis.projection.MicrobiologyReportObjProjection;
 import co.egen.somch.lis.projection.PathologyReportRequestProjection;
 import co.egen.somch.lis.projection.QPathologyReportRequestProjection;
 import co.egen.somch.lis.proxy.support.RegistrationSupport;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
 import co.egen.somch.lis.repository.PatientTestResultRepository;
 import co.egen.somch.lis.request_dto.PathologyReportRequestDto;
+import co.egen.somch.lis.service.MicrobiologyResult.MicrobiologyResultService;
 import co.egen.somch.lis.service.patientTest.PatientTestService;
 import co.egen.somch.lis.service.patientTestDetail.PatientTestDetailService;
 import co.egen.somch.lis.service.patientTestResultLog.PatientTestResultLogService;
@@ -79,6 +81,8 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
     private final PatientTestDetailRepository patientTestDetailRepository;
     private final PatientTestResultLogService patientTestResultLogService;
     private final RegistrationSupport registrationSupport;
+
+    private final MicrobiologyResultService microbiologyResultService;
 
     @Override
     public PatientTestResultDto savePatientTestResult(PatientTestResultDto patientTestResultDto) {
@@ -209,26 +213,26 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
     public PathologyReportRequestDto getPathologyReportRequestByPatientTestDetailId(String patientTestDetailId) throws JRException {
         final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
         final QTestItem qTestItem = QTestItem.testItem;
-        final BooleanBuilder booleanBuilder = new BooleanBuilder();
-        booleanBuilder.and(qPatientTestDetail.id.eq(patientTestDetailId));
+
 
         final JPAQuery<PatientTestResult> patientTestResultJPAQuery = new JPAQuery<>(entityManager);
-        patientTestResultJPAQuery.from(qPatientTestDetail)
-                .leftJoin(qTestItem).on(qPatientTestDetail.testItemId.eq(qTestItem.id))
-                .where(booleanBuilder);
+
 
         PathologyReportRequestDto pathologyReportRequestDto = new PathologyReportRequestDto();
         PathologyReportRequestProjection pathologyReportRequestProjection =
                 patientTestResultJPAQuery.select(
-                        new QPathologyReportRequestProjection(qPatientTestDetail.patientTestId,
-                                qPatientTestDetail.departmentId,
-                                qTestItem.sampleId,
-                                qTestItem.testTemplateId,
-                                qTestItem.reportGroup,
-                                qPatientTestDetail.reportUUID,
-                                qTestItem.subTemplateId
-                        )
-                ).fetchOne();
+                                new QPathologyReportRequestProjection(qPatientTestDetail.patientTestId,
+                                        qPatientTestDetail.departmentId,
+                                        qTestItem.sampleId,
+                                        qTestItem.testTemplateId,
+                                        qTestItem.reportGroup,
+                                        qPatientTestDetail.reportUUID,
+                                        qTestItem.subTemplateId
+                                )
+                        ).from(qPatientTestDetail)
+                        .leftJoin(qTestItem).on(qPatientTestDetail.testItemId.eq(qTestItem.id))
+                        .where(qPatientTestDetail.id.eq(patientTestDetailId)).fetchOne();
+
         pathologyReportRequestDto.setReportUUID(pathologyReportRequestProjection.getReportUUID());
         pathologyReportRequestDto.setPatientTestId(pathologyReportRequestProjection.getPatientTestId());
         pathologyReportRequestDto.setDepartmentId(pathologyReportRequestProjection.getDepartmentId());
@@ -263,6 +267,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         }
         if(testTemplateDto.getTemplateName().equalsIgnoreCase(PathologyReportName.MICROBIOLOGY.getValue())) {
             patientTestResultProjections = getSingleAttributeItemEmpty(patientTestService.getPatientTestByReportByUUIDForMicrobiology(pathologyReportRequestDto));
+            //MicrobiologyReportObjProjection microbiologyReportObjProjection = microbiologyResultService.getMicrobiologyResultObjByPatientTestDetailId(pareq);
         } else {
             patientTestResultProjections = getSingleAttributeItemEmpty(patientTestService.getPatientTestForReportByUUID(pathologyReportRequestDto));
         }
@@ -273,20 +278,25 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         params.put("patientTestResultProjections", patientTestResultProjections);
         PatientTestDto patientTestDto = patientTestService.getById(pathologyReportRequestDto.getPatientTestId());
         PatientTestDetailDto patientTestDetailDto;
-
+        MicrobiologyReportObjProjection microbiologyReportObjProjection = null;
         if (null != patientTestDto.getDob())
             patientTestDto.setAge(Utils.getAge(patientTestDto.getDob()));
         if (patientTestResultProjections.size() > 0) {
             patientTestDto.setDepartmentName(patientTestResultProjections.get(0).getDepartmentName());
             patientTestDto.setSampleName(patientTestResultProjections.get(0).getTestSampleName());
             patientTestDetailDto = patientTestDetailService.getByTestItemIdAndPatientTestId(patientTestResultProjections.get(0).getTestItemId(), pathologyReportRequestDto.getPatientTestId());
+            if(testTemplateDto.getTemplateName().equalsIgnoreCase(PathologyReportName.MICROBIOLOGY.getValue())) {
+                microbiologyReportObjProjection = microbiologyResultService.getMicrobiologyResultObjByPatientTestDetailId(patientTestDetailDto.getId());
+                patientTestDto.setMicrobiologyResult(microbiologyReportObjProjection);
+                params.put("microbiologyResult", microbiologyReportObjProjection);
+            }
             patientTestDto.setCollectedAt(dateTimeConverter(patientTestDetailDto.getCollectedAt()));
             patientTestDto.setReceivedAt(dateTimeConverter(patientTestDetailDto.getReceivedAt()));
             patientTestDto.setFinalizedAt(dateTimeConverter(patientTestDetailDto.getFinalizedAt()));
             patientTestDto.setReportUUID(patientTestDetailDto.getReportUUID());
         }
 
-        if (testTemplateDto.getTemplateName().equalsIgnoreCase(PathologyReportName.HAEMATOLOGY.getValue())) {
+        if (testTemplateDto.getTemplateName().equalsIgnoreCase(PathologyReportName.HAEMATOLOGY.getValue()) || testTemplateDto.getTemplateName().equalsIgnoreCase(PathologyReportName.MICROBIOLOGY.getValue())) {
             patientTestDto.setTestItemName(patientTestResultProjections.get(0).getTestItemName());
         }
 
