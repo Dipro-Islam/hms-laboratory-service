@@ -39,7 +39,7 @@
 								<pen lineWidth="0.0"/>
 							</box>
 							<textField>
-								<reportElement positionType="Float" x="21" y="33" width="49" height="7" uuid="d11df32f-ab93-41ce-b0c9-51e428658afe">
+								<reportElement positionType="Float" x="21" y="33" width="39" height="7" uuid="d11df32f-ab93-41ce-b0c9-51e428658afe">
 									<property name="com.jaspersoft.studio.unit.height" value="px"/>
 									<printWhenExpression><![CDATA[$F{testShortNameList}!=null || !$F{testShortNameList}.isEmpty()]]></printWhenExpression>
 								</reportElement>
@@ -118,7 +118,7 @@
 								<text><![CDATA[Gender:]]></text>
 							</staticText>
 							<textField>
-								<reportElement positionType="Float" x="70" y="33" width="35" height="7" uuid="a92452c3-62df-4ac1-bc84-ecd4b5536d62">
+								<reportElement positionType="Float" x="80" y="33" width="25" height="7" uuid="a92452c3-62df-4ac1-bc84-ecd4b5536d62">
 									<property name="com.jaspersoft.studio.unit.height" value="px"/>
 									<printWhenExpression><![CDATA[$F{testShortNameList}!=null || !$F{testShortNameList}.isEmpty()]]></printWhenExpression>
 								</reportElement>
@@ -127,6 +127,13 @@
 								</textElement>
 								<textFieldExpression><![CDATA[$F{specimen}]]></textFieldExpression>
 							</textField>
+							<staticText>
+								<reportElement x="60" y="33" width="20" height="7" uuid="526a868f-2b80-49e1-af32-af96346bce31"/>
+								<textElement textAlignment="Left" verticalAlignment="Middle">
+									<font fontName="SansSerif" size="4" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Sample:]]></text>
+							</staticText>
 						</frame>
 					</jr:listContents>
 				</jr:list>
