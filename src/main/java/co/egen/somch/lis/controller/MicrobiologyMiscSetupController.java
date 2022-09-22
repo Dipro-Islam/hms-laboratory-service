@@ -64,6 +64,12 @@ public class MicrobiologyMiscSetupController {
         return apiResponseEntityFactory.getResponse(microbiologyMiscSetupService.getMicrobiologyMiscSetupByIndicator(indicator));
     }
 
+    @GetMapping("/by-key-indicator/{key}/{indicator}")
+    ResponseEntity<ApiResponse<List<MicrobiologyMiscSetupDto>>> getMicrobiologyMiscSetupByKeyAndIndicator(@PathVariable String key, @PathVariable String indicator) {
+        log.info("req get getMicrobiologyMiscSetupByKeyAndIndicator by  key indicator   : {} {}", key, indicator);
+        return apiResponseEntityFactory.getResponse(microbiologyMiscSetupService.getMicrobiologyMiscSetupByKeyAndIndicator(key, indicator));
+    }
+
     @DeleteMapping("/{id}")
     ResponseEntity<ApiResponse<Object>> deleteTestSampleSetup(@PathVariable String id) {
         log.info("req to delete id : {} : ", id);
