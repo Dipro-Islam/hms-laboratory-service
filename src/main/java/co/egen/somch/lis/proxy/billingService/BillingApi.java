@@ -21,6 +21,6 @@ public interface BillingApi {
     @GetMapping("/api/v1/billing/invoice/{invoiceId}")
     ResponseEntity<ApiResponse<InvoiceDto>> getInvoiceInfo(@PathVariable("invoiceId") String invoiceId);
 
-    @PostMapping("/api/v1/billing/invoice/approve-draft-items")
+    @PostMapping("/api/v1/billing/invoice-detail/approve-draft-items")
     ResponseEntity<ApiResponse<List<InvoiceDetailDto>>> approveDraftBillItems(@RequestBody List<String> invoiceDetailIdList);
 }
