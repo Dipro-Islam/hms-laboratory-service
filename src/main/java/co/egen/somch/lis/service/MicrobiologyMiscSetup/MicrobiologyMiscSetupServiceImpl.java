@@ -65,6 +65,14 @@ public class MicrobiologyMiscSetupServiceImpl implements MicrobiologyMiscSetupSe
     }
 
     @Override
+    public List<MicrobiologyMiscSetupDto> getMicrobiologyMiscSetupByKeyAndIndicator(String key, String indicator) {
+        log.info("getMicrobiologyMiscSetupByKeyAndIndicator {} {}", key, indicator);
+        List<MicrobiologyMiscSetupDto> microbiologyMiscSetupDtoArrayList = new ArrayList<>();
+        Predicate microbiologySetupByIndicatorSearchPredicate = MicrobiologyMiscSetupPredicate.findByKeyAndIndicator(key, indicator);
+        return MicrobiologyMiscSetupTransformService.toMicrobiologyMiscSetupDtoList(microbiologyMiscSetupRepository.findAll(microbiologySetupByIndicatorSearchPredicate), microbiologyMiscSetupDtoArrayList);
+    }
+
+    @Override
     public MicrobiologyMiscSetupDto getMicrobiologyMiscSetup(String id) {
         log.info("getMicrobiologyMiscSetup");
         MicrobiologyMiscSetupDto testTemplateDto = new MicrobiologyMiscSetupDto();

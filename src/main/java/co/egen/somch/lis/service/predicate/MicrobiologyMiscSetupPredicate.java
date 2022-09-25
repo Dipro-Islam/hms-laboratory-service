@@ -27,4 +27,15 @@ public class MicrobiologyMiscSetupPredicate {
         }
         return booleanBuilder;
     }
+
+    public static Predicate findByKeyAndIndicator(String key, String indicator) {
+        BooleanBuilder booleanBuilder = new BooleanBuilder();
+        if (StringUtils.isNotBlank(indicator)) {
+            booleanBuilder.and(Q_MICROBIOLOGY_MISC_SETUP.indicator.equalsIgnoreCase(indicator));
+        }
+        if (StringUtils.isNotBlank(key)) {
+            booleanBuilder.and(Q_MICROBIOLOGY_MISC_SETUP.key.equalsIgnoreCase(key));
+        }
+        return booleanBuilder;
+    }
 }

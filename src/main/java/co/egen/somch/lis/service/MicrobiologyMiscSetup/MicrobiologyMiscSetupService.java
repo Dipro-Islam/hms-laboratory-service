@@ -18,4 +18,6 @@ public interface MicrobiologyMiscSetupService {
     List<MicrobiologyMiscSetupDto> getMicrobiologyMiscSetupByKey(String key);
 
     List<MicrobiologyMiscSetupDto> getMicrobiologyMiscSetupByIndicator(String key);
+
+    List<MicrobiologyMiscSetupDto> getMicrobiologyMiscSetupByKeyAndIndicator(String key, String indicator);
 }

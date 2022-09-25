@@ -42,7 +42,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Slf4j
@@ -382,10 +381,10 @@ public class PatientTestServiceImpl implements PatientTestService {
                 )).fetch();
 
         var groupOnePatientTestDetails = testUUIDGenerateHelperProjections.stream()
-                .filter(testUUIDGenerateHelperProjection -> null!=testUUIDGenerateHelperProjection.getReportGroup() && testUUIDGenerateHelperProjection.getReportGroup()==1)
+                .filter(testUUIDGenerateHelperProjection -> null != testUUIDGenerateHelperProjection.getReportGroup() && testUUIDGenerateHelperProjection.getReportGroup() == 1)
                 .collect(Collectors.toList());
         var groupZeroPatientTestDetailsIds = testUUIDGenerateHelperProjections.stream()
-                .filter(testUUIDGenerateHelperProjection -> testUUIDGenerateHelperProjection.getReportGroup() == null || testUUIDGenerateHelperProjection.getReportGroup()==0)
+                .filter(testUUIDGenerateHelperProjection -> testUUIDGenerateHelperProjection.getReportGroup() == null || testUUIDGenerateHelperProjection.getReportGroup() == 0)
                 .map(TestUUIDGenerateHelperProjection::getPatientTestDetailId)
                 .collect(Collectors.toList());
 
@@ -420,7 +419,7 @@ public class PatientTestServiceImpl implements PatientTestService {
                     patientTestDetailRepository.saveAll(patientTestDetails);
             }
         }
-        if(groupZeroPatientTestDetailsIds.size()>0) {
+        if (groupZeroPatientTestDetailsIds.size() > 0) {
             List<PatientTestDetail> patientTestDetailList = listOfIdWisePatientTestDetail(groupZeroPatientTestDetailsIds);
             if (patientTestDetailList.size() > 0) {
                 patientTestDetailList.forEach(patientTestDetail -> {
