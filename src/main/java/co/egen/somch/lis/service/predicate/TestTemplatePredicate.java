@@ -43,4 +43,11 @@ public class TestTemplatePredicate {
         }
         return b;
     }
+
+    public static Predicate findParent() {
+        BooleanBuilder booleanBuilder = new BooleanBuilder();
+        booleanBuilder.and(qTestTemplate.parentId.isNull());
+        return booleanBuilder;
+    }
+
 }

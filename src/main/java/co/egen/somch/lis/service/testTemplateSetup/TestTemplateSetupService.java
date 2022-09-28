@@ -19,4 +19,6 @@ public interface TestTemplateSetupService {
     TestTemplateDto getTestTemplateSetup(String id);
 
     List<TestTemplateDto> getAllTestTemplateSetup();
+
+    List<TestTemplateDto> getAllParentTestTemplateSetup();
 }
