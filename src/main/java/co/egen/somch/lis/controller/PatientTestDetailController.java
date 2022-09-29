@@ -76,7 +76,12 @@ public class PatientTestDetailController {
     @PostMapping("/search-patient-test-detail")
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<Page<PatientTestDetailProjection>>> searchPatientTest(@RequestBody PatientTestDetailDto patientTestDetailDto) {
-        return apiResponseEntityFactory.getResponse(patientTestDetailService.searchPatientTestDetailPage(patientTestDetailDto));
+        try {
+            return apiResponseEntityFactory.getResponse(patientTestDetailService.searchPatientTestDetailPage(patientTestDetailDto));
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            throw new RuntimeException();
+        }
     }
 
     @PostMapping("/list-search")

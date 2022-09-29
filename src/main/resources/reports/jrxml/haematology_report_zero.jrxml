@@ -40,6 +40,9 @@
 	<field name="signatory" class="java.lang.String"/>
 	<field name="testItemName" class="java.lang.String"/>
 	<field name="reportUUID" class="java.lang.String"/>
+	<field name="receivedAtStr" class="java.lang.String"/>
+	<field name="collectedAtStr" class="java.lang.String"/>
+	<field name="finalizedAtStr" class="java.lang.String"/>
 	<background>
 		<band height="11" splitType="Stretch"/>
 	</background>
@@ -234,7 +237,7 @@
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="SansSerif" size="9"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{collectedAt}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{collectedAtStr}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="205" y="90" width="50" height="14" uuid="c69eb2f4-93e6-4011-bde7-dcb335167f00">
@@ -261,14 +264,14 @@
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<textField pattern="dd/MM/yy h:mm a" isBlankWhenNull="true">
-				<reportElement x="260" y="90" width="80" height="14" uuid="4b204afd-afe8-4617-99a0-d738ba24ff32">
+				<reportElement x="260" y="90" width="100" height="14" uuid="4b204afd-afe8-4617-99a0-d738ba24ff32">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<box leftPadding="2" rightPadding="0"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="SansSerif" size="9"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{receivedAt}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{receivedAtStr}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="344" y="90" width="60" height="14" uuid="0387ff91-f410-4a6b-8f17-463b166ebd16">
@@ -300,7 +303,7 @@
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="SansSerif" size="9"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{finalizedAt}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{finalizedAtStr}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="404" y="55" width="5" height="14" uuid="264e1508-c9d5-4543-9610-0b941106d86a">

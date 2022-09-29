@@ -58,6 +58,12 @@ public class PatientTestDto extends SearchDto {
 
     private Date finalizedAt;
 
+    private String receivedAtStr;
+
+    private String collectedAtStr;
+
+    private String finalizedAtStr;
+
     private String finalizedByName;
 
     private String signatory;
