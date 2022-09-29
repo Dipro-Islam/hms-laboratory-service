@@ -1,6 +1,7 @@
 package co.egen.somch.lis.service.patientTestResult;
 
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
+import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.lis.dto.PatientTestDetailDto;
 import co.egen.somch.lis.dto.PatientTestDto;
 import co.egen.somch.lis.dto.PatientTestResultDto;
@@ -58,6 +59,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
 import java.io.InputStream;
+import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.ArrayList;
@@ -326,6 +328,11 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
             patientTestDto.setCollectedAt(dateTimeConverter(patientTestDetailDto.getCollectedAt()));
             patientTestDto.setReceivedAt(dateTimeConverter(patientTestDetailDto.getReceivedAt()));
             patientTestDto.setFinalizedAt(dateTimeConverter(patientTestDetailDto.getFinalizedAt()));
+
+            patientTestDto.setCollectedAtStr(DateUtility.getStringFromDateTime(patientTestDetailDto.getCollectedAt(), "dd-MM-yy hh:mm a"));
+            patientTestDto.setReceivedAtStr(DateUtility.getStringFromDateTime(patientTestDetailDto.getReceivedAt(), "dd-MM-yy hh:mm a"));
+            patientTestDto.setFinalizedAtStr(DateUtility.getStringFromDateTime(patientTestDetailDto.getFinalizedAt(), "dd-MM-yy hh:mm a"));
+
             patientTestDto.setReportUUID(patientTestDetailDto.getReportUUID());
         }
 
