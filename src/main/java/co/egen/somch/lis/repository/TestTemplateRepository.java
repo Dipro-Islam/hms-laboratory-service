@@ -8,4 +8,5 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface TestTemplateRepository extends JpaRepository<TestTemplate, String>,
         QuerydslPredicateExecutor<TestTemplate> {
+
 }

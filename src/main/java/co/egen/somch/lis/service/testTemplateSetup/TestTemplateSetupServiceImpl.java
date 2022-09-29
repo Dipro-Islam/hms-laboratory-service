@@ -7,6 +7,7 @@ import co.egen.somch.lis.exception.NotFoundException;
 import co.egen.somch.lis.repository.TestTemplateRepository;
 import co.egen.somch.lis.service.predicate.TestTemplatePredicate;
 import co.egen.somch.lis.service.transform.TestTemplateSetupTransformService;
+import com.google.common.collect.Lists;
 import com.querydsl.core.types.Predicate;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -57,6 +58,15 @@ public class TestTemplateSetupServiceImpl implements TestTemplateSetupService {
         log.info("getAllTestTemplateSetup");
         List<TestTemplateDto> testTemplateDtoList = new ArrayList<>();
         return TestTemplateSetupTransformService.toTestTemplateDtoList(testTemplateRepository.findAll(), testTemplateDtoList);
+    }
+
+    @Override
+    public List<TestTemplateDto> getAllParentTestTemplateSetup() {
+        log.info("getAllParentTestTemplateSetup");
+        Predicate predicate = TestTemplatePredicate.findParent();
+        List<TestTemplateDto> testTemplateDtoList = new ArrayList<>();
+        return TestTemplateSetupTransformService.toTestTemplateDtoList(Lists.newArrayList(testTemplateRepository.findAll(predicate)),
+                testTemplateDtoList);
     }
 
     @Override
