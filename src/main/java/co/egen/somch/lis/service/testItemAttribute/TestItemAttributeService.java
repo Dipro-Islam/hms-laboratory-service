@@ -20,4 +20,6 @@ public interface TestItemAttributeService {
     TestItemAttributeProjection getTestItemAttribute(String id);
 
     List<TestItemAttributeProjection> getAllTestTestItemAttribute();
+
+    List<TestItemAttributeProjection> getItemAttributeListByTestItemId(String id);
 }

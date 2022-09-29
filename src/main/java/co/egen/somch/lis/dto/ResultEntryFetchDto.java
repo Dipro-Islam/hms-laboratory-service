@@ -13,5 +13,6 @@ public class ResultEntryFetchDto {
     String departmentId;
     String reportUUID;
     Integer reportGroup;
+    String patientTestDetailsId;
 
 }

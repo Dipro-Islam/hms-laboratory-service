@@ -38,4 +38,6 @@ public interface PatientTestResultService {
     PatientTestResultPreviewReportDto generateLaboratoryHematologyPreviewReport(PathologyReportRequestDto pathologyReportRequestDto);
 
     String reportStatusUpdateByReportUUID(ReportStatusUpdateDto reportStatusUpdateDto);
+
+    List<PatientTestResultEntryProjection> getAllPatientTestResultDetailMicrobiology(ResultEntryFetchDto resultEntryFetchDto);
 }

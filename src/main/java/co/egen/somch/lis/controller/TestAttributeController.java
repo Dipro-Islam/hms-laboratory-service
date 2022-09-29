@@ -61,6 +61,12 @@ public class TestAttributeController {
         return apiResponseEntityFactory.getResponse(testItemAttributeService.getAllTestTestItemAttribute());
     }
 
+    @GetMapping("/get-all/by-test-item-id/{id}")
+    ResponseEntity<ApiResponse<List<TestItemAttributeProjection>>> getAllTestItemAttributeByTestItemId(@PathVariable String id) {
+        log.info("req to get all getAllTestItemAttributeByTestItemId by {}", id);
+        return apiResponseEntityFactory.getResponse(testItemAttributeService.getItemAttributeListByTestItemId(id));
+    }
+
     @DeleteMapping("/{id}")
     ResponseEntity<ApiResponse<Object>> deleteTestItemAttributeGroup(@PathVariable String id) {
         log.info("req to delete deleteTestItemAttributeGroup id : {} : ", id);

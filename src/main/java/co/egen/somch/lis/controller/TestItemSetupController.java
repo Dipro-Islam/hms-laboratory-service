@@ -2,7 +2,12 @@ package co.egen.somch.lis.controller;
 
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
-import co.egen.somch.lis.dto.*;
+import co.egen.somch.lis.dto.TestDetailBillingRequestDto;
+import co.egen.somch.lis.dto.TestDetailForBillingDto;
+import co.egen.somch.lis.dto.TestDetailForPrescriptionDto;
+import co.egen.somch.lis.dto.TestDetailSearchDto;
+import co.egen.somch.lis.dto.TestItemDto;
+import co.egen.somch.lis.dto.TestItemSearchDto;
 import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.projection.TestItemProjection;
 import co.egen.somch.lis.service.testItem.TestItemSetupService;
@@ -67,6 +72,12 @@ public class TestItemSetupController {
     ResponseEntity<ApiResponse<Page<TestItemProjection>>> getAllTestItemSetup(@RequestBody TestItemSearchDto testItemSearchDto, Pageable pageable) {
         log.info("req to get all item by pageable data");
         return apiResponseEntityFactory.getResponse(testItemSetupService.getAllTestItemSetup(testItemSearchDto, pageable));
+    }
+
+    @PostMapping("/search/by-name")
+    ResponseEntity<ApiResponse<Page<TestItemProjection>>> getAllTestItemSetupByName(@RequestBody TestItemSearchDto testItemSearchDto, Pageable pageable) {
+        log.info("req to get all item by name and pageable data");
+        return apiResponseEntityFactory.getResponse(testItemSetupService.getAllTestItemSetupByName(testItemSearchDto, pageable));
     }
 
     @GetMapping("/get-all")

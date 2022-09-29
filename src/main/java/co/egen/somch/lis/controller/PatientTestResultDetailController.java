@@ -38,6 +38,12 @@ public class PatientTestResultDetailController {
         return apiResponseEntityFactory.getResponse(patientTestResultService.getAllPatientTestResultDetail(resultEntryFetchDto));
     }
 
+    @PostMapping("/get-reports/microbiology")
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<List<PatientTestResultEntryProjection>>> getAllPatientTestResultDetailMicrobiology(@RequestBody ResultEntryFetchDto resultEntryFetchDto) {
+        return apiResponseEntityFactory.getResponse(patientTestResultService.getAllPatientTestResultDetailMicrobiology(resultEntryFetchDto));
+    }
+
     @PostMapping("/update-test-status")
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> getPatientTestResultDetail(@RequestBody PatientTestResultUpdateStatusDto patientTestResultUpdateStatusDto) {
