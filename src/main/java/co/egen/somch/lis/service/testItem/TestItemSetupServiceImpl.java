@@ -1,8 +1,19 @@
 package co.egen.somch.lis.service.testItem;
 
 import co.egen.somch.common.enums.billing_service.LisDepartmentEnum;
-import co.egen.somch.lis.dto.*;
-import co.egen.somch.lis.entity.*;
+import co.egen.somch.lis.dto.TestDetailBillingRequestDto;
+import co.egen.somch.lis.dto.TestDetailForBillingDto;
+import co.egen.somch.lis.dto.TestDetailForPrescriptionDto;
+import co.egen.somch.lis.dto.TestDetailSearchDto;
+import co.egen.somch.lis.dto.TestItemDto;
+import co.egen.somch.lis.dto.TestItemSearchDto;
+import co.egen.somch.lis.entity.QPatientTest;
+import co.egen.somch.lis.entity.QPatientTestDetail;
+import co.egen.somch.lis.entity.QTestItem;
+import co.egen.somch.lis.entity.QTestSample;
+import co.egen.somch.lis.entity.QTestSampleContainer;
+import co.egen.somch.lis.entity.QTestTemplate;
+import co.egen.somch.lis.entity.TestItem;
 import co.egen.somch.lis.exception.NotFoundException;
 import co.egen.somch.lis.projection.QTestItemProjection;
 import co.egen.somch.lis.projection.TestItemProjection;
@@ -49,6 +60,45 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
     @Override
     public Page<TestItemProjection> getAllTestItemSetup(TestItemSearchDto testItemSearchDto, Pageable pageable) {
         Predicate predicate = TestItemPredicateService.searchTestItemSetup(testItemSearchDto);
+        final QTestItem qTestItem = QTestItem.testItem;
+        final QTestSample qTestSample = QTestSample.testSample;
+        final QTestTemplate qTestTemplate = QTestTemplate.testTemplate;
+        final QTestSampleContainer qTestSampleContainer = QTestSampleContainer.testSampleContainer;
+        final JPAQuery<TestItem> qTestItemJPAQuery = new JPAQuery<>(entityManager);
+        qTestItemJPAQuery.from(qTestItem)
+                .leftJoin(qTestSample).on(qTestItem.testSample.id.eq(qTestSample.id))
+                .leftJoin(qTestTemplate).on(qTestItem.testTemplate.id.eq(qTestTemplate.id))
+                .leftJoin(qTestSampleContainer).on(qTestItem.testSampleContainer.id.eq(qTestSampleContainer.id))
+                .where(predicate).orderBy(qTestTemplate.createdDate.desc())
+                .limit(pageable.getPageSize())
+                .offset(pageable.getOffset());
+
+        List<TestItemProjection> testItemProjectionList = qTestItemJPAQuery.select(new QTestItemProjection(
+                qTestItem.id,
+                qTestItem.itemId,
+                qTestItem.testItemCode,
+                qTestItem.itemName,
+                qTestItem.departmentId,
+                qTestItem.departmentName,
+                qTestItem.testItemRate,
+                qTestSample.sampleName,
+                qTestItem.sampleId,
+                qTestSampleContainer.sampleContainerName,
+                qTestItem.sampleContainerId,
+                qTestTemplate.templateName,
+                qTestItem.testTemplateId,
+                qTestItem.normalReportTime,
+                qTestItem.urgentReportTime,
+                qTestItem.sampleCollectionNote,
+                qTestItem.enabled
+        )).fetch();
+        return new PageImpl<>(testItemProjectionList, pageable, qTestItemJPAQuery.stream().count());
+//        return TestItemTransformSetupService.toTestItemDtoPage(testItemRepository.findAll(predicate, pageable), pageable);
+    }
+
+    @Override
+    public Page<TestItemProjection> getAllTestItemSetupByName(TestItemSearchDto testItemSearchDto, Pageable pageable) {
+        Predicate predicate = TestItemPredicateService.searchTestItemSetupByName(testItemSearchDto);
         final QTestItem qTestItem = QTestItem.testItem;
         final QTestSample qTestSample = QTestSample.testSample;
         final QTestTemplate qTestTemplate = QTestTemplate.testTemplate;

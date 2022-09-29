@@ -11,5 +11,5 @@ import lombok.experimental.Accessors;
 @Accessors(chain = true)
 public class TestItemSearchDto {
 
-    private String globalText;
+    private String globalSearchText;
 }

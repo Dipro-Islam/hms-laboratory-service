@@ -1,6 +1,11 @@
 package co.egen.somch.lis.service.testItem;
 
-import co.egen.somch.lis.dto.*;
+import co.egen.somch.lis.dto.TestDetailBillingRequestDto;
+import co.egen.somch.lis.dto.TestDetailForBillingDto;
+import co.egen.somch.lis.dto.TestDetailForPrescriptionDto;
+import co.egen.somch.lis.dto.TestDetailSearchDto;
+import co.egen.somch.lis.dto.TestItemDto;
+import co.egen.somch.lis.dto.TestItemSearchDto;
 import co.egen.somch.lis.entity.TestItem;
 import co.egen.somch.lis.projection.TestItemProjection;
 import org.springframework.data.domain.Page;
@@ -30,4 +35,6 @@ public interface TestItemSetupService {
     List<TestDetailForBillingDto> testDetailListForBilling(TestDetailBillingRequestDto testDetailBillingRequestDto);
 
     List<TestDetailForPrescriptionDto> testDetailByPrescription(TestDetailSearchDto search);
+
+    Page<TestItemProjection> getAllTestItemSetupByName(TestItemSearchDto testItemSearchDto, Pageable pageable);
 }

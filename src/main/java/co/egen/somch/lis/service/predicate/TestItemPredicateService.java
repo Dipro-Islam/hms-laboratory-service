@@ -14,15 +14,25 @@ public class TestItemPredicateService {
 
     public static Predicate searchTestItemSetup(TestItemSearchDto testItemSearchDto) {
         BooleanBuilder b = new BooleanBuilder();
-        if (null != testItemSearchDto.getGlobalText() && StringUtils.isNotBlank(testItemSearchDto.getGlobalText())) {
+        if (null != testItemSearchDto.getGlobalSearchText() && StringUtils.isNotBlank(testItemSearchDto.getGlobalSearchText())) {
             BooleanBuilder storeBB = new BooleanBuilder();
-            storeBB.or(Q_TEST_ITEM.testItemRate.like("%" + testItemSearchDto.getGlobalText() + "%"))
-                    .or(Q_TEST_ITEM.departmentId.like("%" + testItemSearchDto.getGlobalText() + "%"))
-                    .or(Q_TEST_ITEM.testItemCode.like("%" + testItemSearchDto.getGlobalText() + "%"))
-                    .or(Q_TEST_ITEM.testSample.sampleName.like("%" + testItemSearchDto.getGlobalText() + "%"))
-                    .or(Q_TEST_ITEM.testSampleContainer.sampleContainerName.like("%" + testItemSearchDto.getGlobalText() + "%"))
-                    .or(Q_TEST_ITEM.testTemplate.templateName.like("%" + testItemSearchDto.getGlobalText() + "%"))
+            storeBB.or(Q_TEST_ITEM.testItemRate.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
+                    .or(Q_TEST_ITEM.departmentId.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
+                    .or(Q_TEST_ITEM.testItemCode.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
+                    .or(Q_TEST_ITEM.testSample.sampleName.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
+                    .or(Q_TEST_ITEM.testSampleContainer.sampleContainerName.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
+                    .or(Q_TEST_ITEM.testTemplate.templateName.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
             ;
+            b.and(storeBB);
+        }
+        return b;
+    }
+
+    public static Predicate searchTestItemSetupByName(TestItemSearchDto testItemSearchDto) {
+        BooleanBuilder b = new BooleanBuilder();
+        if (null != testItemSearchDto.getGlobalSearchText() && StringUtils.isNotBlank(testItemSearchDto.getGlobalSearchText())) {
+            BooleanBuilder storeBB = new BooleanBuilder();
+            storeBB.or(Q_TEST_ITEM.itemName.toLowerCase().like("%" + testItemSearchDto.getGlobalSearchText().toLowerCase() + "%"));
             b.and(storeBB);
         }
         return b;
