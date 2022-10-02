@@ -1,5 +1,6 @@
 package co.egen.somch.lis.service.predicate;
 
+import co.egen.somch.lis.dto.MicrobiologyMiscSetupDto;
 import co.egen.somch.lis.entity.QMicrobiologyMiscSetup;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
@@ -38,4 +39,19 @@ public class MicrobiologyMiscSetupPredicate {
         }
         return booleanBuilder;
     }
+
+    public static Predicate searchMicrobiologyMiscSetup(MicrobiologyMiscSetupDto microbiologyMiscSetupDto) {
+        BooleanBuilder booleanBuilder = new BooleanBuilder();
+        if (StringUtils.isNotBlank(microbiologyMiscSetupDto.getKey())) {
+            booleanBuilder.and(Q_MICROBIOLOGY_MISC_SETUP.key.equalsIgnoreCase(microbiologyMiscSetupDto.getKey()));
+        }
+        if (StringUtils.isNotBlank(microbiologyMiscSetupDto.getValue())) {
+            booleanBuilder.and(Q_MICROBIOLOGY_MISC_SETUP.key.equalsIgnoreCase(microbiologyMiscSetupDto.getValue()));
+        }
+        if (StringUtils.isNotBlank(microbiologyMiscSetupDto.getIndicator())) {
+            booleanBuilder.and(Q_MICROBIOLOGY_MISC_SETUP.key.equalsIgnoreCase(microbiologyMiscSetupDto.getIndicator()));
+        }
+        return booleanBuilder;
+    }
+
 }
