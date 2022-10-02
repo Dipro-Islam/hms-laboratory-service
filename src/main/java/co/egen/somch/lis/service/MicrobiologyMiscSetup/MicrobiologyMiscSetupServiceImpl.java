@@ -9,6 +9,9 @@ import co.egen.somch.lis.service.transform.MicrobiologyMiscSetupTransformService
 import com.querydsl.core.types.Predicate;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -77,5 +80,15 @@ public class MicrobiologyMiscSetupServiceImpl implements MicrobiologyMiscSetupSe
         log.info("getMicrobiologyMiscSetup");
         MicrobiologyMiscSetupDto testTemplateDto = new MicrobiologyMiscSetupDto();
         return MicrobiologyMiscSetupTransformService.toMicrobiologyMiscSetupDto(microbiologyMiscSetupRepository.findById(id).orElseThrow(() -> new NotFoundException("MicrobiologyMiscSetup", "id", id)), testTemplateDto);
+    }
+
+    @Override
+    public Page<MicrobiologyMiscSetupDto> searchMiscSetup(MicrobiologyMiscSetupDto microbiologyMiscSetupDto) {
+        if (microbiologyMiscSetupDto == null) {
+            throw new IllegalArgumentException("analyzerDto cannot be empty!");
+        }
+        Pageable pageable = PageRequest.of(microbiologyMiscSetupDto.getPage(), microbiologyMiscSetupDto.getSize());
+        Predicate searchMicrobiologyMiscSetup = MicrobiologyMiscSetupPredicate.searchMicrobiologyMiscSetup(microbiologyMiscSetupDto);
+        return MicrobiologyMiscSetupTransformService.totoMicrobiologyMiscSetupDtoPage(microbiologyMiscSetupRepository.findAll(searchMicrobiologyMiscSetup, pageable), pageable);
     }
 }
