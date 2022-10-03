@@ -66,6 +66,12 @@ public class TestTemplateSetupController {
         return apiResponseEntityFactory.getResponse(testTemplateSetupService.getAllParentTestTemplateSetup());
     }
 
+    @GetMapping("/get-all-enabled")
+    ResponseEntity<ApiResponse<List<TestTemplateDto>>> getAllEnabledParentTestTemplate() {
+        log.info("getAllEnabledParentTestTemplate");
+        return apiResponseEntityFactory.getResponse(testTemplateSetupService.getAllParentTestTemplateSetup());
+    }
+
     @DeleteMapping("/{id}")
     ResponseEntity<ApiResponse<Object>> deleteTestTemplateSetup(@PathVariable String id) {
         log.info("req to delete id : {} : ", id);

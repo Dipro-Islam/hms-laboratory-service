@@ -21,4 +21,6 @@ public interface TestTemplateSetupService {
     List<TestTemplateDto> getAllTestTemplateSetup();
 
     List<TestTemplateDto> getAllParentTestTemplateSetup();
+
+    List<TestTemplateDto> getAllParentTestTemplateByEnabled();
 }

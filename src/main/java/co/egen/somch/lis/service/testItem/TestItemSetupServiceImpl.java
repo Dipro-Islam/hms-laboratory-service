@@ -32,6 +32,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -133,6 +134,12 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
         )).fetch();
         return new PageImpl<>(testItemProjectionList, pageable, qTestItemJPAQuery.stream().count());
 //        return TestItemTransformSetupService.toTestItemDtoPage(testItemRepository.findAll(predicate, pageable), pageable);
+    }
+
+    @Override
+    public Page<TestItemDto> getAllTestItemByEnabled(TestItemSearchDto testItemSearchDto, Pageable pageable) {
+        Predicate predicate = TestItemPredicateService.searchEnabledTestItem(testItemSearchDto);
+        return TestItemTransformSetupService.toTestItemDtoPage(testItemRepository.findAll(predicate, pageable), pageable);
     }
 
     @Override

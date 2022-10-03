@@ -75,4 +75,12 @@ public class TestTemplateSetupServiceImpl implements TestTemplateSetupService {
         TestTemplateDto TestTemplateDto = new TestTemplateDto();
         return TestTemplateSetupTransformService.toTestTemplateDto(testTemplateRepository.findById(id).orElseThrow(() -> new NotFoundException("Test Sample", "id", id)), TestTemplateDto);
     }
+
+    @Override
+    public List<TestTemplateDto> getAllParentTestTemplateByEnabled() {
+        log.info("getAllParentTestTemplateByEnabled");
+        Predicate predicate = TestTemplatePredicate.findParentByEnabled();
+        return TestTemplateSetupTransformService.toTestTemplateDtoList(Lists.newArrayList(testTemplateRepository.findAll(predicate)),
+                new ArrayList<>());
+    }
 }

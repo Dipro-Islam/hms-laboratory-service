@@ -50,4 +50,11 @@ public class TestTemplatePredicate {
         return booleanBuilder;
     }
 
+    public static Predicate findParentByEnabled() {
+        BooleanBuilder booleanBuilder = new BooleanBuilder();
+        booleanBuilder.and(qTestTemplate.parentId.isNull());
+        booleanBuilder.and(qTestTemplate.enabled.eq(true));
+        return booleanBuilder;
+    }
+
 }

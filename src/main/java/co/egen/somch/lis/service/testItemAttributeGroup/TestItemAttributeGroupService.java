@@ -19,4 +19,6 @@ public interface TestItemAttributeGroupService {
     List<TestItemAttributeGroupDto> getAllTestItemAttributeGroup();
 
     Page<TestItemAttributeGroupDto> getTestItemAttributeGroupPage(GlobalTextSearchDto globalTextSearchDto, Pageable pageable);
+
+    List<TestItemAttributeGroupDto> getAllTestItemAttributeGroupByEnabled(Boolean enabled);
 }

@@ -37,4 +37,6 @@ public interface TestItemSetupService {
     List<TestDetailForPrescriptionDto> testDetailByPrescription(TestDetailSearchDto search);
 
     Page<TestItemProjection> getAllTestItemSetupByName(TestItemSearchDto testItemSearchDto, Pageable pageable);
+
+    Page<TestItemDto> getAllTestItemByEnabled(TestItemSearchDto testItemSearchDto, Pageable pageable);
 }
