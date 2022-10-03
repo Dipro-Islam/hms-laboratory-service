@@ -32,6 +32,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -136,6 +137,12 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
     }
 
     @Override
+    public Page<TestItemDto> getAllTestItemByEnabled(TestItemSearchDto testItemSearchDto, Pageable pageable) {
+        Predicate predicate = TestItemPredicateService.searchEnabledTestItem(testItemSearchDto);
+        return TestItemTransformSetupService.toTestItemDtoPage(testItemRepository.findAll(predicate, pageable), pageable);
+    }
+
+    @Override
     public List<TestItemProjection> getAllTestItemSetup() {
         final QTestItem qTestItem = QTestItem.testItem;
         final QTestSample qTestSample = QTestSample.testSample;
@@ -207,9 +214,15 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
     public List<TestDetailForPrescriptionDto> testDetailForPrescription(TestDetailSearchDto search) {
         JPAQuery<TestItem> query = new JPAQuery<>(entityManager);
         QTestItem qTestItem = QTestItem.testItem;
+        BooleanBuilder booleanBuilder = new BooleanBuilder();
+        BooleanBuilder booleanBuilder1 = new BooleanBuilder();
+        BooleanBuilder booleanBuilder2 = new BooleanBuilder();
+        booleanBuilder1.and(qTestItem.itemName.containsIgnoreCase(search.getSearch()).or(qTestItem.testItemCode.containsIgnoreCase(search.getSearch())).or(qTestItem.departmentName.containsIgnoreCase(search.getSearch())));
+        booleanBuilder2.and(qTestItem.enabled.eq(true));
+        booleanBuilder.and(booleanBuilder1).and(booleanBuilder2);
         return query
                 .from(qTestItem)
-                .where(qTestItem.itemName.containsIgnoreCase(search.getSearch()).or(qTestItem.testItemCode.containsIgnoreCase(search.getSearch())).or(qTestItem.departmentName.containsIgnoreCase(search.getSearch())))
+                .where(booleanBuilder)
                 .fetch()
                 .stream()
                 .map(testItem -> TestItemTransformSetupService.toTestDetailForPrescriptionDto(testItem, new TestDetailForPrescriptionDto()))
@@ -221,6 +234,8 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
         QTestItem ti = QTestItem.testItem;
 
         BooleanBuilder booleanBuilder = new BooleanBuilder();
+        BooleanBuilder booleanBuilder1 = new BooleanBuilder();
+        BooleanBuilder booleanBuilder2 = new BooleanBuilder();
         if (!search.getLisDepartmentEnums().isEmpty()) {
             for (LisDepartmentEnum lisDepartmentEnum : search.getLisDepartmentEnums()) {
                 if (lisDepartmentEnum.getValue().equals(Constants.LABORATORY)) {
@@ -233,7 +248,9 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
             }
         }
 
-        booleanBuilder.and(ti.itemName.containsIgnoreCase(search.getSearch()).or(ti.testItemCode.containsIgnoreCase(search.getSearch())).or(ti.departmentName.containsIgnoreCase(search.getSearch())));
+        booleanBuilder1.and(ti.itemName.containsIgnoreCase(search.getSearch()).or(ti.testItemCode.containsIgnoreCase(search.getSearch())).or(ti.departmentName.containsIgnoreCase(search.getSearch())));
+        booleanBuilder2.and(ti.enabled.eq(true));
+        booleanBuilder.and(booleanBuilder1).and(booleanBuilder2);
 
         return query
                 .from(ti)
@@ -249,11 +266,19 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
         QPatientTest qPatientTest = QPatientTest.patientTest;
         QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
         QTestItem qTestItem = QTestItem.testItem;
+
+        BooleanBuilder booleanBuilder = new BooleanBuilder();
+        BooleanBuilder booleanBuilder1 = new BooleanBuilder();
+        BooleanBuilder booleanBuilder2 = new BooleanBuilder();
+        booleanBuilder1.or(qPatientTest.prescriptionNcId.eq(search.getPrescriptionNcId()));
+        booleanBuilder2.and(qTestItem.enabled.eq(true));
+        booleanBuilder.and(booleanBuilder1).and(booleanBuilder2);
+
         return query
                 .from(qTestItem)
                 .join(qPatientTestDetail).on(qPatientTestDetail.testItemId.eq(qTestItem.id))
                 .join(qPatientTest).on(qPatientTestDetail.patientTestId.eq(qPatientTest.id))
-                .where(qPatientTest.prescriptionNcId.eq(search.getPrescriptionNcId()))
+                .where(booleanBuilder)
                 .fetch()
                 .stream()
                 .map(testItem -> TestItemTransformSetupService.toTestDetailForPrescriptionDto(testItem, new TestDetailForPrescriptionDto()))
@@ -264,6 +289,8 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
         JPAQuery<TestItem> query = new JPAQuery<>(entityManager);
         QTestItem ti = QTestItem.testItem;
         BooleanBuilder booleanBuilder = new BooleanBuilder();
+        BooleanBuilder booleanBuilder1 = new BooleanBuilder();
+        BooleanBuilder booleanBuilder2 = new BooleanBuilder();
         if (!testDetailBillingRequestDto.getLisDepartmentEnums().isEmpty()) {
             for (LisDepartmentEnum lisDepartmentEnum : testDetailBillingRequestDto.getLisDepartmentEnums()) {
                 if (lisDepartmentEnum.getValue().equals(Constants.LABORATORY)) {
@@ -276,7 +303,9 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
             }
         }
 
-        booleanBuilder.and(ti.id.in(testDetailBillingRequestDto.getIds()));
+        booleanBuilder1.and(ti.id.in(testDetailBillingRequestDto.getIds()));
+        booleanBuilder2.and(ti.enabled.eq(true));
+        booleanBuilder.and(booleanBuilder1).and(booleanBuilder2);
 
         return query
                 .from(ti)

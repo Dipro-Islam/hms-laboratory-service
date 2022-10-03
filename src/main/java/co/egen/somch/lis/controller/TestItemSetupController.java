@@ -86,6 +86,12 @@ public class TestItemSetupController {
         return apiResponseEntityFactory.getResponse(testItemSetupService.getAllTestItemSetup());
     }
 
+    @PostMapping("/search/all-enabled")
+    ResponseEntity<ApiResponse<Page<TestItemDto>>> searchAllEnabledTestItem(@RequestBody TestItemSearchDto testItemSearchDto, Pageable pageable) {
+        log.info("req to search all enabled item by pageable data");
+        return apiResponseEntityFactory.getResponse(testItemSetupService.getAllTestItemByEnabled(testItemSearchDto, pageable));
+    }
+
     @DeleteMapping("/{id}")
     ResponseEntity<ApiResponse<Object>> deleteTestItemSetup(@PathVariable String id) {
         log.info("req to delete item id : {} : ", id);

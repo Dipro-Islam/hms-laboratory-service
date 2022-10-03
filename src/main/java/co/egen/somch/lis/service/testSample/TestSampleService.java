@@ -10,6 +10,7 @@ import co.egen.somch.lis.service.transform.TestSampleTransformSetupService;
 import com.querydsl.core.types.Predicate;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.xpath.operations.Bool;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -58,5 +59,9 @@ public class TestSampleService {
     public List<TestSampleSetupDto> getAllSampleSetup() {
         List<TestSampleSetupDto> testSampleSetupDtos = new ArrayList<>();
         return TestSampleTransformSetupService.toTestSampleDtoList(testSampleRepository.findAll(), testSampleSetupDtos);
+    }
+
+    public List<TestSampleSetupDto> getAllSampleSetupByEnabled(Boolean enabled) {
+        return TestSampleTransformSetupService.toTestSampleDtoList(testSampleRepository.findAllByEnabled(enabled), new ArrayList<>());
     }
 }

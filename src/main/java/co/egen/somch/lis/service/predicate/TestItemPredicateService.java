@@ -28,6 +28,23 @@ public class TestItemPredicateService {
         return b;
     }
 
+    public static Predicate searchEnabledTestItem(TestItemSearchDto testItemSearchDto) {
+        BooleanBuilder b = new BooleanBuilder();
+        if (null != testItemSearchDto.getGlobalSearchText() && StringUtils.isNotBlank(testItemSearchDto.getGlobalSearchText())) {
+            BooleanBuilder storeBB = new BooleanBuilder();
+            storeBB.or(Q_TEST_ITEM.testItemRate.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
+                    .or(Q_TEST_ITEM.departmentId.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
+                    .or(Q_TEST_ITEM.testItemCode.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
+                    .or(Q_TEST_ITEM.testSample.sampleName.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
+                    .or(Q_TEST_ITEM.testSampleContainer.sampleContainerName.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
+                    .or(Q_TEST_ITEM.testTemplate.templateName.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
+            ;
+            b.and(storeBB);
+        }
+        b.and(Q_TEST_ITEM.enabled.eq(true));
+        return b;
+    }
+
     public static Predicate searchTestItemSetupByName(TestItemSearchDto testItemSearchDto) {
         BooleanBuilder b = new BooleanBuilder();
         if (null != testItemSearchDto.getGlobalSearchText() && StringUtils.isNotBlank(testItemSearchDto.getGlobalSearchText())) {

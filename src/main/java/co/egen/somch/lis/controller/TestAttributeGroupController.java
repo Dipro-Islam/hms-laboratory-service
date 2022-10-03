@@ -60,6 +60,12 @@ public class TestAttributeGroupController {
         return apiResponseEntityFactory.getResponse(testItemAttributeGroupService.getAllTestItemAttributeGroup());
     }
 
+    @GetMapping("/get-all-enabled")
+    ResponseEntity<ApiResponse<List<TestItemAttributeGroupDto>>> getAllTestItemAttributeGroupByEnabled() {
+        log.info("req to get all TestItemAttributeGroupDto by pageable data");
+        return apiResponseEntityFactory.getResponse(testItemAttributeGroupService.getAllTestItemAttributeGroupByEnabled(true));
+    }
+
     @DeleteMapping("/{id}")
     ResponseEntity<ApiResponse<Object>> deleteTestItemAttributeGroup(@PathVariable String id) {
         log.info("req to delete TestItemAttributeGroupDto id : {} : ", id);

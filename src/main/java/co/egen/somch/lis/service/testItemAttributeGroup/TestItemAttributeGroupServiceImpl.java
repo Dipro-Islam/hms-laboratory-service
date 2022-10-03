@@ -54,6 +54,11 @@ public class TestItemAttributeGroupServiceImpl implements TestItemAttributeGroup
     }
 
     @Override
+    public List<TestItemAttributeGroupDto> getAllTestItemAttributeGroupByEnabled(Boolean enabled) {
+        return TestItemAttributeGroupTransformService.toTestAttributeGroupDtoList(testItemAttributeGroupRepository.findAllByEnabled(enabled), new ArrayList<>());
+    }
+
+    @Override
     public Page<TestItemAttributeGroupDto> getTestItemAttributeGroupPage(GlobalTextSearchDto globalTextSearchDto, Pageable pageable) {
         log.info("getTestItemAttributeGroupPage");
         Predicate predicate = TestAttributeGroupPredicate.searchTestItemAttributeGroup(globalTextSearchDto);
