@@ -133,4 +133,31 @@ public class TestItemAttributeServiceImpl implements TestItemAttributeService {
 
     }
 
+    @Override
+    public List<TestItemAttributeProjection> getItemAttributeListByTestItemId(String id) {
+        final QTestItemAttribute qTestItemAttribute = QTestItemAttribute.testItemAttribute;
+        final QTestItem qTestItem = QTestItem.testItem;
+        final QTestItemAttributeGroup qTestItemAttributeGroup = QTestItemAttributeGroup.testItemAttributeGroup;
+        final JPAQuery<TestItem> qTestItemJPAQuery = new JPAQuery<>(entityManager);
+        return qTestItemJPAQuery.from(qTestItemAttribute)
+                .leftJoin(qTestItem).on(qTestItemAttribute.testItem.id.eq(qTestItem.id))
+                .leftJoin(qTestItemAttributeGroup).on(qTestItemAttribute.testItemAttributeGroup.id.eq(qTestItemAttributeGroup.id))
+                .where(qTestItemAttribute.testItemId.eq(id)).select(new QTestItemAttributeProjection(
+                        qTestItemAttribute.id,
+                        qTestItem.id,
+                        qTestItemAttribute.attributeSerialNo,
+                        qTestItemAttribute.attributeName,
+                        qTestItemAttribute.attributeGroupSerialNo,
+                        qTestItemAttributeGroup.id,
+                        qTestItemAttribute.defaultValue,
+                        qTestItemAttribute.resultUnit,
+                        qTestItemAttribute.normalRange,
+                        qTestItemAttribute.showInd,
+                        qTestItemAttribute.hideResultInd,
+                        qTestItemAttribute.enabled
+                )).fetch();
+
+
+    }
+
 }

@@ -60,6 +60,12 @@ public class TestTemplateSetupController {
         return apiResponseEntityFactory.getResponse(testTemplateSetupService.getAllTestTemplateSetup());
     }
 
+    @GetMapping("/get-all-parent")
+    ResponseEntity<ApiResponse<List<TestTemplateDto>>> getAllParentTestTemplateSetup() {
+        log.info("req to get all getAllParentTestTemplateSetup by pageable data");
+        return apiResponseEntityFactory.getResponse(testTemplateSetupService.getAllParentTestTemplateSetup());
+    }
+
     @DeleteMapping("/{id}")
     ResponseEntity<ApiResponse<Object>> deleteTestTemplateSetup(@PathVariable String id) {
         log.info("req to delete id : {} : ", id);

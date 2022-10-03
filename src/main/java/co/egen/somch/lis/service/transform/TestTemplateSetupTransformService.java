@@ -19,8 +19,8 @@ public class TestTemplateSetupTransformService {
                 .setReportPrintFile(testTemplate.getReportPrintFile())
                 .setReportTitle(testTemplate.getReportTitle())
                 .setTestMethod(testTemplate.getTestMethod())
-                .setReportComment(testTemplate.getReportComment());
-
+                .setReportComment(testTemplate.getReportComment())
+                .setParentId(testTemplate.getParentId());
     }
 
     public static TestTemplate toTestTemplate(TestTemplate testTemplate, TestTemplateDto testTemplateDto) {
@@ -32,7 +32,8 @@ public class TestTemplateSetupTransformService {
                 .setReportPrintFile(testTemplateDto.getReportPrintFile())
                 .setReportTitle(testTemplateDto.getReportTitle())
                 .setTestMethod(testTemplateDto.getTestMethod())
-                .setReportComment(testTemplateDto.getReportComment());
+                .setReportComment(testTemplateDto.getReportComment())
+                .setParentId(testTemplateDto.getParentId());
     }
 
     public static List<TestTemplateDto> toTestTemplateDtoList(List<TestTemplate> testTemplateList, List<TestTemplateDto> testTemplateDtoList) {

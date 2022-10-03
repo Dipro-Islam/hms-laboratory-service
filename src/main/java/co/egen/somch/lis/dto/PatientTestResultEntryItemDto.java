@@ -21,5 +21,6 @@ public class PatientTestResultEntryItemDto {
     String result1;
     String result2;
     String result3;
+    String patientTestDetailId;
     Integer showInd;
 }

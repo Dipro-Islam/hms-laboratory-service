@@ -7,7 +7,9 @@ import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.service.MicrobiologyMiscSetup.MicrobiologyMiscSetupService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -76,4 +78,11 @@ public class MicrobiologyMiscSetupController {
         microbiologyMiscSetupService.deleteMicrobiologyMiscSetup(id);
         return apiResponseEntityFactory.deleteResponse();
     }
+
+    @PostMapping("/search")
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<Page<MicrobiologyMiscSetupDto>>> searchMicrobiologyMiscSetup(@RequestBody MicrobiologyMiscSetupDto microbiologyMiscSetupDto) {
+        return apiResponseEntityFactory.getResponse(microbiologyMiscSetupService.searchMiscSetup(microbiologyMiscSetupDto));
+    }
 }
+
