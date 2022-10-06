@@ -4,7 +4,6 @@ import co.egen.somch.common.utill.AgeUtil;
 import co.egen.somch.lis.dto.PatientTestDetailDto;
 import co.egen.somch.lis.dto.ReportEntryDetailDto;
 import co.egen.somch.lis.entity.PatientTestDetail;
-import co.egen.somch.lis.entity.PatientTestResult;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -80,7 +79,7 @@ public class PatientTestDetailTransformService {
                 .setPatientName(entity.getPatientTest().getPatientName())
                 .setGenderName(entity.getPatientTest().getGenderName())
                 .setPatientAge(entity.getPatientTest().getDob() != null ? AgeUtil.getAge(entity.getPatientTest().getDob(), LocalDate.now(), AgeUtil.AGE_SHORT_FORMATTER) : "")
-                .setPrescriptionNcId(entity.getPrescriptionNcId())
+                .setPrescriptionNcId(entity.getPatientTest().getPrescriptionNcId())
                 .setAdmissionNcId(entity.getPatientTest().getAdmissionNcId())
                 .setBarcodeNcId(entity.getSampleCollection().getBarcodeUid())
                 .setReportText(entity.getReportText())

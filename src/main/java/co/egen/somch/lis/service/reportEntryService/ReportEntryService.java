@@ -3,7 +3,11 @@ package co.egen.somch.lis.service.reportEntryService;
 import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.lis.controller.requestDto.ReportEntryDto;
 import co.egen.somch.lis.dto.ReportEntryDetailDto;
-import co.egen.somch.lis.entity.*;
+import co.egen.somch.lis.entity.PatientTestDetail;
+import co.egen.somch.lis.entity.QPatientTest;
+import co.egen.somch.lis.entity.QPatientTestDetail;
+import co.egen.somch.lis.entity.QSampleCollection;
+import co.egen.somch.lis.entity.QTestItem;
 import co.egen.somch.lis.enums.PathologyStatusEnum;
 import co.egen.somch.lis.proxy.support.RegistrationSupport;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
@@ -39,7 +43,6 @@ public class ReportEntryService {
         QPatientTestDetail ptd=QPatientTestDetail.patientTestDetail;
         QTestItem ti=QTestItem.testItem;
         QSampleCollection sc=QSampleCollection.sampleCollection;
-
 
         var patientTestDetail=query.from(ptd)
                 .innerJoin(ptd.patientTest,pt).fetchJoin()
