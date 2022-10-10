@@ -27,17 +27,17 @@ public class TestItemDto {
     private Double testItemRate;
     private String departmentId;
     private String departmentName;
-    private TestSample testSample;
+    private TestSampleDto testSampleDto;
     private String sampleId;
-    private TestSampleContainer testSampleContainer;
+    private TestSampleContainerDto testSampleContainerDto;
     private String sampleContainerId;
-    private TestTemplate testTemplate;
+    private TestTemplateDto testTemplateDto;
     private String testTemplateId;
     private Integer normalReportTime;
     private Integer urgentReportTime;
     private String sampleCollectionNote;
-    private List<TestItemAttribute> testItemAttributeList;
-    private List<AnalyzerAttributeAligning> analyzerAttributeAligningList;
-    private List<PatientTestDetail> patientTestDetailList;
-    private List<PatientTestResult> patientTestResultList;
+    private List<TestItemAttributeDto> testItemAttributeDtoList;
+    private List<AnalyzerAttributeAligningDto> analyzerAttributeAligningDtoList;
+    private List<PatientTestDetailDto> patientTestDetailDtoList;
+    private List<PatientTestResultDto> patientTestResultDtoList;
 }

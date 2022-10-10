@@ -28,7 +28,7 @@ public class TestItemPredicateService {
         return b;
     }
 
-    public static Predicate searchEnabledTestItem(TestItemSearchDto testItemSearchDto) {
+    public static Predicate wsearchEnabledTestItem(TestItemSearchDto testItemSearchDto) {
         BooleanBuilder b = new BooleanBuilder();
         if (null != testItemSearchDto.getGlobalSearchText() && StringUtils.isNotBlank(testItemSearchDto.getGlobalSearchText())) {
             BooleanBuilder storeBB = new BooleanBuilder();
