@@ -8,7 +8,6 @@ import co.egen.somch.lis.dto.ReportStatusUpdateDto;
 import co.egen.somch.lis.dto.ResultEntryFetchDto;
 import co.egen.somch.lis.dto.projection.PatientTestResultEntryProjection;
 import co.egen.somch.lis.service.patientTestResult.PatientTestResultService;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -25,7 +24,6 @@ import java.util.List;
 @RequestMapping(path = "/patient-test-result-detail", produces = {"application/json"})
 @Slf4j
 @RequiredArgsConstructor
-@Tag(name = "PatientTestResultController", description = "PatientTestDetailController description")
 public class PatientTestResultDetailController {
 
     private final ApiResponseEntityFactory apiResponseEntityFactory;

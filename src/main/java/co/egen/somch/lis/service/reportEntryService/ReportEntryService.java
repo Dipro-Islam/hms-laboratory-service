@@ -1,6 +1,6 @@
 package co.egen.somch.lis.service.reportEntryService;
 
-import co.egen.somch.common.service.CurrentEmployeeProvider;
+import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.lis.controller.requestDto.ReportEntryDto;
 import co.egen.somch.lis.dto.ReportEntryDetailDto;
 import co.egen.somch.lis.entity.PatientTestDetail;
@@ -52,7 +52,7 @@ public class ReportEntryService {
                 .fetchOne();
 
         ReportEntryDetailDto dto= PatientTestDetailTransformService.toReportEntryDetailDto(patientTestDetail, new ReportEntryDetailDto());
-        dto.setPreparedBy(ObjectUtils.isNotEmpty(dto.getPreparedBy())?dto.getPreparedBy():currentEmployeeProvider.getCurrentEmployee().getUserId());
+        dto.setPreparedBy(ObjectUtils.isNotEmpty(dto.getPreparedBy())?dto.getPreparedBy():currentEmployeeProvider.getCurrentEmployee().getId());
         dto.setPreparedByName(registrationSupport.getEmployeeName(dto.getPreparedBy()));
         dto.setVerifiedByName(ObjectUtils.isNotEmpty(dto.getVerifiedBy())?registrationSupport.getEmployeeName(dto.getVerifiedBy()):null);
         dto.setFinalizedByName(ObjectUtils.isNotEmpty(dto.getFinalizedBy())?registrationSupport.getEmployeeName(dto.getFinalizedBy()):null);

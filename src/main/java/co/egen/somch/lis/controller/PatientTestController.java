@@ -5,7 +5,6 @@ import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.PatientTestDto;
 import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.service.patientTest.PatientTestService;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
@@ -25,7 +24,6 @@ import javax.validation.Valid;
 @RequestMapping(path = "/patient-test", produces = {"application/json"})
 @Slf4j
 @RequiredArgsConstructor
-@Tag(name = "PatientTestController", description = "PatientTestController description")
 public class PatientTestController {
 
     private final ApiResponseEntityFactory apiResponseEntityFactory;

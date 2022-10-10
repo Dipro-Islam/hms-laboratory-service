@@ -1,7 +1,7 @@
 package co.egen.somch.lis.service.sampleCollection;
 
 import co.egen.somch.common.exception.NotFoundException;
-import co.egen.somch.common.service.CurrentEmployeeProvider;
+import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.lis.dto.SampleCollectionDto;
 import co.egen.somch.lis.dto.projection.PatientTestDetailProjection;
 import co.egen.somch.lis.entity.PatientTestDetail;
@@ -111,7 +111,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
                         patientTestDetails.get(i).setTestSample(new TestSample().setId(patientTestDetailProjections.get(i).getTestSampleId()));
                         patientTestDetails.get(i).setTestSampleContainer(new TestSampleContainer().setId(patientTestDetailProjections.get(i).getContainerId()));
                         patientTestDetails.get(i).setCollectedAt(LocalDateTime.now());
-                        patientTestDetails.get(i).setCollectedBy(currentEmployeeProvider.getCurrentEmployee().getUserId());
+                        patientTestDetails.get(i).setCollectedBy(currentEmployeeProvider.getCurrentEmployee().getId());
                         if (Objects.nonNull(patientTestDetails.get(i).getCollectedCount())) {
                             patientTestDetails.get(i).setCollectedCount(patientTestDetails.get(i).getCollectedCount() + 1);
                         } else {
@@ -176,7 +176,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
             List<PatientTestDetail> patientTestDetails = patientTestDetailRepository.findBySampleCollectionId(sampleCollection.getId());
             if (patientTestDetails.size() > 0) {
                 patientTestDetails.forEach(patientTestDetail -> {
-                    patientTestDetail.setReceivedBy(currentEmployeeProvider.getCurrentEmployee().getUserId());
+                    patientTestDetail.setReceivedBy(currentEmployeeProvider.getCurrentEmployee().getId());
                     patientTestDetail.setReceivedAt(LocalDateTime.now());
                     patientTestDetail.setStatus(PathologyStatusEnum.SAMPLE_RECEIVED.getValue());
                 });

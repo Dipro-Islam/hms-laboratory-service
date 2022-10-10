@@ -10,7 +10,6 @@ import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.projection.ResultDataForRadiologyReportProjection;
 import co.egen.somch.lis.projection.ResultEntryProjection;
 import co.egen.somch.lis.service.patientTestDetail.PatientTestDetailService;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -37,7 +36,6 @@ import java.util.UUID;
 @RequestMapping(path = "/patient-test-detail", produces = {"application/json"})
 @Slf4j
 @RequiredArgsConstructor
-@Tag(name = "PatientTestDetailController", description = "PatientTestDetailController description")
 public class PatientTestDetailController {
 
     private final ApiResponseEntityFactory apiResponseEntityFactory;

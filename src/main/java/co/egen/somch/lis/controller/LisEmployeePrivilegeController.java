@@ -4,7 +4,6 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.EmployeePrivilegeSearchDto;
 import co.egen.somch.lis.service.lisEmployeePrivilege.LisEmployeePrivilegeService;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
@@ -20,7 +19,6 @@ import java.util.List;
 @RequestMapping(path = "/employee-privilege", produces = {"application/json"})
 @Slf4j
 @RequiredArgsConstructor
-@Tag(name = "LisEmployeePrivilegeController", description = "LisEmployeePrivilegeController description")
 public class LisEmployeePrivilegeController {
     private final ApiResponseEntityFactory apiResponseEntityFactory;
     private final LisEmployeePrivilegeService lisEmployeePrivilegeService;

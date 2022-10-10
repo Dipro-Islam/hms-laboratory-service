@@ -5,7 +5,6 @@ import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.AnalyzerAttributeDto;
 import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.service.analyzerAttribute.AnalyzerAttributeService;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -27,7 +26,6 @@ import java.util.List;
 @RequestMapping(path="/analyzer-attribute", produces = {"application/json"})
 @Slf4j
 @RequiredArgsConstructor
-@Tag(name = "AnalyzerAttributeController", description = "AnalyzerAttributeController description")
 public class AnalyzerAttributeController {
 
     private final ApiResponseEntityFactory apiResponseEntityFactory;

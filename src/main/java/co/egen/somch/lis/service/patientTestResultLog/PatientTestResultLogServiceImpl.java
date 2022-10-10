@@ -1,6 +1,6 @@
 package co.egen.somch.lis.service.patientTestResultLog;
 
-import co.egen.somch.common.service.CurrentEmployeeProvider;
+import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.lis.entity.PatientTestResult;
 import co.egen.somch.lis.entity.PatientTestResultLog;
 import co.egen.somch.lis.repository.PatientTestResultLogRepository;
@@ -30,7 +30,7 @@ public class PatientTestResultLogServiceImpl implements PatientTestResultLogServ
         List<PatientTestResultLog> patientTestResultLogList = PatientTestResultTransformService.toPatientTestResultLogList(new ArrayList<>(), patientTestResultList);
         patientTestResultLogRepository.saveAll(
                 patientTestResultLogList.stream().map(patientTestResultLog ->
-                        patientTestResultLog.setLogCreatedBy(currentEmployeeProvider.getCurrentEmployee().getUserId())).collect(Collectors.toList())
+                        patientTestResultLog.setLogCreatedBy(currentEmployeeProvider.getCurrentEmployee().getId())).collect(Collectors.toList())
         );
     }
 }
