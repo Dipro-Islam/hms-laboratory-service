@@ -26,21 +26,27 @@ import java.util.List;
 @Slf4j
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(path = "/test-item-attribute", produces = {"application/json"})
+@RequestMapping(path = "/test-item-attribute")
 public class TestAttributeController {
     private final TestItemAttributeService testItemAttributeService;
     private final ApiResponseEntityFactory apiResponseEntityFactory;
 
     @PostMapping()
-    ResponseEntity<ApiResponse<TestItemAttributeDto>> saveTestItemAttribute(@RequestBody TestItemAttributeDto testItemAttributeDto) {
+    ResponseEntity<ApiResponse<TestItemAttributeDto>> saveTestItemAttribute(
+      @RequestBody TestItemAttributeDto testItemAttributeDto) {
         log.info("req for save saveTestItemAttribute {}", testItemAttributeDto.toString());
-        return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), testItemAttributeService.saveTestTestItemAttribute(testItemAttributeDto));
+        return apiResponseEntityFactory.saveResponse(
+          StatusEnum.SAVE_SUCCESSFULLY.getValue(),
+          testItemAttributeService.saveTestTestItemAttribute(testItemAttributeDto));
     }
 
     @PutMapping()
-    ResponseEntity<ApiResponse<TestItemAttributeDto>> updateTestItemAttribute(@RequestBody TestItemAttributeDto testItemAttributeDto) {
+    ResponseEntity<ApiResponse<TestItemAttributeDto>> updateTestItemAttribute(
+      @RequestBody TestItemAttributeDto testItemAttributeDto) {
         log.info("req for update updateTestItemAttribute {}", testItemAttributeDto.toString());
-        return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), testItemAttributeService.updateTestTestItemAttribute(testItemAttributeDto));
+        return apiResponseEntityFactory.saveResponse(
+          StatusEnum.SAVE_SUCCESSFULLY.getValue(),
+          testItemAttributeService.updateTestTestItemAttribute(testItemAttributeDto));
     }
 
     @GetMapping("/{id}")
@@ -50,9 +56,11 @@ public class TestAttributeController {
     }
 
     @PostMapping("/search")
-    ResponseEntity<ApiResponse<Page<TestItemAttributeProjection>>> getAllTestItemAttribute(@RequestBody GlobalTextSearchDto globalTextSearchDto, Pageable pageable) {
+    ResponseEntity<ApiResponse<Page<TestItemAttributeProjection>>> getAllTestItemAttribute(
+      @RequestBody GlobalTextSearchDto globalTextSearchDto, Pageable pageable) {
         log.info("req to get all getAllTestItemAttribute by pageable data");
-        return apiResponseEntityFactory.getResponse(testItemAttributeService.getAllTestTestItemAttribute(globalTextSearchDto, pageable));
+        return apiResponseEntityFactory.getResponse(
+          testItemAttributeService.getAllTestTestItemAttribute(globalTextSearchDto, pageable));
     }
 
     @GetMapping("/get-all")
@@ -62,7 +70,8 @@ public class TestAttributeController {
     }
 
     @GetMapping("/get-all/by-test-item-id/{id}")
-    ResponseEntity<ApiResponse<List<TestItemAttributeProjection>>> getAllTestItemAttributeByTestItemId(@PathVariable String id) {
+    ResponseEntity<ApiResponse<List<TestItemAttributeProjection>>> getAllTestItemAttributeByTestItemId(
+      @PathVariable String id) {
         log.info("req to get all getAllTestItemAttributeByTestItemId by {}", id);
         return apiResponseEntityFactory.getResponse(testItemAttributeService.getItemAttributeListByTestItemId(id));
     }

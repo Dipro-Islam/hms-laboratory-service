@@ -7,7 +7,6 @@ import co.egen.somch.lis.service.lisEmployeePrivilege.LisEmployeePrivilegeServic
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -16,18 +15,20 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController
-@RequestMapping(path = "/employee-privilege", produces = {"application/json"})
+@RequestMapping(path = "/employee-privilege")
 @Slf4j
 @RequiredArgsConstructor
 public class LisEmployeePrivilegeController {
+
     private final ApiResponseEntityFactory apiResponseEntityFactory;
     private final LisEmployeePrivilegeService lisEmployeePrivilegeService;
 
     @PostMapping("/get-by-privilege")
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<List<String>>> getEmployeeListByPrivilege(@RequestBody EmployeePrivilegeSearchDto employeePrivilegeSearchDto) {
+    public ResponseEntity<ApiResponse<List<String>>> getEmployeeListByPrivilege(
+      @RequestBody EmployeePrivilegeSearchDto employeePrivilegeSearchDto) {
         log.info("Getting Employee By Privilege", employeePrivilegeSearchDto);
-        return apiResponseEntityFactory.getResponse(lisEmployeePrivilegeService.getEmployeeIdListByPrivilege(employeePrivilegeSearchDto));
+        return apiResponseEntityFactory.getResponse(
+          lisEmployeePrivilegeService.getEmployeeIdListByPrivilege(employeePrivilegeSearchDto));
     }
 
 

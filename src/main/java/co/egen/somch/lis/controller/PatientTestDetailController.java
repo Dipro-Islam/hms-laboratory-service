@@ -18,7 +18,6 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -39,41 +38,37 @@ import java.util.UUID;
 public class PatientTestDetailController {
 
     private final ApiResponseEntityFactory apiResponseEntityFactory;
-
     private final ApiResponseEntityFactory responseFactory;
-
     private final PatientTestDetailService patientTestDetailService;
 
     @PostMapping()
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<PatientTestDetailDto>> save(@Valid @RequestBody PatientTestDetailDto patientTestDetailDto) {
+    public ResponseEntity<ApiResponse<PatientTestDetailDto>> save(
+      @Valid @RequestBody PatientTestDetailDto patientTestDetailDto) {
         log.info("Saving patientTest", patientTestDetailDto);
-        return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), patientTestDetailService.save(patientTestDetailDto));
+        return apiResponseEntityFactory.saveResponse(
+          StatusEnum.SAVE_SUCCESSFULLY.getValue(), patientTestDetailService.save(patientTestDetailDto));
     }
 
     @PutMapping()
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<PatientTestDetailDto>> update(@Valid @RequestBody PatientTestDetailDto patientTestDetailDto) {
         return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(),
                 patientTestDetailService.update(patientTestDetailDto));
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
         patientTestDetailService.delete(id);
         return apiResponseEntityFactory.deleteResponse();
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<PatientTestDetailProjection>> getById(@PathVariable("id") String id) {
         return apiResponseEntityFactory.getResponse(patientTestDetailService.getById(id));
     }
 
     @PostMapping("/search-patient-test-detail")
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<Page<PatientTestDetailProjection>>> searchPatientTest(@RequestBody PatientTestDetailDto patientTestDetailDto) {
+    public ResponseEntity<ApiResponse<Page<PatientTestDetailProjection>>> searchPatientTest(
+      @RequestBody PatientTestDetailDto patientTestDetailDto) {
         try {
             return apiResponseEntityFactory.getResponse(patientTestDetailService.searchPatientTestDetailPage(patientTestDetailDto));
         } catch (Exception ex) {
@@ -83,20 +78,21 @@ public class PatientTestDetailController {
     }
 
     @PostMapping("/list-search")
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<Page<ResultEntryProjection>>> patientDetailsList(@RequestBody PatientDetailsSearchDto patientDetailsSearchDto) {
+    public ResponseEntity<ApiResponse<Page<ResultEntryProjection>>> patientDetailsList(
+      @RequestBody PatientDetailsSearchDto patientDetailsSearchDto) {
         return apiResponseEntityFactory.getResponse(patientTestDetailService.patientDetailsList(patientDetailsSearchDto));
     }
 
     @PostMapping("/list-search-radiology")
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<Page<ResultDataForRadiologyReportProjection>>> patientDetailsListRadiology(@RequestBody PatientDetailsSearchRadiologyDto patientDetailsSearchRadiologyDto, Pageable pageable) {
-        return apiResponseEntityFactory.getResponse(patientTestDetailService.patientDetailsListForRadiology(patientDetailsSearchRadiologyDto, pageable));
+    public ResponseEntity<ApiResponse<Page<ResultDataForRadiologyReportProjection>>> patientDetailsListRadiology(
+      @RequestBody PatientDetailsSearchRadiologyDto patientDetailsSearchRadiologyDto, Pageable pageable) {
+        return apiResponseEntityFactory.getResponse(
+          patientTestDetailService.patientDetailsListForRadiology(patientDetailsSearchRadiologyDto, pageable));
     }
 
-    @PreAuthorize("hasAnyRole('system-admin')")
     @PostMapping("/generate-test-sample-barcode")
-    public ResponseEntity<?> getSampleCollectionBarcode(@Valid @RequestBody List<PatientTestDetailProjection> patientTestDetailProjections) {
+    public ResponseEntity<?> getSampleCollectionBarcode(
+      @Valid @RequestBody List<PatientTestDetailProjection> patientTestDetailProjections) {
         try {
             String fileName = UUID.randomUUID().toString().concat(".pdf");
             HttpHeaders headers = new HttpHeaders();
@@ -111,7 +107,6 @@ public class PatientTestDetailController {
     }
 
     @PutMapping("/update-print")
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<Boolean>> updatePrintStatus(@RequestBody String patientTestDetailId) {
         return apiResponseEntityFactory.getResponse(patientTestDetailService.updatePrint(patientTestDetailId));
     }

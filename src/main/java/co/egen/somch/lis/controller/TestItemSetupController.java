@@ -16,7 +16,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -32,7 +31,7 @@ import java.util.List;
 @Slf4j
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(path = "/test-item-setup", produces = {"application/json"})
+@RequestMapping(path = "/test-item-setup")
 public class TestItemSetupController {
     private final TestItemSetupService testItemSetupService;
     private final ApiResponseEntityFactory apiResponseEntityFactory;
@@ -41,25 +40,31 @@ public class TestItemSetupController {
     @PostMapping()
     ResponseEntity<ApiResponse<TestItemDto>> saveTestItemSetup(@RequestBody TestItemDto testItemDto) {
         log.info("req for save test item {}", testItemDto.toString());
-        return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), testItemSetupService.saveTestItemSetup(testItemDto));
+        return apiResponseEntityFactory.saveResponse(
+          StatusEnum.SAVE_SUCCESSFULLY.getValue(), testItemSetupService.saveTestItemSetup(testItemDto));
     }
 
     @PostMapping("/search-for-billing")
-    ResponseEntity<ApiResponse<List<TestDetailForBillingDto>>> testDetailForBilling(@RequestBody TestDetailSearchDto testDetailSearchDto) {
+    ResponseEntity<ApiResponse<List<TestDetailForBillingDto>>> testDetailForBilling(
+      @RequestBody TestDetailSearchDto testDetailSearchDto) {
         log.info("req for testDetailForBilling {}", testDetailSearchDto.toString());
-        return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), testItemSetupService.testDetailListForBilling(testDetailSearchDto));
+        return apiResponseEntityFactory.saveResponse(
+          StatusEnum.SAVE_SUCCESSFULLY.getValue(), testItemSetupService.testDetailListForBilling(testDetailSearchDto));
     }
 
     @PostMapping("/get-all-by-ids-for-billing")
-    ResponseEntity<ApiResponse<List<TestDetailForBillingDto>>> testDetailForBilling(@Valid @RequestBody TestDetailBillingRequestDto testDetailBillingRequestDto) {
+    ResponseEntity<ApiResponse<List<TestDetailForBillingDto>>> testDetailForBilling(
+      @Valid @RequestBody TestDetailBillingRequestDto testDetailBillingRequestDto) {
         log.info("req for TestDetailForBillingDto {}", testDetailBillingRequestDto);
-        return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), testItemSetupService.testDetailListForBilling(testDetailBillingRequestDto));
+        return apiResponseEntityFactory.saveResponse(
+          StatusEnum.SAVE_SUCCESSFULLY.getValue(), testItemSetupService.testDetailListForBilling(testDetailBillingRequestDto));
     }
 
     @PutMapping()
     ResponseEntity<ApiResponse<TestItemDto>> updateTestItemSetup(@RequestBody TestItemDto testItemDto) {
         log.info("req for save test item {} : ", testItemDto.toString());
-        return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(), testItemSetupService.updateTestItemSetup(testItemDto));
+        return apiResponseEntityFactory.updateResponse(
+          StatusEnum.UPDATE_SUCCESSFULLY.getValue(), testItemSetupService.updateTestItemSetup(testItemDto));
     }
 
     @GetMapping("/{id}")
@@ -69,15 +74,18 @@ public class TestItemSetupController {
     }
 
     @PostMapping("/search")
-    ResponseEntity<ApiResponse<Page<TestItemProjection>>> getAllTestItemSetup(@RequestBody TestItemSearchDto testItemSearchDto, Pageable pageable) {
+    ResponseEntity<ApiResponse<Page<TestItemProjection>>> getAllTestItemSetup(
+      @RequestBody TestItemSearchDto testItemSearchDto, Pageable pageable) {
         log.info("req to get all item by pageable data");
         return apiResponseEntityFactory.getResponse(testItemSetupService.getAllTestItemSetup(testItemSearchDto, pageable));
     }
 
     @PostMapping("/search/by-name")
-    ResponseEntity<ApiResponse<Page<TestItemProjection>>> getAllTestItemSetupByName(@RequestBody TestItemSearchDto testItemSearchDto, Pageable pageable) {
+    ResponseEntity<ApiResponse<Page<TestItemProjection>>> getAllTestItemSetupByName(
+      @RequestBody TestItemSearchDto testItemSearchDto, Pageable pageable) {
         log.info("req to get all item by name and pageable data");
-        return apiResponseEntityFactory.getResponse(testItemSetupService.getAllTestItemSetupByName(testItemSearchDto, pageable));
+        return apiResponseEntityFactory.getResponse(
+          testItemSetupService.getAllTestItemSetupByName(testItemSearchDto, pageable));
     }
 
     @GetMapping("/get-all")
@@ -87,9 +95,11 @@ public class TestItemSetupController {
     }
 
     @PostMapping("/search/all-enabled")
-    ResponseEntity<ApiResponse<Page<TestItemDto>>> searchAllEnabledTestItem(@RequestBody TestItemSearchDto testItemSearchDto, Pageable pageable) {
+    ResponseEntity<ApiResponse<Page<TestItemDto>>> searchAllEnabledTestItem(
+      @RequestBody TestItemSearchDto testItemSearchDto, Pageable pageable) {
         log.info("req to search all enabled item by pageable data");
-        return apiResponseEntityFactory.getResponse(testItemSetupService.getAllTestItemByEnabled(testItemSearchDto, pageable));
+        return apiResponseEntityFactory.getResponse(
+          testItemSetupService.getAllTestItemByEnabled(testItemSearchDto, pageable));
     }
 
     @DeleteMapping("/{id}")
@@ -100,13 +110,14 @@ public class TestItemSetupController {
     }
 
     @PostMapping("/search-test-item-for-prescription")
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<List<TestDetailForPrescriptionDto>>> testDetailForPrescription(@Valid @RequestBody TestDetailSearchDto search) {
+    public ResponseEntity<ApiResponse<List<TestDetailForPrescriptionDto>>> testDetailForPrescription(
+      @Valid @RequestBody TestDetailSearchDto search) {
         return responseFactory.getResponse(testItemSetupService.testDetailForPrescription(search));
     }
 
     @PostMapping("/search-by-prescription")
-    ResponseEntity<ApiResponse<List<TestDetailForPrescriptionDto>>> testDetailByPrescription(@RequestBody TestDetailSearchDto testDetailSearchDto) {
+    ResponseEntity<ApiResponse<List<TestDetailForPrescriptionDto>>> testDetailByPrescription(
+      @RequestBody TestDetailSearchDto testDetailSearchDto) {
         log.info("req for testDetailByPrescription {}", testDetailSearchDto.toString());
         return apiResponseEntityFactory.getResponse(testItemSetupService.testDetailByPrescription(testDetailSearchDto));
     }

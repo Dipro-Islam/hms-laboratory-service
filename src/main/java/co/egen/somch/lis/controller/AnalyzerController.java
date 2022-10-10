@@ -9,7 +9,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -23,7 +22,7 @@ import javax.validation.Valid;
 import java.util.List;
 
 @RestController
-@RequestMapping(path="/analyzer", produces = {"application/json"})
+@RequestMapping(path="/analyzer")
 @Slf4j
 @RequiredArgsConstructor
 public class AnalyzerController {
@@ -32,40 +31,36 @@ public class AnalyzerController {
     private final AnalyzerService analyzerService;
 
     @PostMapping()
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<AnalyzerDto>> save(@Valid @RequestBody AnalyzerDto analyzerDto) {
+    public ResponseEntity<ApiResponse<AnalyzerDto>> save(
+      @Valid @RequestBody AnalyzerDto analyzerDto) {
         log.info("Saving analyzer", analyzerDto);
-        return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), analyzerService.saveAnalyzer(analyzerDto));
+        return apiResponseEntityFactory.saveResponse(
+          StatusEnum.SAVE_SUCCESSFULLY.getValue(), analyzerService.saveAnalyzer(analyzerDto));
     }
 
     @PutMapping()
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<AnalyzerDto>> update(@Valid @RequestBody AnalyzerDto analyzerDto) {
         return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(),
                     analyzerService.updateAnalyzer(analyzerDto));
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
         analyzerService.delete(id);
         return apiResponseEntityFactory.deleteResponse();
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<AnalyzerDto>> getById(@PathVariable("id") String id) {
         return apiResponseEntityFactory.getResponse(analyzerService.getByAnalyzerId(id));
     }
 
     @PostMapping("/search")
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<Page<AnalyzerDto>>> searchAnalyzer(@RequestBody AnalyzerDto analyzerDto) {
         return apiResponseEntityFactory.getResponse(analyzerService.searchAnalyzer(analyzerDto));
     }
 
     @GetMapping("/all")
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<List<AnalyzerDto>>> findAllAnalyzer() {
         return apiResponseEntityFactory.getResponse(analyzerService.findAllAnalyzer(true));
     }

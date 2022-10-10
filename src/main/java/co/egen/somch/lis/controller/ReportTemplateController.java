@@ -14,7 +14,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -34,7 +33,6 @@ public class ReportTemplateController {
     private final ReportTemplateService reportTemplateService;
 
     @GetMapping("/get-test-department")
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<List<DepartmentDto>>> getTestDepartmentList() {
         try {
             return responseFactory.getResponse(reportTemplateService.getDepartmentList());
@@ -48,7 +46,6 @@ public class ReportTemplateController {
     }
 
     @GetMapping("/get-test/{departmentId}")
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<List<TestDto>>> getTestList(@PathVariable("departmentId") String departmentId) {
         try {
             return responseFactory.getResponse(reportTemplateService.getTestList(departmentId));
@@ -62,7 +59,6 @@ public class ReportTemplateController {
     }
 
     @PostMapping("/save")
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<Object>> saveReportTemplate(@RequestBody ReportTemplateDetailDto request) {
         try {
             if (reportTemplateService.saveReportTemplate(request)) {
@@ -77,8 +73,8 @@ public class ReportTemplateController {
     }
 
     @PostMapping("/get")
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<Page<ReportTemplateDto>>> getReportTemplateList(@RequestBody ReportTemplateSearchDto search) {
+    public ResponseEntity<ApiResponse<Page<ReportTemplateDto>>> getReportTemplateList(
+      @RequestBody ReportTemplateSearchDto search) {
         try {
             return responseFactory.getResponse(reportTemplateService.getReportTemplateList(search));
 
@@ -89,7 +85,6 @@ public class ReportTemplateController {
     }
 
     @GetMapping("/get/{id}")
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<ReportTemplateDetailDto>> getReportTemplate(@PathVariable("id") String id) {
         try {
             return responseFactory.getResponse(reportTemplateService.getReportTemplate(id));

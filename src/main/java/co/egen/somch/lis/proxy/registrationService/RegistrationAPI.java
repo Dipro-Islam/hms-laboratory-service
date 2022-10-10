@@ -7,7 +7,6 @@ import co.egen.somch.lis.controller.requestDto.EmployeeSearchDto;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -19,7 +18,6 @@ public interface RegistrationAPI {
     String API_PATH_PREFIX = "/api/v1/registration";
 
     @GetMapping(API_PATH_PREFIX + "/employee/{id}")
-    @PreAuthorize("hasAnyRole('system-admin')")
     ResponseEntity<ApiResponse<EmployeeDto>> getEmployeeById(@PathVariable("id") String id);
 
     @GetMapping("/api/v1/registration/employee/{id}")

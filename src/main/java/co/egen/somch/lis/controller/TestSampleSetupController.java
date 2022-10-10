@@ -31,15 +31,19 @@ public class TestSampleSetupController {
     private final ApiResponseEntityFactory apiResponseEntityFactory;
 
     @PostMapping()
-    ResponseEntity<ApiResponse<TestSampleSetupDto>> saveTestSampleSetup(@RequestBody TestSampleSetupDto testSampleSetupDto) {
+    ResponseEntity<ApiResponse<TestSampleSetupDto>> saveTestSampleSetup(
+      @RequestBody TestSampleSetupDto testSampleSetupDto) {
         log.info("req for save test sample {}", testSampleSetupDto.toString());
-        return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), testSampleService.saveTestSampleSetup(testSampleSetupDto));
+        return apiResponseEntityFactory.saveResponse(
+          StatusEnum.SAVE_SUCCESSFULLY.getValue(), testSampleService.saveTestSampleSetup(testSampleSetupDto));
     }
 
     @PutMapping()
-    ResponseEntity<ApiResponse<TestSampleSetupDto>> updateTestSampleSetup(@RequestBody TestSampleSetupDto testSampleSetupDto) {
+    ResponseEntity<ApiResponse<TestSampleSetupDto>> updateTestSampleSetup(
+      @RequestBody TestSampleSetupDto testSampleSetupDto) {
         log.info("req for save test sample {} : ", testSampleSetupDto.toString());
-        return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(), testSampleService.updateTestSampleSetup(testSampleSetupDto));
+        return apiResponseEntityFactory.updateResponse(
+          StatusEnum.UPDATE_SUCCESSFULLY.getValue(), testSampleService.updateTestSampleSetup(testSampleSetupDto));
     }
 
     @GetMapping("/{id}")
@@ -61,9 +65,11 @@ public class TestSampleSetupController {
     }
 
     @PostMapping("/search")
-    ResponseEntity<ApiResponse<Page<TestSampleSetupDto>>> getAllTestSampleSetup(@RequestBody TestSampleSearchDto testSampleSearchDto, Pageable pageable) {
+    ResponseEntity<ApiResponse<Page<TestSampleSetupDto>>> getAllTestSampleSetup(
+      @RequestBody TestSampleSearchDto testSampleSearchDto, Pageable pageable) {
         log.info("req to get all testSample by pageable data");
-        return apiResponseEntityFactory.getResponse(testSampleService.testSampleSetupDtoSearch(testSampleSearchDto, pageable));
+        return apiResponseEntityFactory.getResponse(
+          testSampleService.testSampleSetupDtoSearch(testSampleSearchDto, pageable));
     }
 
     @DeleteMapping("/{id}")

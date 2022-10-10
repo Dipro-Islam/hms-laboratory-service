@@ -12,7 +12,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -21,7 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController
-@RequestMapping(path = "/patient-test-result-detail", produces = {"application/json"})
+@RequestMapping(path = "/patient-test-result-detail")
 @Slf4j
 @RequiredArgsConstructor
 public class PatientTestResultDetailController {
@@ -31,33 +30,34 @@ public class PatientTestResultDetailController {
     private final PatientTestResultService patientTestResultService;
 
     @PostMapping("/get-reports")
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<List<PatientTestResultEntryProjection>>> getPatientTestResultDetail(@RequestBody ResultEntryFetchDto resultEntryFetchDto) {
+    public ResponseEntity<ApiResponse<List<PatientTestResultEntryProjection>>> getPatientTestResultDetail(
+      @RequestBody ResultEntryFetchDto resultEntryFetchDto) {
         return apiResponseEntityFactory.getResponse(patientTestResultService.getAllPatientTestResultDetail(resultEntryFetchDto));
     }
 
     @PostMapping("/get-reports/microbiology")
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<List<PatientTestResultEntryProjection>>> getAllPatientTestResultDetailMicrobiology(@RequestBody ResultEntryFetchDto resultEntryFetchDto) {
-        return apiResponseEntityFactory.getResponse(patientTestResultService.getAllPatientTestResultDetailMicrobiology(resultEntryFetchDto));
+    public ResponseEntity<ApiResponse<List<PatientTestResultEntryProjection>>> getAllPatientTestResultDetailMicrobiology(
+      @RequestBody ResultEntryFetchDto resultEntryFetchDto) {
+        return apiResponseEntityFactory.getResponse(
+          patientTestResultService.getAllPatientTestResultDetailMicrobiology(resultEntryFetchDto));
     }
 
     @PostMapping("/update-test-status")
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> getPatientTestResultDetail(@RequestBody PatientTestResultUpdateStatusDto patientTestResultUpdateStatusDto) {
+    public ResponseEntity<?> getPatientTestResultDetail(
+      @RequestBody PatientTestResultUpdateStatusDto patientTestResultUpdateStatusDto) {
         patientTestResultService.patientTestDetailStatusUpdate(patientTestResultUpdateStatusDto);
         return apiResponseEntityFactory.getResponse(HttpStatus.OK);
     }
 
     @PostMapping("/update-report-status")
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> getPatientTestResultDetail(@RequestBody ReportStatusUpdateDto reportStatusUpdateDto) {
+    public ResponseEntity<?> getPatientTestResultDetail(
+      @RequestBody ReportStatusUpdateDto reportStatusUpdateDto) {
         return apiResponseEntityFactory.updateResponse(patientTestResultService.reportStatusUpdateByReportUUID(reportStatusUpdateDto));
     }
 
     @PostMapping("/save-entry")
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<List<PatientTestResultEntryProjection>>> saveResultEntry(@RequestBody PatientTestResultEntrySaveDto patientTestResultEntrySaveDto) {
+    public ResponseEntity<ApiResponse<List<PatientTestResultEntryProjection>>> saveResultEntry(
+      @RequestBody PatientTestResultEntrySaveDto patientTestResultEntrySaveDto) {
         return null;
     }
 

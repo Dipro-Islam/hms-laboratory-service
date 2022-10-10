@@ -9,7 +9,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -32,40 +31,36 @@ public class AnalyzerAttributeController {
     private final AnalyzerAttributeService analyzerAttributeService;
 
     @PostMapping()
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<AnalyzerAttributeDto>> save(@Valid @RequestBody AnalyzerAttributeDto analyzerAttributeDto) {
         log.info("Saving analyzer attribute", analyzerAttributeDto);
         return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), analyzerAttributeService.saveAnalyzerAttribute(analyzerAttributeDto));
     }
 
     @PutMapping()
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<AnalyzerAttributeDto>> update(@Valid @RequestBody AnalyzerAttributeDto analyzerAttributeDto) {
         return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(),
                 analyzerAttributeService.updateAnalyzerAttribute(analyzerAttributeDto));
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
         analyzerAttributeService.delete(id);
         return apiResponseEntityFactory.deleteResponse();
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<AnalyzerAttributeDto>> getById(@PathVariable("id") String id) {
         return apiResponseEntityFactory.getResponse(analyzerAttributeService.getByAnalyzerAttributeId(id));
     }
 
     @PostMapping("/search")
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<Page<AnalyzerAttributeDto>>> searchAnalyzerAttribute(@RequestBody AnalyzerAttributeDto analyzerAttributeDto) {
-        return apiResponseEntityFactory.getResponse(analyzerAttributeService.searchAnalyzerAttribute(analyzerAttributeDto));
+    public ResponseEntity<ApiResponse<Page<AnalyzerAttributeDto>>> searchAnalyzerAttribute(
+      @RequestBody AnalyzerAttributeDto analyzerAttributeDto) {
+        return apiResponseEntityFactory.getResponse(
+          analyzerAttributeService.searchAnalyzerAttribute(analyzerAttributeDto));
     }
 
     @GetMapping("/all")
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<List<AnalyzerAttributeDto>>> findAllAnalyzerAttribute() {
         return apiResponseEntityFactory.getResponse(analyzerAttributeService.findAllAnalyzerAttribute(true));
     }

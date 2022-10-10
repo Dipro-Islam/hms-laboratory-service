@@ -20,22 +20,26 @@ import org.springframework.web.bind.annotation.RestController;
 @Slf4j
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(path = "/microbiology-result", produces = {"application/json"})
+@RequestMapping(path = "/microbiology-result")
 public class MicrobiologyResultController {
+
     private final MicrobiologyResultService microbiologyResultService;
     private final ApiResponseEntityFactory apiResponseEntityFactory;
 
     @PostMapping()
-    ResponseEntity<ApiResponse<MicrobiologyResultDto>> saveMicrobiologyResult(@RequestBody MicrobiologyResultDto microbiologyResultDto) {
+    ResponseEntity<ApiResponse<MicrobiologyResultDto>> saveMicrobiologyResult(
+      @RequestBody MicrobiologyResultDto microbiologyResultDto) {
         log.info("req for saveMicrobiologyResult {}", microbiologyResultDto.toString());
         MicrobiologyResultDto microbiologyResultDto1 = microbiologyResultService.saveMicrobiologyResult(microbiologyResultDto);
         return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), microbiologyResultDto1);
     }
 
     @PutMapping()
-    ResponseEntity<ApiResponse<MicrobiologyResultDto>> updateMicrobiologyMiscSetup(@RequestBody MicrobiologyResultDto microbiologyResultDto) {
+    ResponseEntity<ApiResponse<MicrobiologyResultDto>> updateMicrobiologyMiscSetup(
+      @RequestBody MicrobiologyResultDto microbiologyResultDto) {
         log.info("req for updateMicrobiologyMiscSetup  {} : ", microbiologyResultDto.toString());
-        return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(), microbiologyResultService.updateMicrobiologyResult(microbiologyResultDto));
+        return apiResponseEntityFactory.updateResponse(
+          StatusEnum.UPDATE_SUCCESSFULLY.getValue(), microbiologyResultService.updateMicrobiologyResult(microbiologyResultDto));
     }
 
     @GetMapping("/by-patient-test-detail/{id}")

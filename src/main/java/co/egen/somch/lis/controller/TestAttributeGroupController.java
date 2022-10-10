@@ -25,21 +25,27 @@ import java.util.List;
 @Slf4j
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(path = "/test-item-attribute-group", produces = {"application/json"})
+@RequestMapping(path = "/test-item-attribute-group")
 public class TestAttributeGroupController {
     private final TestItemAttributeGroupService testItemAttributeGroupService;
     private final ApiResponseEntityFactory apiResponseEntityFactory;
 
     @PostMapping()
-    ResponseEntity<ApiResponse<TestItemAttributeGroupDto>> saveTestItemAttributeGroup(@RequestBody TestItemAttributeGroupDto testItemAttributeGroupDto) {
+    ResponseEntity<ApiResponse<TestItemAttributeGroupDto>> saveTestItemAttributeGroup(
+      @RequestBody TestItemAttributeGroupDto testItemAttributeGroupDto) {
         log.info("req for save TestItemAttributeGroupDto {}", testItemAttributeGroupDto.toString());
-        return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), testItemAttributeGroupService.saveTestItemAttributeGroup(testItemAttributeGroupDto));
+        return apiResponseEntityFactory.saveResponse(
+          StatusEnum.SAVE_SUCCESSFULLY.getValue(),
+          testItemAttributeGroupService.saveTestItemAttributeGroup(testItemAttributeGroupDto));
     }
 
     @PutMapping()
-    ResponseEntity<ApiResponse<TestItemAttributeGroupDto>> updateTestItemAttributeGroup(@RequestBody TestItemAttributeGroupDto testItemAttributeGroupDto) {
+    ResponseEntity<ApiResponse<TestItemAttributeGroupDto>> updateTestItemAttributeGroup(
+      @RequestBody TestItemAttributeGroupDto testItemAttributeGroupDto) {
         log.info("req for save TestItemAttributeGroupDto {} : ", testItemAttributeGroupDto.toString());
-        return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(), testItemAttributeGroupService.updateTestItemAttributeGroup(testItemAttributeGroupDto));
+        return apiResponseEntityFactory.updateResponse(
+          StatusEnum.UPDATE_SUCCESSFULLY.getValue(),
+          testItemAttributeGroupService.updateTestItemAttributeGroup(testItemAttributeGroupDto));
     }
 
     @GetMapping("/{id}")
@@ -49,9 +55,11 @@ public class TestAttributeGroupController {
     }
 
     @PostMapping("/search")
-    ResponseEntity<ApiResponse<Page<TestItemAttributeGroupDto>>> getAllTestItemAttributeGroup(@RequestBody GlobalTextSearchDto globalTextSearchDto, Pageable pageable) {
+    ResponseEntity<ApiResponse<Page<TestItemAttributeGroupDto>>> getAllTestItemAttributeGroup(
+      @RequestBody GlobalTextSearchDto globalTextSearchDto, Pageable pageable) {
         log.info("req to get all TestItemAttributeGroupDto by pageable data");
-        return apiResponseEntityFactory.getResponse(testItemAttributeGroupService.getTestItemAttributeGroupPage(globalTextSearchDto, pageable));
+        return apiResponseEntityFactory.getResponse(
+          testItemAttributeGroupService.getTestItemAttributeGroupPage(globalTextSearchDto, pageable));
     }
 
     @GetMapping("/get-all")

@@ -20,9 +20,8 @@ import java.util.List;
 @RequiredArgsConstructor
 @RequestMapping()
 public class ApiTestController {
-    private final TestTemplateSetupService testTemplateSetupService;
-    private final ApiResponseEntityFactory apiResponseEntityFactory;
 
+    private final ApiResponseEntityFactory apiResponseEntityFactory;
 
     @GetMapping("/test")
     ResponseEntity<ApiResponse<String>> test() {

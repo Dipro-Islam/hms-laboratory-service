@@ -15,7 +15,6 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -30,63 +29,62 @@ import java.util.List;
 import java.util.UUID;
 
 @RestController
-@RequestMapping(path = "/patient-test-result", produces = {"application/json"})
+@RequestMapping(path = "/patient-test-result")
 @Slf4j
 @RequiredArgsConstructor
 public class PatientTestResultController {
 
     private final ApiResponseEntityFactory apiResponseEntityFactory;
-
     private final PatientTestResultService patientTestResultService;
 
     @PostMapping()
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<PatientTestResultDto>> save(@Valid @RequestBody PatientTestResultDto patientTestResultDto) {
+    public ResponseEntity<ApiResponse<PatientTestResultDto>> save(
+      @Valid @RequestBody PatientTestResultDto patientTestResultDto) {
         log.info("Saving patientTest", patientTestResultDto);
-        return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), patientTestResultService.savePatientTestResult(patientTestResultDto));
+        return apiResponseEntityFactory.saveResponse(
+          StatusEnum.SAVE_SUCCESSFULLY.getValue(), patientTestResultService.savePatientTestResult(patientTestResultDto));
     }
 
     @PutMapping()
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<PatientTestResultDto>> update(@Valid @RequestBody PatientTestResultDto patientTestResultDto) {
+    public ResponseEntity<ApiResponse<PatientTestResultDto>> update(
+      @Valid @RequestBody PatientTestResultDto patientTestResultDto) {
         return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(),
                 patientTestResultService.updatePatientTestResult(patientTestResultDto));
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<PatientTestResultDto>> delete(@PathVariable("id") String id) {
         patientTestResultService.deletePatientTestResult(id);
         return apiResponseEntityFactory.deleteResponse();
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<PatientTestResultDto>> getById(@PathVariable("id") String id) {
         return apiResponseEntityFactory.getResponse(patientTestResultService.getPatientTestResult(id));
     }
 
     @GetMapping()
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<List<PatientTestResultDto>>> getAll() {
         return apiResponseEntityFactory.getResponse(patientTestResultService.getAllPatientTestResultDetail());
     }
 
     @PostMapping("/result-entry")
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<Boolean>> resultEntrySave(@RequestBody PatientTestResultEntrySaveDto patientTestResultEntrySaveDto) {
-        return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), patientTestResultService.savePatientTestEntry(patientTestResultEntrySaveDto));
+    public ResponseEntity<ApiResponse<Boolean>> resultEntrySave(
+      @RequestBody PatientTestResultEntrySaveDto patientTestResultEntrySaveDto) {
+        return apiResponseEntityFactory.saveResponse(
+          StatusEnum.SAVE_SUCCESSFULLY.getValue(), patientTestResultService.savePatientTestEntry(patientTestResultEntrySaveDto));
     }
 
     @PostMapping("/result-entry-addendum")
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<Boolean>> resultEntryAddendum(@RequestBody PatientTestResultEntrySaveDto patientTestResultEntrySaveDto) {
-        return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), patientTestResultService.resultEntryAddendum(patientTestResultEntrySaveDto));
+    public ResponseEntity<ApiResponse<Boolean>> resultEntryAddendum(
+      @RequestBody PatientTestResultEntrySaveDto patientTestResultEntrySaveDto) {
+        return apiResponseEntityFactory.saveResponse(
+          StatusEnum.SAVE_SUCCESSFULLY.getValue(), patientTestResultService.resultEntryAddendum(patientTestResultEntrySaveDto));
     }
 
-    @PreAuthorize("hasAnyRole('system-admin')")
     @PostMapping("/generate-pathology-hematology-report")
-    public ResponseEntity<?> generateLaboratoryHematologyReport(@Valid @RequestBody PathologyReportRequestDto pathologyReportRequestDto) {
+    public ResponseEntity<?> generateLaboratoryHematologyReport(
+      @Valid @RequestBody PathologyReportRequestDto pathologyReportRequestDto) {
         try {
             String fileName = UUID.randomUUID().toString().concat(".pdf");
             HttpHeaders headers = new HttpHeaders();
@@ -100,27 +98,30 @@ public class PatientTestResultController {
         }
     }
 
-    @PreAuthorize("hasAnyRole('system-admin')")
     @PostMapping("/generate-pathology-hematology-report-preview")
-    public ResponseEntity<ApiResponse<PatientTestResultPreviewReportDto>> generateLaboratoryHematologyReportPreview(@Valid @RequestBody PathologyReportRequestDto pathologyReportRequestDto) {
+    public ResponseEntity<ApiResponse<PatientTestResultPreviewReportDto>> generateLaboratoryHematologyReportPreview(
+      @Valid @RequestBody PathologyReportRequestDto pathologyReportRequestDto) {
         try {
-            return apiResponseEntityFactory.getResponse(patientTestResultService.generateLaboratoryHematologyPreviewReport(pathologyReportRequestDto));
+            return apiResponseEntityFactory.getResponse(
+              patientTestResultService.generateLaboratoryHematologyPreviewReport(pathologyReportRequestDto));
         } catch (Exception ex) {
             log.error("Error in pathology hematology report preview {}", ex.getMessage());
             return apiResponseEntityFactory.errorResponse("Error");
         }
     }
 
-    @PreAuthorize("hasAnyRole('system-admin')")
     @PostMapping("/generate-pathology-hematology-report-by-patient-test-detail-id")
-    public ResponseEntity<?> generateLaboratoryHematologyReportByPatientTestDetailId(@RequestBody PathologyReportRequestPatientTestDetailIdDto pathologyReportRequestPatientTestDetailIdDto) {
+    public ResponseEntity<?> generateLaboratoryHematologyReportByPatientTestDetailId(
+      @RequestBody PathologyReportRequestPatientTestDetailIdDto pathologyReportRequestPatientTestDetailIdDto) {
         try {
             String fileName = UUID.randomUUID().toString().concat(".pdf");
             HttpHeaders headers = new HttpHeaders();
             headers.setContentType(MediaType.APPLICATION_PDF);
             headers.setContentDispositionFormData("filename", fileName);
             return ResponseEntity.status(HttpStatus.OK).headers(headers)
-                    .body(patientTestResultService.generateLaboratoryHematologyReport(patientTestResultService.getPathologyReportRequestByPatientTestDetailId(pathologyReportRequestPatientTestDetailIdDto.getPatientTestDetailId())));
+                    .body(patientTestResultService.generateLaboratoryHematologyReport(
+                      patientTestResultService.getPathologyReportRequestByPatientTestDetailId(
+                        pathologyReportRequestPatientTestDetailIdDto.getPatientTestDetailId()) ));
         } catch (Exception ex) {
             log.error("Error in pathology hematology report {}", ex.getMessage());
             return apiResponseEntityFactory.errorResponse("Error");

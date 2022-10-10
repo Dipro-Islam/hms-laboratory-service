@@ -25,7 +25,7 @@ import java.util.List;
 @Slf4j
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(path = "/test-template-setup", produces = {"application/json"})
+@RequestMapping(path = "/test-template-setup")
 public class TestTemplateSetupController {
     private final TestTemplateSetupService testTemplateSetupService;
     private final ApiResponseEntityFactory apiResponseEntityFactory;
@@ -33,13 +33,15 @@ public class TestTemplateSetupController {
     @PostMapping()
     ResponseEntity<ApiResponse<TestTemplateDto>> saveTestTemplateSetup(@RequestBody TestTemplateDto testTemplateDto) {
         log.info("req for save test template {}", testTemplateDto.toString());
-        return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), testTemplateSetupService.saveTestTemplateSetup(testTemplateDto));
+        return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(),
+          testTemplateSetupService.saveTestTemplateSetup(testTemplateDto));
     }
 
     @PutMapping()
     ResponseEntity<ApiResponse<TestTemplateDto>> updateTestTemplateSetup(@RequestBody TestTemplateDto testTemplateDto) {
         log.info("req for save test template {} : ", testTemplateDto.toString());
-        return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(), testTemplateSetupService.updateTestTemplateSetup(testTemplateDto));
+        return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(),
+          testTemplateSetupService.updateTestTemplateSetup(testTemplateDto));
     }
 
     @GetMapping("/{id}")
@@ -49,9 +51,11 @@ public class TestTemplateSetupController {
     }
 
     @PostMapping("/search")
-    ResponseEntity<ApiResponse<Page<TestTemplateDto>>> searchTestTemplateSetup(@RequestBody TestTemplateSearchDto testTemplateSearchDto, Pageable pageable) {
+    ResponseEntity<ApiResponse<Page<TestTemplateDto>>> searchTestTemplateSetup(
+      @RequestBody TestTemplateSearchDto testTemplateSearchDto, Pageable pageable) {
         log.info("req to get all TestTemplate by pageable data");
-        return apiResponseEntityFactory.getResponse(testTemplateSetupService.searchAllTestTemplateSetup(testTemplateSearchDto, pageable));
+        return apiResponseEntityFactory.getResponse(
+          testTemplateSetupService.searchAllTestTemplateSetup(testTemplateSearchDto, pageable));
     }
 
     @GetMapping("/get-all")
