@@ -28,7 +28,7 @@ public class TestItemPredicateService {
         return b;
     }
 
-    public static Predicate wsearchEnabledTestItem(TestItemSearchDto testItemSearchDto) {
+    public static Predicate searchEnabledTestItem(TestItemSearchDto testItemSearchDto) {
         BooleanBuilder b = new BooleanBuilder();
         if (null != testItemSearchDto.getGlobalSearchText() && StringUtils.isNotBlank(testItemSearchDto.getGlobalSearchText())) {
             BooleanBuilder storeBB = new BooleanBuilder();
@@ -57,9 +57,9 @@ public class TestItemPredicateService {
         if(StringUtils.isNotBlank(testItemSearchDto.getTemplateId())) {
             b.and(Q_TEST_ITEM.testTemplateId.containsIgnoreCase(testItemSearchDto.getTemplateId()));
         }
-        if(testItemSearchDto.getEnabled().equals(true)) {
+        if(null!=testItemSearchDto.getEnabled() && testItemSearchDto.getEnabled().equals(true)) {
             b.and(Q_TEST_ITEM.enabled.eq(true));
-        } else if(testItemSearchDto.getEnabled().equals(false)) {
+        } else if(null!=testItemSearchDto.getEnabled() && testItemSearchDto.getEnabled().equals(false)) {
             b.and(Q_TEST_ITEM.enabled.eq(false));
         }
         return b;

@@ -73,7 +73,7 @@ public class TestItemAttributeServiceImpl implements TestItemAttributeService {
                 qTestItemAttribute.resultUnit,
                 qTestItemAttribute.normalRange,
                 qTestItemAttribute.showInd,
-                qTestItemAttribute.hideResultInd,
+                qTestItemAttribute.hidePermanent,
                 qTestItemAttribute.enabled
         )).fetch();
         return new PageImpl<>(testItemAttributeProjectionList, pageable, testItemAttributeJPAQuery.stream().count());
@@ -99,7 +99,7 @@ public class TestItemAttributeServiceImpl implements TestItemAttributeService {
                 qTestItemAttribute.resultUnit,
                 qTestItemAttribute.normalRange,
                 qTestItemAttribute.showInd,
-                qTestItemAttribute.hideResultInd,
+                qTestItemAttribute.hidePermanent,
                 qTestItemAttribute.enabled
         )).fetch();
 
@@ -126,7 +126,7 @@ public class TestItemAttributeServiceImpl implements TestItemAttributeService {
                         qTestItemAttribute.resultUnit,
                         qTestItemAttribute.normalRange,
                         qTestItemAttribute.showInd,
-                        qTestItemAttribute.hideResultInd,
+                        qTestItemAttribute.hidePermanent,
                         qTestItemAttribute.enabled
                 )).fetchFirst();
 
@@ -153,8 +153,11 @@ public class TestItemAttributeServiceImpl implements TestItemAttributeService {
                         qTestItemAttribute.resultUnit,
                         qTestItemAttribute.normalRange,
                         qTestItemAttribute.showInd,
-                        qTestItemAttribute.hideResultInd,
-                        qTestItemAttribute.enabled
+                        qTestItemAttribute.hidePermanent,
+                        qTestItemAttribute.enabled,
+                        qTestItemAttributeGroup.attributeGroupName,
+                        qTestItemAttribute.groupSequence,
+                        qTestItemAttribute.graphInd
                 )).fetch();
 
 
