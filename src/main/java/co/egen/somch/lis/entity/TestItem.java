@@ -99,9 +99,6 @@ public class TestItem extends Auditable {
     private List<TestItemAttribute> testItemAttributeList;
 
     @OneToMany(mappedBy = "testItem", fetch = FetchType.LAZY)
-    private List<AnalyzerAttributeAligning> analyzerAttributeAligningList;
-
-    @OneToMany(mappedBy = "testItem", fetch = FetchType.LAZY)
     private List<PatientTestDetail> patientTestDetailList;
 
     @OneToMany(mappedBy = "testItem", fetch = FetchType.LAZY)

@@ -27,17 +27,17 @@ public class AnalyzerAttributeAligning extends Auditable {
     @GenericGenerator(name = "uuid", strategy = "uuid2")
     private String id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "analyzer_attribute_id", nullable = false, foreignKey = @ForeignKey(name = "fk_lis_analyzer_attribute_map_analyzer_attribute_id"))
+    @ManyToOne
+    @JoinColumn(name = "analyzer_attribute_id", nullable = false)
     private AnalyzerAttribute analyzerAttribute;
 
     @Column(name = "analyzer_attribute_id", insertable = false, updatable = false)
     private String analyzerAttributeId;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "test_item_id", nullable = false, foreignKey = @ForeignKey(name = "fk_lis_analyzer_attribute_map_test_item_id"))
-    private TestItem testItem;
+    @ManyToOne
+    @JoinColumn(name = "test_attribute_id", nullable = false)
+    private TestItemAttribute testItemAttribute;
 
-    @Column(name = "test_item_id", insertable = false, updatable = false)
-    private String testItemId;
+    @Column(name = "test_attribute_id", insertable = false, updatable = false)
+    private String testItemAttributeId;
 }

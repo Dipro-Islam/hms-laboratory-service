@@ -3,6 +3,7 @@ package co.egen.somch.lis.controller;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.AnalyzerAttributeDto;
+import co.egen.somch.lis.dto.projection.AnalyzerAttributeProjection;
 import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.service.analyzerAttribute.AnalyzerAttributeService;
 import lombok.RequiredArgsConstructor;
@@ -22,7 +23,7 @@ import javax.validation.Valid;
 import java.util.List;
 
 @RestController
-@RequestMapping(path="/analyzer-attribute", produces = {"application/json"})
+@RequestMapping(path = "/analyzer-attribute", produces = {"application/json"})
 @Slf4j
 @RequiredArgsConstructor
 public class AnalyzerAttributeController {
@@ -53,11 +54,16 @@ public class AnalyzerAttributeController {
         return apiResponseEntityFactory.getResponse(analyzerAttributeService.getByAnalyzerAttributeId(id));
     }
 
+    @GetMapping("/find-by-analyzer/{id}")
+    public ResponseEntity<ApiResponse<List<AnalyzerAttributeProjection>>> findListByAnalyzerId(@PathVariable("id") String id) {
+        return apiResponseEntityFactory.getResponse(analyzerAttributeService.findListByAnalyzerId(id));
+    }
+
     @PostMapping("/search")
     public ResponseEntity<ApiResponse<Page<AnalyzerAttributeDto>>> searchAnalyzerAttribute(
-      @RequestBody AnalyzerAttributeDto analyzerAttributeDto) {
+            @RequestBody AnalyzerAttributeDto analyzerAttributeDto) {
         return apiResponseEntityFactory.getResponse(
-          analyzerAttributeService.searchAnalyzerAttribute(analyzerAttributeDto));
+                analyzerAttributeService.searchAnalyzerAttribute(analyzerAttributeDto));
     }
 
     @GetMapping("/all")

@@ -22,9 +22,11 @@ public class AnalyzerAttributeAligningProjection {
     private String testItemId;
     private String testItemCode;
     private String itemName;
+    private String testItemAttributeId;
+    private String testItemAttributeName;
 
     @QueryProjection
-    public AnalyzerAttributeAligningProjection(String id, String analyzerName, String analyzerAttributeId, String analyzerAttributeCode, String analyzerAttributeName, String testItemId, String testItemCode, String itemName) {
+    public AnalyzerAttributeAligningProjection(String id, String analyzerName, String analyzerAttributeId, String analyzerAttributeCode, String analyzerAttributeName, String testItemId, String testItemCode, String itemName, String testItemAttributeId, String testItemAttributeName) {
         this.id = id;
         this.analyzerName = analyzerName;
         this.analyzerAttributeId = analyzerAttributeId;
@@ -33,16 +35,7 @@ public class AnalyzerAttributeAligningProjection {
         this.testItemId = testItemId;
         this.testItemCode = testItemCode;
         this.itemName = itemName;
-    }
-
-    @QueryProjection
-    public AnalyzerAttributeAligningProjection(String analyzerName, String analyzerAttributeId, String analyzerAttributeCode, String analyzerAttributeName, String testItemId, String testItemCode, String itemName) {
-        this.analyzerName = analyzerName;
-        this.analyzerAttributeId = analyzerAttributeId;
-        this.analyzerAttributeCode = analyzerAttributeCode;
-        this.analyzerAttributeName = analyzerAttributeName;
-        this.testItemId = testItemId;
-        this.testItemCode = testItemCode;
-        this.itemName = itemName;
+        this.testItemAttributeId = testItemAttributeId;
+        this.testItemAttributeName = testItemAttributeName;
     }
 }

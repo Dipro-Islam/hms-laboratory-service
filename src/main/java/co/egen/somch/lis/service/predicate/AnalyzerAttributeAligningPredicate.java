@@ -18,8 +18,12 @@ public class AnalyzerAttributeAligningPredicate {
 
         if(StringUtils.isNotBlank(analyzerAttributeAligningDto.getSearchTerm())) {
             b.or(Q_ANALYZER_ATTRIBUTE_ALIGNING.analyzerAttribute.analyzerAttributeName.containsIgnoreCase(analyzerAttributeAligningDto.getSearchTerm()))
-                    .or(Q_ANALYZER_ATTRIBUTE_ALIGNING.testItem.itemName.containsIgnoreCase(analyzerAttributeAligningDto.getSearchTerm()))
-                    .or(Q_ANALYZER_ATTRIBUTE_ALIGNING.analyzerAttribute.analyzerAttributeCode.containsIgnoreCase(analyzerAttributeAligningDto.getSearchTerm()));
+                    .or(Q_ANALYZER_ATTRIBUTE_ALIGNING.testItemAttribute.testItem.itemName.containsIgnoreCase(analyzerAttributeAligningDto.getSearchTerm()))
+                    .or(Q_ANALYZER_ATTRIBUTE_ALIGNING.testItemAttribute.attributeName.containsIgnoreCase(analyzerAttributeAligningDto.getSearchTerm()))
+                    .or(Q_ANALYZER_ATTRIBUTE_ALIGNING.analyzerAttribute.analyzer.analyzerName.containsIgnoreCase(analyzerAttributeAligningDto.getSearchTerm()))
+                    .or(Q_ANALYZER_ATTRIBUTE_ALIGNING.analyzerAttribute.analyzerAttributeCode.containsIgnoreCase(analyzerAttributeAligningDto.getSearchTerm()))
+
+            ;
         }
         return b;
     }
