@@ -26,9 +26,7 @@ import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
@@ -139,7 +137,8 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
     @Override
     public Page<TestItemDto> getAllTestItemByEnabled(TestItemSearchDto testItemSearchDto, Pageable pageable) {
         Predicate predicate = TestItemPredicateService.searchEnabledTestItem(testItemSearchDto);
-        return TestItemTransformSetupService.toTestItemDtoPage(testItemRepository.findAll(predicate, pageable), pageable);
+        Pageable pageable1 = PageRequest.of(testItemSearchDto.getPage(), testItemSearchDto.getSize(), Sort.by("itemName").ascending());
+        return TestItemTransformSetupService.toTestItemDtoPage(testItemRepository.findAll(predicate, pageable1), pageable1);
     }
 
     @Override

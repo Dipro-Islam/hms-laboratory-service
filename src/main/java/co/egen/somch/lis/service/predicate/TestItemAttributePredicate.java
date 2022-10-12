@@ -23,7 +23,7 @@ public class TestItemAttributePredicate {
                     .or(qTestItemAttribute.resultUnit.like("%" + globalTextSearchDto.getGlobalText() + "%"))
                     .or(qTestItemAttribute.normalRange.like("%" + globalTextSearchDto.getGlobalText() + "%"))
                     .or(qTestItemAttribute.showInd.like("%" + globalTextSearchDto.getGlobalText() + "%"))
-                    .or(qTestItemAttribute.hideResultInd.like("%" + globalTextSearchDto.getGlobalText() + "%"));
+                    .or(qTestItemAttribute.hidePermanent.like("%" + globalTextSearchDto.getGlobalText() + "%"));
             b.and(booleanBuilder);
         }
         return b;

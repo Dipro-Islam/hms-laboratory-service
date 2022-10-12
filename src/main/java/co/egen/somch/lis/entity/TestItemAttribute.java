@@ -67,8 +67,14 @@ public class TestItemAttribute extends Auditable{
     @Column(name = "show_ind")
     private Integer showInd;
 
-    @Column(name = "hide_result_ind")
-    private Integer hideResultInd;
+    @Column(name = "hide_permanent")
+    private Integer hidePermanent;
+
+    @Column(name = "graph_ind")
+    private Integer graphInd;
+
+    @Column(name = "group_sequence")
+    private Integer groupSequence;
 
     @OneToMany(mappedBy = "testItemAttribute", fetch = FetchType.LAZY)
     private List<AnalyzerAttributeNew> analyzerAttributeNewList;

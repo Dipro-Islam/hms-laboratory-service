@@ -3,8 +3,11 @@ package co.egen.somch.lis.service.transform;
 import co.egen.somch.lis.dto.TestDetailForBillingDto;
 import co.egen.somch.lis.dto.TestDetailForPrescriptionDto;
 import co.egen.somch.lis.dto.TestItemDto;
+import co.egen.somch.lis.dto.TestSampleDto;
 import co.egen.somch.lis.entity.TestItem;
 import co.egen.somch.lis.entity.TestSample;
+import co.egen.somch.lis.entity.TestSampleContainer;
+import co.egen.somch.lis.entity.TestTemplate;
 import co.egen.somch.lis.enums.DepartmentCategoryEnum;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -22,10 +25,10 @@ public class TestItemTransformSetupService {
                 .setDepartmentId(testItem.getDepartmentId())
                 .setDepartmentName(testItem.getDepartmentName())
                 .setTestItemRate(testItemDto.getTestItemRate())
-                .setTestSample(new TestSample().setId(testItem.getTestSample().getId()))
+                .setTestSampleDto(new TestSampleDto().setId(testItem.getTestSample().getId()))
                 .setSampleId(testItem.getSampleId())
-                .setTestSampleContainer(testItem.getTestSampleContainer())
-                .setTestTemplate(testItem.getTestTemplate())
+                .setTestSampleContainerDto(testItemDto.getTestSampleContainerDto())
+                .setTestTemplateDto(testItemDto.getTestTemplateDto())
                 .setTestTemplateId(testItem.getTestTemplateId())
                 .setNormalReportTime(testItem.getNormalReportTime())
                 .setItemName(testItem.getItemName())
@@ -40,11 +43,11 @@ public class TestItemTransformSetupService {
                 .setTestItemCode(testItemDto.getTestItemCode())
                 .setDepartmentId(testItemDto.getDepartmentId())
                 .setDepartmentName(testItemDto.getDepartmentName())
-                .setTestSample(testItemDto.getTestSample())
+                .setTestSample(new TestSample().setId(testItemDto.getTestSampleDto().getId()))
                 .setTestItemRate(testItemDto.getTestItemRate())
                 .setSampleId(testItemDto.getSampleId())
-                .setTestSampleContainer(testItemDto.getTestSampleContainer())
-                .setTestTemplate(testItemDto.getTestTemplate())
+                .setTestSampleContainer(new TestSampleContainer().setId(testItemDto.getTestSampleContainerDto().getId()))
+                .setTestTemplate(new TestTemplate().setId(testItemDto.getTestTemplateDto().getId()))
                 .setTestTemplateId(testItemDto.getTestTemplateId())
                 .setNormalReportTime(testItemDto.getNormalReportTime())
                 .setItemName(testItemDto.getItemName())

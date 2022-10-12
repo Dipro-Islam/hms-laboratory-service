@@ -22,7 +22,7 @@ public class TestItemAttributeSetupTransformService {
                 .setResultUnit(testItemAttribute.getResultUnit())
                 .setNormalRange(testItemAttribute.getNormalRange())
                 .setShowInd(testItemAttribute.getShowInd())
-                .setHideResultInd(testItemAttribute.getHideResultInd());
+                .setHideResultInd(testItemAttribute.getHidePermanent());
     }
 
     public static TestItemAttribute toTestItemAttribute(TestItemAttribute testItemAttribute, TestItemAttributeDto testItemAttributeDto) {
@@ -37,7 +37,7 @@ public class TestItemAttributeSetupTransformService {
                 .setResultUnit(testItemAttributeDto.getResultUnit())
                 .setNormalRange(testItemAttributeDto.getNormalRange())
                 .setShowInd(testItemAttributeDto.getShowInd())
-                .setHideResultInd(testItemAttributeDto.getHideResultInd());
+                .setHidePermanent(testItemAttributeDto.getHideResultInd());
 
     }
 
