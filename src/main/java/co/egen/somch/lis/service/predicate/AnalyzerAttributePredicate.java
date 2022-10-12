@@ -15,7 +15,7 @@ public class AnalyzerAttributePredicate {
 
     public static Predicate searchAnalyzerAttribute(AnalyzerAttributeDto analyzerAttributeDto) {
         BooleanBuilder b = new BooleanBuilder();
-        if(StringUtils.isNotBlank(analyzerAttributeDto.getSearchTerm())) {
+        if (StringUtils.isNotBlank(analyzerAttributeDto.getSearchTerm())) {
             b.or(Q_ANALYZER_ATTRIBUTE.analyzerAttributeCode.containsIgnoreCase(analyzerAttributeDto.getSearchTerm()))
                     .or(Q_ANALYZER_ATTRIBUTE.analyzerAttributeName.containsIgnoreCase(analyzerAttributeDto.getSearchTerm()))
                     .or(Q_ANALYZER_ATTRIBUTE.resultUnit.containsIgnoreCase(analyzerAttributeDto.getSearchTerm()))
@@ -23,5 +23,11 @@ public class AnalyzerAttributePredicate {
 
         }
         return b;
+    }
+
+    public static Predicate searchAnalyzerAttributeByAnalyzerId(String id) {
+        BooleanBuilder booleanBuilder = new BooleanBuilder();
+        booleanBuilder.and(Q_ANALYZER_ATTRIBUTE.analyzer.id.eq(id));
+        return booleanBuilder;
     }
 }

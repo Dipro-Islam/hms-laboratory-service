@@ -3,7 +3,7 @@ package co.egen.somch.lis.service.transform;
 import co.egen.somch.lis.dto.AnalyzerAttributeAligningDto;
 import co.egen.somch.lis.entity.AnalyzerAttribute;
 import co.egen.somch.lis.entity.AnalyzerAttributeAligning;
-import co.egen.somch.lis.entity.TestItem;
+import co.egen.somch.lis.entity.TestItemAttribute;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -18,13 +18,13 @@ public class AnalyzerAttributeAligningTransformService {
                 .setId(analyzerAttributeAligningDto.getId())
                 .setAnalyzerAttribute(new AnalyzerAttribute(analyzerAttributeAligningDto.getAnalyzerAttributeDto().getId()))
                 .setAnalyzerAttributeId(analyzerAttributeAligningDto.getAnalyzerAttributeDto().getId())
-                .setTestItem(new TestItem().setId(analyzerAttributeAligningDto.getTestItemDto().getId()))
-                .setTestItemId(analyzerAttributeAligningDto.getTestItemDto().getId());
+                .setTestItemAttribute(new TestItemAttribute().setId(analyzerAttributeAligningDto.getTestItemAttributeDto().getId()))
+                .setAnalyzerAttributeId(analyzerAttributeAligningDto.getTestItemAttributeDto().getId());
     }
 
     public static AnalyzerAttributeAligningDto toAnalyzerAttributeAligningDto(AnalyzerAttributeAligningDto analyzerAttributeAligningDto, AnalyzerAttributeAligning analyzerAttributeAligning) {
         return analyzerAttributeAligningDto.setAnalyzerAttributeId(analyzerAttributeAligning.getAnalyzerAttribute().getId())
-                .setTestItemId(analyzerAttributeAligning.getTestItemId())
+                .setTestItemAttributeId(analyzerAttributeAligning.getTestItemAttributeId())
                 .setAnalyzerAttributeId(analyzerAttributeAligning.getAnalyzerAttributeId())
                 .setId(analyzerAttributeAligning.getId());
     }

@@ -1,6 +1,7 @@
 package co.egen.somch.lis.service.analyzerAttribute;
 
 import co.egen.somch.lis.dto.AnalyzerAttributeDto;
+import co.egen.somch.lis.dto.projection.AnalyzerAttributeProjection;
 import co.egen.somch.lis.entity.AnalyzerAttribute;
 import org.springframework.data.domain.Page;
 
@@ -8,14 +9,17 @@ import java.util.List;
 
 public interface AnalyzerAttributeService {
     AnalyzerAttributeDto saveAnalyzerAttribute(AnalyzerAttributeDto analyzerAttributeDto);
+
     AnalyzerAttributeDto updateAnalyzerAttribute(AnalyzerAttributeDto analyzerAttributeDto);
+
     void delete(String id);
 
     AnalyzerAttributeDto getByAnalyzerAttributeId(String id);
 
-    AnalyzerAttribute getEntityByAnalyzerAttributeId(String id);
+    List<AnalyzerAttributeProjection> findListByAnalyzerId(String id);
 
     Page<AnalyzerAttributeDto> searchAnalyzerAttribute(AnalyzerAttributeDto analyzerAttributeDto);
+
     List<AnalyzerAttributeDto> findAllAnalyzerAttribute(Boolean enabled);
 
 }

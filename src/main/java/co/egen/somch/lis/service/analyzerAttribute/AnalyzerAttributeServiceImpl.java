@@ -2,11 +2,15 @@ package co.egen.somch.lis.service.analyzerAttribute;
 
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.lis.dto.AnalyzerAttributeDto;
+import co.egen.somch.lis.dto.projection.AnalyzerAttributeProjection;
+import co.egen.somch.lis.dto.projection.QAnalyzerAttributeProjection;
 import co.egen.somch.lis.entity.AnalyzerAttribute;
+import co.egen.somch.lis.entity.QAnalyzerAttribute;
 import co.egen.somch.lis.repository.AnalyzerAttributeRepository;
 import co.egen.somch.lis.service.predicate.AnalyzerAttributePredicate;
 import co.egen.somch.lis.service.transform.AnalyzerAttributeTransformService;
 import com.querydsl.core.types.Predicate;
+import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Page;
@@ -15,6 +19,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
+import javax.persistence.EntityManager;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -22,8 +27,9 @@ import java.util.concurrent.atomic.AtomicReference;
 
 @RequiredArgsConstructor
 @Service
-public class AnalyzerAttributeServiceImpl implements AnalyzerAttributeService{
+public class AnalyzerAttributeServiceImpl implements AnalyzerAttributeService {
     private final AnalyzerAttributeRepository analyzerAttributeRepository;
+    private final EntityManager entityManager;
 
     @Override
     public AnalyzerAttributeDto saveAnalyzerAttribute(AnalyzerAttributeDto analyzerAttributeDto) {
@@ -34,11 +40,11 @@ public class AnalyzerAttributeServiceImpl implements AnalyzerAttributeService{
     @Override
     public AnalyzerAttributeDto updateAnalyzerAttribute(AnalyzerAttributeDto analyzerAttributeDto) {
         Optional<AnalyzerAttribute> analyzerAttributeOptional = analyzerAttributeRepository.findById(analyzerAttributeDto.getId());
-        if(analyzerAttributeOptional.isEmpty()) {
+        if (analyzerAttributeOptional.isEmpty()) {
             throw new NotFoundException(String.format("Analyzer Attribute is not found with id [%s]", analyzerAttributeDto.getId()));
         }
         AtomicReference<AnalyzerAttribute> analyzerAttributeAtom = new AtomicReference<>();
-        analyzerAttributeOptional.ifPresent(analyzer-> {
+        analyzerAttributeOptional.ifPresent(analyzer -> {
             analyzerAttributeAtom.set(analyzerAttributeRepository.save(AnalyzerAttributeTransformService.toAnalyzerAttribute(analyzerAttributeOptional.get(), analyzerAttributeDto)));
         });
         return AnalyzerAttributeTransformService.toAnalyzerAttributeDto(new AnalyzerAttributeDto(), analyzerAttributeAtom.get());
@@ -62,15 +68,23 @@ public class AnalyzerAttributeServiceImpl implements AnalyzerAttributeService{
     }
 
     @Override
-    public AnalyzerAttribute getEntityByAnalyzerAttributeId(String id) {
+    public List<AnalyzerAttributeProjection> findListByAnalyzerId(String id) {
         if (StringUtils.isBlank(id)) {
-            throw new IllegalArgumentException(String.format("analyzerAttributeId cannot be empty [%s]", id));
+            throw new IllegalArgumentException(String.format("analyzer Id cannot be empty [%s]", id));
         }
-        Optional<AnalyzerAttribute> analyzerAttributeOptional = analyzerAttributeRepository.findById(id);
-        if (analyzerAttributeOptional.isEmpty()) {
-            throw new NotFoundException(String.format("Analyzer Attribute is not found with id [%s]", id));
-        }
-        return analyzerAttributeOptional.get();
+        Predicate analyzerAttributePredicate = AnalyzerAttributePredicate.searchAnalyzerAttributeByAnalyzerId(id);
+
+        final QAnalyzerAttribute qAnalyzerAttribute = QAnalyzerAttribute.analyzerAttribute;
+
+        final JPAQuery<AnalyzerAttribute> query = new JPAQuery<>(entityManager);
+        query.from(qAnalyzerAttribute).where(analyzerAttributePredicate);
+
+        List<AnalyzerAttributeProjection> analyzerAttributeAligningProjectionList = query.select(new QAnalyzerAttributeProjection(qAnalyzerAttribute.id,
+                qAnalyzerAttribute.analyzerAttributeName
+        )).fetch();
+
+        return analyzerAttributeAligningProjectionList;
+
     }
 
     @Override
