@@ -2,6 +2,7 @@ package co.egen.somch.lis.entity;
 
 import lombok.Getter;
 import lombok.Setter;
+import lombok.experimental.Accessors;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -16,6 +17,7 @@ import javax.persistence.Table;
 
 @Getter
 @Setter
+@Accessors(chain = true)
 @Entity
 @Table(name = "lis_s_testreferencevalue")
 public class TestReferenceValue extends Auditable {
