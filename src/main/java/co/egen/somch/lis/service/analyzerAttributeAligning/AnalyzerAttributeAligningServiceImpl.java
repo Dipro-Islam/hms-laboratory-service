@@ -96,6 +96,7 @@ public class AnalyzerAttributeAligningServiceImpl implements AnalyzerAttributeAl
 
         List<AnalyzerAttributeAligningProjection> analyzerAttributeAligningProjectionList = query.select(new QAnalyzerAttributeAligningProjection(qAnalyzerAttributeAligning.id,
                 qAnalyzerAttribute.analyzer.analyzerName,
+                qAnalyzerAttribute.analyzer.id,
                 qAnalyzerAttributeAligning.analyzerAttributeId,
                 qAnalyzerAttribute.analyzerAttributeCode,
                 qAnalyzerAttribute.analyzerAttributeName,
