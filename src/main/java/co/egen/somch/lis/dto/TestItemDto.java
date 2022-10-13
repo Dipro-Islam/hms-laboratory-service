@@ -1,12 +1,5 @@
 package co.egen.somch.lis.dto;
 
-import co.egen.somch.lis.entity.AnalyzerAttributeAligning;
-import co.egen.somch.lis.entity.PatientTestDetail;
-import co.egen.somch.lis.entity.PatientTestResult;
-import co.egen.somch.lis.entity.TestItemAttribute;
-import co.egen.somch.lis.entity.TestSample;
-import co.egen.somch.lis.entity.TestSampleContainer;
-import co.egen.somch.lis.entity.TestTemplate;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -36,6 +29,7 @@ public class TestItemDto {
     private Integer normalReportTime;
     private Integer urgentReportTime;
     private String sampleCollectionNote;
+    private Boolean enabled;
     private List<TestItemAttributeDto> testItemAttributeDtoList;
     private List<AnalyzerAttributeAligningDto> analyzerAttributeAligningDtoList;
     private List<PatientTestDetailDto> patientTestDetailDtoList;

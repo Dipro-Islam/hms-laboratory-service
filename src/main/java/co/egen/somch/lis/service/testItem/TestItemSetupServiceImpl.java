@@ -26,11 +26,14 @@ import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.data.domain.*;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -48,7 +51,8 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
 
     @Override
     public TestItemDto updateTestItemSetup(TestItemDto testItemDto) {
-        return TestItemTransformSetupService.toTestItemDto(testItemRepository.save(TestItemTransformSetupService.toTestItem(new TestItem(), testItemDto)), new TestItemDto());
+        TestItem testItem = testItemRepository.save(TestItemTransformSetupService.toTestItem(new TestItem(), testItemDto));
+        return TestItemTransformSetupService.toTestItemDto(testItem, new TestItemDto());
     }
 
     @Override
