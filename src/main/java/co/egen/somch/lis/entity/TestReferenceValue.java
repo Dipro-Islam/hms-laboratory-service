@@ -36,6 +36,9 @@ public class TestReferenceValue extends Auditable {
     @Column(name = "gender")
     private String gender;
 
+    @Column(name = "age_group")
+    private String ageGroup;
+
     @Column(name = "ref_group_pk_no")
     private Long refGroupPkNo;
 
@@ -43,38 +46,38 @@ public class TestReferenceValue extends Auditable {
     private String normalResult;
 
     @Column(name = "comparison_operator")
-    private String comparisonOperator;
+    private String comparisonOperator; //cmp
 
     @Column(name = "low_result")
-    private Double lowResult;
+    private Double lowResult; //normal range
 
     @Column(name = "high_result")
-    private Double highResult;
+    private Double highResult; // normal range
 
     @Column(name = "low_critical_result")
-    private Double lowCriticalResult;
+    private Double lowCriticalResult; // critical range
 
     @Column(name = "high_critical_result")
-    private Double highCriticalResult;
+    private Double highCriticalResult; // critical range
 
     @Column(name = "analyzerdtl_no")
     private Double analyzerdtlNo;
 
     @Column(name = "low_age_yy")
-    private Double lowAgeYy;
+    private Integer lowAgeYy; //yy
 
     @Column(name = "low_age_mm")
-    private Double lowAgeMm;
+    private Integer lowAgeMm; //mm
 
     @Column(name = "low_age_dd")
-    private Double lowAgeDd;
+    private Integer lowAgeDd; //dd
 
     @Column(name = "high_age_yy")
-    private Double highAgeYy;
+    private Integer highAgeYy;
 
     @Column(name = "high_age_mm")
-    private Double highAgeMm;
+    private Integer highAgeMm;
 
     @Column(name = "high_age_dd")
-    private Long highAgeDd;
+    private Integer highAgeDd;
 }

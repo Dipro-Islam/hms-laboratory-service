@@ -13,4 +13,5 @@ public interface TestReferenceValueService {
     TestReferenceValueDto getByTestReferenceValueId(String id);
     Page<TestReferenceValueDto> searchTestReferenceValue(TestReferenceValueDto testReferenceValueDto);
     List<TestReferenceValueDto> findAllTestReferenceValue(Boolean enabled);
+    List<TestReferenceValueDto> findAllByTestItemAttributeId(String testItemAttributeId);
 }

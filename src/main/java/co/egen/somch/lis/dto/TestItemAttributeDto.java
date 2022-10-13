@@ -1,29 +1,28 @@
 package co.egen.somch.lis.dto;
 
-import co.egen.somch.lis.entity.TestItem;
-import co.egen.somch.lis.entity.TestItemAttributeGroup;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import lombok.experimental.Accessors;
 
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Accessors(chain = true)
 public class TestItemAttributeDto {
 
     private String id;
-    private TestItem testItem;
+    private TestItemDto testItemDto;
     private String testItemId;
     private Integer attributeSerialNo;
     private String attributeName;
     private Integer attributeGroupSerialNo;
-    private TestItemAttributeGroup testItemAttributeGroup;
+    private TestItemAttributeGroupDto testItemAttributeGroupDto;
     private String attributeGroupId;
     private String defaultValue;
     private String resultUnit;
     private String normalRange;
     private Integer showInd;
-    private Integer hideResultInd;
+    private Integer graphInd;
+    private Integer hidePermanent;
+    private Boolean enabled;
 }

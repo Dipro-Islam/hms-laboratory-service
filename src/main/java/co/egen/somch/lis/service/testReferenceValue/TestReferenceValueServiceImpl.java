@@ -67,4 +67,9 @@ public class TestReferenceValueServiceImpl implements TestReferenceValueService{
     public List<TestReferenceValueDto> findAllTestReferenceValue(Boolean enabled) {
         return TestReferenceValueTransformService.toTestReferenceValueDtoList(testReferenceValueRepository.findAllByEnabled(enabled), new ArrayList<>());
     }
+
+    @Override
+    public List<TestReferenceValueDto> findAllByTestItemAttributeId(String testItemAttributeId) {
+        return TestReferenceValueTransformService.toTestReferenceValueDtoList(testReferenceValueRepository.findAllByTestItemAttributeId(testItemAttributeId), new ArrayList<>());
+    }
 }

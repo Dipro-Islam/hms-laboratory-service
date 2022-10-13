@@ -1,7 +1,12 @@
 package co.egen.somch.lis.service.transform;
 
 import co.egen.somch.lis.dto.TestItemAttributeDto;
+import co.egen.somch.lis.dto.TestItemAttributeGroupDto;
+import co.egen.somch.lis.dto.TestItemDto;
+import co.egen.somch.lis.entity.TestItem;
 import co.egen.somch.lis.entity.TestItemAttribute;
+import co.egen.somch.lis.entity.TestItemAttributeGroup;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -12,32 +17,35 @@ import java.util.List;
 public class TestItemAttributeSetupTransformService {
     public static TestItemAttributeDto toTestItemAttributeDto(TestItemAttribute testItemAttribute, TestItemAttributeDto testItemAttributeDto) {
         return testItemAttributeDto.setId(testItemAttribute.getId())
-                .setTestItem(testItemAttribute.getTestItem())
+                .setTestItemDto(new TestItemDto().setId(testItemAttribute.getTestItemId()))
                 .setTestItemId(testItemAttribute.getTestItemId())
                 .setAttributeSerialNo(testItemAttribute.getAttributeSerialNo())
                 .setAttributeName(testItemAttribute.getAttributeName())
                 .setAttributeGroupSerialNo(testItemAttribute.getAttributeGroupSerialNo())
-                .setTestItemAttributeGroup(testItemAttribute.getTestItemAttributeGroup())
+                .setTestItemAttributeGroupDto(new TestItemAttributeGroupDto().setId(testItemAttribute.getAttributeGroupId()))
                 .setDefaultValue(testItemAttribute.getDefaultValue())
                 .setResultUnit(testItemAttribute.getResultUnit())
                 .setNormalRange(testItemAttribute.getNormalRange())
                 .setShowInd(testItemAttribute.getShowInd())
-                .setHideResultInd(testItemAttribute.getHidePermanent());
+                .setGraphInd(testItemAttribute.getGraphInd())
+                .setEnabled(testItemAttribute.getEnabled())
+                .setHidePermanent(testItemAttribute.getHidePermanent());
     }
 
     public static TestItemAttribute toTestItemAttribute(TestItemAttribute testItemAttribute, TestItemAttributeDto testItemAttributeDto) {
         return testItemAttribute.setId(testItemAttributeDto.getId())
-                .setTestItem(testItemAttributeDto.getTestItem())
+                .setTestItem(new TestItem().setId(testItemAttributeDto.getTestItemId()))
                 .setTestItemId(testItemAttributeDto.getTestItemId())
                 .setAttributeSerialNo(testItemAttributeDto.getAttributeSerialNo())
                 .setAttributeName(testItemAttributeDto.getAttributeName())
                 .setAttributeGroupSerialNo(testItemAttributeDto.getAttributeGroupSerialNo())
-                .setTestItemAttributeGroup(testItemAttributeDto.getTestItemAttributeGroup())
+                .setTestItemAttributeGroup(StringUtils.isNotBlank(testItemAttributeDto.getAttributeGroupId()) ? new TestItemAttributeGroup().setId(testItemAttributeDto.getAttributeGroupId()): null)
                 .setDefaultValue(testItemAttributeDto.getDefaultValue())
                 .setResultUnit(testItemAttributeDto.getResultUnit())
                 .setNormalRange(testItemAttributeDto.getNormalRange())
                 .setShowInd(testItemAttributeDto.getShowInd())
-                .setHidePermanent(testItemAttributeDto.getHideResultInd());
+                .setGraphInd(testItemAttributeDto.getGraphInd())
+                .setHidePermanent(testItemAttributeDto.getHidePermanent());
 
     }
 

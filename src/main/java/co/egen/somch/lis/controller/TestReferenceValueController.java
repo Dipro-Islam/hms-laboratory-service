@@ -59,4 +59,9 @@ public class TestReferenceValueController {
     public ResponseEntity<ApiResponse<List<TestReferenceValueDto>>> findAllTestReferenceValue() {
         return apiResponseEntityFactory.getResponse(testReferenceValueService.findAllTestReferenceValue(true));
     }
+
+    @GetMapping("/all-by-test-item_attribute-id/{testItemAttributeId}")
+    public ResponseEntity<ApiResponse<List<TestReferenceValueDto>>> findAllByTestItemAttributeId(@PathVariable("testItemAttributeId") String testItemAttributeId) {
+        return apiResponseEntityFactory.getResponse(testReferenceValueService.findAllByTestItemAttributeId(testItemAttributeId));
+    }
 }

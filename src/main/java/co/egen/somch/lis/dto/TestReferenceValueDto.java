@@ -21,6 +21,8 @@ public class TestReferenceValueDto extends SearchDto {
 
     private String normalResult;
 
+    private String ageGroup;
+
     private String comparisonOperator;
 
     private Double lowResult;
@@ -33,15 +35,15 @@ public class TestReferenceValueDto extends SearchDto {
 
     private Double analyzerdtlNo;
 
-    private Double lowAgeYy;
+    private Integer lowAgeYy;
 
-    private Double lowAgeMm;
+    private Integer lowAgeMm;
 
-    private Double lowAgeDd;
+    private Integer lowAgeDd;
 
-    private Double highAgeYy;
+    private Integer highAgeYy;
 
-    private Double highAgeMm;
+    private Integer highAgeMm;
 
-    private Long highAgeDd;
+    private Integer highAgeDd;
 }

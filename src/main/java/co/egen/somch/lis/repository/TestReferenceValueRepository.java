@@ -11,4 +11,6 @@ import java.util.List;
 public interface TestReferenceValueRepository extends JpaRepository<TestReferenceValue, String>, QuerydslPredicateExecutor<TestReferenceValue> {
 
     List<TestReferenceValue> findAllByEnabled(Boolean enabled);
+
+    List<TestReferenceValue> findAllByTestItemAttributeId(String testItemAttributeId);
 }
