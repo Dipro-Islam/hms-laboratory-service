@@ -49,7 +49,7 @@ public class TestItemAttribute extends Auditable{
     private Integer attributeGroupSerialNo;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "attribute_group_id", nullable = true, foreignKey = @ForeignKey(name = "fk_lis_test_item_attribute_group_id"))
+    @JoinColumn(name = "attribute_group_id", foreignKey = @ForeignKey(name = "fk_lis_test_item_attribute_group_id"))
     private TestItemAttributeGroup testItemAttributeGroup;
 
     @Column(name = "attribute_group_id", insertable = false, updatable = false)
