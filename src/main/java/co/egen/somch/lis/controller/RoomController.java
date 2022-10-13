@@ -4,6 +4,7 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.GlobalTextSearchDto;
 import co.egen.somch.lis.dto.RoomDto;
+import co.egen.somch.lis.dto.RoomSearchDto;
 import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.projection.RoomProjection;
 import co.egen.somch.lis.service.room.RoomService;
@@ -58,5 +59,16 @@ public class RoomController {
         log.info("req to delete id : {} : ", id);
         roomService.deleteRoomDto(id);
         return apiResponseEntityFactory.deleteResponse();
+    }
+
+    @PostMapping("/page")
+    public ResponseEntity<ApiResponse<Page<RoomProjection>>> getPathologyRoomPage(
+            @RequestBody RoomSearchDto roomSearchDto) {
+        try {
+            return apiResponseEntityFactory.getResponse(roomService.getRoomPage(roomSearchDto));
+        } catch (Exception e) {
+            log.error("Error", e);
+            return apiResponseEntityFactory.errorResponse("Error");
+        }
     }
 }

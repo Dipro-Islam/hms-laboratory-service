@@ -1,6 +1,7 @@
 package co.egen.somch.lis.service.predicate;
 
 import co.egen.somch.lis.dto.GlobalTextSearchDto;
+import co.egen.somch.lis.dto.RoomSearchDto;
 import co.egen.somch.lis.entity.QRoom;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
@@ -26,5 +27,16 @@ public class RoomPredicate {
             booleanBuilder.and(qRoom.id.eq(id));
         }
         return booleanBuilder;
+    }
+
+    public static Predicate searchRoom(RoomSearchDto roomSearchDto) {
+        BooleanBuilder bb = new BooleanBuilder();
+        if (StringUtils.isNotEmpty(roomSearchDto.getDepartmentId())) {
+            bb.and(qRoom.departmentId.eq(roomSearchDto.getDepartmentId()));
+        }
+        if (StringUtils.isNotEmpty(roomSearchDto.getGenderId())) {
+            bb.and(qRoom.genderId.eq(roomSearchDto.getGenderId()));
+        }
+        return bb;
     }
 }

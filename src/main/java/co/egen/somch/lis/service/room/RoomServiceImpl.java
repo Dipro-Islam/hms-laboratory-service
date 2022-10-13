@@ -2,6 +2,7 @@ package co.egen.somch.lis.service.room;
 
 import co.egen.somch.lis.dto.GlobalTextSearchDto;
 import co.egen.somch.lis.dto.RoomDto;
+import co.egen.somch.lis.dto.RoomSearchDto;
 import co.egen.somch.lis.entity.QRoom;
 import co.egen.somch.lis.entity.Room;
 import co.egen.somch.lis.projection.QRoomProjection;
@@ -15,6 +16,7 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
@@ -89,6 +91,34 @@ public class RoomServiceImpl implements RoomService {
                 qRoom.isDefault,
                 qRoom.enabled
         )).fetchOne();
+    }
+
+    @Override
+    public Page<RoomProjection> getRoomPage(RoomSearchDto roomSearchDto) {
+        QRoom qRoom = QRoom.room;
+        Predicate predicate = RoomPredicate.searchRoom(roomSearchDto);
+        final JPAQuery<Room> roomJPAQuery = new JPAQuery<>(entityManager);
+        Pageable pageable = PageRequest.of(roomSearchDto.getPage(), roomSearchDto.getSize());
+        log.debug(String.valueOf(pageable.getPageSize()));
+        log.debug(String.valueOf(pageable.getOffset()));
+        roomJPAQuery.from(qRoom)
+                .where(predicate)
+                .orderBy(qRoom.createdDate.desc())
+                .limit(pageable.getPageSize())
+                .offset(pageable.getOffset());
+        List<RoomProjection> roomProjectionList = roomJPAQuery.select(new QRoomProjection(
+                qRoom.id,
+                qRoom.departmentId,
+                qRoom.departmentName,
+                qRoom.roomId,
+                qRoom.roomName,
+                qRoom.roomCapacity,
+                qRoom.genderId,
+                qRoom.genderName,
+                qRoom.isDefault,
+                qRoom.enabled
+        )).fetch();
+        return new PageImpl<>(roomProjectionList, pageable, roomJPAQuery.fetchCount());
     }
 
 
