@@ -10,9 +10,10 @@ import co.egen.somch.lis.service.transform.TestSampleTransformSetupService;
 import com.querydsl.core.types.Predicate;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.xpath.operations.Bool;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import javax.transaction.Transactional;
@@ -48,7 +49,8 @@ public class TestSampleService {
 
     public Page<TestSampleSetupDto> testSampleSetupDtoSearch(TestSampleSearchDto testSampleSearchDto, Pageable pageable) {
         Predicate predicate = TestSamplePredicate.searchTestSampleSetup(testSampleSearchDto);
-        return TestSampleTransformSetupService.toTestSampleDtoPage(testSampleRepository.findAll(predicate, pageable), pageable);
+        Pageable pageable1 = PageRequest.of(testSampleSearchDto.getPage(), testSampleSearchDto.getSize(), Sort.by("id").descending());
+        return TestSampleTransformSetupService.toTestSampleDtoPage(testSampleRepository.findAll(predicate, pageable1), pageable1);
     }
 
     public TestSampleSetupDto getTestSampleSetup(String id) {

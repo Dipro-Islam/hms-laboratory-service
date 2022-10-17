@@ -12,7 +12,9 @@ import com.querydsl.core.types.Predicate;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -50,7 +52,8 @@ public class TestTemplateSetupServiceImpl implements TestTemplateSetupService {
         log.info("searchAllTestTemplateSetup");
         Predicate predicate = TestTemplatePredicate.searchTestTemplate(testTemplateSearchDto);
         log.info("get all test template search criteria : " + predicate.toString());
-        return TestTemplateSetupTransformService.toTestSampleDtoPage(testTemplateRepository.findAll(predicate, pageable), pageable);
+        Pageable pageable1 = PageRequest.of(testTemplateSearchDto.getPage(), testTemplateSearchDto.getSize(), Sort.by("id").descending());
+        return TestTemplateSetupTransformService.toTestSampleDtoPage(testTemplateRepository.findAll(predicate, pageable1), pageable);
     }
 
     @Override

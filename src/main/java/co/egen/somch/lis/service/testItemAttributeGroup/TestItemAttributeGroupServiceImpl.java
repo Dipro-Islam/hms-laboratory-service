@@ -11,7 +11,9 @@ import com.querydsl.core.types.Predicate;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -62,7 +64,8 @@ public class TestItemAttributeGroupServiceImpl implements TestItemAttributeGroup
     public Page<TestItemAttributeGroupDto> getTestItemAttributeGroupPage(GlobalTextSearchDto globalTextSearchDto, Pageable pageable) {
         log.info("getTestItemAttributeGroupPage");
         Predicate predicate = TestAttributeGroupPredicate.searchTestItemAttributeGroup(globalTextSearchDto);
-        return TestItemAttributeGroupTransformService.toTestSampleDtoPage(testItemAttributeGroupRepository.findAll(predicate, pageable), pageable);
+        Pageable pageable1 = PageRequest.of(globalTextSearchDto.getPage(), globalTextSearchDto.getSize(), Sort.by("id").descending());
+        return TestItemAttributeGroupTransformService.toTestSampleDtoPage(testItemAttributeGroupRepository.findAll(predicate, pageable1), pageable);
 
     }
 
