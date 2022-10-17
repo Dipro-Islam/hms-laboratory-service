@@ -134,7 +134,7 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
                 qTestItem.sampleCollectionNote,
                 qTestItem.enabled
         )).fetch();
-        return new PageImpl<>(testItemProjectionList, pageable, qTestItemJPAQuery.stream().count());
+        return new PageImpl<>(testItemProjectionList, pageable, testItemProjectionList.size());
 //        return TestItemTransformSetupService.toTestItemDtoPage(testItemRepository.findAll(predicate, pageable), pageable);
     }
 
