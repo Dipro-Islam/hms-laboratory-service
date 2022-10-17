@@ -11,7 +11,9 @@ import com.querydsl.core.types.Predicate;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -50,9 +52,10 @@ public class TestSampleContainerSetupServiceImpl implements TestSampleContainerS
 
     @Override
     public Page<TestSampleContainerDto> searchTestContainerSetup(TestSampleContainerSearchDto testSampleContainerSearchDto, Pageable pageable) {
-        log.info("getAllTestSampleContainerSetup");
-        Predicate predicate = TestSampleContainerPredicate.searchTestSampleContainerSetup(testSampleContainerSearchDto);
-        return TestSampleContainerSetupTransformService.toTestSampleContainerPage(testSampleContainerSetupRepository.findAll(predicate, pageable), pageable);
+      log.info("getAllTestSampleContainerSetup");
+      Predicate predicate = TestSampleContainerPredicate.searchTestSampleContainerSetup(testSampleContainerSearchDto);
+      Pageable pageable1 = PageRequest.of(testSampleContainerSearchDto.getPage(), testSampleContainerSearchDto.getSize(), Sort.by("id").descending());
+      return TestSampleContainerSetupTransformService.toTestSampleContainerPage(testSampleContainerSetupRepository.findAll(predicate, pageable1), pageable);
     }
 
     @Override
