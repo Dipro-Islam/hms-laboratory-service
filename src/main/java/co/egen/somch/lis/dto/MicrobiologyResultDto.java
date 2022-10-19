@@ -16,11 +16,11 @@ public class MicrobiologyResultDto {
     private MicrobiologyMiscSetup growthNoGrowthMethod;
     private MicrobiologyMiscSetup incubation;
     private MicrobiologyMiscSetup growthNoGrowthText;
-    private MicrobiologyMiscSetup growthShowA;
-    private MicrobiologyMiscSetup growthUnitA;
-    private MicrobiologyMiscSetup growthShowB;
-    private MicrobiologyMiscSetup growthUnitB;
-    private MicrobiologyMiscSetup growthShowC;
-    private MicrobiologyMiscSetup growthUnitC;
+    private MicrobiologyMiscSetup organsimA;
+    private MicrobiologyMiscSetup organsimUnitA;
+    private MicrobiologyMiscSetup organsimB;
+    private MicrobiologyMiscSetup organsimUnitB;
+    private MicrobiologyMiscSetup organsimC;
+    private MicrobiologyMiscSetup organsimUnitC;
     private PatientTestDetail patientTestDetail;
 }

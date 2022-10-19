@@ -17,7 +17,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
-import java.util.List;
 
 @Slf4j
 @Service
@@ -64,19 +63,19 @@ public class MicrobiologyResultServiceImpl implements MicrobiologyResultService 
                 qMicrobiologyResult.growthNoGrowthMethod.id,
                 qMicrobiologyResult.incubation.id,
                 qMicrobiologyResult.growthNoGrowthText.id,
-                qMicrobiologyResult.growthShowA.id,
-                qMicrobiologyResult.growthUnitA.id,
-                qMicrobiologyResult.growthShowB.id,
-                qMicrobiologyResult.growthUnitB.id,
-                qMicrobiologyResult.growthShowC.id,
-                qMicrobiologyResult.growthUnitC.id
+                qMicrobiologyResult.organsimA.id,
+                qMicrobiologyResult.organsimUnitA.id,
+                qMicrobiologyResult.organsimB.id,
+                qMicrobiologyResult.organsimUnitB.id,
+                qMicrobiologyResult.organsimC.id,
+                qMicrobiologyResult.organsimUnitC.id
         )).fetchFirst();
 
     }
 
     @Override
     public MicrobiologyReportObjProjection getMicrobiologyResultObjByPatientTestDetailId(String patientDetailsId) {
-        log.info("getMicrobiologyResultByPatientTestDetailId {} ", patientDetailsId);
+        log.info("getMicrobiologyResultObjByPatientTestDetailId {} ", patientDetailsId);
         if (null == patientDetailsId) {
             throw new IllegalArgumentException("patient test details id  cannot be empty!");
         }
@@ -92,12 +91,12 @@ public class MicrobiologyResultServiceImpl implements MicrobiologyResultService 
                 qMicrobiologyResult.growthNoGrowthMethod.value,
                 qMicrobiologyResult.incubation.value,
                 qMicrobiologyResult.growthNoGrowthText.value,
-                qMicrobiologyResult.growthShowA.value,
-                qMicrobiologyResult.growthUnitA.value,
-                qMicrobiologyResult.growthShowB.value,
-                qMicrobiologyResult.growthUnitB.value,
-                qMicrobiologyResult.growthShowC.value,
-                qMicrobiologyResult.growthUnitC.value
+                qMicrobiologyResult.organsimA.id,
+                qMicrobiologyResult.organsimUnitA.id,
+                qMicrobiologyResult.organsimB.id,
+                qMicrobiologyResult.organsimUnitB.id,
+                qMicrobiologyResult.organsimC.id,
+                qMicrobiologyResult.organsimUnitC.id
         )).fetchFirst();
 
     }

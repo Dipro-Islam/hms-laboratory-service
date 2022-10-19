@@ -20,24 +20,24 @@ public class MicrobiologyReportProjection implements Serializable {
     private String growthNoGrowthMethod;
     private String incubation;
     private String growthNoGrowthText;
-    private String growthShowA;
-    private String growthUnitA;
-    private String growthShowB;
-    private String growthUnitB;
-    private String growthShowC;
-    private String growthUnitC;
+    private String organsimA;
+    private String organsimUnitA;
+    private String organsimB;
+    private String organsimUnitB;
+    private String organsimC;
+    private String organsimUnitC;
 
     @QueryProjection
-    public MicrobiologyReportProjection(String id, String growthNoGrowthMethod, String incubation, String growthNoGrowthText, String growthShowA, String growthUnitA, String growthShowB, String growthUnitB, String growthShowC, String growthUnitC) {
+    public MicrobiologyReportProjection(String id, String growthNoGrowthMethod, String incubation, String growthNoGrowthText, String organsimA, String organsimUnitA, String organsimB, String organsimUnitB, String organsimC, String organsimUnitC) {
         this.id = id;
         this.growthNoGrowthMethod = growthNoGrowthMethod;
         this.incubation = incubation;
         this.growthNoGrowthText = growthNoGrowthText;
-        this.growthShowA = growthShowA;
-        this.growthUnitA = growthUnitA;
-        this.growthShowB = growthShowB;
-        this.growthUnitB = growthUnitB;
-        this.growthShowC = growthShowC;
-        this.growthUnitC = growthUnitC;
+        this.organsimA = organsimA;
+        this.organsimUnitA = organsimUnitA;
+        this.organsimB = organsimB;
+        this.organsimUnitB = organsimUnitB;
+        this.organsimC = organsimC;
+        this.organsimUnitC = organsimUnitC;
     }
 }
