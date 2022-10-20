@@ -9,10 +9,10 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>co.egen.somch</groupId>
-	<artifactId>lis-service</artifactId>
+	<artifactId>laboratory-service</artifactId>
 	<version>0.0.1</version>
-	<name>lis-service</name>
-	<description>lis-service</description>
+	<name>laboratory-service</name>
+	<description>laboratory-service</description>
 
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
