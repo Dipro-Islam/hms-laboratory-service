@@ -4,7 +4,7 @@ eureka:
       defaultZone: http://116.68.206.158:9011/eureka
   instance:
     instanceId: lis-service
-    hostname: 116.68.206.156
+    hostname: 116.68.206.158
     preferIpAddress: false
 
 security:
