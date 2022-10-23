@@ -9,12 +9,12 @@ public class MicrobiologyResultTransformService {
                 .setGrowthNoGrowthMethod(microbiologyResult.getGrowthNoGrowthMethod())
                 .setGrowthNoGrowthText(microbiologyResult.getGrowthNoGrowthText())
                 .setIncubation(microbiologyResult.getIncubation())
-                .setGrowthShowA(microbiologyResult.getGrowthShowA())
-                .setGrowthUnitA(microbiologyResult.getGrowthUnitA())
-                .setGrowthShowB(microbiologyResult.getGrowthShowB())
-                .setGrowthUnitB(microbiologyResult.getGrowthUnitB())
-                .setGrowthShowC(microbiologyResult.getGrowthShowC())
-                .setGrowthUnitC(microbiologyResult.getGrowthUnitC())
+                .setOrgansimA(microbiologyResult.getOrgansimA())
+                .setOrgansimUnitA(microbiologyResult.getOrgansimUnitA())
+                .setOrgansimB(microbiologyResult.getOrgansimB())
+                .setOrgansimUnitB(microbiologyResult.getOrgansimUnitB())
+                .setOrgansimC(microbiologyResult.getOrgansimC())
+                .setOrgansimUnitC(microbiologyResult.getOrgansimUnitC())
                 .setPatientTestDetail(microbiologyResult.getPatientTestDetail());
     }
 
@@ -23,12 +23,12 @@ public class MicrobiologyResultTransformService {
                 .setGrowthNoGrowthMethod(microbiologyResult.getGrowthNoGrowthMethod())
                 .setGrowthNoGrowthText(microbiologyResult.getGrowthNoGrowthText())
                 .setIncubation(microbiologyResult.getIncubation())
-                .setGrowthShowA(microbiologyResult.getGrowthShowA())
-                .setGrowthUnitA(microbiologyResult.getGrowthUnitA())
-                .setGrowthShowB(microbiologyResult.getGrowthShowB())
-                .setGrowthUnitB(microbiologyResult.getGrowthUnitB())
-                .setGrowthShowC(microbiologyResult.getGrowthShowC())
-                .setGrowthUnitC(microbiologyResult.getGrowthUnitC());
+                .setOrgansimA(microbiologyResult.getOrgansimA())
+                .setOrgansimUnitA(microbiologyResult.getOrgansimUnitA())
+                .setOrgansimB(microbiologyResult.getOrgansimB())
+                .setOrgansimUnitB(microbiologyResult.getOrgansimUnitB())
+                .setOrgansimC(microbiologyResult.getOrgansimC())
+                .setOrgansimUnitC(microbiologyResult.getOrgansimUnitC());
     }
 
     public static MicrobiologyResult toMicrobiologyResult(MicrobiologyResult microbiologyResult, MicrobiologyResultDto microbiologyResultDto) {
@@ -36,12 +36,12 @@ public class MicrobiologyResultTransformService {
                 .setGrowthNoGrowthMethod(microbiologyResultDto.getGrowthNoGrowthMethod())
                 .setGrowthNoGrowthText(microbiologyResultDto.getGrowthNoGrowthText())
                 .setIncubation(microbiologyResultDto.getIncubation())
-                .setGrowthShowA(microbiologyResultDto.getGrowthShowA())
-                .setGrowthUnitA(microbiologyResultDto.getGrowthUnitA())
-                .setGrowthShowB(microbiologyResultDto.getGrowthShowB())
-                .setGrowthUnitB(microbiologyResultDto.getGrowthUnitB())
-                .setGrowthShowC(microbiologyResultDto.getGrowthShowC())
-                .setGrowthUnitC(microbiologyResultDto.getGrowthUnitC())
+                .setOrgansimA(microbiologyResultDto.getOrgansimA())
+                .setOrgansimUnitA(microbiologyResultDto.getOrgansimUnitA())
+                .setOrgansimB(microbiologyResultDto.getOrgansimB())
+                .setOrgansimUnitB(microbiologyResultDto.getOrgansimUnitB())
+                .setOrgansimC(microbiologyResultDto.getOrgansimC())
+                .setOrgansimUnitC(microbiologyResultDto.getOrgansimUnitC())
                 .setPatientTestDetail(microbiologyResultDto.getPatientTestDetail());
     }
 }

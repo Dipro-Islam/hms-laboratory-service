@@ -39,27 +39,27 @@ public class MicrobiologyResult extends Auditable {
 
     @ManyToOne
     @JoinColumn(name = "growth_show_a")
-    private MicrobiologyMiscSetup growthShowA;
+    private MicrobiologyMiscSetup organsimA;
 
     @ManyToOne
     @JoinColumn(name = "growth_unit_a")
-    private MicrobiologyMiscSetup growthUnitA;
+    private MicrobiologyMiscSetup organsimUnitA;
 
     @ManyToOne
     @JoinColumn(name = "growth_show_b")
-    private MicrobiologyMiscSetup growthShowB;
+    private MicrobiologyMiscSetup organsimB;
 
     @ManyToOne
     @JoinColumn(name = "growth_unit_b")
-    private MicrobiologyMiscSetup growthUnitB;
+    private MicrobiologyMiscSetup organsimUnitB;
 
     @ManyToOne
     @JoinColumn(name = "growth_show_c")
-    private MicrobiologyMiscSetup growthShowC;
+    private MicrobiologyMiscSetup organsimC;
 
     @ManyToOne
     @JoinColumn(name = "growth_unit_c")
-    private MicrobiologyMiscSetup growthUnitC;
+    private MicrobiologyMiscSetup organsimUnitC;
 
     @ManyToOne
     @JoinColumn(name = "patient_test_detail_id", nullable = false)
