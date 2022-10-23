@@ -12,14 +12,14 @@ VALUES ('test-sample-101', 'system-generated', '2022-01-01 00:00:00.00000', true
 
 INSERT INTO lis_test_sample_container (id, created_by, created_at, enabled, update_by, update_at,
                                               sample_container_name)
-VALUES ('container-101', NULL, NULL, true, NULL, NULL, 'Urine Pot'),
-       ('container-102', NULL, NULL, true, NULL, NULL, 'Plastic Pot'),
-       ('container-103', NULL, NULL, true, NULL, NULL, '6" Tube'),
-       ('container-104', NULL, NULL, true, NULL, NULL, 'Swab stick or slide'),
-       ('container-105', NULL, NULL, true, NULL, NULL, 'Slide'),
-       ('container-106', NULL, NULL, true, NULL, NULL, 'Red'),
-       ('container-107', NULL, NULL, true, NULL, NULL, 'Purple'),
-       ('container-108', NULL, NULL, true, NULL, NULL, 'White'),
-       ('container-109', NULL, NULL, true, NULL, NULL, 'Violet'),
-       ('container-110', NULL, NULL, true, NULL, NULL, 'Red & Blank');
+VALUES ('container-101', 'system-generated', '2022-01-01 00:00:00.00000', true, NULL, NULL, 'Urine Pot'),
+       ('container-102', 'system-generated', '2022-01-01 00:00:00.00000', true, NULL, NULL, 'Plastic Pot'),
+       ('container-103', 'system-generated', '2022-01-01 00:00:00.00000', true, NULL, NULL, '6" Tube'),
+       ('container-104', 'system-generated', '2022-01-01 00:00:00.00000', true, NULL, NULL, 'Swab stick or slide'),
+       ('container-105', 'system-generated', '2022-01-01 00:00:00.00000', true, NULL, NULL, 'Slide'),
+       ('container-106', 'system-generated', '2022-01-01 00:00:00.00000', true, NULL, NULL, 'Red'),
+       ('container-107', 'system-generated', '2022-01-01 00:00:00.00000', true, NULL, NULL, 'Purple'),
+       ('container-108', 'system-generated', '2022-01-01 00:00:00.00000', true, NULL, NULL, 'White'),
+       ('container-109', 'system-generated', '2022-01-01 00:00:00.00000', true, NULL, NULL, 'Violet'),
+       ('container-110', 'system-generated', '2022-01-01 00:00:00.00000', true, NULL, NULL, 'Red & Blank');
 
