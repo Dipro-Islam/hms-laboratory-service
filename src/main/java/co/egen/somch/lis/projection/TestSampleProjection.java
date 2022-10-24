@@ -15,7 +15,6 @@ import lombok.experimental.Accessors;
 
 public class TestSampleProjection {
     private String id;
-
     private String sampleName;
 
     @QueryProjection

@@ -16,7 +16,7 @@ import java.io.Serializable;
 @EqualsAndHashCode(of = {"id"})
 @NoArgsConstructor
 public class MicrobiologyReportProjection implements Serializable {
-    private String id;
+    private String microbiologyReportId;
     private String growthNoGrowthMethod;
     private String incubation;
     private String growthNoGrowthText;
@@ -28,8 +28,8 @@ public class MicrobiologyReportProjection implements Serializable {
     private String organsimUnitC;
 
     @QueryProjection
-    public MicrobiologyReportProjection(String id, String growthNoGrowthMethod, String incubation, String growthNoGrowthText, String organsimA, String organsimUnitA, String organsimB, String organsimUnitB, String organsimC, String organsimUnitC) {
-        this.id = id;
+    public MicrobiologyReportProjection(String microbiologyReportId, String growthNoGrowthMethod, String incubation, String growthNoGrowthText, String organsimA, String organsimUnitA, String organsimB, String organsimUnitB, String organsimC, String organsimUnitC) {
+        this.microbiologyReportId = microbiologyReportId;
         this.growthNoGrowthMethod = growthNoGrowthMethod;
         this.incubation = incubation;
         this.growthNoGrowthText = growthNoGrowthText;

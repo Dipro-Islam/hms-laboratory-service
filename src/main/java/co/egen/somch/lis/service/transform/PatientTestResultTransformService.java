@@ -1,12 +1,12 @@
 package co.egen.somch.lis.service.transform;
 
 import co.egen.somch.lis.dto.PatientTestResultDto;
-import co.egen.somch.lis.dto.projection.PatientTestDetailForResultProjection;
 import co.egen.somch.lis.entity.PatientTestDetail;
 import co.egen.somch.lis.entity.PatientTestResult;
 import co.egen.somch.lis.entity.PatientTestResultLog;
 import co.egen.somch.lis.entity.TestItem;
 import co.egen.somch.lis.entity.TestItemAttributeGroup;
+import co.egen.somch.lis.projection.PatientTestDetailForResultProjection;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;

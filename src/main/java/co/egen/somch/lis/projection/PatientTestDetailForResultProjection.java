@@ -1,4 +1,4 @@
-package co.egen.somch.lis.dto.projection;
+package co.egen.somch.lis.projection;
 
 import com.querydsl.core.annotations.QueryProjection;
 import lombok.Getter;

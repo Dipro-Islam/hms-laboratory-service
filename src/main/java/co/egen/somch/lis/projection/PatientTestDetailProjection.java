@@ -1,4 +1,4 @@
-package co.egen.somch.lis.dto.projection;
+package co.egen.somch.lis.projection;
 
 
 import com.fasterxml.jackson.annotation.JsonFormat;

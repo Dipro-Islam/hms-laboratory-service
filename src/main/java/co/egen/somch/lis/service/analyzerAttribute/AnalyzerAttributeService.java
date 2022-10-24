@@ -1,8 +1,7 @@
 package co.egen.somch.lis.service.analyzerAttribute;
 
 import co.egen.somch.lis.dto.AnalyzerAttributeDto;
-import co.egen.somch.lis.dto.projection.AnalyzerAttributeProjection;
-import co.egen.somch.lis.entity.AnalyzerAttribute;
+import co.egen.somch.lis.projection.AnalyzerAttributeProjection;
 import org.springframework.data.domain.Page;
 
 import java.util.List;

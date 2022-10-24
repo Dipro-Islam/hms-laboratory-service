@@ -6,7 +6,7 @@ import co.egen.somch.lis.dto.PatientTestResultEntrySaveDto;
 import co.egen.somch.lis.dto.PatientTestResultUpdateStatusDto;
 import co.egen.somch.lis.dto.ReportStatusUpdateDto;
 import co.egen.somch.lis.dto.ResultEntryFetchDto;
-import co.egen.somch.lis.dto.projection.PatientTestResultEntryProjection;
+import co.egen.somch.lis.projection.PatientTestResultEntryProjection;
 import co.egen.somch.lis.service.patientTestResult.PatientTestResultService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

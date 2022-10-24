@@ -1,7 +1,7 @@
 package co.egen.somch.lis.service.analyzerAttributeAligning;
 
 import co.egen.somch.lis.dto.AnalyzerAttributeAligningDto;
-import co.egen.somch.lis.dto.projection.AnalyzerAttributeAligningProjection;
+import co.egen.somch.lis.projection.AnalyzerAttributeAligningProjection;
 import org.springframework.data.domain.Page;
 
 public interface AnalyzerAttributeAligningService {
