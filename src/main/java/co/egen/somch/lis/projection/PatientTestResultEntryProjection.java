@@ -1,4 +1,4 @@
-package co.egen.somch.lis.dto.projection;
+package co.egen.somch.lis.projection;
 
 import com.querydsl.core.annotations.QueryProjection;
 import lombok.EqualsAndHashCode;
@@ -13,7 +13,7 @@ import lombok.experimental.Accessors;
 @EqualsAndHashCode(of = {"id"})
 @NoArgsConstructor
 public class PatientTestResultEntryProjection {
-    String id;
+    String patientTestResultEntryId;
     String attributeGroupName;
     String attributeName;
     String unit;
@@ -29,8 +29,8 @@ public class PatientTestResultEntryProjection {
 
     @QueryProjection
 
-    public PatientTestResultEntryProjection(String id, String attributeGroupName, String attributeName, String unit, String normalRange, String result, String result1, String result2, String result3, Integer showInd, String testName, String patientTestDetailId) {
-        this.id = id;
+    public PatientTestResultEntryProjection(String patientTestResultEntryId, String attributeGroupName, String attributeName, String unit, String normalRange, String result, String result1, String result2, String result3, Integer showInd, String testName, String patientTestDetailId) {
+        this.patientTestResultEntryId = patientTestResultEntryId;
         this.attributeGroupName = attributeGroupName;
         this.attributeName = attributeName;
         this.unit = unit;

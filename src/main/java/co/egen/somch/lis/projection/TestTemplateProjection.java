@@ -4,21 +4,13 @@ import com.querydsl.core.annotations.QueryProjection;
 
 public class TestTemplateProjection {
     private String id;
-
     private String templateName;
-
     private String templateDescription;
-
     private String resultEntryForm;
-
     private String reportPrintFile;
-
     private String reportTitle;
-
     private String testMethod;
-
     private String interpretation;
-
     private String reportComment;
 
     @QueryProjection

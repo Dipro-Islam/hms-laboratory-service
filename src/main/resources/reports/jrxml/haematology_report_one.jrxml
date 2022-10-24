@@ -20,7 +20,7 @@
 	</subDataset>
 	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
 	<parameter name="TEST_RESULTS_DATA" class="java.util.List"/>
-	<parameter name="patientTestResultProjections" class="java.util.Collection"/>
+	<parameter name="patientTestResultProjectionTwos" class="java.util.Collection"/>
 	<parameter name="reportTitle" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[]]>
@@ -503,7 +503,7 @@
 				</reportElement>
 				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
 					<datasetRun subDataset="pathDataSet" uuid="1fcafccd-0e5a-4b80-a779-510fc30ba7a3">
-						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{patientTestResultProjections})]]></dataSourceExpression>
+                        <dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{patientTestResultProjectionTwos})]]></dataSourceExpression>
 					</datasetRun>
 					<jr:columnGroup width="545" uuid="467b3cd0-6ecb-42eb-8118-53028a811f1a">
 						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Columns [3]"/>

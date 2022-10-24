@@ -14,7 +14,7 @@ import lombok.experimental.Accessors;
 @EqualsAndHashCode(of = {"id"})
 @NoArgsConstructor
 public class PatientTestResultProjection {
-    private String id;
+    private String patientTestResultId;
     private String patientTestDetailId;
     private String testTemplateId;
     private String testItemId;
@@ -35,8 +35,8 @@ public class PatientTestResultProjection {
 
 
     @QueryProjection
-    public PatientTestResultProjection(String id, String patientTestDetailId, String testTemplateId, String testItemId, String testItemAttributeId, Integer attributeSerialNo, String attributeName, Integer attributeGroupSerialNo, String attributeGroupId, String testResult, String lisTestResult, String resultUnit, String normalRange, String testMethod, String interpretation, String reportComment, Integer showInd, Integer hideResultInd) {
-        this.id = id;
+    public PatientTestResultProjection(String patientTestResultId, String patientTestDetailId, String testTemplateId, String testItemId, String testItemAttributeId, Integer attributeSerialNo, String attributeName, Integer attributeGroupSerialNo, String attributeGroupId, String testResult, String lisTestResult, String resultUnit, String normalRange, String testMethod, String interpretation, String reportComment, Integer showInd, Integer hideResultInd) {
+        this.patientTestResultId = patientTestResultId;
         this.patientTestDetailId = patientTestDetailId;
         this.testTemplateId = testTemplateId;
         this.testItemId = testItemId;

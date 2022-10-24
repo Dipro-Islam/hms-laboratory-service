@@ -15,7 +15,7 @@ import lombok.experimental.Accessors;
 @NoArgsConstructor
 public class ResultEntryProjection {
 
-    private String id;
+    private String resultEntryId;
     private String patientId;
     private String patientName;
     private String admissionId;
@@ -34,12 +34,12 @@ public class ResultEntryProjection {
 
     @QueryProjection
     public ResultEntryProjection(
-            String id, String patientId, String patientName,
+            String resultEntryId, String patientId, String patientName,
             String admissionId, String invoiceNo, String testName,
             String departmentName, String analyzerName, String prescriptionId,
             Integer status, Integer generateType, String departmentId,
             String reportUUID, Integer reportGroup, String barcode, String departmentInd) {
-        this.id = id;
+        this.resultEntryId = resultEntryId;
         this.patientId = patientId;
         this.patientName = patientName;
         this.admissionId = admissionId;

@@ -17,7 +17,7 @@ import java.time.LocalDateTime;
 @EqualsAndHashCode(of = {"id"})
 @NoArgsConstructor
 public class ResultDataForRadiologyReportProjection {
-    private String id;
+    private String patientTestDetailId;
     private String patientId;
     private String patientName;
     private String admissionId;
@@ -39,8 +39,8 @@ public class ResultDataForRadiologyReportProjection {
     private String reportNcId;
 
     @QueryProjection
-    public ResultDataForRadiologyReportProjection(String id, String patientId, String patientName, String admissionId, String invoiceNo, String testName, String departmentName, String analyzerName, String prescriptionId, Integer status, String admissionNcId, String contactNo, String invoiceNcId, String patientNcId, LocalDateTime printedAt, String reportNcId, LocalDateTime invoiceDate) {
-        this.id = id;
+    public ResultDataForRadiologyReportProjection(String patientTestDetailId, String patientId, String patientName, String admissionId, String invoiceNo, String testName, String departmentName, String analyzerName, String prescriptionId, Integer status, String admissionNcId, String contactNo, String invoiceNcId, String patientNcId, LocalDateTime printedAt, String reportNcId, LocalDateTime invoiceDate) {
+        this.patientTestDetailId = patientTestDetailId;
         this.patientId = patientId;
         this.patientName = patientName;
         this.admissionId = admissionId;
@@ -60,10 +60,10 @@ public class ResultDataForRadiologyReportProjection {
     }
 
     @QueryProjection
-    public ResultDataForRadiologyReportProjection(String id, String patientId, String patientName, String admissionId, String invoiceNo, String testName, String departmentName, String analyzerName,
+    public ResultDataForRadiologyReportProjection(String patientTestDetailId, String patientId, String patientName, String admissionId, String invoiceNo, String testName, String departmentName, String analyzerName,
                                                   String prescriptionId, Integer status, String admissionNcId, String contactNo, String invoiceNcId, String patientNcId,
                                                   LocalDateTime printedAt) {
-        this.id = id;
+        this.patientTestDetailId = patientTestDetailId;
         this.patientId = patientId;
         this.patientName = patientName;
         this.admissionId = admissionId;

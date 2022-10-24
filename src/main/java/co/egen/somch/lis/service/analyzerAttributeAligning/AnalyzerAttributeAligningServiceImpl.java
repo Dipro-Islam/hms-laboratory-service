@@ -2,12 +2,12 @@ package co.egen.somch.lis.service.analyzerAttributeAligning;
 
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.lis.dto.AnalyzerAttributeAligningDto;
-import co.egen.somch.lis.dto.projection.AnalyzerAttributeAligningProjection;
-import co.egen.somch.lis.dto.projection.QAnalyzerAttributeAligningProjection;
 import co.egen.somch.lis.entity.AnalyzerAttributeAligning;
 import co.egen.somch.lis.entity.QAnalyzerAttribute;
 import co.egen.somch.lis.entity.QAnalyzerAttributeAligning;
 import co.egen.somch.lis.entity.QTestItemAttribute;
+import co.egen.somch.lis.projection.AnalyzerAttributeAligningProjection;
+import co.egen.somch.lis.projection.QAnalyzerAttributeAligningProjection;
 import co.egen.somch.lis.repository.AnalyzerAttributeAligningRepository;
 import co.egen.somch.lis.service.predicate.AnalyzerAttributeAligningPredicate;
 import co.egen.somch.lis.service.transform.AnalyzerAttributeAligningTransformService;
@@ -94,7 +94,8 @@ public class AnalyzerAttributeAligningServiceImpl implements AnalyzerAttributeAl
                 .limit(pageable.getPageSize())
                 .offset(pageable.getOffset());
 
-        List<AnalyzerAttributeAligningProjection> analyzerAttributeAligningProjectionList = query.select(new QAnalyzerAttributeAligningProjection(qAnalyzerAttributeAligning.id,
+        List<AnalyzerAttributeAligningProjection> analyzerAttributeAligningProjectionList = query.select(new QAnalyzerAttributeAligningProjection(
+                qAnalyzerAttributeAligning.id,
                 qAnalyzerAttribute.analyzer.analyzerName,
                 qAnalyzerAttribute.analyzer.id,
                 qAnalyzerAttributeAligning.analyzerAttributeId,

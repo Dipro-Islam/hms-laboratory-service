@@ -1,6 +1,6 @@
 package co.egen.somch.lis.dto;
 
-import co.egen.somch.lis.dto.projection.PatientTestResultProjection;
+import co.egen.somch.lis.projection.PatientTestResultProjectionTwo;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -19,6 +19,6 @@ import java.util.List;
 
 public class PatientTestResultPreviewReportDto {
     TestTemplateDto testTemplateDto;
-    List<PatientTestResultProjection> patientTestResultProjections;
+    List<PatientTestResultProjectionTwo> patientTestResultProjectionTwos;
     PatientTestDto patientTestDto;
 }
