@@ -3,7 +3,7 @@ package co.egen.somch.lis.service.patientTestDetail;
 import co.egen.somch.lis.dto.PatientDetailsSearchDto;
 import co.egen.somch.lis.dto.PatientDetailsSearchRadiologyDto;
 import co.egen.somch.lis.dto.PatientTestDetailDto;
-import co.egen.somch.lis.dto.projection.PatientTestDetailProjection;
+import co.egen.somch.lis.projection.PatientTestDetailProjection;
 import co.egen.somch.lis.projection.ResultDataForRadiologyReportProjection;
 import co.egen.somch.lis.projection.ResultEntryProjection;
 import net.sf.jasperreports.engine.JRException;

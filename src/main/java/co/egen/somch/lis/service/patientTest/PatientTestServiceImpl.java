@@ -3,10 +3,6 @@ package co.egen.somch.lis.service.patientTest;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.lis.dto.PatientTestDto;
-import co.egen.somch.lis.dto.projection.PatientTestDetailForResultProjection;
-import co.egen.somch.lis.dto.projection.PatientTestResultProjection;
-import co.egen.somch.lis.dto.projection.QPatientTestDetailForResultProjection;
-import co.egen.somch.lis.dto.projection.QPatientTestResultProjection;
 import co.egen.somch.lis.entity.PatientTest;
 import co.egen.somch.lis.entity.PatientTestDetail;
 import co.egen.somch.lis.entity.QAnalyzerAttributeNew;
@@ -18,6 +14,10 @@ import co.egen.somch.lis.entity.QTestItemAttribute;
 import co.egen.somch.lis.entity.QTestItemAttributeGroup;
 import co.egen.somch.lis.entity.QTestReferenceValue;
 import co.egen.somch.lis.entity.QTestSample;
+import co.egen.somch.lis.projection.PatientTestDetailForResultProjection;
+import co.egen.somch.lis.projection.PatientTestResultProjectionTwo;
+import co.egen.somch.lis.projection.QPatientTestDetailForResultProjection;
+import co.egen.somch.lis.projection.QPatientTestResultProjectionTwo;
 import co.egen.somch.lis.projection.QTestUUIDGenerateHelperProjection;
 import co.egen.somch.lis.projection.TestUUIDGenerateHelperProjection;
 import co.egen.somch.lis.proxy.support.BillingSupport;
@@ -168,7 +168,7 @@ public class PatientTestServiceImpl implements PatientTestService {
     }
 
     @Override
-    public List<PatientTestResultProjection> getPatientTestForTestResult(PathologyReportRequestDto pathologyReportRequestDto) {
+    public List<PatientTestResultProjectionTwo> getPatientTestForTestResult(PathologyReportRequestDto pathologyReportRequestDto) {
         final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
         final QPatientTest qPatientTest = QPatientTest.patientTest;
         final QTestItem qTestItem = QTestItem.testItem;
@@ -208,9 +208,9 @@ public class PatientTestServiceImpl implements PatientTestService {
 //                .orderBy(qTestItemAttributeGroup.attributeGroupName.asc())
 //                .orderBy(qTestItemAttributeGroup.attributeGroupSerialNo.asc());
 
-        List<PatientTestResultProjection> patientTestResultProjections =
+        List<PatientTestResultProjectionTwo> patientTestResultProjectionTwos =
                 patientTestJPAQuery.select(
-                        new QPatientTestResultProjection(
+                        new QPatientTestResultProjectionTwo(
                                 Objects.nonNull(qTestItem) ? qTestItem.itemName : null,
                                 Objects.nonNull(qPatientTestResult) ? qPatientTestResult.result : null,
                                 Objects.nonNull(qPatientTestResult) ? qPatientTestResult.result1 : null,
@@ -236,12 +236,12 @@ public class PatientTestServiceImpl implements PatientTestService {
             /*return patientTestResultProjections.stream().map(patientTestResultProjection ->
                             patientTestResultProjection.setAge(Utils.getAge(patientTestResultProjection.getDob().toLocalDate())))
                     .collect(Collectors.toList());*/
-        return patientTestResultProjections;
+        return patientTestResultProjectionTwos;
 
     }
 
     @Override
-    public List<PatientTestResultProjection> getPatientTestForReportByUUID(PathologyReportRequestDto pathologyReportRequestDto) {
+    public List<PatientTestResultProjectionTwo> getPatientTestForReportByUUID(PathologyReportRequestDto pathologyReportRequestDto) {
         final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
         final QPatientTest qPatientTest = QPatientTest.patientTest;
         final QTestItem qTestItem = QTestItem.testItem;
@@ -269,9 +269,9 @@ public class PatientTestServiceImpl implements PatientTestService {
                 .orderBy(qTestItemAttributeGroup.attributeGroupName.asc())
                 .orderBy(qTestItemAttributeGroup.attributeGroupSerialNo.asc());
 
-        List<PatientTestResultProjection> patientTestResultProjections =
+        List<PatientTestResultProjectionTwo> patientTestResultProjectionTwos =
                 patientTestJPAQuery.select(
-                        new QPatientTestResultProjection(
+                        new QPatientTestResultProjectionTwo(
                                 Objects.nonNull(qTestItem) ? qTestItem.itemName : null,
                                 Objects.nonNull(qPatientTestResult) ? qPatientTestResult.result : null,
                                 Objects.nonNull(qPatientTestResult) ? qPatientTestResult.result1 : null,
@@ -297,12 +297,12 @@ public class PatientTestServiceImpl implements PatientTestService {
             /*return patientTestResultProjections.stream().map(patientTestResultProjection ->
                             patientTestResultProjection.setAge(Utils.getAge(patientTestResultProjection.getDob().toLocalDate())))
                     .collect(Collectors.toList());*/
-        return patientTestResultProjections;
+        return patientTestResultProjectionTwos;
 
     }
 
     @Override
-    public List<PatientTestResultProjection> getPatientTestByReportByUUIDForMicrobiology(PathologyReportRequestDto pathologyReportRequestDto) {
+    public List<PatientTestResultProjectionTwo> getPatientTestByReportByUUIDForMicrobiology(PathologyReportRequestDto pathologyReportRequestDto) {
         final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
         final QPatientTest qPatientTest = QPatientTest.patientTest;
         final QTestItem qTestItem = QTestItem.testItem;
@@ -329,9 +329,9 @@ public class PatientTestServiceImpl implements PatientTestService {
                 .orderBy(qTestItemAttributeGroup.attributeGroupName.asc())
                 .orderBy(qTestItemAttributeGroup.attributeGroupSerialNo.asc());
 
-        List<PatientTestResultProjection> patientTestResultProjections =
+        List<PatientTestResultProjectionTwo> patientTestResultProjectionTwos =
                 patientTestJPAQuery.select(
-                        new QPatientTestResultProjection(
+                        new QPatientTestResultProjectionTwo(
                                 Objects.nonNull(qTestItem) ? qTestItem.itemName : null,
                                 Objects.nonNull(qPatientTestResult) ? qPatientTestResult.result1 : null,
                                 Objects.nonNull(qPatientTestResult) ? qPatientTestResult.result2 : null,
@@ -349,7 +349,7 @@ public class PatientTestServiceImpl implements PatientTestService {
                                 Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.preparedBy : null,
                                 Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.id : null
                         )).fetch();
-        return patientTestResultProjections;
+        return patientTestResultProjectionTwos;
 
     }
 

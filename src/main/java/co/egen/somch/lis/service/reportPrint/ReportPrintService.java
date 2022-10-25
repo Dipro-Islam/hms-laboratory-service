@@ -1,13 +1,11 @@
 package co.egen.somch.lis.service.reportPrint;
 
 import co.egen.somch.lis.dto.ReportDto;
-import co.egen.somch.lis.dto.projection.QReportProjection;
-import co.egen.somch.lis.dto.projection.ReportProjection;
-import co.egen.somch.lis.entity.PatientTestDetail;
 import co.egen.somch.lis.entity.QPatientTest;
 import co.egen.somch.lis.entity.QPatientTestDetail;
 import co.egen.somch.lis.entity.QTestItem;
-import co.egen.somch.lis.enums.PathologyStatusEnum;
+import co.egen.somch.lis.projection.QReportProjection;
+import co.egen.somch.lis.projection.ReportProjection;
 import co.egen.somch.lis.proxy.support.RegistrationSupport;
 import co.egen.somch.lis.service.common.EntityValidationService;
 import co.egen.somch.lis.utils.Utils;
@@ -18,20 +16,17 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.FileSystems;
-import java.time.LocalDateTime;
-
 import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.context.Context;
 import org.w3c.tidy.Tidy;
 import org.xhtmlrenderer.pdf.ITextRenderer;
 
 import javax.persistence.EntityManager;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.FileSystems;
 
 import static com.itextpdf.text.pdf.BaseFont.EMBEDDED;
 import static com.itextpdf.text.pdf.BaseFont.IDENTITY_H;

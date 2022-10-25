@@ -14,7 +14,7 @@
 	</subDataset>
 	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
 	<parameter name="TEST_RESULTS_DATA" class="java.util.List"/>
-	<parameter name="patientTestResultProjections" class="java.util.Collection"/>
+	<parameter name="patientTestResultProjectionTwos" class="java.util.Collection"/>
 	<parameter name="reportTitle" class="java.lang.String"/>
 	<parameter name="microbiologyResult.incubation" class="java.lang.String"/>
 	<parameter name="microbiologyResult.growthNoGrowthText" class="java.lang.String"/>
@@ -738,7 +738,7 @@
 				</reportElement>
 				<jr:list xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" printOrder="Vertical">
 					<datasetRun subDataset="pathDataSet" uuid="8f131a6e-7242-4d7d-be5e-6ece9c9bc9bd">
-						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{patientTestResultProjections})]]></dataSourceExpression>
+						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{patientTestResultProjectionTwos})]]></dataSourceExpression>
 					</datasetRun>
 					<jr:listContents height="15" width="191">
 						<textField>

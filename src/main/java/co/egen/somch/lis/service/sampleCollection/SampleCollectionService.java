@@ -1,7 +1,7 @@
 package co.egen.somch.lis.service.sampleCollection;
 
 import co.egen.somch.lis.dto.SampleCollectionDto;
-import co.egen.somch.lis.dto.projection.PatientTestDetailProjection;
+import co.egen.somch.lis.projection.PatientTestDetailProjection;
 import org.springframework.data.domain.Page;
 
 import java.util.List;

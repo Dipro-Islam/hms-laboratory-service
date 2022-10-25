@@ -3,8 +3,8 @@ package co.egen.somch.lis.controller;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.AnalyzerAttributeAligningDto;
-import co.egen.somch.lis.dto.projection.AnalyzerAttributeAligningProjection;
 import co.egen.somch.lis.enums.StatusEnum;
+import co.egen.somch.lis.projection.AnalyzerAttributeAligningProjection;
 import co.egen.somch.lis.service.analyzerAttributeAligning.AnalyzerAttributeAligningService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
 import javax.validation.Valid;
 
 @RestController

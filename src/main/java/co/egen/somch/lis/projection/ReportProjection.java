@@ -1,4 +1,4 @@
-package co.egen.somch.lis.dto.projection;
+package co.egen.somch.lis.projection;
 
 import co.egen.somch.common.utill.AgeUtil;
 import com.fasterxml.jackson.annotation.JsonFormat;

@@ -2,10 +2,10 @@ package co.egen.somch.lis.service.analyzerAttribute;
 
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.lis.dto.AnalyzerAttributeDto;
-import co.egen.somch.lis.dto.projection.AnalyzerAttributeProjection;
-import co.egen.somch.lis.dto.projection.QAnalyzerAttributeProjection;
 import co.egen.somch.lis.entity.AnalyzerAttribute;
 import co.egen.somch.lis.entity.QAnalyzerAttribute;
+import co.egen.somch.lis.projection.AnalyzerAttributeProjection;
+import co.egen.somch.lis.projection.QAnalyzerAttributeProjection;
 import co.egen.somch.lis.repository.AnalyzerAttributeRepository;
 import co.egen.somch.lis.service.predicate.AnalyzerAttributePredicate;
 import co.egen.somch.lis.service.transform.AnalyzerAttributeTransformService;

@@ -12,9 +12,6 @@ import co.egen.somch.lis.dto.PatientTestResultUpdateStatusDto;
 import co.egen.somch.lis.dto.ReportStatusUpdateDto;
 import co.egen.somch.lis.dto.ResultEntryFetchDto;
 import co.egen.somch.lis.dto.TestTemplateDto;
-import co.egen.somch.lis.dto.projection.PatientTestResultEntryProjection;
-import co.egen.somch.lis.dto.projection.PatientTestResultProjection;
-import co.egen.somch.lis.dto.projection.QPatientTestResultEntryProjection;
 import co.egen.somch.lis.entity.PatientTestDetail;
 import co.egen.somch.lis.entity.PatientTestResult;
 import co.egen.somch.lis.entity.QPatientTestDetail;
@@ -26,7 +23,10 @@ import co.egen.somch.lis.enums.PathologyStatusEnum;
 import co.egen.somch.lis.exception.NotFoundException;
 import co.egen.somch.lis.projection.MicrobiologyReportObjProjection;
 import co.egen.somch.lis.projection.PathologyReportRequestProjection;
+import co.egen.somch.lis.projection.PatientTestResultEntryProjection;
+import co.egen.somch.lis.projection.PatientTestResultProjectionTwo;
 import co.egen.somch.lis.projection.QPathologyReportRequestProjection;
+import co.egen.somch.lis.projection.QPatientTestResultEntryProjection;
 import co.egen.somch.lis.proxy.support.RegistrationSupport;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
 import co.egen.somch.lis.repository.PatientTestResultRepository;
@@ -59,7 +59,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
 import java.io.InputStream;
-import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.ArrayList;
@@ -284,7 +283,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         EmployeeDto finalizedByEmployeeDto = null;
         TestTemplateDto testTemplateDto = testTemplateSetupService.getTestTemplateSetup(pathologyReportRequestDto.getTestTemplateId());
         InputStream reportFile = null;
-        List<PatientTestResultProjection> patientTestResultProjections = null;
+        List<PatientTestResultProjectionTwo> patientTestResultProjectionTwos = null;
         if (testTemplateDto.getTemplateName().equalsIgnoreCase(PathologyReportName.HAEMATOLOGY.getValue())) {
             if (pathologyReportRequestDto.getReportGroup().equals(Constants.ONE)) {
                 reportFile = this.getClass().getResourceAsStream("/reports/jrxml/haematology_report_one.jrxml");
@@ -301,25 +300,25 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
             return new byte[0];
         }
         if (testTemplateDto.getTemplateName().equalsIgnoreCase(PathologyReportName.MICROBIOLOGY.getValue())) {
-            patientTestResultProjections = getSingleAttributeItemEmpty(patientTestService.getPatientTestByReportByUUIDForMicrobiology(pathologyReportRequestDto));
+            patientTestResultProjectionTwos = getSingleAttributeItemEmpty(patientTestService.getPatientTestByReportByUUIDForMicrobiology(pathologyReportRequestDto));
             //MicrobiologyReportObjProjection microbiologyReportObjProjection = microbiologyResultService.getMicrobiologyResultObjByPatientTestDetailId(pareq);
         } else {
-            patientTestResultProjections = getSingleAttributeItemEmpty(patientTestService.getPatientTestForReportByUUID(pathologyReportRequestDto));
+            patientTestResultProjectionTwos = getSingleAttributeItemEmpty(patientTestService.getPatientTestForReportByUUID(pathologyReportRequestDto));
         }
-        finalizedByEmployeeDto = null != patientTestResultProjections.get(0).getFinalizedById() ? registrationSupport.getEmployeeById(patientTestResultProjections.get(0).getFinalizedById()) : null;
+        finalizedByEmployeeDto = null != patientTestResultProjectionTwos.get(0).getFinalizedById() ? registrationSupport.getEmployeeById(patientTestResultProjectionTwos.get(0).getFinalizedById()) : null;
 
         Map<String, Object> params = new HashMap<>();
-        params.put("reportTitle", patientTestResultProjections.get(0).getDepartmentName().toUpperCase());
-        params.put("patientTestResultProjections", patientTestResultProjections);
+        params.put("reportTitle", patientTestResultProjectionTwos.get(0).getDepartmentName().toUpperCase());
+        params.put("patientTestResultProjections", patientTestResultProjectionTwos);
         PatientTestDto patientTestDto = patientTestService.getById(pathologyReportRequestDto.getPatientTestId());
         PatientTestDetailDto patientTestDetailDto;
         MicrobiologyReportObjProjection microbiologyReportObjProjection = null;
         if (null != patientTestDto.getDob())
             patientTestDto.setAge(Utils.getAge(patientTestDto.getDob()));
-        if (patientTestResultProjections.size() > 0) {
-            patientTestDto.setDepartmentName(patientTestResultProjections.get(0).getDepartmentName());
-            patientTestDto.setSampleName(patientTestResultProjections.get(0).getTestSampleName());
-            patientTestDetailDto = patientTestDetailService.getByTestItemIdAndPatientTestId(patientTestResultProjections.get(0).getTestItemId(), pathologyReportRequestDto.getPatientTestId());
+        if (patientTestResultProjectionTwos.size() > 0) {
+            patientTestDto.setDepartmentName(patientTestResultProjectionTwos.get(0).getDepartmentName());
+            patientTestDto.setSampleName(patientTestResultProjectionTwos.get(0).getTestSampleName());
+            patientTestDetailDto = patientTestDetailService.getByTestItemIdAndPatientTestId(patientTestResultProjectionTwos.get(0).getTestItemId(), pathologyReportRequestDto.getPatientTestId());
             if (testTemplateDto.getTemplateName().equalsIgnoreCase(PathologyReportName.MICROBIOLOGY.getValue())) {
                 microbiologyReportObjProjection = microbiologyResultService.getMicrobiologyResultObjByPatientTestDetailId(patientTestDetailDto.getId());
                 patientTestDto.setMicrobiologyResult(microbiologyReportObjProjection);
@@ -337,7 +336,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         }
 
         if (testTemplateDto.getTemplateName().equalsIgnoreCase(PathologyReportName.HAEMATOLOGY.getValue()) || testTemplateDto.getTemplateName().equalsIgnoreCase(PathologyReportName.MICROBIOLOGY.getValue())) {
-            patientTestDto.setTestItemName(patientTestResultProjections.get(0).getTestItemName());
+            patientTestDto.setTestItemName(patientTestResultProjectionTwos.get(0).getTestItemName());
         }
 
         if (null != finalizedByEmployeeDto) {
@@ -358,18 +357,18 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
     @Builder
     public PatientTestResultPreviewReportDto generateLaboratoryHematologyPreviewReport(PathologyReportRequestDto pathologyReportRequestDto) {
         TestTemplateDto testTemplateDto = testTemplateSetupService.getTestTemplateSetup(pathologyReportRequestDto.getTestTemplateId());
-        List<PatientTestResultProjection> patientTestResultProjections = getSingleAttributeItemEmpty(patientTestService.getPatientTestForTestResult(pathologyReportRequestDto));
+        List<PatientTestResultProjectionTwo> patientTestResultProjectionTwos = getSingleAttributeItemEmpty(patientTestService.getPatientTestForTestResult(pathologyReportRequestDto));
         PatientTestDto patientTestDto = patientTestService.getById(pathologyReportRequestDto.getPatientTestId());
         PatientTestDetailDto patientTestDetailDto;
         patientTestDto.setAge(Utils.getAge(patientTestDto.getDob()));
-        if (patientTestResultProjections.size() > 0) {
-            patientTestDto.setDepartmentName(patientTestResultProjections.get(0).getDepartmentName());
-            patientTestDto.setSampleName(patientTestResultProjections.get(0).getTestSampleName());
-            patientTestDetailDto = patientTestDetailService.getByTestItemIdAndPatientTestId(patientTestResultProjections.get(0).getTestItemId(), pathologyReportRequestDto.getPatientTestId());
+        if (patientTestResultProjectionTwos.size() > 0) {
+            patientTestDto.setDepartmentName(patientTestResultProjectionTwos.get(0).getDepartmentName());
+            patientTestDto.setSampleName(patientTestResultProjectionTwos.get(0).getTestSampleName());
+            patientTestDetailDto = patientTestDetailService.getByTestItemIdAndPatientTestId(patientTestResultProjectionTwos.get(0).getTestItemId(), pathologyReportRequestDto.getPatientTestId());
             patientTestDto.setCollectedAt(dateTimeConverter(patientTestDetailDto.getCollectedAt()));
             patientTestDto.setReceivedAt(dateTimeConverter(patientTestDetailDto.getReceivedAt()));
         }
-        return PatientTestResultPreviewReportDto.builder().patientTestDto(patientTestDto).testTemplateDto(testTemplateDto).patientTestResultProjections(patientTestResultProjections).build();
+        return PatientTestResultPreviewReportDto.builder().patientTestDto(patientTestDto).testTemplateDto(testTemplateDto).patientTestResultProjectionTwos(patientTestResultProjectionTwos).build();
 
     }
 
@@ -447,24 +446,24 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         return true;
     }
 
-    List<PatientTestResultProjection> getSingleAttributeItemEmpty(List<PatientTestResultProjection> patientTestResultProjections) {
+    List<PatientTestResultProjectionTwo> getSingleAttributeItemEmpty(List<PatientTestResultProjectionTwo> patientTestResultProjectionTwos) {
         String matchValue = StringUtils.EMPTY;
-        for (int i = 0; i < patientTestResultProjections.size(); i++) {
-            String testItemName = patientTestResultProjections.get(i).getTestItemName();
+        for (int i = 0; i < patientTestResultProjectionTwos.size(); i++) {
+            String testItemName = patientTestResultProjectionTwos.get(i).getTestItemName();
 
-            if (patientTestResultProjections.size() == 1) {
-                patientTestResultProjections.get(i).setTestItemName("");
-            } else if (i + 1 == patientTestResultProjections.size() && !matchValue.equals(testItemName)) {
-                patientTestResultProjections.get(i).setTestItemName("");
-            } else if (i + 1 < patientTestResultProjections.size()) {
-                if (!patientTestResultProjections.get(i + 1).getTestItemName().equalsIgnoreCase(testItemName) && !testItemName.equalsIgnoreCase(matchValue)) {
-                    patientTestResultProjections.get(i).setTestItemName("");
+            if (patientTestResultProjectionTwos.size() == 1) {
+                patientTestResultProjectionTwos.get(i).setTestItemName("");
+            } else if (i + 1 == patientTestResultProjectionTwos.size() && !matchValue.equals(testItemName)) {
+                patientTestResultProjectionTwos.get(i).setTestItemName("");
+            } else if (i + 1 < patientTestResultProjectionTwos.size()) {
+                if (!patientTestResultProjectionTwos.get(i + 1).getTestItemName().equalsIgnoreCase(testItemName) && !testItemName.equalsIgnoreCase(matchValue)) {
+                    patientTestResultProjectionTwos.get(i).setTestItemName("");
                 } else {
-                    matchValue = patientTestResultProjections.get(i).getTestItemName();
+                    matchValue = patientTestResultProjectionTwos.get(i).getTestItemName();
                 }
             }
         }
-        return patientTestResultProjections;
+        return patientTestResultProjectionTwos;
     }
 
 

@@ -1,4 +1,4 @@
-package co.egen.somch.lis.dto.projection;
+package co.egen.somch.lis.projection;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.querydsl.core.annotations.QueryProjection;
@@ -14,10 +14,9 @@ import java.time.LocalDateTime;
 @Setter
 @Accessors(chain = true)
 @NoArgsConstructor
-public class PatientTestResultProjection {
+public class PatientTestResultProjectionTwo {
     private String name;
     private String age;
-
     private LocalDateTime dob;
     private String sex;
     private String registration;
@@ -48,7 +47,7 @@ public class PatientTestResultProjection {
     private String patientTestDetailsId;
 
     @QueryProjection
-    public PatientTestResultProjection(String testItemName, String result, String result1, String result2, String measurementUnit, String normalRange, String attributeName, String attributeGroupName, Integer attributeGroupSerialNo, String departmentName, String testSampleName, String testItemId, String finalizedById, String verifiedById, String preparedById, String patientTestDetailsId) {
+    public PatientTestResultProjectionTwo(String testItemName, String result, String result1, String result2, String measurementUnit, String normalRange, String attributeName, String attributeGroupName, Integer attributeGroupSerialNo, String departmentName, String testSampleName, String testItemId, String finalizedById, String verifiedById, String preparedById, String patientTestDetailsId) {
         this.testItemName = testItemName;
         this.result = result;
         this.result1 = result1;
@@ -68,7 +67,7 @@ public class PatientTestResultProjection {
     }
 
     @QueryProjection
-    public PatientTestResultProjection(String name, LocalDateTime dob, String sex, String registration, String wardOpd, String unit, String bed, String clinicalDx, LocalDateTime date, String invReg, String sigOfDod, String testItemName, String result, String measurementUnit, String normalRange, String attributeName, String attributeGroupName, String departmentName) {
+    public PatientTestResultProjectionTwo(String name, LocalDateTime dob, String sex, String registration, String wardOpd, String unit, String bed, String clinicalDx, LocalDateTime date, String invReg, String sigOfDod, String testItemName, String result, String measurementUnit, String normalRange, String attributeName, String attributeGroupName, String departmentName) {
         this.name = name;
         this.dob = dob;
         this.sex = sex;
@@ -90,12 +89,12 @@ public class PatientTestResultProjection {
     }
 
     @QueryProjection
-    public PatientTestResultProjection(String name) {
+    public PatientTestResultProjectionTwo(String name) {
         this.name = name;
     }
 
     @QueryProjection
-    public PatientTestResultProjection(String testItemName, String result, String measurementUnit, String normalRange, String attributeName, String attributeGroupName, Integer attributeGroupSerialNo, String departmentName, String testSampleName, String testItemId) {
+    public PatientTestResultProjectionTwo(String testItemName, String result, String measurementUnit, String normalRange, String attributeName, String attributeGroupName, Integer attributeGroupSerialNo, String departmentName, String testSampleName, String testItemId) {
         this.testItemName = testItemName;
         this.result = result;
         this.measurementUnit = measurementUnit;
