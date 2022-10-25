@@ -57,36 +57,50 @@ public class ReportPrintService {
 
         final JPAQuery<ReportProjection> query = new JPAQuery<>(entityManager);
         var detail = query.from(qPatientTest)
-                .leftJoin(qPatientTest.patientTestDetailList, patientTestDetail)
-                .leftJoin(patientTestDetail.testItem, testItem)
-                .where(patientTestDetail.id.eq(id))
-                .select(new QReportProjection(patientTestDetail.prescriptionNcId,qPatientTest.admissionNcId,qPatientTest.invoiceNcId,patientTestDetail.reportUUID, qPatientTest.patientNcId,
-                        qPatientTest.patientName, qPatientTest.genderName,
-                        testItem.itemName,testItem.itemName, patientTestDetail.reportText, patientTestDetail.preparedBy,
-                        patientTestDetail.verifiedBy,patientTestDetail.finalizedBy,patientTestDetail.doctorName, patientTestDetail.receivedAt, qPatientTest.dob, patientTestDetail.finalizedAt))
-                .fetchFirst();
+          .leftJoin(qPatientTest.patientTestDetailList, patientTestDetail)
+          .leftJoin(patientTestDetail.testItem, testItem)
+          .where(patientTestDetail.id.eq(id))
+          .select(new QReportProjection(
+            patientTestDetail.prescriptionNcId,
+            qPatientTest.admissionNcId,
+            qPatientTest.invoiceNcId,
+            patientTestDetail.reportUUID,
+            qPatientTest.patientNcId,
+            qPatientTest.patientName,
+            qPatientTest.genderName,
+            testItem.itemName,
+            testItem.itemName,
+            patientTestDetail.reportText,
+            patientTestDetail.preparedBy,
+            patientTestDetail.verifiedBy,
+            patientTestDetail.finalizedBy,
+            patientTestDetail.doctorName,
+            patientTestDetail.receivedAt,
+            qPatientTest.dob,
+            patientTestDetail.finalizedAt))
+          .fetchFirst();
 
         ReportDto reportDto=new ReportDto();
         reportDto
-                .setHospitalLogo(Utils.getResouceAsBase64String("/reports/images/somch_logo.png"))
-                .setHospitalName("Sylhet MAG Osmani Medical College")
-                .setHospitalAddress("Medical College Rd, Sylhet")
-                .setReportTitle(detail.getReportTitle())
-                .setPrescriptionNcId(detail.getPrescriptionNcId())
-                .setAdmissionNcId(detail.getAdmissionNcId())
-                .setPatientBed(detail.getPatientBed())
-                .setInvoiceNcId(detail.getInvoiceNcId())
-                .setReportNcId(detail.getReportNcId())
-                .setPatientNcId(detail.getPatientNcId())
-                .setPatientName(detail.getPatientName())
-                .setGenderName(detail.getGenderName())
-                .setAge(detail.getAge())
-                .setTestName(detail.getItemName())
-                .setReportText(detail.getReportText())
-                .setPreparedByName(registrationSupport.getEmployeeName(detail.getPreparedBy()))
-                .setVerifiedByName(registrationSupport.getEmployeeName(detail.getVerifiedBy()))
-                .setFinalizedByName(registrationSupport.getEmployeeName(detail.getFinalizedBy()))
-                .setRefDoctor(detail.getDoctorName());
+          .setHospitalLogo(Utils.getResouceAsBase64String("/reports/images/somch_logo.png"))
+          .setHospitalName("Sylhet MAG Osmani Medical College")
+          .setHospitalAddress("Medical College Rd, Sylhet")
+          .setReportTitle(detail.getReportTitle())
+          .setPrescriptionNcId(detail.getPrescriptionNcId())
+          .setAdmissionNcId(detail.getAdmissionNcId())
+          .setPatientBed(detail.getPatientBed())
+          .setInvoiceNcId(detail.getInvoiceNcId())
+          .setReportNcId(detail.getReportNcId())
+          .setPatientNcId(detail.getPatientNcId())
+          .setPatientName(detail.getPatientName())
+          .setGenderName(detail.getGenderName())
+          .setAge(detail.getAge())
+          .setTestName(detail.getItemName())
+          .setReportText(detail.getReportText())
+          .setPreparedByName(registrationSupport.getEmployeeName(detail.getPreparedBy()))
+          .setVerifiedByName(registrationSupport.getEmployeeName(detail.getVerifiedBy()))
+          .setFinalizedByName(registrationSupport.getEmployeeName(detail.getFinalizedBy()))
+          .setRefDoctor(detail.getDoctorName());
 
 
         Context context = new Context();
@@ -99,7 +113,7 @@ public class ReportPrintService {
 
         ITextRenderer renderer = new ITextRenderer();
         renderer.getSharedContext()
-                .setReplacedElementFactory(new BarcodeReplacedElementFactory(renderer.getOutputDevice()));
+          .setReplacedElementFactory(new BarcodeReplacedElementFactory(renderer.getOutputDevice()));
 
         renderer.getFontResolver().addFont("report-templates/Code39.ttf", IDENTITY_H, EMBEDDED);
         renderer.getFontResolver().addFont("report-templates/Segoe UI.ttf", IDENTITY_H, EMBEDDED);
