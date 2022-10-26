@@ -7,7 +7,7 @@ spring:
   main:
     allow-bean-definition-overriding: true
   application:
-    name: lis-service
+    name: laboratory-service
   profiles:
     active: '@spring.active.profile@'
 
