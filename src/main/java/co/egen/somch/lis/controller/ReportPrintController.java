@@ -5,10 +5,7 @@ import co.egen.somch.lis.service.reportPrint.ReportPrintService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping(path = "/report-print", produces = {"application/json"})
@@ -18,8 +15,8 @@ public class ReportPrintController {
 
     private final ReportPrintService reportPrintService;
 
-    @GetMapping("/print/{id}")
-    public ResponseEntity<byte[]> printReport(@PathVariable String id) {
+    @GetMapping("/print")
+    public ResponseEntity<byte[]> printReport(@RequestParam("id") String id) {
         try {
             return reportPrintService.generateRadiologyReport(id);
         } catch (Exception e) {

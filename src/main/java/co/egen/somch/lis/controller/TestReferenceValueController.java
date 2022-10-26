@@ -39,14 +39,14 @@ public class TestReferenceValueController {
                 testReferenceValueService.updateTestReferenceValue(testReferenceValueDto));
     }
 
-    @DeleteMapping("/{id}")
-    public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
+    @DeleteMapping()
+    public ResponseEntity<ApiResponse<Object>> delete(@RequestParam("id") String id) {
         testReferenceValueService.delete(id);
         return apiResponseEntityFactory.deleteResponse();
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<TestReferenceValueDto>> getById(@PathVariable("id") String id) {
+    @GetMapping()
+    public ResponseEntity<ApiResponse<TestReferenceValueDto>> getById(@RequestParam("id") String id) {
         return apiResponseEntityFactory.getResponse(testReferenceValueService.getByTestReferenceValueId(id));
     }
 
@@ -60,8 +60,8 @@ public class TestReferenceValueController {
         return apiResponseEntityFactory.getResponse(testReferenceValueService.findAllTestReferenceValue(true));
     }
 
-    @GetMapping("/all-by-test-item_attribute-id/{testItemAttributeId}")
-    public ResponseEntity<ApiResponse<List<TestReferenceValueDto>>> findAllByTestItemAttributeId(@PathVariable("testItemAttributeId") String testItemAttributeId) {
+    @GetMapping("/all-by-test-item_attribute-id")
+    public ResponseEntity<ApiResponse<List<TestReferenceValueDto>>> findAllByTestItemAttributeId(@RequestParam("testItemAttributeId") String testItemAttributeId) {
         return apiResponseEntityFactory.getResponse(testReferenceValueService.findAllByTestItemAttributeId(testItemAttributeId));
     }
 }

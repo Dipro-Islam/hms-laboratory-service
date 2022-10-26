@@ -6,7 +6,6 @@ import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.controller.requestDto.ReportTemplateSearchDto;
 import co.egen.somch.lis.controller.responseDto.DepartmentDto;
 import co.egen.somch.lis.controller.responseDto.ReportTemplateDto;
-import co.egen.somch.lis.controller.responseDto.TestAttributeDto;
 import co.egen.somch.lis.controller.responseDto.TestDto;
 import co.egen.somch.lis.dto.ReportTemplateDetailDto;
 import co.egen.somch.lis.service.reportTemplate.ReportTemplateService;
@@ -14,12 +13,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -45,8 +39,8 @@ public class ReportTemplateController {
         }
     }
 
-    @GetMapping("/get-test/{departmentId}")
-    public ResponseEntity<ApiResponse<List<TestDto>>> getTestList(@PathVariable("departmentId") String departmentId) {
+    @GetMapping("/get-test")
+    public ResponseEntity<ApiResponse<List<TestDto>>> getTestList(@RequestParam("departmentId") String departmentId) {
         try {
             return responseFactory.getResponse(reportTemplateService.getTestList(departmentId));
         } catch (NotFoundException e) {
@@ -84,8 +78,8 @@ public class ReportTemplateController {
         }
     }
 
-    @GetMapping("/get/{id}")
-    public ResponseEntity<ApiResponse<ReportTemplateDetailDto>> getReportTemplate(@PathVariable("id") String id) {
+    @GetMapping("/get")
+    public ResponseEntity<ApiResponse<ReportTemplateDetailDto>> getReportTemplate(@RequestParam("id") String id) {
         try {
             return responseFactory.getResponse(reportTemplateService.getReportTemplate(id));
         } catch (NotFoundException e) {
