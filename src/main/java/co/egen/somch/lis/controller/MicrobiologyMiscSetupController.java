@@ -9,14 +9,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -45,8 +38,8 @@ public class MicrobiologyMiscSetupController {
           StatusEnum.UPDATE_SUCCESSFULLY.getValue(), microbiologyMiscSetupService.updateMicrobiologyMiscSetup(testSampleSetupDto));
     }
 
-    @GetMapping("/{id}")
-    ResponseEntity<ApiResponse<MicrobiologyMiscSetupDto>> getMicrobiologyMiscSetup(@PathVariable String id) {
+    @GetMapping()
+    ResponseEntity<ApiResponse<MicrobiologyMiscSetupDto>> getMicrobiologyMiscSetup(@RequestParam String id) {
         log.info("req get MicrobiologyMiscSetup by id  {} : ", id);
         return apiResponseEntityFactory.getResponse(microbiologyMiscSetupService.getMicrobiologyMiscSetup(id));
     }
@@ -57,30 +50,30 @@ public class MicrobiologyMiscSetupController {
         return apiResponseEntityFactory.getResponse(microbiologyMiscSetupService.getAllMicrobiologyMiscSetup());
     }
 
-    @GetMapping("/by-key/{key}")
-    ResponseEntity<ApiResponse<List<MicrobiologyMiscSetupDto>>> findMicrobiologyMiscSetupByKey(@PathVariable String key) {
+    @GetMapping("/by-key")
+    ResponseEntity<ApiResponse<List<MicrobiologyMiscSetupDto>>> findMicrobiologyMiscSetupByKey(@RequestParam("key") String key) {
         log.info("req get findMicrobiologyMiscSetupByIndicator by key {}: ", key);
         return apiResponseEntityFactory.getResponse(microbiologyMiscSetupService.getMicrobiologyMiscSetupByKey(key));
     }
 
-    @GetMapping("/by-indicator/{indicator}")
+    @GetMapping("/by-indicator}")
     ResponseEntity<ApiResponse<List<MicrobiologyMiscSetupDto>>> findMicrobiologyMiscSetupByIndicator(
-      @PathVariable String indicator) {
+      @RequestParam("indicator") String indicator) {
         log.info("req get findMicrobiologyMiscSetupByIndicator by indicator   :  {}", indicator);
         return apiResponseEntityFactory.getResponse(
           microbiologyMiscSetupService.getMicrobiologyMiscSetupByIndicator(indicator));
     }
 
-    @GetMapping("/by-key-indicator/{key}/{indicator}")
+    @GetMapping("/by-key-indicator")
     ResponseEntity<ApiResponse<List<MicrobiologyMiscSetupDto>>> getMicrobiologyMiscSetupByKeyAndIndicator(
-      @PathVariable String key, @PathVariable String indicator) {
+      @RequestParam("key") String key, @RequestParam("indicator") String indicator) {
         log.info("req get getMicrobiologyMiscSetupByKeyAndIndicator by  key indicator   : {} {}", key, indicator);
         return apiResponseEntityFactory.getResponse(
           microbiologyMiscSetupService.getMicrobiologyMiscSetupByKeyAndIndicator(key, indicator));
     }
 
-    @DeleteMapping("/{id}")
-    ResponseEntity<ApiResponse<Object>> deleteTestSampleSetup(@PathVariable String id) {
+    @DeleteMapping()
+    ResponseEntity<ApiResponse<Object>> deleteTestSampleSetup(@RequestParam("id") String id) {
         log.info("req to delete id : {} : ", id);
         microbiologyMiscSetupService.deleteMicrobiologyMiscSetup(id);
         return apiResponseEntityFactory.deleteResponse();

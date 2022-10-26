@@ -16,14 +16,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
 import java.util.List;
@@ -67,8 +60,8 @@ public class TestItemSetupController {
           StatusEnum.UPDATE_SUCCESSFULLY.getValue(), testItemSetupService.updateTestItemSetup(testItemDto));
     }
 
-    @GetMapping("/{id}")
-    ResponseEntity<ApiResponse<TestItemProjection>> getTestItemSetup(@PathVariable String id) {
+    @GetMapping()
+    ResponseEntity<ApiResponse<TestItemProjection>> getTestItemSetup(@RequestParam("id") String id) {
         log.info("req get item by id  {} : ", id);
         return apiResponseEntityFactory.getResponse(testItemSetupService.getTestItemSetup(id));
     }
@@ -102,8 +95,8 @@ public class TestItemSetupController {
           testItemSetupService.getAllTestItemByEnabled(testItemSearchDto, pageable));
     }
 
-    @DeleteMapping("/{id}")
-    ResponseEntity<ApiResponse<Object>> deleteTestItemSetup(@PathVariable String id) {
+    @DeleteMapping()
+    ResponseEntity<ApiResponse<Object>> deleteTestItemSetup(@RequestParam("id") String id) {
         log.info("req to delete item id : {} : ", id);
         testItemSetupService.deleteTestItemSetup(id);
         return apiResponseEntityFactory.deleteResponse();

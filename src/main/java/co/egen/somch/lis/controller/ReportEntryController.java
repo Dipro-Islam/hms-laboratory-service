@@ -19,8 +19,8 @@ public class ReportEntryController {
     private final ApiResponseEntityFactory responseFactory;
     private final ReportEntryService reportEntryService;
 
-    @GetMapping("/get-report-detail/{id}")
-    public ResponseEntity<ApiResponse<ReportEntryDetailDto>> getPatientDetail(@PathVariable("id") String id) {
+    @GetMapping("/get-report-detail")
+    public ResponseEntity<ApiResponse<ReportEntryDetailDto>> getPatientDetail(@RequestParam("id") String id) {
         try {
 
             return responseFactory.getResponse(reportEntryService.getPatientTest(id));
