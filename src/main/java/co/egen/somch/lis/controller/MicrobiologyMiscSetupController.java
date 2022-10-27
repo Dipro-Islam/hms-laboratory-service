@@ -9,7 +9,14 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
@@ -56,17 +63,16 @@ public class MicrobiologyMiscSetupController {
         return apiResponseEntityFactory.getResponse(microbiologyMiscSetupService.getMicrobiologyMiscSetupByKey(key));
     }
 
-    @GetMapping("/by-indicator}")
-    ResponseEntity<ApiResponse<List<MicrobiologyMiscSetupDto>>> findMicrobiologyMiscSetupByIndicator(
-      @RequestParam("indicator") String indicator) {
+    @GetMapping("/by-indicator")
+    ResponseEntity<ApiResponse<List<MicrobiologyMiscSetupDto>>> findMicrobiologyMiscSetupByIndicator(@RequestParam("indicator") String indicator) {
         log.info("req get findMicrobiologyMiscSetupByIndicator by indicator   :  {}", indicator);
         return apiResponseEntityFactory.getResponse(
-          microbiologyMiscSetupService.getMicrobiologyMiscSetupByIndicator(indicator));
+                microbiologyMiscSetupService.getMicrobiologyMiscSetupByIndicator(indicator));
     }
 
     @GetMapping("/by-key-indicator")
     ResponseEntity<ApiResponse<List<MicrobiologyMiscSetupDto>>> getMicrobiologyMiscSetupByKeyAndIndicator(
-      @RequestParam("key") String key, @RequestParam("indicator") String indicator) {
+            @RequestParam("key") String key, @RequestParam("indicator") String indicator) {
         log.info("req get getMicrobiologyMiscSetupByKeyAndIndicator by  key indicator   : {} {}", key, indicator);
         return apiResponseEntityFactory.getResponse(
           microbiologyMiscSetupService.getMicrobiologyMiscSetupByKeyAndIndicator(key, indicator));
