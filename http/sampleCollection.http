@@ -1,0 +1,96 @@
+########## Sample collection #############
+
+POST http://localhost:9009/api/v1/lis/sample-collection/save
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+[
+  {
+    "id": "c5291051-bdbc-415f-bdb1-b3530d869968",
+    "patientTestId": "8b035986-7759-4627-831a-7b0a2c512660",
+    "invoiceNo": "V0122100000051",
+    "invoiceId": "0118b18b-558d-49cc-a570-5ef25c8bc4f2",
+    "prescriptionId": null,
+    "admissionId": null,
+    "dob": "1990-10-23",
+    "testName": "Lipid Profile",
+    "testItemId": "11803",
+    "departmentName": "Biochemistry",
+    "departmentId": "a9347df6-7400-420d-9b00-c5acdd93f595",
+    "specimen": "SERUM",
+    "testSampleId": "10044",
+    "containerName": "Purple",
+    "containerId": "11204",
+    "status": 0,
+    "patientId": "R012210000002",
+    "gender": "male",
+    "patientName": "Ferdous Wahid",
+    "invoiceDate": "2022-10-27 13:45:02",
+    "deliveryDate": "2022-11-01 13:44:57",
+    "finalizationDate": null,
+    "verifiedDate": null,
+    "collectedDate": null,
+    "preparedDate": null,
+    "collectedBy": null,
+    "urgentFlag": null,
+    "urgentReportTime": 65,
+    "normalReportTime": 120,
+    "barcode": null,
+    "sampleCollectionId": null,
+    "testItemCode": "L.P.",
+    "interpretation": null,
+    "comments": null,
+    "testMethod": null,
+    "finalizedBy": null,
+    "verifiedBy": null,
+    "preparedBy": null,
+    "selectStatus": true
+  },
+  {
+    "id": "df39a33d-26b5-48ea-b9cf-e46f5321c7b1",
+    "patientTestId": "8b035986-7759-4627-831a-7b0a2c512660",
+    "invoiceNo": "V0122100000051",
+    "invoiceId": "0118b18b-558d-49cc-a570-5ef25c8bc4f2",
+    "prescriptionId": null,
+    "admissionId": null,
+    "dob": "1990-10-23",
+    "testName": "CBC with ESR",
+    "testItemId": "100574",
+    "departmentName": "Hematology",
+    "departmentId": "37652fc1-f031-4509-b1d9-44a10c3612f1",
+    "specimen": "BLOOD",
+    "testSampleId": "10008",
+    "containerName": "Purple",
+    "containerId": "11204",
+    "status": 0,
+    "patientId": "R012210000002",
+    "gender": "male",
+    "patientName": "Ferdous Wahid",
+    "invoiceDate": "2022-10-27 13:45:02",
+    "deliveryDate": "2022-12-26 13:44:50",
+    "finalizationDate": null,
+    "verifiedDate": null,
+    "collectedDate": null,
+    "preparedDate": null,
+    "collectedBy": null,
+    "urgentFlag": null,
+    "urgentReportTime": 740,
+    "normalReportTime": 1440,
+    "barcode": null,
+    "sampleCollectionId": null,
+    "testItemCode": "CBC-ESR",
+    "interpretation": null,
+    "comments": null,
+    "testMethod": null,
+    "finalizedBy": null,
+    "verifiedBy": null,
+    "preparedBy": null,
+    "selectStatus": true
+  }
+]
+
+####### sample received #####
+
+GET http://localhost:9009/api/v1/lis/sample-collection/sample-received?barcode=S1221027678
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
