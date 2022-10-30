@@ -41,16 +41,16 @@ public class TestItemSetupController {
     ResponseEntity<ApiResponse<List<TestDetailForBillingDto>>> testDetailForBilling(
       @RequestBody TestDetailSearchDto testDetailSearchDto) {
         log.info("req for testDetailForBilling {}", testDetailSearchDto.toString());
-        return apiResponseEntityFactory.saveResponse(
-          StatusEnum.SAVE_SUCCESSFULLY.getValue(), testItemSetupService.testDetailListForBilling(testDetailSearchDto));
+        return apiResponseEntityFactory.getResponse(
+          testItemSetupService.testDetailListForBilling(testDetailSearchDto));
     }
 
     @PostMapping("/get-all-by-ids-for-billing")
     ResponseEntity<ApiResponse<List<TestDetailForBillingDto>>> testDetailForBilling(
       @Valid @RequestBody TestDetailBillingRequestDto testDetailBillingRequestDto) {
         log.info("req for TestDetailForBillingDto {}", testDetailBillingRequestDto);
-        return apiResponseEntityFactory.saveResponse(
-          StatusEnum.SAVE_SUCCESSFULLY.getValue(), testItemSetupService.testDetailListForBilling(testDetailBillingRequestDto));
+        return apiResponseEntityFactory.getResponse(
+          testItemSetupService.testDetailListForBilling(testDetailBillingRequestDto));
     }
 
     @PutMapping()
