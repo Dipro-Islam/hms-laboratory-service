@@ -18,6 +18,7 @@ import co.egen.somch.lis.entity.QPatientTestDetail;
 import co.egen.somch.lis.entity.QPatientTestResult;
 import co.egen.somch.lis.entity.QTestItem;
 import co.egen.somch.lis.entity.QTestItemAttributeGroup;
+import co.egen.somch.lis.entity.TestItem;
 import co.egen.somch.lis.enums.PathologyReportName;
 import co.egen.somch.lis.enums.PathologyStatusEnum;
 import co.egen.somch.lis.exception.NotFoundException;
@@ -30,6 +31,7 @@ import co.egen.somch.lis.projection.QPatientTestResultEntryProjection;
 import co.egen.somch.lis.proxy.support.RegistrationSupport;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
 import co.egen.somch.lis.repository.PatientTestResultRepository;
+import co.egen.somch.lis.repository.TestItemRepository;
 import co.egen.somch.lis.request_dto.PathologyReportRequestDto;
 import co.egen.somch.lis.service.MicrobiologyResult.MicrobiologyResultService;
 import co.egen.somch.lis.service.patientTest.PatientTestService;
@@ -79,12 +81,11 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
     private final PatientTestService patientTestService;
     private final PatientTestDetailService patientTestDetailService;
     private final TestTemplateSetupService testTemplateSetupService;
-
     private final PatientTestDetailRepository patientTestDetailRepository;
     private final PatientTestResultLogService patientTestResultLogService;
     private final RegistrationSupport registrationSupport;
-
     private final MicrobiologyResultService microbiologyResultService;
+    private final TestItemRepository testItemRepository;
 
     @Override
     public PatientTestResultDto savePatientTestResult(PatientTestResultDto patientTestResultDto) {
@@ -305,7 +306,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         } else {
             patientTestResultProjectionTwos = getSingleAttributeItemEmpty(patientTestService.getPatientTestForReportByUUID(pathologyReportRequestDto));
         }
-        finalizedByEmployeeDto = null != patientTestResultProjectionTwos.get(0).getFinalizedById() ? registrationSupport.getEmployeeById(patientTestResultProjectionTwos.get(0).getFinalizedById()) : null;
+        finalizedByEmployeeDto = (null != patientTestResultProjectionTwos && patientTestResultProjectionTwos.size() > 0 && null != patientTestResultProjectionTwos.get(0).getFinalizedById()) ? registrationSupport.getEmployeeById(patientTestResultProjectionTwos.get(0).getFinalizedById()) : null;
 
         Map<String, Object> params = new HashMap<>();
         params.put("reportTitle", patientTestResultProjectionTwos.get(0).getDepartmentName().toUpperCase());
@@ -396,14 +397,22 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
     @Transactional
     public Boolean savePatientTestEntry(PatientTestResultEntrySaveDto patientTestResultEntrySaveDto) {
         PatientTestDetail patientTestDetailFromDB = new PatientTestDetail();
+        TestItem testItem = null;
         if (null == patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().get(0).getId() && null != patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().get(0).getPatientTestDetailId())
             patientTestDetailFromDB = patientTestDetailRepository.findById(patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().get(0).getPatientTestDetailId()).orElseThrow(() -> new NotFoundException("Patient Test Result", "", patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().get(0).getPatientTestDetailId()));
+        if (patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().size() > 0 && null != patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().get(0).getItemId()) {
+            testItem = testItemRepository.findById(patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().get(0).getItemId()).orElse(null);
+        }
 
         for (PatientTestResultEntryItemDto patientTestResultEntryItemDto : patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList()) {
             PatientTestResult patientTestResult =
                     null != patientTestResultEntryItemDto.getId() ?
                             patientTestResultRepository.findById(patientTestResultEntryItemDto.getId()).orElseThrow(() -> new NotFoundException("Patient Test Result", "", patientTestResultEntryItemDto.getId()))
                             : new PatientTestResult();
+            if (null != patientTestResultEntryItemDto.getItemId()) {
+                patientTestResult.setTestItem(testItem);
+            }
+
             patientTestResult.setResult(patientTestResultEntryItemDto.getResult());
             patientTestResult.setResult1(patientTestResultEntryItemDto.getResult1());
             patientTestResult.setResult2(patientTestResultEntryItemDto.getResult2());
