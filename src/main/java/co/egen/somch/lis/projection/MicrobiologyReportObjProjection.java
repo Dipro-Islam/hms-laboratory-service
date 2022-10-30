@@ -1,7 +1,6 @@
 package co.egen.somch.lis.projection;
 
 
-import co.egen.somch.lis.entity.MicrobiologyMiscSetup;
 import com.querydsl.core.annotations.QueryProjection;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -21,25 +20,25 @@ public class MicrobiologyReportObjProjection implements Serializable {
     public String growthNoGrowthMethod;
     public String incubation;
     public String growthNoGrowthText;
-    public String growthShowA;
-    public String growthUnitA;
-    public String growthShowB;
-    public String growthUnitB;
-    public String growthShowC;
-    public String growthUnitC;
+    public String organismA;
+    public String organismUnitA;
+    public String organismB;
+    public String organismUnitB;
+    public String organismC;
+    public String organismUnitC;
 
     @QueryProjection
 
-    public MicrobiologyReportObjProjection(String patientTestDetailsId, String growthNoGrowthMethod, String incubation, String growthNoGrowthText, String growthShowA, String growthUnitA, String growthShowB, String growthUnitB, String growthShowC, String growthUnitC) {
+    public MicrobiologyReportObjProjection(String patientTestDetailsId, String growthNoGrowthMethod, String incubation, String growthNoGrowthText, String organismA, String organismUnitA, String organismB, String organismUnitB, String organismC, String organismUnitC) {
         this.patientTestDetailsId = patientTestDetailsId;
         this.growthNoGrowthMethod = growthNoGrowthMethod;
         this.incubation = incubation;
         this.growthNoGrowthText = growthNoGrowthText;
-        this.growthShowA = growthShowA;
-        this.growthUnitA = growthUnitA;
-        this.growthShowB = growthShowB;
-        this.growthUnitB = growthUnitB;
-        this.growthShowC = growthShowC;
-        this.growthUnitC = growthUnitC;
+        this.organismA = organismA;
+        this.organismUnitA = organismUnitA;
+        this.organismB = organismB;
+        this.organismUnitB = organismUnitB;
+        this.organismC = organismC;
+        this.organismUnitC = organismUnitC;
     }
 }

@@ -13,6 +13,7 @@ import lombok.experimental.Accessors;
 @NoArgsConstructor
 public class PatientTestResultEntryItemDto {
     String id;
+    String itemId;
     String attributeGroupName;
     String attributeName;
     String unit;
@@ -23,4 +24,5 @@ public class PatientTestResultEntryItemDto {
     String result3;
     String patientTestDetailId;
     Integer showInd;
+
 }

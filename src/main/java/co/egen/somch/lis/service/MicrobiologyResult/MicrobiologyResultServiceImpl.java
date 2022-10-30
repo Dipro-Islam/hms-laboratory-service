@@ -91,12 +91,12 @@ public class MicrobiologyResultServiceImpl implements MicrobiologyResultService 
                 qMicrobiologyResult.growthNoGrowthMethod.value,
                 qMicrobiologyResult.incubation.value,
                 qMicrobiologyResult.growthNoGrowthText.value,
-                qMicrobiologyResult.organsimA.id,
-                qMicrobiologyResult.organsimUnitA.id,
-                qMicrobiologyResult.organsimB.id,
-                qMicrobiologyResult.organsimUnitB.id,
-                qMicrobiologyResult.organsimC.id,
-                qMicrobiologyResult.organsimUnitC.id
+                qMicrobiologyResult.organsimA.value,
+                qMicrobiologyResult.organsimUnitA.value,
+                qMicrobiologyResult.organsimB.value,
+                qMicrobiologyResult.organsimUnitB.value,
+                qMicrobiologyResult.organsimC.value,
+                qMicrobiologyResult.organsimUnitC.value
         )).fetchFirst();
 
     }
