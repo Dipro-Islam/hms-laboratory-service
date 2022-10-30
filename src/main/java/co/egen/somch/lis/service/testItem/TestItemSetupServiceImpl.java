@@ -35,6 +35,7 @@ import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 @Slf4j
@@ -239,7 +240,7 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
         BooleanBuilder booleanBuilder = new BooleanBuilder();
         BooleanBuilder booleanBuilder1 = new BooleanBuilder();
         BooleanBuilder booleanBuilder2 = new BooleanBuilder();
-        if (!search.getLisDepartmentEnums().isEmpty()) {
+        if (null != search.getLisDepartmentEnums() && !search.getLisDepartmentEnums().isEmpty()) {
             for (LisDepartmentEnum lisDepartmentEnum : search.getLisDepartmentEnums()) {
                 if (lisDepartmentEnum.getValue().equals(Constants.LABORATORY)) {
                     booleanBuilder.or(ti.laboratoryInd.eq(1));
@@ -294,7 +295,7 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
         BooleanBuilder booleanBuilder = new BooleanBuilder();
         BooleanBuilder booleanBuilder1 = new BooleanBuilder();
         BooleanBuilder booleanBuilder2 = new BooleanBuilder();
-        if (!testDetailBillingRequestDto.getLisDepartmentEnums().isEmpty()) {
+        if (null != testDetailBillingRequestDto.getLisDepartmentEnums() && !testDetailBillingRequestDto.getLisDepartmentEnums().isEmpty()) {
             for (LisDepartmentEnum lisDepartmentEnum : testDetailBillingRequestDto.getLisDepartmentEnums()) {
                 if (lisDepartmentEnum.getValue().equals(Constants.LABORATORY)) {
                     booleanBuilder.or(ti.laboratoryInd.eq(1));
@@ -305,8 +306,9 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
                 }
             }
         }
-
-        booleanBuilder1.and(ti.id.in(testDetailBillingRequestDto.getIds()));
+        if(null != testDetailBillingRequestDto.getIds()) {
+            booleanBuilder1.and(ti.id.in(testDetailBillingRequestDto.getIds()));
+        }
         booleanBuilder2.and(ti.enabled.eq(true));
         booleanBuilder.and(booleanBuilder1).and(booleanBuilder2);
 
