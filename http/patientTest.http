@@ -1,0 +1,29 @@
+########### pathient test search #########
+
+POST http://localhost:9009/api/v1/lis/patient-test/search-patient-test
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "size": 10,
+  "id": null,
+  "patientId": null,
+  "patientNcId": null,
+  "patientName": null,
+  "age": null,
+  "genderId": null,
+  "genderName": null,
+  "dob": null,
+  "prescriptionId": null,
+  "prescriptionNcId": null,
+  "admissionId": null,
+  "admissionNcId": null,
+  "invoiceId": null,
+  "invoiceNcId": "V0122100000051",
+  "invoiceDate": null,
+  "patientTestDetailDtoList": null,
+  "page": null,
+  "searchTerm": null
+}
+
+#####

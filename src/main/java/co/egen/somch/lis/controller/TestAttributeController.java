@@ -14,7 +14,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -49,8 +49,8 @@ public class TestAttributeController {
           testItemAttributeService.updateTestTestItemAttribute(testItemAttributeDto));
     }
 
-    @GetMapping("/{id}")
-    ResponseEntity<ApiResponse<TestItemAttributeProjection>> getTestItemAttribute(@PathVariable String id) {
+    @GetMapping()
+    ResponseEntity<ApiResponse<TestItemAttributeProjection>> getTestItemAttribute(@RequestParam("id") String id) {
         log.info("req get item by getTestItemAttribute  {} : ", id);
         return apiResponseEntityFactory.getResponse(testItemAttributeService.getTestItemAttribute(id));
     }
@@ -69,15 +69,15 @@ public class TestAttributeController {
         return apiResponseEntityFactory.getResponse(testItemAttributeService.getAllTestTestItemAttribute());
     }
 
-    @GetMapping("/get-all/by-test-item-id/{id}")
+    @GetMapping("/get-all/by-test-item-id")
     ResponseEntity<ApiResponse<List<TestItemAttributeProjection>>> getAllTestItemAttributeByTestItemId(
-      @PathVariable String id) {
+      @RequestParam("id") String id) {
         log.info("req to get all getAllTestItemAttributeByTestItemId by {}", id);
         return apiResponseEntityFactory.getResponse(testItemAttributeService.getItemAttributeListByTestItemId(id));
     }
 
-    @DeleteMapping("/{id}")
-    ResponseEntity<ApiResponse<Object>> deleteTestItemAttributeGroup(@PathVariable String id) {
+    @DeleteMapping()
+    ResponseEntity<ApiResponse<Object>> deleteTestItemAttributeGroup(@RequestParam("id") String id) {
         log.info("req to delete deleteTestItemAttributeGroup id : {} : ", id);
         testItemAttributeService.deleteTestTestItemAttribute(id);
         return apiResponseEntityFactory.deleteResponse();

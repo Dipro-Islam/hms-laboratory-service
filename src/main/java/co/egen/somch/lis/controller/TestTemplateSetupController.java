@@ -11,14 +11,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -44,8 +37,8 @@ public class TestTemplateSetupController {
           testTemplateSetupService.updateTestTemplateSetup(testTemplateDto));
     }
 
-    @GetMapping("/{id}")
-    ResponseEntity<ApiResponse<TestTemplateDto>> getTestTemplateSetup(@PathVariable String id) {
+    @GetMapping()
+    ResponseEntity<ApiResponse<TestTemplateDto>> getTestTemplateSetup(@RequestParam("id") String id) {
         log.info("req get template by id  {} : ", id);
         return apiResponseEntityFactory.getResponse(testTemplateSetupService.getTestTemplateSetup(id));
     }
@@ -76,8 +69,8 @@ public class TestTemplateSetupController {
         return apiResponseEntityFactory.getResponse(testTemplateSetupService.getAllParentTestTemplateByEnabled());
     }
 
-    @DeleteMapping("/{id}")
-    ResponseEntity<ApiResponse<Object>> deleteTestTemplateSetup(@PathVariable String id) {
+    @DeleteMapping()
+    ResponseEntity<ApiResponse<Object>> deleteTestTemplateSetup(@RequestParam("id") String id) {
         log.info("req to delete id : {} : ", id);
         testTemplateSetupService.deleteTestTemplateSetup(id);
         return apiResponseEntityFactory.deleteResponse();

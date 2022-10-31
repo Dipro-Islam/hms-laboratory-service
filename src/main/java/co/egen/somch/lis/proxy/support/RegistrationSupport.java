@@ -1,8 +1,10 @@
 package co.egen.somch.lis.proxy.support;
 
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
+import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.lis.controller.requestDto.EmployeeSearchDto;
+import co.egen.somch.lis.dto.EmployeeDepartmentDto;
 import co.egen.somch.lis.proxy.registrationService.RegistrationAPI;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -17,6 +19,7 @@ public class RegistrationSupport {
 
     public EmployeeDto getEmployeeById(String id) {
         ApiResponse<EmployeeDto> apiRes = registrationAPI.getEmployeeById(id).getBody();
+        assert apiRes != null;
         return apiRes.getData();
     }
 
@@ -32,5 +35,12 @@ public class RegistrationSupport {
 
         assert apiResponse != null;
         return apiResponse.getData().getContent();
+    }
+
+    public List<EmployeeDepartmentDto> getEmployeeDepartmentList(List<ResourceWiseAccessEnum> resourceWiseAccessEnumKeyList){
+        ApiResponse<List<EmployeeDepartmentDto>> apiResponse = registrationAPI.departmentListByCurrentEmployee(resourceWiseAccessEnumKeyList).getBody();
+
+        assert apiResponse != null;
+        return apiResponse.getData();
     }
 }

@@ -1,0 +1,24 @@
+POST http://localhost:9009/api/v1/lis/patient-test-detail/list-search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "size": 10,
+  "id": null,
+  "patientId": "R012209000066",
+  "prescriptionId": null,
+  "admissionId": null,
+  "departmentName": null,
+  "invoiceNo": null,
+  "pathologyStatusEnumList": [
+    5,
+    7,
+    8,
+    9
+  ],
+  "departmentIndList": ["Laboratory","Pathology","Blood Bank"],
+  "page": 0
+}
+
+###
+
