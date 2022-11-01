@@ -1,10 +1,9 @@
 package co.egen.somch.lis.service.patientTestDetail;
 
+import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.exception.NotFoundException;
-import co.egen.somch.lis.dto.PatientDetailsSearchDto;
-import co.egen.somch.lis.dto.PatientDetailsSearchRadiologyDto;
-import co.egen.somch.lis.dto.PatientTestDetailDto;
-import co.egen.somch.lis.dto.SampleCollectionBarcodeDto;
+import co.egen.somch.common.model.ApiResponse;
+import co.egen.somch.lis.dto.*;
 import co.egen.somch.lis.entity.PatientTestDetail;
 import co.egen.somch.lis.entity.QAnalyzer;
 import co.egen.somch.lis.entity.QAnalyzerAttributeAligning;
@@ -22,6 +21,7 @@ import co.egen.somch.lis.projection.QResultDataForRadiologyReportProjection;
 import co.egen.somch.lis.projection.QResultEntryProjection;
 import co.egen.somch.lis.projection.ResultDataForRadiologyReportProjection;
 import co.egen.somch.lis.projection.ResultEntryProjection;
+import co.egen.somch.lis.proxy.support.RegistrationSupport;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
 import co.egen.somch.lis.service.predicate.PatientTestDetailPredicate;
 import co.egen.somch.lis.service.transform.PatientTestDetailTransformService;
@@ -51,12 +51,7 @@ import org.springframework.stereotype.Service;
 import javax.persistence.EntityManager;
 import java.io.InputStream;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @AllArgsConstructor
@@ -66,6 +61,8 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
 
     private final PatientTestDetailRepository patientTestDetailRepository;
     private final EntityManager entityManager;
+
+    private final RegistrationSupport registrationSupport;
 
     @Override
     public PatientTestDetailDto save(PatientTestDetailDto patientTestDetailDto) {
@@ -162,11 +159,25 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
         return PatientTestDetailTransformService.toPatientTestDetailDto(patientTestDetail, new PatientTestDetailDto());
     }
 
+    public boolean isUserHasDepartmentAccess(List<ResourceWiseAccessEnum> resourceWiseAccessEnumList, List<String> departmentList) {
+        List<String> departments = registrationSupport.getEmployeeDepartmentList(resourceWiseAccessEnumList).stream().map(EmployeeDepartmentDto::getDepartmentName).collect(Collectors.toList());
+        List<String> differences = departmentList.stream()
+                .filter(element -> !departments.contains(element))
+                .collect(Collectors.toList());
+        if(differences.size()> 0)
+            return true;
+        return false;
+    }
+
     @Override
     public Page<PatientTestDetailProjection> searchPatientTestDetailPage(PatientTestDetailDto patientTestDetailDto) {
         if (patientTestDetailDto == null) {
             throw new NotFoundException("patientTestDetailDto cannot be empty!");
         }
+        if(isUserHasDepartmentAccess(patientTestDetailDto.getResourceWiseAccessEnumList(), patientTestDetailDto.getDepartmentList())) {
+            throw new IllegalArgumentException("Current user has no right access!");
+        }
+
         Pageable pageable = PageRequest.of(patientTestDetailDto.getPage(), patientTestDetailDto.getSize(), Sort.by("id").descending());
         Predicate predicate = PatientTestDetailPredicate.searchPatientTestDetail(patientTestDetailDto);
 
