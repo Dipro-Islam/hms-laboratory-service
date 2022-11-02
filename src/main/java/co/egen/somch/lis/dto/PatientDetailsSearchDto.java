@@ -1,5 +1,6 @@
 package co.egen.somch.lis.dto;
 
+import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.lis.enums.PathologyStatusEnum;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -25,4 +26,8 @@ public class PatientDetailsSearchDto {
     private Integer size = 10;
     private String departmentInd;
     private List<String> departmentIndList;
+
+    private List<String> departmentList;
+
+    List<ResourceWiseAccessEnum> resourceWiseAccessEnumList;
 }
