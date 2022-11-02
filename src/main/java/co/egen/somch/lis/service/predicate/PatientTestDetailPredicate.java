@@ -87,6 +87,9 @@ public class PatientTestDetailPredicate {
                     ConverterUtils.atEndOfDateTimeFromString(patientTestDetailDto.getToDate().split("T")[0], "yyyy-MM-dd")
             ));
         }
+        if(null!=patientTestDetailDto.getDepartmentList() && patientTestDetailDto.getDepartmentList().size() > 0) {
+            b.and(Q_PATIENT_TEST_DETAIL.testItem.departmentName.in(patientTestDetailDto.getDepartmentList()));
+        }
         return b;
     }
 
