@@ -245,6 +245,14 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
 
     @Override
     public Page<ResultEntryProjection> patientDetailsList(PatientDetailsSearchDto patientDetailsSearchDto) {
+
+        if (patientDetailsSearchDto == null) {
+            throw new NotFoundException("patientTestDetailDto cannot be empty!");
+        }
+        if(isUserHasDepartmentAccess(patientDetailsSearchDto.getResourceWiseAccessEnumList(), patientDetailsSearchDto.getDepartmentList())) {
+            throw new IllegalArgumentException("Current user has no right access!");
+        }
+
         Predicate predicate = PatientTestDetailPredicate.searchPatientTestDetail(patientDetailsSearchDto);
         Pageable pageable = PageRequest.of(patientDetailsSearchDto.getPage(), patientDetailsSearchDto.getSize(),
                 Sort.by("createdDate").descending());
