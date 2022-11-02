@@ -12,13 +12,13 @@ import co.egen.somch.lis.projection.ResultEntryProjection;
 import co.egen.somch.lis.service.patientTestDetail.PatientTestDetailService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.util.CollectionUtils;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -43,17 +43,14 @@ public class PatientTestDetailController {
     private final PatientTestDetailService patientTestDetailService;
 
     @PostMapping()
-    public ResponseEntity<ApiResponse<PatientTestDetailDto>> save(
-            @Valid @RequestBody PatientTestDetailDto patientTestDetailDto) {
+    public ResponseEntity<ApiResponse<PatientTestDetailDto>> save(@Valid @RequestBody PatientTestDetailDto patientTestDetailDto) {
         log.info("Saving patientTest", patientTestDetailDto);
-        return apiResponseEntityFactory.saveResponse(
-                StatusEnum.SAVE_SUCCESSFULLY.getValue(), patientTestDetailService.save(patientTestDetailDto));
+        return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), patientTestDetailService.save(patientTestDetailDto));
     }
 
     @PutMapping()
     public ResponseEntity<ApiResponse<PatientTestDetailDto>> update(@Valid @RequestBody PatientTestDetailDto patientTestDetailDto) {
-        return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(),
-                patientTestDetailService.update(patientTestDetailDto));
+        return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(), patientTestDetailService.update(patientTestDetailDto));
     }
 
     @DeleteMapping()
@@ -68,9 +65,9 @@ public class PatientTestDetailController {
     }
 
     @PostMapping("/search-patient-test-detail")
-    public ResponseEntity<ApiResponse<Page<PatientTestDetailProjection>>> searchPatientTest(
-            @RequestBody PatientTestDetailDto patientTestDetailDto) {
+    public ResponseEntity<ApiResponse<Page<PatientTestDetailProjection>>> searchPatientTest(@RequestBody PatientTestDetailDto patientTestDetailDto) {
         try {
+            if (CollectionUtils.isEmpty(patientTestDetailDto.getDepartmentList())) return apiResponseEntityFactory.badRequest("Department list cannot be empty");
             return apiResponseEntityFactory.getResponse(patientTestDetailService.searchPatientTestDetailPage(patientTestDetailDto));
         } catch (Exception ex) {
             ex.printStackTrace();
@@ -79,30 +76,24 @@ public class PatientTestDetailController {
     }
 
     @PostMapping("/list-search")
-    public ResponseEntity<ApiResponse<Page<ResultEntryProjection>>> patientDetailsList(
-            @RequestBody PatientDetailsSearchDto patientDetailsSearchDto) {
-        if (StringUtils.isBlank(patientDetailsSearchDto.getDepartmentName()))
-            return apiResponseEntityFactory.badRequest("Department cannot be empty");
+    public ResponseEntity<ApiResponse<Page<ResultEntryProjection>>> patientDetailsList(@RequestBody PatientDetailsSearchDto patientDetailsSearchDto) {
+        if (CollectionUtils.isEmpty(patientDetailsSearchDto.getDepartmentList())) return apiResponseEntityFactory.badRequest("Department list cannot be empty");
         return apiResponseEntityFactory.getResponse(patientTestDetailService.patientDetailsList(patientDetailsSearchDto));
     }
 
     @PostMapping("/list-search-radiology")
-    public ResponseEntity<ApiResponse<Page<ResultDataForRadiologyReportProjection>>> patientDetailsListRadiology(
-            @RequestBody PatientDetailsSearchRadiologyDto patientDetailsSearchRadiologyDto, Pageable pageable) {
-        return apiResponseEntityFactory.getResponse(
-                patientTestDetailService.patientDetailsListForRadiology(patientDetailsSearchRadiologyDto, pageable));
+    public ResponseEntity<ApiResponse<Page<ResultDataForRadiologyReportProjection>>> patientDetailsListRadiology(@RequestBody PatientDetailsSearchRadiologyDto patientDetailsSearchRadiologyDto, Pageable pageable) {
+        return apiResponseEntityFactory.getResponse(patientTestDetailService.patientDetailsListForRadiology(patientDetailsSearchRadiologyDto, pageable));
     }
 
     @PostMapping("/generate-test-sample-barcode")
-    public ResponseEntity<?> getSampleCollectionBarcode(
-            @Valid @RequestBody List<PatientTestDetailProjection> patientTestDetailProjections) {
+    public ResponseEntity<?> getSampleCollectionBarcode(@Valid @RequestBody List<PatientTestDetailProjection> patientTestDetailProjections) {
         try {
             String fileName = UUID.randomUUID().toString().concat(".pdf");
             HttpHeaders headers = new HttpHeaders();
             headers.setContentType(MediaType.APPLICATION_PDF);
             headers.setContentDispositionFormData("filename", fileName);
-            return ResponseEntity.status(HttpStatus.OK).headers(headers)
-                    .body(patientTestDetailService.generateBarcodeLabel(patientTestDetailProjections));
+            return ResponseEntity.status(HttpStatus.OK).headers(headers).body(patientTestDetailService.generateBarcodeLabel(patientTestDetailProjections));
         } catch (Exception ex) {
             log.error("Error in Sample Collection barcode slip {}", ex.getMessage());
             return responseFactory.errorResponse("Error");
