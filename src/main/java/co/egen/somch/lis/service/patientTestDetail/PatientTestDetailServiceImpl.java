@@ -2,8 +2,11 @@ package co.egen.somch.lis.service.patientTestDetail;
 
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.exception.NotFoundException;
-import co.egen.somch.common.model.ApiResponse;
-import co.egen.somch.lis.dto.*;
+import co.egen.somch.lis.dto.EmployeeDepartmentDto;
+import co.egen.somch.lis.dto.PatientDetailsSearchDto;
+import co.egen.somch.lis.dto.PatientDetailsSearchRadiologyDto;
+import co.egen.somch.lis.dto.PatientTestDetailDto;
+import co.egen.somch.lis.dto.SampleCollectionBarcodeDto;
 import co.egen.somch.lis.entity.PatientTestDetail;
 import co.egen.somch.lis.entity.QAnalyzer;
 import co.egen.somch.lis.entity.QAnalyzerAttributeAligning;
@@ -51,7 +54,12 @@ import org.springframework.stereotype.Service;
 import javax.persistence.EntityManager;
 import java.io.InputStream;
 import java.time.LocalDateTime;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 @AllArgsConstructor
@@ -245,6 +253,14 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
 
     @Override
     public Page<ResultEntryProjection> patientDetailsList(PatientDetailsSearchDto patientDetailsSearchDto) {
+
+        if (patientDetailsSearchDto == null) {
+            throw new NotFoundException("patientTestDetailDto cannot be empty!");
+        }
+        if(isUserHasDepartmentAccess(patientDetailsSearchDto.getResourceWiseAccessEnumList(), patientDetailsSearchDto.getDepartmentList())) {
+            throw new IllegalArgumentException("Current user has no right access!");
+        }
+
         Predicate predicate = PatientTestDetailPredicate.searchPatientTestDetail(patientDetailsSearchDto);
         Pageable pageable = PageRequest.of(patientDetailsSearchDto.getPage(), patientDetailsSearchDto.getSize(),
                 Sort.by("createdDate").descending());
