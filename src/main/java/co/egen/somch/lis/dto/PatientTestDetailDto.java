@@ -1,5 +1,6 @@
 package co.egen.somch.lis.dto;
 
+import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.lis.request_dto.SearchDto;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
@@ -110,4 +111,8 @@ public class PatientTestDetailDto extends SearchDto {
 
     private String fromDate;
     private String toDate;
+
+    private List<String> departmentList;
+
+    List<ResourceWiseAccessEnum> resourceWiseAccessEnumList;
 }

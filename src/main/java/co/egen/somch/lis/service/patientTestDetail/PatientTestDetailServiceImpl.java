@@ -1,6 +1,8 @@
 package co.egen.somch.lis.service.patientTestDetail;
 
+import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.lis.dto.EmployeeDepartmentDto;
 import co.egen.somch.lis.dto.PatientDetailsSearchDto;
 import co.egen.somch.lis.dto.PatientDetailsSearchRadiologyDto;
 import co.egen.somch.lis.dto.PatientTestDetailDto;
@@ -22,6 +24,7 @@ import co.egen.somch.lis.projection.QResultDataForRadiologyReportProjection;
 import co.egen.somch.lis.projection.QResultEntryProjection;
 import co.egen.somch.lis.projection.ResultDataForRadiologyReportProjection;
 import co.egen.somch.lis.projection.ResultEntryProjection;
+import co.egen.somch.lis.proxy.support.RegistrationSupport;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
 import co.egen.somch.lis.service.predicate.PatientTestDetailPredicate;
 import co.egen.somch.lis.service.transform.PatientTestDetailTransformService;
@@ -66,6 +69,8 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
 
     private final PatientTestDetailRepository patientTestDetailRepository;
     private final EntityManager entityManager;
+
+    private final RegistrationSupport registrationSupport;
 
     @Override
     public PatientTestDetailDto save(PatientTestDetailDto patientTestDetailDto) {
@@ -162,11 +167,25 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
         return PatientTestDetailTransformService.toPatientTestDetailDto(patientTestDetail, new PatientTestDetailDto());
     }
 
+    public boolean isUserHasDepartmentAccess(List<ResourceWiseAccessEnum> resourceWiseAccessEnumList, List<String> departmentList) {
+        List<String> departments = registrationSupport.getEmployeeDepartmentList(resourceWiseAccessEnumList).stream().map(EmployeeDepartmentDto::getDepartmentName).collect(Collectors.toList());
+        List<String> differences = departmentList.stream()
+                .filter(element -> !departments.contains(element))
+                .collect(Collectors.toList());
+        if(differences.size()> 0)
+            return true;
+        return false;
+    }
+
     @Override
     public Page<PatientTestDetailProjection> searchPatientTestDetailPage(PatientTestDetailDto patientTestDetailDto) {
         if (patientTestDetailDto == null) {
             throw new NotFoundException("patientTestDetailDto cannot be empty!");
         }
+        if(isUserHasDepartmentAccess(patientTestDetailDto.getResourceWiseAccessEnumList(), patientTestDetailDto.getDepartmentList())) {
+            throw new IllegalArgumentException("Current user has no right access!");
+        }
+
         Pageable pageable = PageRequest.of(patientTestDetailDto.getPage(), patientTestDetailDto.getSize(), Sort.by("id").descending());
         Predicate predicate = PatientTestDetailPredicate.searchPatientTestDetail(patientTestDetailDto);
 
@@ -234,6 +253,14 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
 
     @Override
     public Page<ResultEntryProjection> patientDetailsList(PatientDetailsSearchDto patientDetailsSearchDto) {
+
+        if (patientDetailsSearchDto == null) {
+            throw new NotFoundException("patientTestDetailDto cannot be empty!");
+        }
+        if(isUserHasDepartmentAccess(patientDetailsSearchDto.getResourceWiseAccessEnumList(), patientDetailsSearchDto.getDepartmentList())) {
+            throw new IllegalArgumentException("Current user has no right access!");
+        }
+
         Predicate predicate = PatientTestDetailPredicate.searchPatientTestDetail(patientDetailsSearchDto);
         Pageable pageable = PageRequest.of(patientDetailsSearchDto.getPage(), patientDetailsSearchDto.getSize(),
                 Sort.by("createdDate").descending());

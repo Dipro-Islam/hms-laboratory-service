@@ -14,7 +14,7 @@
 	</subDataset>
 	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
 	<parameter name="TEST_RESULTS_DATA" class="java.util.List"/>
-	<parameter name="patientTestResultProjectionTwos" class="java.util.Collection"/>
+	<parameter name="patientTestResultProjections" class="java.util.Collection"/>
 	<parameter name="reportTitle" class="java.lang.String"/>
 	<parameter name="microbiologyResult.incubation" class="java.lang.String"/>
 	<parameter name="microbiologyResult.growthNoGrowthText" class="java.lang.String"/>
@@ -47,12 +47,12 @@
 	<field name="microbiologyResult.incubation" class="java.lang.String"/>
 	<field name="microbiologyResult.growthNoGrowthText" class="java.lang.String"/>
 	<field name="microbiologyResult.growthNoGrowthMethod" class="java.lang.String"/>
-	<field name="microbiologyResult.growthShowA" class="java.lang.String"/>
-	<field name="microbiologyResult.growthUnitA" class="java.lang.String"/>
-	<field name="microbiologyResult.growthShowB" class="java.lang.String"/>
-	<field name="microbiologyResult.growthUnitB" class="java.lang.String"/>
-	<field name="microbiologyResult.growthShowC" class="java.lang.String"/>
-	<field name="microbiologyResult.growthUnitC" class="java.lang.String"/>
+	<field name="microbiologyResult.organismA" class="java.lang.String"/>
+	<field name="microbiologyResult.organismUnitA" class="java.lang.String"/>
+	<field name="microbiologyResult.organismB" class="java.lang.String"/>
+	<field name="microbiologyResult.organismUnitB" class="java.lang.String"/>
+	<field name="microbiologyResult.organismC" class="java.lang.String"/>
+	<field name="microbiologyResult.organismUnitC" class="java.lang.String"/>
 	<field name="receivedAtStr" class="java.lang.String"/>
 	<field name="collectedAtStr" class="java.lang.String"/>
 	<field name="finalizedAtStr" class="java.lang.String"/>
@@ -545,7 +545,7 @@
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{microbiologyResult.growthShowA}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{microbiologyResult.organismA}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="426" y="198" width="112" height="14" uuid="800c402a-f334-440b-ae41-b4d7b538a465">
@@ -557,7 +557,7 @@
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{microbiologyResult.growthUnitA}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{microbiologyResult.organismUnitA}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="18" y="198" width="32" height="14" uuid="54e51057-0194-4013-94bd-19d02e89bc89"/>
@@ -579,7 +579,7 @@
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{microbiologyResult.growthUnitB}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{microbiologyResult.organismUnitB}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="50" y="212" width="376" height="14" uuid="dd2a591e-a656-4e2c-a1c8-17e950c06ffa">
@@ -591,7 +591,7 @@
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{microbiologyResult.growthShowB}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{microbiologyResult.organismB}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="18" y="212" width="32" height="14" uuid="1d0bbf31-08f6-44e6-84ab-60a983c17e08"/>
@@ -613,7 +613,7 @@
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{microbiologyResult.growthUnitC}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{microbiologyResult.organismUnitC}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="50" y="226" width="376" height="14" uuid="2741aeff-a818-470a-8c1f-dba56a224826">
@@ -625,7 +625,7 @@
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{microbiologyResult.growthShowC}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{microbiologyResult.organismC}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="18" y="226" width="32" height="14" uuid="98c629c9-6583-4f6a-aa10-ee8ef6ff5615"/>
@@ -738,7 +738,7 @@
 				</reportElement>
 				<jr:list xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" printOrder="Vertical">
 					<datasetRun subDataset="pathDataSet" uuid="8f131a6e-7242-4d7d-be5e-6ece9c9bc9bd">
-						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{patientTestResultProjectionTwos})]]></dataSourceExpression>
+						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{patientTestResultProjections})]]></dataSourceExpression>
 					</datasetRun>
 					<jr:listContents height="15" width="191">
 						<textField>

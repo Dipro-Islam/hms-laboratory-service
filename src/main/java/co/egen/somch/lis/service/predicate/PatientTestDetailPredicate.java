@@ -87,12 +87,18 @@ public class PatientTestDetailPredicate {
                     ConverterUtils.atEndOfDateTimeFromString(patientTestDetailDto.getToDate().split("T")[0], "yyyy-MM-dd")
             ));
         }
+        if (null != patientTestDetailDto.getDepartmentList() && patientTestDetailDto.getDepartmentList().size() > 0) {
+            b.and(Q_PATIENT_TEST_DETAIL.testItem.departmentName.in(patientTestDetailDto.getDepartmentList()));
+        }
         return b;
     }
 
     public static Predicate searchPatientTestDetail(PatientDetailsSearchDto patientDetailsSearchDto) {
 
         BooleanBuilder booleanBuilder = new BooleanBuilder();
+        if (!CollectionUtils.isEmpty(patientDetailsSearchDto.getDepartmentList()) && patientDetailsSearchDto.getDepartmentList().size() > 0) {
+            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.testItem.departmentName.in(patientDetailsSearchDto.getDepartmentList()));
+        }
         if (!CollectionUtils.isEmpty(patientDetailsSearchDto.getDepartmentIndList())) {
             booleanBuilder.and(Q_PATIENT_TEST_DETAIL.departmentInd.in(patientDetailsSearchDto.getDepartmentIndList()));
         }
@@ -114,7 +120,7 @@ public class PatientTestDetailPredicate {
         if (StringUtils.isNotBlank(patientDetailsSearchDto.getInvoiceNo())) {
             booleanBuilder.and(Q_PATIENT_TEST.invoiceNcId.containsIgnoreCase(patientDetailsSearchDto.getInvoiceNo()));
         }
-        if (null != patientDetailsSearchDto.getPathologyStatusEnumList() && patientDetailsSearchDto.getPathologyStatusEnumList().size() > 0) {
+        if (!CollectionUtils.isEmpty(patientDetailsSearchDto.getPathologyStatusEnumList()) && patientDetailsSearchDto.getPathologyStatusEnumList().size() > 0) {
             List<Integer> ints = new ArrayList<>();
             for (PathologyStatusEnum pathologyStatusEnum : patientDetailsSearchDto.getPathologyStatusEnumList()) {
                 ints.add(pathologyStatusEnum.getValue());
@@ -135,6 +141,7 @@ public class PatientTestDetailPredicate {
                     ConverterUtils.atEndOfDateTimeFromString(patientDetailsSearchDto.getToDate().split("T")[0], "yyyy-MM-dd")
             ));
         }
+
         return booleanBuilder;
     }
 
