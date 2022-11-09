@@ -172,7 +172,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
         List<String> differences = departmentList.stream()
                 .filter(element -> !departments.contains(element))
                 .collect(Collectors.toList());
-        if(differences.size()> 0)
+        if (differences.size() > 0)
             return true;
         return false;
     }
@@ -182,7 +182,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
         if (patientTestDetailDto == null) {
             throw new NotFoundException("patientTestDetailDto cannot be empty!");
         }
-        if(isUserHasDepartmentAccess(patientTestDetailDto.getResourceWiseAccessEnumList(), patientTestDetailDto.getDepartmentList())) {
+        if (isUserHasDepartmentAccess(patientTestDetailDto.getResourceWiseAccessEnumList(), patientTestDetailDto.getDepartmentList())) {
             throw new IllegalArgumentException("Current user has no right access!");
         }
 
@@ -254,10 +254,10 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
     @Override
     public Page<ResultEntryProjection> patientDetailsList(PatientDetailsSearchDto patientDetailsSearchDto) {
 
-        if (patientDetailsSearchDto == null) {
+        if (null == patientDetailsSearchDto) {
             throw new NotFoundException("patientTestDetailDto cannot be empty!");
         }
-        if(isUserHasDepartmentAccess(patientDetailsSearchDto.getResourceWiseAccessEnumList(), patientDetailsSearchDto.getDepartmentList())) {
+        if (isUserHasDepartmentAccess(patientDetailsSearchDto.getResourceWiseAccessEnumList(), patientDetailsSearchDto.getDepartmentList())) {
             throw new IllegalArgumentException("Current user has no right access!");
         }
 
@@ -318,9 +318,9 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
 
         final JPAQuery<PatientTestDetail> patientTestDetailJPAQuery = new JPAQuery<>(entityManager);
         patientTestDetailJPAQuery.from(qPatientTestDetail)
-                .leftJoin(qPatientTestDetail.patientTest, qPatientTest)
+                .leftJoin(qPatientTest).on(qPatientTestDetail.patientTest.id.eq(qPatientTest.id))
                 .leftJoin(qTestItem).on(qPatientTestDetail.testItemId.eq(qTestItem.id))
-                .leftJoin(qAnalyzerAttributeAligning).on(qPatientTestDetail.testItemId.eq(qAnalyzerAttributeAligning.testItemAttribute.testItemId))
+                .leftJoin(qAnalyzerAttributeAligning).on(qPatientTestDetail.testItemId.eq(qTestItem.id))
                 .leftJoin(qAnalyzer).on(qAnalyzerAttributeAligning.analyzerAttribute.analyzer.id.eq(qAnalyzer.id))
                 .where(predicate)
                 .orderBy(qPatientTestDetail.createdDate.desc())
