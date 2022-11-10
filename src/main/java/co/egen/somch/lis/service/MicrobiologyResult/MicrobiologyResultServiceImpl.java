@@ -1,5 +1,6 @@
 package co.egen.somch.lis.service.MicrobiologyResult;
 
+import co.egen.somch.lis.dto.MicrobiologyReportObjDto;
 import co.egen.somch.lis.dto.MicrobiologyResultDto;
 import co.egen.somch.lis.entity.MicrobiologyResult;
 import co.egen.somch.lis.entity.QMicrobiologyResult;
@@ -17,6 +18,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
+import java.util.Objects;
 
 @Slf4j
 @Service
@@ -74,7 +76,7 @@ public class MicrobiologyResultServiceImpl implements MicrobiologyResultService 
     }
 
     @Override
-    public MicrobiologyReportObjProjection getMicrobiologyResultObjByPatientTestDetailId(String patientDetailsId) {
+    public MicrobiologyReportObjDto getMicrobiologyResultObjByPatientTestDetailId(String patientDetailsId) {
         log.info("getMicrobiologyResultObjByPatientTestDetailId {} ", patientDetailsId);
         if (null == patientDetailsId) {
             throw new IllegalArgumentException("patient test details id  cannot be empty!");
@@ -83,21 +85,22 @@ public class MicrobiologyResultServiceImpl implements MicrobiologyResultService 
         final QMicrobiologyResult qMicrobiologyResult = QMicrobiologyResult.microbiologyResult;
         final JPAQuery<MicrobiologyResult> query = new JPAQuery<>(entityManager);
 
-        query.from(qMicrobiologyResult)
-                .where(byPatientTestDetailId);
+        var microbiologyResult = query.from(qMicrobiologyResult)
+                .where(byPatientTestDetailId).fetchFirst();
 
-        return query.select(new QMicrobiologyReportObjProjection(
-                qMicrobiologyResult.patientTestDetail.id,
-                qMicrobiologyResult.growthNoGrowthMethod.value,
-                qMicrobiologyResult.incubation.value,
-                qMicrobiologyResult.growthNoGrowthText.value,
-                qMicrobiologyResult.organsimA.value,
-                qMicrobiologyResult.organsimUnitA.value,
-                qMicrobiologyResult.organsimB.value,
-                qMicrobiologyResult.organsimUnitB.value,
-                qMicrobiologyResult.organsimC.value,
-                qMicrobiologyResult.organsimUnitC.value
-        )).fetchFirst();
+        return MicrobiologyReportObjDto
+                .builder()
+                .patientTestDetailsId(Objects.nonNull(microbiologyResult.getPatientTestDetail())? microbiologyResult.getPatientTestDetail().getId(): null)
+                .growthNoGrowthMethod(Objects.nonNull(microbiologyResult.getGrowthNoGrowthMethod())? microbiologyResult.getGrowthNoGrowthMethod().getValue() : null)
+                .incubation(Objects.nonNull(microbiologyResult.getIncubation())?microbiologyResult.getIncubation().getValue() : null)
+                .growthNoGrowthText(Objects.nonNull(microbiologyResult.getGrowthNoGrowthText())?microbiologyResult.getGrowthNoGrowthText().getValue() : null)
+                .organismA(Objects.nonNull(microbiologyResult.getOrgansimA())?microbiologyResult.getOrgansimA().getValue() : null)
+                .organismUnitA(Objects.nonNull(microbiologyResult.getOrgansimUnitA())?microbiologyResult.getOrgansimUnitA().getValue() : null)
+                .organismB(Objects.nonNull(microbiologyResult.getOrgansimB())?microbiologyResult.getOrgansimB().getValue() : null)
+                .organismUnitB(Objects.nonNull(microbiologyResult.getOrgansimUnitB())?microbiologyResult.getOrgansimUnitB().getValue() : null)
+                .organismC(Objects.nonNull(microbiologyResult.getOrgansimC())?microbiologyResult.getOrgansimC().getValue() : null)
+                .organismUnitC(Objects.nonNull(microbiologyResult.getOrgansimUnitC())?microbiologyResult.getOrgansimUnitC().getValue() : null)
+                .build();
 
     }
 
