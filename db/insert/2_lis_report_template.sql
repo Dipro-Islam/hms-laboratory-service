@@ -11,4 +11,4 @@ VALUES
 ('report-template-7', 'employee-0', NOW(), true, false, false, 'FNAC Report Template', 157302, 'test-item-2', null),
 ('report-template-8', 'employee-0', NOW(), true, false, false, 'Test', 157304,            'test-item-2', null),
 ('report-template-9', 'employee-0', NOW(), true, false, false, 'Blood Urea Temp', 158453, 'test-item-4', null),
-('report-template-0', 'employee-0', NOW(), true, false, false, 'Blood Urea Temp', 158454, 'test-item-2', null);
+('report-template-10', 'employee-0', NOW(), true, false, false, 'Blood Urea Temp', 158454, 'test-item-2', null);
