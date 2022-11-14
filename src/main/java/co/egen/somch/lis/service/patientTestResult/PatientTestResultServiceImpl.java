@@ -2,16 +2,7 @@ package co.egen.somch.lis.service.patientTestResult;
 
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.utill.DateUtility;
-import co.egen.somch.lis.dto.PatientTestDetailDto;
-import co.egen.somch.lis.dto.PatientTestDto;
-import co.egen.somch.lis.dto.PatientTestResultDto;
-import co.egen.somch.lis.dto.PatientTestResultEntryItemDto;
-import co.egen.somch.lis.dto.PatientTestResultEntrySaveDto;
-import co.egen.somch.lis.dto.PatientTestResultPreviewReportDto;
-import co.egen.somch.lis.dto.PatientTestResultUpdateStatusDto;
-import co.egen.somch.lis.dto.ReportStatusUpdateDto;
-import co.egen.somch.lis.dto.ResultEntryFetchDto;
-import co.egen.somch.lis.dto.TestTemplateDto;
+import co.egen.somch.lis.dto.*;
 import co.egen.somch.lis.entity.PatientTestDetail;
 import co.egen.somch.lis.entity.PatientTestResult;
 import co.egen.somch.lis.entity.QPatientTestDetail;
@@ -315,7 +306,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         params.put("patientTestResultProjections", patientTestResultProjectionTwos);
         PatientTestDto patientTestDto = patientTestService.getById(pathologyReportRequestDto.getPatientTestId());
         PatientTestDetailDto patientTestDetailDto;
-        MicrobiologyReportObjProjection microbiologyReportObjProjection = null;
+        MicrobiologyReportObjDto microbiologyReportObjDto = null;
         if (null != patientTestDto.getDob())
             patientTestDto.setAge(Utils.getAge(patientTestDto.getDob()));
         if (patientTestResultProjectionTwos.size() > 0) {
@@ -323,9 +314,9 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
             patientTestDto.setSampleName(patientTestResultProjectionTwos.get(0).getTestSampleName());
             patientTestDetailDto = patientTestDetailService.getByTestItemIdAndPatientTestId(patientTestResultProjectionTwos.get(0).getTestItemId(), pathologyReportRequestDto.getPatientTestId());
             if (testTemplateDto.getTemplateName().equalsIgnoreCase(PathologyReportName.MICROBIOLOGY.getValue())) {
-                microbiologyReportObjProjection = microbiologyResultService.getMicrobiologyResultObjByPatientTestDetailId(patientTestDetailDto.getId());
-                patientTestDto.setMicrobiologyResult(microbiologyReportObjProjection);
-                params.put("microbiologyResult", microbiologyReportObjProjection);
+                microbiologyReportObjDto = microbiologyResultService.getMicrobiologyResultObjByPatientTestDetailId(patientTestDetailDto.getId());
+                patientTestDto.setMicrobiologyResult(microbiologyReportObjDto);
+                params.put("microbiologyResult", microbiologyReportObjDto);
             }
             patientTestDto.setCollectedAt(dateTimeConverter(patientTestDetailDto.getCollectedAt()));
             patientTestDto.setReceivedAt(dateTimeConverter(patientTestDetailDto.getReceivedAt()));
