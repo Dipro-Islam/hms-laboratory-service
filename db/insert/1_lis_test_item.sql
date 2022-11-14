@@ -1,0 +1,16 @@
+INSERT INTO lis_test_item (id, created_by, created_at, enabled, bloodbank_ind, department_id, department_name, item_id,
+item_name, laboratory_ind, normal_report_time, pathology_ind, report_group, report_type, sample_collection_note,
+sample_container_id, sample_id, sub_template_id, test_item_code, test_item_rate, test_template_id, urgent_report_time)
+VALUES
+('test-item-0', 'employee-0', NOW(), true,  null, 'department-2', 'Biochemistry', 'B1007', 'Serum Bilirubin', 1, 345, null, 1, null, '345',   'test-sample-container-1', 'test-sample-2', '100211', 'S.BIL', 700, 'test-template-2', 345),
+('test-item-1', 'employee-0', NOW(), true,  null, 'department-2', 'Biochemistry', 'B1001', 'Random Blood Sugar', 1, 234, null, 1, null, '23', 'test-sample-container-2', 'test-sample-3', '100211', 'RBS', 150, 'test-template-1', 234),
+('test-item-2', 'employee-0', NOW(), true,  null, 'department-2', 'Biochemistry', 'B1008', 'HbA1c', 1, 345, null, 1, null, '345',             'test-sample-container-1', 'test-sample-2', '100211', 'HBA1C', 700, 'test-template-2', 345),
+('test-item-3', 'employee-0', NOW(), true,  null, 'department-2', 'Biochemistry', 'B1004', 'Serum Cretinine', 1, 23, null, 1, null, '234',    'test-sample-container-3', 'test-sample-2', '100211', 'S.CRE', 150, 'test-template-2', 234),
+('test-item-4', 'employee-0', NOW(), true,  null, 'department-1', 'Serology',     'B1012', 'Semen Analysis', 1, 24, null, 0, null, null,      'test-sample-container-3', 'test-sample-3', '1018', 'S.ANA', 130, 'test-template-1', null),
+('test-item-5', 'employee-0', NOW(), true,  null, 'department-2', 'Biochemistry', 'B1003', 'Serum Electrolytes', 1, 234, null, 0, null, '234','test-sample-container-1', 'test-sample-4', '100211', 'S.ELE', 230, 'test-template-2', 234),
+('test-item-6', 'employee-0', NOW(), true,  null, 'department-1', 'Clinical Pathology', 'H007', 'Urine R/M/E', 1, 24, null, 0, null, null,    'test-sample-container-3', 'test-sample-4', null, 'U.RME', 178, 'test-template-1', null),
+('test-item-7', 'employee-0', NOW(), true,  null, 'department-4', 'Histopathology', 'H001', 'FNAC', null, 48, 1, 0, null, null,               'test-sample-container-3', 'test-sample-1', null, 'FNAC', 150, 'test-template-1', 24),
+('test-item-8', 'employee-0', NOW(), true,  null, 'department-2', 'Biochemistry', 'B1010', 'Blood Urea 2', null, 234, null, null, null, '234','test-sample-container-2', 'test-sample-2', null, 'B.UREA 2', 425, 'test-template-1', 234),
+('test-item-9', 'employee-0', NOW(), true,  null, 'department-4','Histopathology','H002', 'Kidney Biopsy Specimen', null, 48, 1, 0, null,null,'test-sample-container-1', 'test-sample-1', null, 'Kidney Biopsy', 200, 'test-template-3', 24),
+('test-item-10','employee-0', NOW(), true,  null, 'department-3', 'Hematology',   'H1001', 'CBC', 1, 24, null, 0, null, null,                 'test-sample-container-2', 'test-sample-2', '105811', 'CBC', 360, 'test-template-3', null),
+('test-item-11','employee-0', NOW(), true,  null, 'department-3', 'Hematology',   'H010', 'Peripheral Blood Film', 1, 24, null, 1, null, null,'test-sample-container-3', 'test-sample-4', '105811', 'PBF', 200, 'test-template-3', null);
