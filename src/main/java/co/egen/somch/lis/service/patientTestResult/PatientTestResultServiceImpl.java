@@ -147,6 +147,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
                 qPatientTestResult.result3,
                 qPatientTestResult.showInd,
                 qTestItem.itemName,
+                qTestItem.id,
                 qPatientTestResult.patientTestDetailId
         )).fetch();
     }
@@ -179,6 +180,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
                 qPatientTestResult.result3,
                 qPatientTestResult.showInd,
                 qTestItem.itemName,
+                qTestItem.id,
                 qPatientTestResult.patientTestDetailId
         )).fetch();
     }
