@@ -1,5 +1,6 @@
 package co.egen.somch.lis.service.MicrobiologyResult;
 
+import co.egen.somch.lis.dto.MicrobiologyReportObjDto;
 import co.egen.somch.lis.dto.MicrobiologyResultDto;
 import co.egen.somch.lis.projection.MicrobiologyReportObjProjection;
 import co.egen.somch.lis.projection.MicrobiologyReportProjection;
@@ -13,5 +14,5 @@ public interface MicrobiologyResultService {
 
     MicrobiologyReportProjection getMicrobiologyResultByPatientTestDetailId(String id);
 
-    MicrobiologyReportObjProjection getMicrobiologyResultObjByPatientTestDetailId(String patientDetailsId);
+    MicrobiologyReportObjDto getMicrobiologyResultObjByPatientTestDetailId(String patientDetailsId);
 }

@@ -1,12 +1,9 @@
 package co.egen.somch.lis.dto;
 
-import co.egen.somch.lis.projection.MicrobiologyReportObjProjection;
 import co.egen.somch.lis.request_dto.SearchDto;
-import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
-import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -74,5 +71,5 @@ public class PatientTestDto extends SearchDto {
 
     List<PatientTestDetailDto> patientTestDetailDtoList;
 
-    MicrobiologyReportObjProjection microbiologyResult;
+    MicrobiologyReportObjDto microbiologyResult;
 }
