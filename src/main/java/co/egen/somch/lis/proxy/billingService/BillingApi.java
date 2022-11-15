@@ -2,6 +2,7 @@ package co.egen.somch.lis.proxy.billingService;
 
 import co.egen.somch.common.dto.billing_service.InvoiceDetailDto;
 import co.egen.somch.common.feign.FeignProxyConfig;
+import co.egen.somch.common.feign.LaboratoryMicroServiceUsingFeignApi;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.lis.dto.InvoiceDto;
 import co.egen.somch.lis.proxy.registrationService.RegistrationAPIFallbackFactory;
@@ -18,9 +19,9 @@ import java.util.List;
         configuration = FeignProxyConfig.class)
 public interface BillingApi {
 
-    @GetMapping("/api/v1/billing/invoice")
+    @GetMapping(LaboratoryMicroServiceUsingFeignApi.BillingAPISInvoiceById)
     ResponseEntity<ApiResponse<InvoiceDto>> getInvoiceInfo(@RequestParam("invoiceId") String invoiceId);
 
-    @PostMapping("/api/v1/billing/invoice-detail/approve-draft-items")
+    @PostMapping(LaboratoryMicroServiceUsingFeignApi.BillingAPISApproveDraftBillItemS)
     ResponseEntity<ApiResponse<List<InvoiceDetailDto>>> approveDraftBillItems(@RequestBody List<String> invoiceDetailIdList);
 }
