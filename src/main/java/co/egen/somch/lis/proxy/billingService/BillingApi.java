@@ -2,15 +2,16 @@ package co.egen.somch.lis.proxy.billingService;
 
 import co.egen.somch.common.dto.billing_service.InvoiceDetailDto;
 import co.egen.somch.common.feign.FeignProxyConfig;
+import co.egen.somch.common.feign.LaboratoryMicroServiceUsingFeignApi;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.lis.dto.InvoiceDto;
 import co.egen.somch.lis.proxy.registrationService.RegistrationAPIFallbackFactory;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
@@ -18,9 +19,9 @@ import java.util.List;
         configuration = FeignProxyConfig.class)
 public interface BillingApi {
 
-    @GetMapping("/api/v1/billing/invoice/{invoiceId}")
-    ResponseEntity<ApiResponse<InvoiceDto>> getInvoiceInfo(@PathVariable("invoiceId") String invoiceId);
+    @GetMapping(LaboratoryMicroServiceUsingFeignApi.BillingAPISInvoiceById)
+    ResponseEntity<ApiResponse<InvoiceDto>> getInvoiceInfo(@RequestParam("invoiceId") String invoiceId);
 
-    @PostMapping("/api/v1/billing/invoice-detail/approve-draft-items")
+    @PostMapping(LaboratoryMicroServiceUsingFeignApi.BillingAPISApproveDraftBillItemS)
     ResponseEntity<ApiResponse<List<InvoiceDetailDto>>> approveDraftBillItems(@RequestBody List<String> invoiceDetailIdList);
 }
