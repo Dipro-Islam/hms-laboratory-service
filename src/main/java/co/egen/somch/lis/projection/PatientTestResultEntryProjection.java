@@ -24,12 +24,12 @@ public class PatientTestResultEntryProjection {
     String result3;
     Integer showInd;
     String testName;
-
+    String itemId;
     String patientTestDetailId;
 
     @QueryProjection
-
-    public PatientTestResultEntryProjection(String patientTestResultEntryId, String attributeGroupName, String attributeName, String unit, String normalRange, String result, String result1, String result2, String result3, Integer showInd, String testName, String patientTestDetailId) {
+    public PatientTestResultEntryProjection(String patientTestResultEntryId, String attributeGroupName, String attributeName, String unit, String normalRange, String result, String result1,
+                                            String result2, String result3, Integer showInd, String testName, String itemId, String patientTestDetailId) {
         this.patientTestResultEntryId = patientTestResultEntryId;
         this.attributeGroupName = attributeGroupName;
         this.attributeName = attributeName;
@@ -41,6 +41,7 @@ public class PatientTestResultEntryProjection {
         this.result3 = result3;
         this.showInd = showInd;
         this.testName = testName;
+        this.itemId = itemId;
         this.patientTestDetailId = patientTestDetailId;
     }
 }

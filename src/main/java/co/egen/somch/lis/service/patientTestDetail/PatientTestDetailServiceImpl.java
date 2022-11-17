@@ -347,8 +347,6 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                         qPatientTestDetail.reportUUID,
                         qPatientTest.invoiceDate
                 )).fetch();
-
-        /**todo this will be removed after real data came **/
         resultEntryProjectionList.forEach(resultDataForRadiologyReportProjection -> {
             resultDataForRadiologyReportProjection.setDepartmentType(DepartmentCategoryEnum.PATHOLOGY.getValue());
         });
