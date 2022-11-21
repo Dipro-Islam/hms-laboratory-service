@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
-@FeignClient(name = "registration-service", fallbackFactory = RegistrationAPIFallbackFactory.class,
+@FeignClient(name = "lis-service", fallbackFactory = RegistrationAPIFallbackFactory.class,
         configuration = FeignProxyConfig.class)
 public interface RegistrationAPI {
 
