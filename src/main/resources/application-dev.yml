@@ -27,7 +27,7 @@ spring:
     password: somch_dev_user
   cloud:
     config:
-      uri: http://localhost:9014
+      uri: http://116.68.206.158:9014
   jpa:
     hibernate:
       naming:
