@@ -21,6 +21,16 @@ services:
     environment:
       - JAVA_TOOL_OPTIONS= "-Dspring.profiles.active=qa"
 
+  laboratory-service-stage-1:
+    image: shaiful365/laboratory-service-0.0.1
+    container_name: laboratory-service-stage-1
+    profiles:
+      - "stage"
+    ports:
+      - '9021:9021'
+    environment:
+      - JAVA_TOOL_OPTIONS= "-Dspring.profiles.active=stage"
+
 # docker-compose -f docker-compose.yml up -d
 
 
