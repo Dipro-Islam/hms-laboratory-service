@@ -30,7 +30,7 @@ public class RegistrationAPIFallbackFactory implements FallbackFactory<Registrat
             }
             @Override
             public ResponseEntity<ApiResponse<EmployeeDto>> getEmployeeById(String id) {
-                return responseFactory.errorResponse("Employee of registration-service ERROR");
+                return responseFactory.errorResponse("Employee of lis-service ERROR");
             }
 
             @Override
