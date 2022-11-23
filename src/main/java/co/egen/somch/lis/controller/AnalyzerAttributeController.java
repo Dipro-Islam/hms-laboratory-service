@@ -47,8 +47,8 @@ public class AnalyzerAttributeController {
         return apiResponseEntityFactory.getResponse(analyzerAttributeService.getByAnalyzerAttributeId(id));
     }
 
-    @GetMapping("/find-by-analyzer/{id}")
-    public ResponseEntity<ApiResponse<List<AnalyzerAttributeProjection>>> findListByAnalyzerId(@PathVariable("id") String id) {
+    @GetMapping("/find-by-analyzer")
+    public ResponseEntity<ApiResponse<List<AnalyzerAttributeProjection>>> findListByAnalyzerId(@RequestParam("id") String id) {
         return apiResponseEntityFactory.getResponse(analyzerAttributeService.findListByAnalyzerId(id));
     }
 
