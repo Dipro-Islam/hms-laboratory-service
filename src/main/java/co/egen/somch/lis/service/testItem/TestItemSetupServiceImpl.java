@@ -307,12 +307,12 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
                 }
             }
         }
-        if(null != testDetailBillingRequestDto.getIds() && testDetailBillingRequestDto.getTestDepartmentIds().size() > 0) {
+        if(null != testDetailBillingRequestDto.getIds() && testDetailBillingRequestDto.getIds().size() > 0) {
             booleanBuilder1.and(ti.id.in(testDetailBillingRequestDto.getIds()));
         }
 
-        if(null != testDetailBillingRequestDto.getTestDepartmentIds() && testDetailBillingRequestDto.getTestDepartmentIds().size() > 0) {
-            booleanBuilder3.and(ti.departmentId.in(testDetailBillingRequestDto.getTestDepartmentIds()));
+        if(null != testDetailBillingRequestDto.getDepartmentIdList() && testDetailBillingRequestDto.getDepartmentIdList().size() > 0) {
+            booleanBuilder3.and(ti.departmentId.in(testDetailBillingRequestDto.getDepartmentIdList()));
         }
 
         booleanBuilder2.and(ti.enabled.eq(true));
