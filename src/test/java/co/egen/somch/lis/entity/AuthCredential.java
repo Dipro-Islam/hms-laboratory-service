@@ -1,4 +1,4 @@
-package co.egen.somch.lis.controller;
+package co.egen.somch.lis.entity;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

@@ -2,6 +2,7 @@ package co.egen.somch.lis.controller;
 
 import co.egen.somch.lis.LaboratoryServiceApplication;
 import co.egen.somch.lis.dto.AnalyzerDto;
+import co.egen.somch.lis.entity.AuthCredential;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
 import com.fasterxml.jackson.databind.SerializationFeature;
@@ -32,7 +33,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @RunWith(SpringRunner.class)
 @SpringBootTest(classes = LaboratoryServiceApplication.class)
 @AutoConfigureMockMvc
-public class PathologyAnalyzerSetupTest {
+public class AnalyzerSetupTest {
     @Inject
     private MockMvc mockMvc;
 
