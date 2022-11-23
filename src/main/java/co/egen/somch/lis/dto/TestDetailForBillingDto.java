@@ -10,6 +10,7 @@ import lombok.experimental.Accessors;
 @AllArgsConstructor
 @Accessors(chain = true)
 public class TestDetailForBillingDto {
+    private String id;
     private String testId;
     private String testCode;
     private String testName;
