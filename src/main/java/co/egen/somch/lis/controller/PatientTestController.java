@@ -45,7 +45,7 @@ public class PatientTestController {
         return apiResponseEntityFactory.getResponse(patientTestService.getById(id));
     }
 
-    @GetMapping("by-test-detail-id")
+    @GetMapping("/by-test-detail-id")
     public ResponseEntity<ApiResponse<PatientTestDto>> getByTestDetailId(@RequestParam("id") String id) {
         return apiResponseEntityFactory.getResponse(patientTestService.getByTestDetailId(id));
     }
