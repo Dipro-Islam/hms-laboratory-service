@@ -11,5 +11,5 @@ import java.util.List;
 public class TestDetailBillingRequestDto {
     private List<String> ids;
     private List<LisDepartmentEnum> lisDepartmentEnums;
-    private List<String> testDepartmentIds;
+    private List<String> departmentIdList;
 }
