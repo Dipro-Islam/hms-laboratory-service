@@ -295,6 +295,7 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
         BooleanBuilder booleanBuilder = new BooleanBuilder();
         BooleanBuilder booleanBuilder1 = new BooleanBuilder();
         BooleanBuilder booleanBuilder2 = new BooleanBuilder();
+        BooleanBuilder booleanBuilder3 = new BooleanBuilder();
         if (null != testDetailBillingRequestDto.getLisDepartmentEnums() && !testDetailBillingRequestDto.getLisDepartmentEnums().isEmpty()) {
             for (LisDepartmentEnum lisDepartmentEnum : testDetailBillingRequestDto.getLisDepartmentEnums()) {
                 if (lisDepartmentEnum.getValue().equals(Constants.LABORATORY)) {
@@ -306,11 +307,16 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
                 }
             }
         }
-        if(null != testDetailBillingRequestDto.getIds()) {
+        if(null != testDetailBillingRequestDto.getIds() && testDetailBillingRequestDto.getTestDepartmentIds().size() > 0) {
             booleanBuilder1.and(ti.id.in(testDetailBillingRequestDto.getIds()));
         }
+
+        if(null != testDetailBillingRequestDto.getTestDepartmentIds() && testDetailBillingRequestDto.getTestDepartmentIds().size() > 0) {
+            booleanBuilder3.and(ti.departmentId.in(testDetailBillingRequestDto.getTestDepartmentIds()));
+        }
+
         booleanBuilder2.and(ti.enabled.eq(true));
-        booleanBuilder.and(booleanBuilder1).and(booleanBuilder2);
+        booleanBuilder.and(booleanBuilder1).and(booleanBuilder2).and(booleanBuilder3);
 
         return query
                 .from(ti)
