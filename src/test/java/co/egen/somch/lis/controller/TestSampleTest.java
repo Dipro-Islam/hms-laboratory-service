@@ -1,6 +1,7 @@
 package co.egen.somch.lis.controller;
 
 import co.egen.somch.lis.LaboratoryServiceApplication;
+import co.egen.somch.lis.entity.AuthCredential;
 import co.egen.somch.lis.entity.TestSample;
 import co.egen.somch.lis.utils.Constants;
 import com.fasterxml.jackson.databind.ObjectMapper;
