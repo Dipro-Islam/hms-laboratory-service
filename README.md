@@ -9,3 +9,6 @@ git pull ; \
 mvn clean package ; \
 sudo docker build -t shaiful365/laboratory-service-0.0.1 . ; \
 sudo docker compose -f laboratory-docker-compose.yml --profile dev up -d
+
+# swagger
+http://localhost:9021/api/v1/lis/swagger-ui/index.html
