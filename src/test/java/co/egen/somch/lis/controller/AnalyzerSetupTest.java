@@ -3,6 +3,7 @@ package co.egen.somch.lis.controller;
 import co.egen.somch.lis.LaboratoryServiceApplication;
 import co.egen.somch.lis.dto.AnalyzerDto;
 import co.egen.somch.lis.entity.AuthCredential;
+import co.egen.somch.lis.service.analyzer.AnalyzerService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
 import com.fasterxml.jackson.databind.SerializationFeature;
@@ -13,6 +14,7 @@ import org.json.JSONObject;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpEntity;
@@ -36,6 +38,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 public class AnalyzerSetupTest {
     @Inject
     private MockMvc mockMvc;
+
+    @Autowired
+    private AnalyzerService analyzerService;
 
     private String authToken = "";
 
@@ -77,6 +82,8 @@ public class AnalyzerSetupTest {
                 .andExpect(jsonPath("$.data.analyzerName").value("test"))
                 .andExpect(jsonPath("$.data.analyzerUid").value("a001"))
                 .andDo(print())
+                .andDo(mvcResult -> log.info("deleting inserted with id {}", String.valueOf(new JSONObject(mvcResult.getResponse().getContentAsString()).getJSONObject("data").getString("id"))))
+                .andDo(mvcResult -> analyzerService.delete(new JSONObject(mvcResult.getResponse().getContentAsString()).getJSONObject("data").getString("id")))
         ;
     }
 
@@ -95,6 +102,8 @@ public class AnalyzerSetupTest {
                 .andExpect(jsonPath("$.data.analyzerName").value("test1"))
                 .andExpect(jsonPath("$.data.analyzerUid").value("a002"))
                 .andDo(print())
+                .andDo(mvcResult -> log.info("deleting inserted with id {}", String.valueOf(new JSONObject(mvcResult.getResponse().getContentAsString()).getJSONObject("data").getString("id"))))
+                .andDo(mvcResult -> analyzerService.delete(new JSONObject(mvcResult.getResponse().getContentAsString()).getJSONObject("data").getString("id")))
         ;
     }
 
