@@ -1,50 +1,50 @@
-# Setup Api Documentation
-
-## Analyzer
+# Analyzer Attribute  Setup Api Documentation
 
 POST/PUT\
-`/analyzer`
+`/analyzer-attribute`
 
 response body
 
-######  
+######   
 
 ```
-AnalyzerDto {
+AnalyzerAttributeDto {
 searchTerm	string
 page	integer($int32)
 size	integer($int32)
 offset	integer($int32)
 id	string
-analyzerUid	string
-analyzerName	string
-lisInterface	integer($int32)
-analyzerAttributeList	[...]
+analyzerDto	AnalyzerDto{...}
+analyzerAttributeCode	string
+analyzerAttributeName	string
+resultUnit	string
+normalRange	string
 }
 ```
 
 DELETE\
-`/analyzer`\
+`/analyzer-attribute`\
 request param `id`
 
 GET\
-`/analyzer`\
+`/analyzer-attribute`\
 request param `id`
 
 response body
 
 ```
-ApiResponseAnalyzerDto {
-data	AnalyzerDto{
+ApiResponseAnalyzerAttributeDto{
+data	AnalyzerAttributeDto{
 searchTerm	string
 page	integer($int32)
 size	integer($int32)
 offset	integer($int32)
 id	string
-analyzerUid	string
-analyzerName	string
-lisInterface	integer($int32)
-analyzerAttributeList	[AnalyzerAttributeDto{...}]
+analyzerDto	AnalyzerDto{...}
+analyzerAttributeCode	string
+analyzerAttributeName	string
+resultUnit	string
+normalRange	string
 }
 apiResponseCode	string
 httpStatusCode	integer($int32)
@@ -54,7 +54,7 @@ message	string
 ```
 
 GET (ALL)\
-`/analyzer/all`
+`/analyzer-attribute/all`
 
 response body
 
@@ -80,20 +80,27 @@ message	string
 
 SEARCH\
 method post\
-`/analyzer/search`
+`/analyzer-attribute/search`
 
 Request Body
 
 ```
-AnalyzerDto {
+ApiResponseListAnalyzerAttributeDto {
+data	[AnalyzerAttributeDto{
 searchTerm	string
 page	integer($int32)
 size	integer($int32)
 offset	integer($int32)
 id	string
-analyzerUid	string
-analyzerName	string
-lisInterface	integer($int32)
-analyzerAttributeList	[...]
+analyzerDto	AnalyzerDto{...}
+analyzerAttributeCode	string
+analyzerAttributeName	string
+resultUnit	string
+normalRange	string
+}]
+apiResponseCode	string
+httpStatusCode	integer($int32)
+status	boolean
+message	string
 }
 ```
