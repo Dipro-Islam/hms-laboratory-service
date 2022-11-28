@@ -85,8 +85,6 @@ method post\
 Request Body
 
 ```
-ApiResponseListAnalyzerAttributeDto {
-data	[AnalyzerAttributeDto{
 searchTerm	string
 page	integer($int32)
 size	integer($int32)
@@ -97,10 +95,4 @@ analyzerAttributeCode	string
 analyzerAttributeName	string
 resultUnit	string
 normalRange	string
-}]
-apiResponseCode	string
-httpStatusCode	integer($int32)
-status	boolean
-message	string
-}
 ```
