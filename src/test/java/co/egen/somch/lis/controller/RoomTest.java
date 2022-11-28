@@ -69,7 +69,7 @@ public class RoomTest {
     }
 
     @Test
-    public void saveTestSampleShouldPass() throws Exception {
+    public void saveRoomShouldPass() throws Exception {
         ObjectMapper mapper = new ObjectMapper();
         mapper.registerModule(new JavaTimeModule());
         Room room = new Room()
@@ -93,18 +93,28 @@ public class RoomTest {
                 .andDo(mvcResult -> roomService.deleteRoomDto(new JSONObject(mvcResult.getResponse().getContentAsString()).getJSONObject("data").getString("id")));
     }
 
-    /*@Test
-    public void saveTestSampleShouldFail() throws Exception {
+    @Test
+    public void saveRoomShouldFail() throws Exception {
         ObjectMapper mapper = new ObjectMapper();
         mapper.registerModule(new JavaTimeModule());
-        TestSample testSample = new TestSample()
-                .setSampleName("Sample");
-        mockMvc.perform(post("/test-sample-setup")
+        Room room = new Room()
+                .setRoomCapacity("2")
+                .setRoomName("Pathology Test room 1")
+                .setGenderName("Male")
+                .setDepartmentName("Biochemistry")
+                .setRoomId("medicine-1001");
+        mockMvc.perform(post("/room")
                         .contentType(MediaType.APPLICATION_JSON)
                         .header(Constants.AUTHORIZATION, Constants.BEARER + this.authToken)
-                        .content(mapper.writeValueAsString(testSample)))
+                        .content(mapper.writeValueAsString(room)))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.sampleName").value("Sample2"))
-                .andDo(print());
-    }*/
+                .andExpect(jsonPath("$.data.roomCapacity").value("2"))
+                .andExpect(jsonPath("$.data.roomName").value("Pathology Test room"))
+                .andExpect(jsonPath("$.data.genderName").value("Female"))
+                .andExpect(jsonPath("$.data.departmentName").value("Biochemistry"))
+                .andExpect(jsonPath("$.data.roomId").value("medicine-1001"))
+                .andDo(print())
+                .andDo(mvcResult -> log.info("deleting inserted with id {}", String.valueOf(new JSONObject(mvcResult.getResponse().getContentAsString()).getJSONObject("data").getString("id"))))
+                .andDo(mvcResult -> roomService.deleteRoomDto(new JSONObject(mvcResult.getResponse().getContentAsString()).getJSONObject("data").getString("id")));
+    }
 }
