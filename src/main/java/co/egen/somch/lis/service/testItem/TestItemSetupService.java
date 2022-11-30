@@ -41,4 +41,5 @@ public interface TestItemSetupService {
     Page<TestItemDto> getAllTestItemByEnabled(TestItemSearchDto testItemSearchDto, Pageable pageable);
     boolean isAlreadyItemExistByItemName(String itemName);
     boolean isAlreadyItemExistByItemCode(String itemCode);
+    boolean isAlreadyItemExistByItemNameAndItemCode(String itemName, String itemCode);
 }

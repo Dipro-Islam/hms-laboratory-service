@@ -35,7 +35,6 @@ import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
 import java.util.List;
-import java.util.Objects;
 import java.util.stream.Collectors;
 
 @Slf4j
@@ -330,7 +329,7 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
 
     @Override
     public boolean isAlreadyItemExistByItemName(String itemName) {
-        if(testItemRepository.findByItemName(itemName).isPresent()) {
+        if(testItemRepository.findByItemNameEqualsIgnoreCase(itemName).isPresent()) {
             return true;
         }
         return false;
@@ -338,7 +337,15 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
 
     @Override
     public boolean isAlreadyItemExistByItemCode(String itemCode) {
-        if(testItemRepository.findByTestItemCode(itemCode).isPresent()) {
+        if(testItemRepository.findByTestItemCodeEqualsIgnoreCase(itemCode).isPresent()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean isAlreadyItemExistByItemNameAndItemCode(String itemName, String itemCode) {
+        if(testItemRepository.findByItemNameAndTestItemCodeEqualsIgnoreCase(itemCode).isPresent()) {
             return true;
         }
         return false;
