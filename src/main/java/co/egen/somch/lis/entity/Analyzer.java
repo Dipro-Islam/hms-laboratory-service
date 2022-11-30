@@ -20,7 +20,7 @@ import java.util.List;
 @Table(name = "lis_analyzer",
         uniqueConstraints = {
                 @UniqueConstraint(name = "uk_lis_test_analyzer_analyzer_name",
-                        columnNames = {"sample_name"})
+                        columnNames = {"analyzer_name"})
         })
 @Data
 @NoArgsConstructor
