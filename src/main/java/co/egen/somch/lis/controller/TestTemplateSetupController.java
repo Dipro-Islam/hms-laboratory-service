@@ -27,7 +27,7 @@ public class TestTemplateSetupController {
     ResponseEntity<ApiResponse<TestTemplateDto>> saveTestTemplateSetup(@RequestBody TestTemplateDto testTemplateDto) {
         log.info("req for save test template {}", testTemplateDto.toString());
         if (testTemplateSetupService.isAlreadyTestTemplateExistByName(testTemplateDto.getTemplateName())) {
-            return apiResponseEntityFactory.conflict("Sample Container Name already exist!");
+            return apiResponseEntityFactory.conflict("Test Template Name already exist!");
         } else {
             return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(),
                     testTemplateSetupService.saveTestTemplateSetup(testTemplateDto));
@@ -38,7 +38,7 @@ public class TestTemplateSetupController {
     ResponseEntity<ApiResponse<TestTemplateDto>> updateTestTemplateSetup(@RequestBody TestTemplateDto testTemplateDto) {
         log.info("req for save test template {} : ", testTemplateDto.toString());
         if (testTemplateSetupService.isAlreadyTestTemplateExistByName(testTemplateDto.getTemplateName())) {
-            return apiResponseEntityFactory.conflict("Sample Container Name already exist!");
+            return apiResponseEntityFactory.conflict("Test Template Name already exist!");
         } else {
             return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(),
                     testTemplateSetupService.updateTestTemplateSetup(testTemplateDto));
