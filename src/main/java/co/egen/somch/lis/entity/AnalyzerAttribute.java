@@ -13,9 +13,14 @@ import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.Table;
+import javax.persistence.UniqueConstraint;
 
 @Entity
-@Table(name = "lis_analyzer_attribute")
+@Table(name = "lis_analyzer_attribute",
+        uniqueConstraints = {
+                @UniqueConstraint(name = "uk_lis_analyzer_attribute_analyzer_attribute_name",
+                        columnNames = {"analyzer_attribute_name"})
+        })
 @Data
 @NoArgsConstructor
 @Accessors(chain = true)

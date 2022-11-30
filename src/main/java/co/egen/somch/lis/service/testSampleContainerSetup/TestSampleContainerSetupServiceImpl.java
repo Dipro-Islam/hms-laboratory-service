@@ -66,6 +66,14 @@ public class TestSampleContainerSetupServiceImpl implements TestSampleContainerS
     }
 
     @Override
+    public boolean isAlreadyTestSampleContainerExistByName(String containerName) {
+        if(testSampleContainerSetupRepository.findBySampleContainerName(containerName).isPresent()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
     public TestSampleContainerDto getTestSampleContainerContainerSetup(String id) {
         log.info("getTestSampleContainerContainerSetup");
         TestSampleContainerDto TestSampleContainerDto = new TestSampleContainerDto();

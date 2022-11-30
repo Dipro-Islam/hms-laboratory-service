@@ -121,5 +121,13 @@ public class RoomServiceImpl implements RoomService {
         return new PageImpl<>(roomProjectionList, pageable, roomJPAQuery.fetchCount());
     }
 
+    @Override
+    public boolean isAlreadyRoomExistByName(String name) {
+        if(roomRepository.findByRoomName(name).isPresent()) {
+            return true;
+        }
+        return false;
+    }
+
 
 }

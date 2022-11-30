@@ -166,4 +166,12 @@ public class TestItemAttributeServiceImpl implements TestItemAttributeService {
 
   }
 
+  @Override
+  public boolean isAlreadyTestItemAttributeExistByTestItemAttributeName(String name) {
+    if(testItemAttributeRepository.findByAttributeName(name).isPresent()) {
+      return true;
+    }
+    return false;
+  }
+
 }

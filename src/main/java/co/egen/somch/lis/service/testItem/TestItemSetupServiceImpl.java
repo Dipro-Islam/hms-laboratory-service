@@ -327,4 +327,20 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
                 .collect(Collectors.toList());
 
     }
+
+    @Override
+    public boolean isAlreadyItemExistByItemName(String itemName) {
+        if(testItemRepository.findByItemName(itemName).isPresent()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean isAlreadyItemExistByItemCode(String itemCode) {
+        if(testItemRepository.findByTestItemCode(itemCode).isPresent()) {
+            return true;
+        }
+        return false;
+    }
 }

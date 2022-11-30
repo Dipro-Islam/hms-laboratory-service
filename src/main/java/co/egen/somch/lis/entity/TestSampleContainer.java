@@ -9,7 +9,11 @@ import javax.persistence.*;
 import java.util.List;
 
 @Entity
-@Table(name = "lis_test_sample_container")
+@Table(name = "lis_test_sample_container",
+        uniqueConstraints = {
+                @UniqueConstraint(name = "uk_lis_test_sample_container_sample_container_name",
+                        columnNames = {"sample_container_name"})
+        })
 @Data
 @NoArgsConstructor
 @Accessors(chain = true)

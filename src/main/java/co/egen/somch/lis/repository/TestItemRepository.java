@@ -11,4 +11,6 @@ import java.util.Optional;
 @Repository
 public interface TestItemRepository extends JpaRepository<TestItem, String>, QuerydslPredicateExecutor<TestItem> {
     Optional<List<TestItem>> findAllByEnabled(boolean enabled);
+    Optional<TestItem> findByItemName(String name);
+    Optional<TestItem> findByTestItemCode(String code);
 }

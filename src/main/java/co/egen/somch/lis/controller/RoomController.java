@@ -26,13 +26,21 @@ public class RoomController {
     @PostMapping()
     ResponseEntity<ApiResponse<RoomDto>> saveTestSampleSetup(@RequestBody RoomDto roomDto) {
         log.info("req for save room {}", roomDto.toString());
-        return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), roomService.saveRoomDto(roomDto));
+        if(roomService.isAlreadyRoomExistByName(roomDto.getRoomName())) {
+            return apiResponseEntityFactory.conflict("Room Name already exist!");
+        } else {
+            return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), roomService.saveRoomDto(roomDto));
+        }
     }
 
     @PutMapping()
     ResponseEntity<ApiResponse<RoomDto>> updateTestSampleSetup(@RequestBody RoomDto roomDto) {
         log.info("req for save room {} : ", roomDto.toString());
-        return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(), roomService.updateRoomDto(roomDto));
+        if(roomService.isAlreadyRoomExistByName(roomDto.getRoomName())) {
+            return apiResponseEntityFactory.conflict("Room Name already exist!");
+        } else {
+            return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(), roomService.updateRoomDto(roomDto));
+        }
     }
 
     @GetMapping()
