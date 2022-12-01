@@ -13,5 +13,5 @@ public interface TestItemRepository extends JpaRepository<TestItem, String>, Que
     Optional<List<TestItem>> findAllByEnabled(boolean enabled);
     Optional<TestItem> findByItemNameEqualsIgnoreCase(String name);
     Optional<TestItem> findByTestItemCodeEqualsIgnoreCase(String code);
-    Optional<TestItem> findByItemNameAndTestItemCodeEqualsIgnoreCase(String code);
+    Optional<TestItem> findByItemNameAndTestItemCodeEqualsIgnoreCase(String itemName, String code);
 }

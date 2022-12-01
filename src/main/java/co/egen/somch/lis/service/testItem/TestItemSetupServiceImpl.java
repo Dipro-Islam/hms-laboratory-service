@@ -352,7 +352,7 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
 
     @Override
     public boolean isAlreadyItemExistByItemNameAndItemCode(String itemName, String itemCode) {
-        if(testItemRepository.findByItemNameAndTestItemCodeEqualsIgnoreCase(itemCode).isPresent()) {
+        if(testItemRepository.findByItemNameAndTestItemCodeEqualsIgnoreCase(itemName,itemCode).isPresent()) {
             return true;
         }
         return false;
