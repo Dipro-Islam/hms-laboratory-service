@@ -27,16 +27,24 @@ public class TestSampleSetupController {
     ResponseEntity<ApiResponse<TestSampleSetupDto>> saveTestSampleSetup(
       @RequestBody TestSampleSetupDto testSampleSetupDto) {
         log.info("req for save test sample {}", testSampleSetupDto.toString());
-        return apiResponseEntityFactory.saveResponse(
-          StatusEnum.SAVE_SUCCESSFULLY.getValue(), testSampleService.saveTestSampleSetup(testSampleSetupDto));
+        if (testSampleService.isAlreadyTestSampleExistByName(testSampleSetupDto.getSampleName())) {
+            return apiResponseEntityFactory.conflict("Sample Name already exist!");
+        } else {
+            return apiResponseEntityFactory.saveResponse(
+                    StatusEnum.SAVE_SUCCESSFULLY.getValue(), testSampleService.saveTestSampleSetup(testSampleSetupDto));
+        }
     }
 
     @PutMapping()
     ResponseEntity<ApiResponse<TestSampleSetupDto>> updateTestSampleSetup(
       @RequestBody TestSampleSetupDto testSampleSetupDto) {
         log.info("req for save test sample {} : ", testSampleSetupDto.toString());
-        return apiResponseEntityFactory.updateResponse(
-          StatusEnum.UPDATE_SUCCESSFULLY.getValue(), testSampleService.updateTestSampleSetup(testSampleSetupDto));
+        if (testSampleService.isAlreadyTestSampleExistByName(testSampleSetupDto.getSampleName())) {
+            return apiResponseEntityFactory.conflict("Sample Name already exist!");
+        } else {
+            return apiResponseEntityFactory.updateResponse(
+                    StatusEnum.UPDATE_SUCCESSFULLY.getValue(), testSampleService.updateTestSampleSetup(testSampleSetupDto));
+        }
     }
 
     @GetMapping()

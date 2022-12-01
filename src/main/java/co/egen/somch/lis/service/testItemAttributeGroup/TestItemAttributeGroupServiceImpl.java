@@ -61,6 +61,14 @@ public class TestItemAttributeGroupServiceImpl implements TestItemAttributeGroup
     }
 
     @Override
+    public boolean isAlreadyTestItemAttributeGroupExistByTestItemAttributeGroupName(String groupName) {
+        if(testItemAttributeGroupRepository.findByAttributeGroupName(groupName).isPresent()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
     public Page<TestItemAttributeGroupDto> getTestItemAttributeGroupPage(GlobalTextSearchDto globalTextSearchDto, Pageable pageable) {
         log.info("getTestItemAttributeGroupPage");
         Predicate predicate = TestAttributeGroupPredicate.searchTestItemAttributeGroup(globalTextSearchDto);

@@ -21,4 +21,6 @@ public interface TestItemAttributeGroupService {
     Page<TestItemAttributeGroupDto> getTestItemAttributeGroupPage(GlobalTextSearchDto globalTextSearchDto, Pageable pageable);
 
     List<TestItemAttributeGroupDto> getAllTestItemAttributeGroupByEnabled(Boolean enabled);
+
+    boolean isAlreadyTestItemAttributeGroupExistByTestItemAttributeGroupName(String groupName);
 }

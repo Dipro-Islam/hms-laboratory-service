@@ -15,6 +15,7 @@ import java.util.List;
 public class TestDetailSearchDto {
 
     private String search;
+    private String testNameOrCodeParam;
     private List<LisDepartmentEnum> lisDepartmentEnums;
     private String prescriptionNcId;
 }

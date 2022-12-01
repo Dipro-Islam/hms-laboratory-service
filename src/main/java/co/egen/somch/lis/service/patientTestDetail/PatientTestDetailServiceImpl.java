@@ -168,7 +168,8 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
     }
 
     public boolean isUserHasDepartmentAccess(List<ResourceWiseAccessEnum> resourceWiseAccessEnumList, List<String> departmentList) {
-        List<String> departments = registrationSupport.getEmployeeDepartmentList(resourceWiseAccessEnumList).stream().map(EmployeeDepartmentDto::getDepartmentName).collect(Collectors.toList());
+        List<String> departments = registrationSupport.getEmployeeDepartmentList(resourceWiseAccessEnumList)
+                .stream().map(EmployeeDepartmentDto::getDepartmentName).collect(Collectors.toList());
         List<String> differences = departmentList.stream()
                 .filter(element -> !departments.contains(element))
                 .collect(Collectors.toList());

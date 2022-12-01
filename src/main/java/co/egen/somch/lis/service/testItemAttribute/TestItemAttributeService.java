@@ -22,4 +22,6 @@ public interface TestItemAttributeService {
     List<TestItemAttributeProjection> getAllTestTestItemAttribute();
 
     List<TestItemAttributeProjection> getItemAttributeListByTestItemId(String id);
+
+    boolean isAlreadyTestItemAttributeExistByTestItemAttributeName(String name);
 }

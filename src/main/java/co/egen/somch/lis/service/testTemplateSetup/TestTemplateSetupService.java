@@ -23,4 +23,6 @@ public interface TestTemplateSetupService {
     List<TestTemplateDto> getAllParentTestTemplateSetup();
 
     List<TestTemplateDto> getAllParentTestTemplateByEnabled();
+
+    boolean isAlreadyTestTemplateExistByName(String templateName);
 }

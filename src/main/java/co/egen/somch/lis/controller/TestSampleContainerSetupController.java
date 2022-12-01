@@ -27,17 +27,25 @@ public class TestSampleContainerSetupController {
     ResponseEntity<ApiResponse<TestSampleContainerDto>> saveTestSampleContainerSetup(
       @RequestBody TestSampleContainerDto testSampleContainerDto) {
         log.info("rest call saveTestSampleContainerSetup {}", testSampleContainerDto.toString());
-        return apiResponseEntityFactory.saveResponse(
-          StatusEnum.SAVE_SUCCESSFULLY.getValue(),
-          testSampleContainerSetupService.saveTestSampleContainerSetup(testSampleContainerDto));
+        if (testSampleContainerSetupService.isAlreadyTestSampleContainerExistByName(testSampleContainerDto.getSampleContainerName())) {
+            return apiResponseEntityFactory.conflict("Sample Container Name already exist!");
+        } else {
+            return apiResponseEntityFactory.saveResponse(
+                    StatusEnum.SAVE_SUCCESSFULLY.getValue(),
+                    testSampleContainerSetupService.saveTestSampleContainerSetup(testSampleContainerDto));
+        }
     }
 
     @PutMapping()
     ResponseEntity<ApiResponse<TestSampleContainerDto>> updateTestSampleContainerSetup(
       @RequestBody TestSampleContainerDto testSampleContainerDto) {
         log.info("rest call updateTestSampleContainerSetup {}", testSampleContainerDto.toString());
-        return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(),
-          testSampleContainerSetupService.updateTestSampleContainerSetup(testSampleContainerDto));
+        if (testSampleContainerSetupService.isAlreadyTestSampleContainerExistByName(testSampleContainerDto.getSampleContainerName())) {
+            return apiResponseEntityFactory.conflict("Sample Container Name already exist!");
+        } else {
+            return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(),
+                    testSampleContainerSetupService.updateTestSampleContainerSetup(testSampleContainerDto));
+        }
     }
 
     @GetMapping()

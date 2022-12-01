@@ -101,4 +101,12 @@ public class AnalyzerAttributeServiceImpl implements AnalyzerAttributeService {
     public List<AnalyzerAttributeDto> findAllAnalyzerAttribute(Boolean enabled) {
         return AnalyzerAttributeTransformService.toAnalyzerAttributeDtoList(analyzerAttributeRepository.findAllByEnabled(enabled), new ArrayList<>());
     }
+
+    @Override
+    public boolean isAlreadyAnalyzerAttributeExistByAnalyzerName(String attributeName) {
+        if(analyzerAttributeRepository.findByAnalyzerAttributeName(attributeName).isPresent()) {
+            return true;
+        }
+        return false;
+    }
 }
