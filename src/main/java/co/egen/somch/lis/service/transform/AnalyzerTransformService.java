@@ -11,18 +11,19 @@ import java.util.List;
 
 public class AnalyzerTransformService {
 
-    public static Analyzer toAnalyzer(Analyzer analyzer, AnalyzerDto analyzerDto){
+    public static Analyzer toAnalyzer(Analyzer analyzer, AnalyzerDto analyzerDto) {
         return analyzer.setId(analyzerDto.getId())
                 .setAnalyzerUid(analyzerDto.getAnalyzerUid())
                 .setAnalyzerName(analyzerDto.getAnalyzerName())
                 .setLisInterface(analyzerDto.getLisInterface());
     }
 
-    public static AnalyzerDto toAnalyzerDto(AnalyzerDto analyzerDto, Analyzer analyzer){
+    public static AnalyzerDto toAnalyzerDto(AnalyzerDto analyzerDto, Analyzer analyzer) {
         return analyzerDto.setId(analyzer.getId())
                 .setAnalyzerUid(analyzer.getAnalyzerUid())
                 .setAnalyzerName(analyzer.getAnalyzerName())
-                .setLisInterface(analyzer.getLisInterface());
+                .setLisInterface(analyzer.getLisInterface())
+                .setEnabled(analyzer.getEnabled());
     }
 
     public static List<AnalyzerDto> toAnalyzerDtoList(List<Analyzer> analyzers, List<AnalyzerDto> analyzerDtos) {

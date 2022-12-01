@@ -17,16 +17,16 @@ public class PatientTestPredicate {
         BooleanBuilder b = new BooleanBuilder();
 
         if (StringUtils.isNotBlank(patientTestDto.getAdmissionNcId())) {
-            b.or(qPatientTest.admissionNcId.containsIgnoreCase(patientTestDto.getAdmissionNcId()));
+            b.or(qPatientTest.admissionNcId.equalsIgnoreCase(patientTestDto.getAdmissionNcId()));
         }
         if (StringUtils.isNotBlank(patientTestDto.getInvoiceNcId())) {
-            b.or(qPatientTest.invoiceNcId.containsIgnoreCase(patientTestDto.getInvoiceNcId()));
+            b.or(qPatientTest.invoiceNcId.equalsIgnoreCase(patientTestDto.getInvoiceNcId()));
         }
         if (StringUtils.isNotBlank(patientTestDto.getPrescriptionNcId())) {
-            b.or(qPatientTest.prescriptionNcId.containsIgnoreCase(patientTestDto.getPrescriptionNcId()));
+            b.or(qPatientTest.prescriptionNcId.equalsIgnoreCase(patientTestDto.getPrescriptionNcId()));
         }
         if (StringUtils.isNotBlank(patientTestDto.getPatientNcId())) {
-            b.or(qPatientTest.patientNcId.containsIgnoreCase(patientTestDto.getPatientNcId()));
+            b.or(qPatientTest.patientNcId.equalsIgnoreCase(patientTestDto.getPatientNcId()));
         }
 
         if (StringUtils.isNotBlank(patientTestDto.getSearchTerm())) {

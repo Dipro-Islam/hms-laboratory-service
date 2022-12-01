@@ -17,15 +17,11 @@ import javax.persistence.UniqueConstraint;
 import java.util.List;
 
 @Entity
-@Table(name = "lis_analyzer",
-        uniqueConstraints = {
-                @UniqueConstraint(name = "uk_lis_test_analyzer_analyzer_name",
-                        columnNames = {"analyzer_name"})
-        })
+@Table(name = "lis_analyzer", uniqueConstraints = {@UniqueConstraint(name = "uk_lis_test_analyzer_analyzer_name", columnNames = {"analyzer_name"})})
 @Data
 @NoArgsConstructor
 @Accessors(chain = true)
-public class Analyzer extends Auditable  {
+public class Analyzer extends Auditable {
 
     @Id
     @GeneratedValue(generator = "uuid")

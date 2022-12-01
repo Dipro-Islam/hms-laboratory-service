@@ -29,18 +29,21 @@ public class AnalyzerServiceImpl implements AnalyzerService {
     @Override
     public AnalyzerDto saveAnalyzer(AnalyzerDto analyzerDto) {
         Analyzer analyzer = analyzerRepository.save(AnalyzerTransformService.toAnalyzer(new Analyzer(), analyzerDto));
+        analyzer.setEnabled(analyzerDto.getEnabled());
         return AnalyzerTransformService.toAnalyzerDto(new AnalyzerDto(), analyzer);
     }
 
     @Override
     public AnalyzerDto updateAnalyzer(AnalyzerDto analyzerDto) {
         Optional<Analyzer> analyzerOptional = analyzerRepository.findById(analyzerDto.getId());
-        if(analyzerOptional.isEmpty()) {
+        if (analyzerOptional.isEmpty()) {
             throw new NotFoundException(String.format("Analyzer is not found with id [%s]", analyzerDto.getId()));
         }
         AtomicReference<Analyzer> analyzerAtom = new AtomicReference<>();
-        analyzerOptional.ifPresent(analyzer-> {
-            analyzerAtom.set(analyzerRepository.save(AnalyzerTransformService.toAnalyzer(analyzerOptional.get(), analyzerDto)));
+        analyzerOptional.ifPresent(analyzer -> {
+            Analyzer analyzer1 = AnalyzerTransformService.toAnalyzer(analyzerOptional.get(), analyzerDto);
+            analyzer1.setEnabled(analyzerDto.getEnabled());
+            analyzerAtom.set(analyzerRepository.save(analyzer1));
         });
         return AnalyzerTransformService.toAnalyzerDto(new AnalyzerDto(), analyzerAtom.get());
     }
@@ -52,11 +55,11 @@ public class AnalyzerServiceImpl implements AnalyzerService {
 
     @Override
     public AnalyzerDto getByAnalyzerId(String id) {
-        if(StringUtils.isBlank(id)) {
-            throw new IllegalArgumentException(String.format("analyzerId cannot be empty [%s]",id));
+        if (StringUtils.isBlank(id)) {
+            throw new IllegalArgumentException(String.format("analyzerId cannot be empty [%s]", id));
         }
         Optional<Analyzer> analyzerOptional = analyzerRepository.findById(id);
-        if(analyzerOptional.isEmpty()) {
+        if (analyzerOptional.isEmpty()) {
             throw new NotFoundException(String.format("Analyzer is not found with id [%s]", id));
         }
         return AnalyzerTransformService.toAnalyzerDto(new AnalyzerDto(), analyzerOptional.get());
@@ -64,7 +67,7 @@ public class AnalyzerServiceImpl implements AnalyzerService {
 
     @Override
     public Page<AnalyzerDto> searchAnalyzer(AnalyzerDto analyzerDto) {
-        if(analyzerDto==null) {
+        if (analyzerDto == null) {
             throw new IllegalArgumentException("analyzerDto cannot be empty!");
         }
         Pageable pageable = PageRequest.of(analyzerDto.getOffset(), analyzerDto.getSize(), Sort.by("id").descending());
@@ -79,7 +82,7 @@ public class AnalyzerServiceImpl implements AnalyzerService {
 
     @Override
     public boolean isAlreadyAnalyzerAvailable(String analyzerName) {
-        if(analyzerRepository.findByAnalyzerName(analyzerName).isPresent()) {
+        if (analyzerRepository.findByAnalyzerName(analyzerName).isPresent()) {
             return true;
         }
         return false;

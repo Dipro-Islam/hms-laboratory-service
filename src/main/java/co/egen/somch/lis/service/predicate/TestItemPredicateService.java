@@ -42,24 +42,24 @@ public class TestItemPredicateService {
             b.and(storeBB);
         }
 
-        if(StringUtils.isNotBlank(testItemSearchDto.getTestItemName())) {
+        if (StringUtils.isNotBlank(testItemSearchDto.getTestItemName())) {
             b.and(Q_TEST_ITEM.itemName.containsIgnoreCase(testItemSearchDto.getTestItemName()));
         }
 
-        if(StringUtils.isNotBlank(testItemSearchDto.getSampleId())) {
+        if (StringUtils.isNotBlank(testItemSearchDto.getSampleId())) {
             b.and(Q_TEST_ITEM.sampleId.containsIgnoreCase(testItemSearchDto.getSampleId()));
         }
 
-        if(StringUtils.isNotBlank(testItemSearchDto.getDepartmentId())) {
+        if (StringUtils.isNotBlank(testItemSearchDto.getDepartmentId())) {
             b.and(Q_TEST_ITEM.departmentId.containsIgnoreCase(testItemSearchDto.getDepartmentId()));
         }
 
-        if(StringUtils.isNotBlank(testItemSearchDto.getTemplateId())) {
+        if (StringUtils.isNotBlank(testItemSearchDto.getTemplateId())) {
             b.and(Q_TEST_ITEM.testTemplateId.containsIgnoreCase(testItemSearchDto.getTemplateId()));
         }
-        if(null!=testItemSearchDto.getEnabled() && testItemSearchDto.getEnabled().equals(true)) {
+        if (null != testItemSearchDto.getEnabled() && testItemSearchDto.getEnabled().equals(true)) {
             b.and(Q_TEST_ITEM.enabled.eq(true));
-        } else if(null!=testItemSearchDto.getEnabled() && testItemSearchDto.getEnabled().equals(false)) {
+        } else if (null != testItemSearchDto.getEnabled() && testItemSearchDto.getEnabled().equals(false)) {
             b.and(Q_TEST_ITEM.enabled.eq(false));
         }
         return b;

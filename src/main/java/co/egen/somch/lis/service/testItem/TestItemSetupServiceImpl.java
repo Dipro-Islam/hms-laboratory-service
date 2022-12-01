@@ -26,6 +26,7 @@ import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -35,7 +36,6 @@ import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
 import java.util.List;
-import java.util.Objects;
 import java.util.stream.Collectors;
 
 @Slf4j
@@ -253,10 +253,10 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
             }
         }
 
-        if(Objects.nonNull(search.getSearch())) {
+        if (StringUtils.isNotBlank(search.getSearch())) {
             booleanBuilder1.and(ti.itemName.containsIgnoreCase(search.getSearch()).or(ti.testItemCode.containsIgnoreCase(search.getSearch())).or(ti.departmentName.containsIgnoreCase(search.getSearch())));
         }
-        if(Objects.nonNull(search.getTestNameOrCodeParam())) {
+        if (StringUtils.isNotBlank(search.getTestNameOrCodeParam())) {
             booleanBuilder3.and(ti.itemName.containsIgnoreCase(search.getTestNameOrCodeParam()).or(ti.testItemCode.containsIgnoreCase(search.getTestNameOrCodeParam())));
         }
         booleanBuilder2.and(ti.enabled.eq(true));
@@ -313,11 +313,11 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
                 }
             }
         }
-        if(null != testDetailBillingRequestDto.getIds() && testDetailBillingRequestDto.getIds().size() > 0) {
+        if (null != testDetailBillingRequestDto.getIds() && testDetailBillingRequestDto.getIds().size() > 0) {
             booleanBuilder1.and(ti.id.in(testDetailBillingRequestDto.getIds()));
         }
 
-        if(null != testDetailBillingRequestDto.getDepartmentIdList() && testDetailBillingRequestDto.getDepartmentIdList().size() > 0) {
+        if (null != testDetailBillingRequestDto.getDepartmentIdList() && testDetailBillingRequestDto.getDepartmentIdList().size() > 0) {
             booleanBuilder3.and(ti.departmentId.in(testDetailBillingRequestDto.getDepartmentIdList()));
         }
 
@@ -336,7 +336,7 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
 
     @Override
     public boolean isAlreadyItemExistByItemName(String itemName) {
-        if(testItemRepository.findByItemNameEqualsIgnoreCase(itemName).isPresent()) {
+        if (testItemRepository.findByItemNameEqualsIgnoreCase(itemName).isPresent()) {
             return true;
         }
         return false;
@@ -344,7 +344,7 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
 
     @Override
     public boolean isAlreadyItemExistByItemCode(String itemCode) {
-        if(testItemRepository.findByTestItemCodeEqualsIgnoreCase(itemCode).isPresent()) {
+        if (testItemRepository.findByTestItemCodeEqualsIgnoreCase(itemCode).isPresent()) {
             return true;
         }
         return false;
@@ -352,7 +352,7 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
 
     @Override
     public boolean isAlreadyItemExistByItemNameAndItemCode(String itemName, String itemCode) {
-        if(testItemRepository.findByItemNameAndTestItemCodeEqualsIgnoreCase(itemName,itemCode).isPresent()) {
+        if (testItemRepository.findByItemNameAndTestItemCodeEqualsIgnoreCase(itemName, itemCode).isPresent()) {
             return true;
         }
         return false;

@@ -34,6 +34,7 @@ public class AnalyzerAttributeServiceImpl implements AnalyzerAttributeService {
     @Override
     public AnalyzerAttributeDto saveAnalyzerAttribute(AnalyzerAttributeDto analyzerAttributeDto) {
         AnalyzerAttribute analyzerAttribute = analyzerAttributeRepository.save(AnalyzerAttributeTransformService.toAnalyzerAttribute(new AnalyzerAttribute(), analyzerAttributeDto));
+        analyzerAttribute.setEnabled(analyzerAttributeDto.getEnabled());
         return AnalyzerAttributeTransformService.toAnalyzerAttributeDto(new AnalyzerAttributeDto(), analyzerAttribute);
     }
 
@@ -45,7 +46,9 @@ public class AnalyzerAttributeServiceImpl implements AnalyzerAttributeService {
         }
         AtomicReference<AnalyzerAttribute> analyzerAttributeAtom = new AtomicReference<>();
         analyzerAttributeOptional.ifPresent(analyzer -> {
-            analyzerAttributeAtom.set(analyzerAttributeRepository.save(AnalyzerAttributeTransformService.toAnalyzerAttribute(analyzerAttributeOptional.get(), analyzerAttributeDto)));
+            AnalyzerAttribute analyzerAttribute = AnalyzerAttributeTransformService.toAnalyzerAttribute(analyzerAttributeOptional.get(), analyzerAttributeDto);
+            analyzerAttribute.setEnabled(analyzerAttributeDto.getEnabled());
+            analyzerAttributeAtom.set(analyzerAttributeRepository.save(analyzerAttribute));
         });
         return AnalyzerAttributeTransformService.toAnalyzerAttributeDto(new AnalyzerAttributeDto(), analyzerAttributeAtom.get());
     }
@@ -104,7 +107,7 @@ public class AnalyzerAttributeServiceImpl implements AnalyzerAttributeService {
 
     @Override
     public boolean isAlreadyAnalyzerAttributeExistByAnalyzerName(String attributeName) {
-        if(analyzerAttributeRepository.findByAnalyzerAttributeName(attributeName).isPresent()) {
+        if (analyzerAttributeRepository.findByAnalyzerAttributeName(attributeName).isPresent()) {
             return true;
         }
         return false;
