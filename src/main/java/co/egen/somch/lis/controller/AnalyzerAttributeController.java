@@ -27,13 +27,22 @@ public class AnalyzerAttributeController {
     @PostMapping()
     public ResponseEntity<ApiResponse<AnalyzerAttributeDto>> save(@Valid @RequestBody AnalyzerAttributeDto analyzerAttributeDto) {
         log.info("Saving analyzer attribute", analyzerAttributeDto);
-        return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), analyzerAttributeService.saveAnalyzerAttribute(analyzerAttributeDto));
+        if(analyzerAttributeService.isAlreadyAnalyzerAttributeExistByAnalyzerName(analyzerAttributeDto.getAnalyzerAttributeName())) {
+            return apiResponseEntityFactory.conflict("Analyzer Attribute Name already exist!");
+        } else {
+            return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), analyzerAttributeService.saveAnalyzerAttribute(analyzerAttributeDto));
+        }
     }
 
     @PutMapping()
     public ResponseEntity<ApiResponse<AnalyzerAttributeDto>> update(@Valid @RequestBody AnalyzerAttributeDto analyzerAttributeDto) {
-        return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(),
-                analyzerAttributeService.updateAnalyzerAttribute(analyzerAttributeDto));
+        log.info("Saving analyzer attribute", analyzerAttributeDto);
+        if(analyzerAttributeService.isAlreadyAnalyzerAttributeExistByAnalyzerName(analyzerAttributeDto.getAnalyzerAttributeName())) {
+            return apiResponseEntityFactory.conflict("Analyzer Attribute Name already exist!");
+        } else {
+            return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(),
+                    analyzerAttributeService.updateAnalyzerAttribute(analyzerAttributeDto));
+        }
     }
 
     @DeleteMapping()

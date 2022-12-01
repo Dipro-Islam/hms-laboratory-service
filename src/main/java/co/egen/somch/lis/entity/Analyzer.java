@@ -13,10 +13,15 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
+import javax.persistence.UniqueConstraint;
 import java.util.List;
 
 @Entity
-@Table(name = "lis_analyzer")
+@Table(name = "lis_analyzer",
+        uniqueConstraints = {
+                @UniqueConstraint(name = "uk_lis_test_analyzer_analyzer_name",
+                        columnNames = {"analyzer_name"})
+        })
 @Data
 @NoArgsConstructor
 @Accessors(chain = true)

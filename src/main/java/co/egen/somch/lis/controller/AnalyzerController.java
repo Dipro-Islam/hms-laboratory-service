@@ -27,14 +27,22 @@ public class AnalyzerController {
     public ResponseEntity<ApiResponse<AnalyzerDto>> save(
       @Valid @RequestBody AnalyzerDto analyzerDto) {
         log.info("Saving analyzer", analyzerDto);
-        return apiResponseEntityFactory.saveResponse(
-          StatusEnum.SAVE_SUCCESSFULLY.getValue(), analyzerService.saveAnalyzer(analyzerDto));
+        if(analyzerService.isAlreadyAnalyzerAvailable(analyzerDto.getAnalyzerName())) {
+            return apiResponseEntityFactory.conflict("Analyzer Name already exist!");
+        } else {
+            return apiResponseEntityFactory.saveResponse(
+                    StatusEnum.SAVE_SUCCESSFULLY.getValue(), analyzerService.saveAnalyzer(analyzerDto));
+        }
     }
 
     @PutMapping()
     public ResponseEntity<ApiResponse<AnalyzerDto>> update(@Valid @RequestBody AnalyzerDto analyzerDto) {
-        return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(),
+        if(analyzerService.isAlreadyAnalyzerAvailable(analyzerDto.getAnalyzerName())) {
+            return apiResponseEntityFactory.conflict("Analyzer Name already exist!");
+        } else {
+            return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(),
                     analyzerService.updateAnalyzer(analyzerDto));
+        }
     }
 
     @DeleteMapping()

@@ -76,4 +76,12 @@ public class AnalyzerServiceImpl implements AnalyzerService {
     public List<AnalyzerDto> findAllAnalyzer(Boolean enabled) {
         return AnalyzerTransformService.toAnalyzerDtoList(analyzerRepository.findAllByEnabled(enabled), new ArrayList<>());
     }
+
+    @Override
+    public boolean isAlreadyAnalyzerAvailable(String analyzerName) {
+        if(analyzerRepository.findByAnalyzerName(analyzerName).isPresent()) {
+            return true;
+        }
+        return false;
+    }
 }

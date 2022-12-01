@@ -15,10 +15,15 @@ import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
+import javax.persistence.UniqueConstraint;
 import java.util.List;
 
 @Entity
-@Table(name = "lis_test_item")
+@Table(name = "lis_test_item",
+        uniqueConstraints = {
+                @UniqueConstraint(name = "uk_lis_test_item_item_name_test_item_code",
+                        columnNames = {"item_name", "test_item_code"})
+        })
 @Data
 @NoArgsConstructor
 @Accessors(chain = true)

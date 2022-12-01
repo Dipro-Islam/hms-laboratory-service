@@ -35,20 +35,27 @@ public class TestAttributeController {
     ResponseEntity<ApiResponse<TestItemAttributeDto>> saveTestItemAttribute(
       @RequestBody TestItemAttributeDto testItemAttributeDto) {
         log.info("req for save saveTestItemAttribute {}", testItemAttributeDto.toString());
-        return apiResponseEntityFactory.saveResponse(
-          StatusEnum.SAVE_SUCCESSFULLY.getValue(),
-          testItemAttributeService.saveTestTestItemAttribute(testItemAttributeDto));
+        if (testItemAttributeService.isAlreadyTestItemAttributeExistByTestItemAttributeName(testItemAttributeDto.getAttributeName())) {
+            return apiResponseEntityFactory.conflict("Item Attribute Name already exist!");
+        } else {
+            return apiResponseEntityFactory.saveResponse(
+                    StatusEnum.SAVE_SUCCESSFULLY.getValue(),
+                    testItemAttributeService.saveTestTestItemAttribute(testItemAttributeDto));
+        }
     }
 
     @PutMapping()
     ResponseEntity<ApiResponse<TestItemAttributeDto>> updateTestItemAttribute(
       @RequestBody TestItemAttributeDto testItemAttributeDto) {
         log.info("req for update updateTestItemAttribute {}", testItemAttributeDto.toString());
-        return apiResponseEntityFactory.saveResponse(
-          StatusEnum.SAVE_SUCCESSFULLY.getValue(),
-          testItemAttributeService.updateTestTestItemAttribute(testItemAttributeDto));
+        if (testItemAttributeService.isAlreadyTestItemAttributeExistByTestItemAttributeName(testItemAttributeDto.getAttributeName())) {
+            return apiResponseEntityFactory.conflict("Item Attribute Name already exist!");
+        } else {
+            return apiResponseEntityFactory.saveResponse(
+                    StatusEnum.SAVE_SUCCESSFULLY.getValue(),
+                    testItemAttributeService.updateTestTestItemAttribute(testItemAttributeDto));
+        }
     }
-
     @GetMapping()
     ResponseEntity<ApiResponse<TestItemAttributeProjection>> getTestItemAttribute(@RequestParam("id") String id) {
         log.info("req get item by getTestItemAttribute  {} : ", id);

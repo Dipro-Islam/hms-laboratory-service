@@ -66,4 +66,11 @@ public class TestSampleService {
     public List<TestSampleSetupDto> getAllSampleSetupByEnabled(Boolean enabled) {
         return TestSampleTransformSetupService.toTestSampleDtoList(testSampleRepository.findAllByEnabled(enabled), new ArrayList<>());
     }
+
+    public boolean isAlreadyTestSampleExistByName(String name) {
+        if(testSampleRepository.findBySampleName(name).isPresent()) {
+            return true;
+        }
+        return false;
+    }
 }

@@ -19,4 +19,6 @@ public interface TestSampleContainerSetupService {
     TestSampleContainerDto getTestSampleContainerContainerSetup(String id);
 
     List<TestSampleContainerDto> getAllTestSampleContainer();
+
+    boolean isAlreadyTestSampleContainerExistByName(String containerName);
 }

@@ -19,4 +19,6 @@ public interface RoomService {
     RoomProjection getRoomDto(String id);
 
     Page<RoomProjection> getRoomPage(RoomSearchDto roomSearchDto);
+
+    boolean isAlreadyRoomExistByName(String name);
 }

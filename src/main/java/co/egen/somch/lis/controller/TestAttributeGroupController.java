@@ -27,18 +27,26 @@ public class TestAttributeGroupController {
     ResponseEntity<ApiResponse<TestItemAttributeGroupDto>> saveTestItemAttributeGroup(
       @RequestBody TestItemAttributeGroupDto testItemAttributeGroupDto) {
         log.info("req for save TestItemAttributeGroupDto {}", testItemAttributeGroupDto.toString());
-        return apiResponseEntityFactory.saveResponse(
-          StatusEnum.SAVE_SUCCESSFULLY.getValue(),
-          testItemAttributeGroupService.saveTestItemAttributeGroup(testItemAttributeGroupDto));
+        if (testItemAttributeGroupService.isAlreadyTestItemAttributeGroupExistByTestItemAttributeGroupName(testItemAttributeGroupDto.getAttributeGroupName())) {
+            return apiResponseEntityFactory.conflict("Item Attribute Group Name already exist!");
+        } else {
+            return apiResponseEntityFactory.saveResponse(
+                    StatusEnum.SAVE_SUCCESSFULLY.getValue(),
+                    testItemAttributeGroupService.saveTestItemAttributeGroup(testItemAttributeGroupDto));
+        }
     }
 
     @PutMapping()
     ResponseEntity<ApiResponse<TestItemAttributeGroupDto>> updateTestItemAttributeGroup(
       @RequestBody TestItemAttributeGroupDto testItemAttributeGroupDto) {
         log.info("req for save TestItemAttributeGroupDto {} : ", testItemAttributeGroupDto.toString());
-        return apiResponseEntityFactory.updateResponse(
-          StatusEnum.UPDATE_SUCCESSFULLY.getValue(),
-          testItemAttributeGroupService.updateTestItemAttributeGroup(testItemAttributeGroupDto));
+        if (testItemAttributeGroupService.isAlreadyTestItemAttributeGroupExistByTestItemAttributeGroupName(testItemAttributeGroupDto.getAttributeGroupName())) {
+            return apiResponseEntityFactory.conflict("Item Attribute Group Name already exist!");
+        } else {
+            return apiResponseEntityFactory.updateResponse(
+                    StatusEnum.UPDATE_SUCCESSFULLY.getValue(),
+                    testItemAttributeGroupService.updateTestItemAttributeGroup(testItemAttributeGroupDto));
+        }
     }
 
     @GetMapping()

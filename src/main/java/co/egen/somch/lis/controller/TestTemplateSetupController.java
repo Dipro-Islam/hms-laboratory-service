@@ -26,15 +26,23 @@ public class TestTemplateSetupController {
     @PostMapping()
     ResponseEntity<ApiResponse<TestTemplateDto>> saveTestTemplateSetup(@RequestBody TestTemplateDto testTemplateDto) {
         log.info("req for save test template {}", testTemplateDto.toString());
-        return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(),
-          testTemplateSetupService.saveTestTemplateSetup(testTemplateDto));
+        if (testTemplateSetupService.isAlreadyTestTemplateExistByName(testTemplateDto.getTemplateName())) {
+            return apiResponseEntityFactory.conflict("Test Template Name already exist!");
+        } else {
+            return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(),
+                    testTemplateSetupService.saveTestTemplateSetup(testTemplateDto));
+        }
     }
 
     @PutMapping()
     ResponseEntity<ApiResponse<TestTemplateDto>> updateTestTemplateSetup(@RequestBody TestTemplateDto testTemplateDto) {
         log.info("req for save test template {} : ", testTemplateDto.toString());
-        return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(),
-          testTemplateSetupService.updateTestTemplateSetup(testTemplateDto));
+        if (testTemplateSetupService.isAlreadyTestTemplateExistByName(testTemplateDto.getTemplateName())) {
+            return apiResponseEntityFactory.conflict("Test Template Name already exist!");
+        } else {
+            return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(),
+                    testTemplateSetupService.updateTestTemplateSetup(testTemplateDto));
+        }
     }
 
     @GetMapping()

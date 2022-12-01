@@ -6,9 +6,12 @@ import org.springframework.data.querydsl.QuerydslPredicateExecutor;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface TestItemAttributeGroupRepository extends JpaRepository<TestItemAttributeGroup, String>,
         QuerydslPredicateExecutor<TestItemAttributeGroup> {
         List<TestItemAttributeGroup> findAllByEnabled(Boolean enabled);
+
+        Optional<TestItemAttributeGroup> findByAttributeGroupName(String attributeGroupName);
 }

@@ -10,12 +10,17 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 import javax.persistence.Table;
+import javax.persistence.UniqueConstraint;
 
 @Entity
 @Data
 @NoArgsConstructor
 @Accessors(chain = true)
-@Table(name = "lis_room")
+@Table(name = "lis_room",
+        uniqueConstraints = {
+                @UniqueConstraint(name = "uk_lis_room_room_name_room_id",
+                        columnNames = {"room_name", "room_id"})
+        })
 public class Room extends Auditable {
 
   @Column(name = "is_default")

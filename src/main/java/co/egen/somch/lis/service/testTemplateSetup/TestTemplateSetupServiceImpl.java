@@ -86,4 +86,12 @@ public class TestTemplateSetupServiceImpl implements TestTemplateSetupService {
         return TestTemplateSetupTransformService.toTestTemplateDtoList(Lists.newArrayList(testTemplateRepository.findAll(predicate)),
                 new ArrayList<>());
     }
+
+    @Override
+    public boolean isAlreadyTestTemplateExistByName(String templateName) {
+        if(testTemplateRepository.findByTemplateName(templateName).isPresent()) {
+            return true;
+        }
+        return false;
+    }
 }
