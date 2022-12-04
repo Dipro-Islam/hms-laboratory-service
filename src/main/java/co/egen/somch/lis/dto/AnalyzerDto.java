@@ -17,6 +17,7 @@ public class AnalyzerDto extends SearchDto {
     private String id;
     private String analyzerUid;
     private String analyzerName;
+    private Boolean enabled;
 
     //(0=by test name, 1=by test code)
     private Integer lisInterface;

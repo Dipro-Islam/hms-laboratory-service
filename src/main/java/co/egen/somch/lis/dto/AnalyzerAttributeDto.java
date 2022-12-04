@@ -1,7 +1,6 @@
 package co.egen.somch.lis.dto;
 
 import co.egen.somch.lis.request_dto.SearchDto;
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -21,5 +20,6 @@ public class AnalyzerAttributeDto extends SearchDto {
     private String analyzerAttributeName;
     private String resultUnit;
     private String normalRange;
+    private Boolean enabled;
     private List<AnalyzerAttributeAligningDto> analyzerAttributeAligningDtoList;
 }
