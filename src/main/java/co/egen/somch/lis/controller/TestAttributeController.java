@@ -48,13 +48,13 @@ public class TestAttributeController {
     ResponseEntity<ApiResponse<TestItemAttributeDto>> updateTestItemAttribute(
       @RequestBody TestItemAttributeDto testItemAttributeDto) {
         log.info("req for update updateTestItemAttribute {}", testItemAttributeDto.toString());
-        if (testItemAttributeService.isAlreadyTestItemAttributeExistByTestItemAttributeName(testItemAttributeDto.getAttributeName())) {
+        /*if (testItemAttributeService.isAlreadyTestItemAttributeExistByTestItemAttributeName(testItemAttributeDto.getAttributeName())) {
             return apiResponseEntityFactory.conflict("Item Attribute Name already exist!");
-        } else {
+        } else {*/
             return apiResponseEntityFactory.saveResponse(
                     StatusEnum.SAVE_SUCCESSFULLY.getValue(),
                     testItemAttributeService.updateTestTestItemAttribute(testItemAttributeDto));
-        }
+        /*}*/
     }
     @GetMapping()
     ResponseEntity<ApiResponse<TestItemAttributeProjection>> getTestItemAttribute(@RequestParam("id") String id) {
