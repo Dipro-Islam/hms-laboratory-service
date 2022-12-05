@@ -28,14 +28,18 @@ public class MicrobiologyMiscSetupServiceImpl implements MicrobiologyMiscSetupSe
     public MicrobiologyMiscSetupDto saveMicrobiologyMiscSetup(MicrobiologyMiscSetupDto microbiologyMiscSetupDto) {
         log.info("save MicrobiologyMiscSetup");
         MicrobiologyMiscSetup microbiologyMiscSetup = new MicrobiologyMiscSetup();
-        return MicrobiologyMiscSetupTransformService.toMicrobiologyMiscSetupDto(microbiologyMiscSetupRepository.save(MicrobiologyMiscSetupTransformService.toMicrobiologyMiscSetup(microbiologyMiscSetup, microbiologyMiscSetupDto)), microbiologyMiscSetupDto);
+        microbiologyMiscSetup = MicrobiologyMiscSetupTransformService.toMicrobiologyMiscSetup(microbiologyMiscSetup, microbiologyMiscSetupDto);
+        microbiologyMiscSetup.setEnabled(microbiologyMiscSetupDto.getEnabled());
+        return MicrobiologyMiscSetupTransformService.toMicrobiologyMiscSetupDto(microbiologyMiscSetupRepository.save(microbiologyMiscSetup), microbiologyMiscSetupDto);
     }
 
     @Override
     public MicrobiologyMiscSetupDto updateMicrobiologyMiscSetup(MicrobiologyMiscSetupDto microbiologyMiscSetupDto) {
         log.info("updateMicrobiologyMiscSetup");
         MicrobiologyMiscSetup microbiologyMiscSetup = new MicrobiologyMiscSetup();
-        return MicrobiologyMiscSetupTransformService.toMicrobiologyMiscSetupDto(microbiologyMiscSetupRepository.save(MicrobiologyMiscSetupTransformService.toMicrobiologyMiscSetup(microbiologyMiscSetup, microbiologyMiscSetupDto)), microbiologyMiscSetupDto);
+        microbiologyMiscSetup = MicrobiologyMiscSetupTransformService.toMicrobiologyMiscSetup(microbiologyMiscSetup, microbiologyMiscSetupDto);
+        microbiologyMiscSetup.setEnabled(microbiologyMiscSetupDto.getEnabled());
+        return MicrobiologyMiscSetupTransformService.toMicrobiologyMiscSetupDto(microbiologyMiscSetupRepository.save(microbiologyMiscSetup), microbiologyMiscSetupDto);
     }
 
     @Override

@@ -31,14 +31,18 @@ public class TestTemplateSetupServiceImpl implements TestTemplateSetupService {
     public TestTemplateDto saveTestTemplateSetup(TestTemplateDto testTemplateDto) {
         log.info("saveTestTemplateSetup");
         TestTemplate testTemplate = new TestTemplate();
-        return TestTemplateSetupTransformService.toTestTemplateDto(testTemplateRepository.save(TestTemplateSetupTransformService.toTestTemplate(testTemplate, testTemplateDto)), testTemplateDto);
+        testTemplate = TestTemplateSetupTransformService.toTestTemplate(testTemplate, testTemplateDto);
+        testTemplate.setEnabled(testTemplateDto.getEnabled());
+        return TestTemplateSetupTransformService.toTestTemplateDto(testTemplateRepository.save(testTemplate), testTemplateDto);
     }
 
     @Override
     public TestTemplateDto updateTestTemplateSetup(TestTemplateDto testTemplateDto) {
         log.info("updateTestTemplateSetup");
         TestTemplate testTemplate = new TestTemplate();
-        return TestTemplateSetupTransformService.toTestTemplateDto(testTemplateRepository.save(TestTemplateSetupTransformService.toTestTemplate(testTemplate, testTemplateDto)), testTemplateDto);
+        testTemplate = TestTemplateSetupTransformService.toTestTemplate(testTemplate, testTemplateDto);
+        testTemplate.setEnabled(testTemplateDto.getEnabled());
+        return TestTemplateSetupTransformService.toTestTemplateDto(testTemplateRepository.save(testTemplate), testTemplateDto);
     }
 
     @Override
@@ -89,7 +93,7 @@ public class TestTemplateSetupServiceImpl implements TestTemplateSetupService {
 
     @Override
     public boolean isAlreadyTestTemplateExistByName(String templateName) {
-        if(testTemplateRepository.findByTemplateName(templateName).isPresent()) {
+        if (testTemplateRepository.findByTemplateName(templateName).isPresent()) {
             return true;
         }
         return false;
