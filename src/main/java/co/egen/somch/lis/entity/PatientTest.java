@@ -14,12 +14,17 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
+import javax.persistence.UniqueConstraint;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
-@Table(name = "lis_patient_test")
+@Table(name = "lis_patient_test",
+        uniqueConstraints = {
+                @UniqueConstraint(name = "uk_lis_patient_test_invoice_ncid",
+                        columnNames = {"invoice_ncid"})
+        })
 @Data
 @NoArgsConstructor
 @Accessors(chain = true)

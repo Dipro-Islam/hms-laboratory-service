@@ -16,5 +16,6 @@ public class MicrobiologyMiscSetupDto extends SearchDto {
     private String key;
     private String value;
     private String indicator;
+    private Boolean enabled;
 
 }

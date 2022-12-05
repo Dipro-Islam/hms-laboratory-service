@@ -20,7 +20,8 @@ public class TestTemplateSetupTransformService {
                 .setReportTitle(testTemplate.getReportTitle())
                 .setTestMethod(testTemplate.getTestMethod())
                 .setReportComment(testTemplate.getReportComment())
-                .setParentId(testTemplate.getParentId());
+                .setParentId(testTemplate.getParentId())
+                .setEnabled(testTemplate.getEnabled());
     }
 
     public static TestTemplate toTestTemplate(TestTemplate testTemplate, TestTemplateDto testTemplateDto) {
