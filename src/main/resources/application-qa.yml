@@ -21,7 +21,7 @@ spring:
       maximum-pool-size: 100
       idle-timeout: 10000
     driver-class-name: org.postgresql.Driver
-    url: jdbc:postgresql://119.148.6.90:9045/somch_laboratory_qa
+    url: jdbc:postgresql://119.148.6.90:5432/somch_laboratory_qa
     name: somch_laboratory_qa
     username: somch_qa_user
     password: somch_qa_user
