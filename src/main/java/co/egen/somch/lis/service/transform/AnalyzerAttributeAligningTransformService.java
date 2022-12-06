@@ -16,17 +16,17 @@ public class AnalyzerAttributeAligningTransformService {
     public static AnalyzerAttributeAligning toAnalyzerAttributeAligning(AnalyzerAttributeAligning analyzerAttributeAligning, AnalyzerAttributeAligningDto analyzerAttributeAligningDto) {
         return analyzerAttributeAligning
                 .setId(analyzerAttributeAligningDto.getId())
-                .setAnalyzerAttribute(new AnalyzerAttribute(analyzerAttributeAligningDto.getAnalyzerAttributeDto().getId()))
-                .setAnalyzerAttributeId(analyzerAttributeAligningDto.getAnalyzerAttributeDto().getId())
-                .setTestItemAttribute(new TestItemAttribute().setId(analyzerAttributeAligningDto.getTestItemAttributeDto().getId()))
-                .setAnalyzerAttributeId(analyzerAttributeAligningDto.getTestItemAttributeDto().getId());
+                .setAnalyzerAttribute(null != analyzerAttributeAligningDto.getAnalyzerAttributeId() ? new AnalyzerAttribute(analyzerAttributeAligningDto.getAnalyzerAttributeDto().getId()) : null)
+                .setAnalyzerAttributeId(null != analyzerAttributeAligningDto.getAnalyzerAttributeDto() ? analyzerAttributeAligningDto.getAnalyzerAttributeDto().getId() : null)
+                .setTestItemAttribute(null != analyzerAttributeAligningDto.getTestItemAttributeDto() ? new TestItemAttribute().setId(analyzerAttributeAligningDto.getTestItemAttributeDto().getId()) : null)
+                .setTestItemAttributeId(null != analyzerAttributeAligningDto.getTestItemAttributeDto() ? analyzerAttributeAligningDto.getTestItemAttributeDto().getId() : null);
     }
 
     public static AnalyzerAttributeAligningDto toAnalyzerAttributeAligningDto(AnalyzerAttributeAligningDto analyzerAttributeAligningDto, AnalyzerAttributeAligning analyzerAttributeAligning) {
         return analyzerAttributeAligningDto.setAnalyzerAttributeId(analyzerAttributeAligning.getAnalyzerAttribute().getId())
                 .setTestItemAttributeId(analyzerAttributeAligning.getTestItemAttributeId())
                 .setAnalyzerAttributeId(analyzerAttributeAligning.getAnalyzerAttributeId())
-                .setId(analyzerAttributeAligning.getId());
+                .setId(analyzerAttributeAligning.getId()).setEnabled(analyzerAttributeAligningDto.getEnabled());
     }
 
     public static List<AnalyzerAttributeAligningDto> toAnalyzerAttributeAligningDtoList(List<AnalyzerAttributeAligning> analyzerAttributeAlignings, List<AnalyzerAttributeAligningDto> analyzerAttributeAligningDtos) {

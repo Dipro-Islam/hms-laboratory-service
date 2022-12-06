@@ -17,4 +17,5 @@ public class AnalyzerAttributeAligningDto extends SearchDto {
     private String analyzerAttributeId;
     private TestItemAttributeDto testItemAttributeDto;
     private String testItemAttributeId;
+    private Boolean enabled;
 }
