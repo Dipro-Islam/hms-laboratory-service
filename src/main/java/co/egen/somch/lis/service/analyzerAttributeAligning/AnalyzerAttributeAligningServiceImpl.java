@@ -25,7 +25,6 @@ import org.springframework.stereotype.Service;
 import javax.persistence.EntityManager;
 import java.util.List;
 import java.util.Optional;
-import java.util.concurrent.atomic.AtomicReference;
 
 @RequiredArgsConstructor
 @Service
@@ -36,8 +35,10 @@ public class AnalyzerAttributeAligningServiceImpl implements AnalyzerAttributeAl
 
     @Override
     public AnalyzerAttributeAligningDto saveAnalyzerAttributeAligning(AnalyzerAttributeAligningDto analyzerAttributeAligningDto) {
-        AnalyzerAttributeAligning analyzerAttributeAligning = analyzerAttributeAligningRepository.save(AnalyzerAttributeAligningTransformService
-                .toAnalyzerAttributeAligning(new AnalyzerAttributeAligning(), analyzerAttributeAligningDto));
+        AnalyzerAttributeAligning analyzerAttributeAligning = AnalyzerAttributeAligningTransformService
+                .toAnalyzerAttributeAligning(new AnalyzerAttributeAligning(), analyzerAttributeAligningDto);
+        analyzerAttributeAligning.setEnabled(analyzerAttributeAligningDto.getEnabled());
+        analyzerAttributeAligningRepository.save(analyzerAttributeAligning);
         return AnalyzerAttributeAligningTransformService
                 .toAnalyzerAttributeAligningDto(new AnalyzerAttributeAligningDto(), analyzerAttributeAligning);
     }
@@ -48,11 +49,9 @@ public class AnalyzerAttributeAligningServiceImpl implements AnalyzerAttributeAl
         if (analyzerAttributeAligningOptional.isEmpty()) {
             throw new NotFoundException(String.format("Analyzer Attribute Aligning is not found with id [%s]", analyzerAttributeAligningDto.getId()));
         }
-        AtomicReference<AnalyzerAttributeAligning> analyzerAttributeAligningAtomicReference = new AtomicReference<>();
-        analyzerAttributeAligningOptional.ifPresent(analyzer -> {
-            analyzerAttributeAligningAtomicReference.set(analyzerAttributeAligningRepository.save(AnalyzerAttributeAligningTransformService.toAnalyzerAttributeAligning(analyzerAttributeAligningOptional.get(), analyzerAttributeAligningDto)));
-        });
-        return AnalyzerAttributeAligningTransformService.toAnalyzerAttributeAligningDto(new AnalyzerAttributeAligningDto(), analyzerAttributeAligningAtomicReference.get());
+        AnalyzerAttributeAligning analyzerAttributeAligning = AnalyzerAttributeAligningTransformService.toAnalyzerAttributeAligning(analyzerAttributeAligningOptional.get(), analyzerAttributeAligningDto);
+        analyzerAttributeAligning.setEnabled(analyzerAttributeAligningDto.getEnabled());
+        return AnalyzerAttributeAligningTransformService.toAnalyzerAttributeAligningDto(new AnalyzerAttributeAligningDto(), analyzerAttributeAligningRepository.save(analyzerAttributeAligning));
     }
 
     @Override
