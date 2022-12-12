@@ -36,11 +36,11 @@ public class RoomController {
     @PutMapping()
     ResponseEntity<ApiResponse<RoomDto>> updateTestSampleSetup(@RequestBody RoomDto roomDto) {
         log.info("req for save room {} : ", roomDto.toString());
-        if(roomService.isAlreadyRoomExistByName(roomDto.getRoomName())) {
+        /*if(roomService.isAlreadyRoomExistByName(roomDto.getRoomName())) {
             return apiResponseEntityFactory.conflict("Room Name already exist!");
-        } else {
+        } else {*/
             return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(), roomService.updateRoomDto(roomDto));
-        }
+
     }
 
     @GetMapping()

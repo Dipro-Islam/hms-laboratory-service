@@ -39,12 +39,12 @@ public class TestSampleSetupController {
     ResponseEntity<ApiResponse<TestSampleSetupDto>> updateTestSampleSetup(
       @RequestBody TestSampleSetupDto testSampleSetupDto) {
         log.info("req for save test sample {} : ", testSampleSetupDto.toString());
-        if (testSampleService.isAlreadyTestSampleExistByName(testSampleSetupDto.getSampleName())) {
+        /*if (testSampleService.isAlreadyTestSampleExistByName(testSampleSetupDto.getSampleName())) {
             return apiResponseEntityFactory.conflict("Sample Name already exist!");
-        } else {
+        } else {*/
             return apiResponseEntityFactory.updateResponse(
                     StatusEnum.UPDATE_SUCCESSFULLY.getValue(), testSampleService.updateTestSampleSetup(testSampleSetupDto));
-        }
+
     }
 
     @GetMapping()
