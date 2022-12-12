@@ -37,12 +37,12 @@ public class TestTemplateSetupController {
     @PutMapping()
     ResponseEntity<ApiResponse<TestTemplateDto>> updateTestTemplateSetup(@RequestBody TestTemplateDto testTemplateDto) {
         log.info("req for save test template {} : ", testTemplateDto.toString());
-        if (testTemplateSetupService.isAlreadyTestTemplateExistByName(testTemplateDto.getTemplateName())) {
+        /*if (testTemplateSetupService.isAlreadyTestTemplateExistByName(testTemplateDto.getTemplateName())) {
             return apiResponseEntityFactory.conflict("Test Template Name already exist!");
-        } else {
+        } else {*/
             return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(),
                     testTemplateSetupService.updateTestTemplateSetup(testTemplateDto));
-        }
+
     }
 
     @GetMapping()

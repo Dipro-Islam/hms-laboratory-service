@@ -37,12 +37,12 @@ public class AnalyzerAttributeController {
     @PutMapping()
     public ResponseEntity<ApiResponse<AnalyzerAttributeDto>> update(@Valid @RequestBody AnalyzerAttributeDto analyzerAttributeDto) {
         log.info("Saving analyzer attribute", analyzerAttributeDto);
-        if(analyzerAttributeService.isAlreadyAnalyzerAttributeExistByAnalyzerName(analyzerAttributeDto.getAnalyzerAttributeName())) {
+        /*if(analyzerAttributeService.isAlreadyAnalyzerAttributeExistByAnalyzerName(analyzerAttributeDto.getAnalyzerAttributeName())) {
             return apiResponseEntityFactory.conflict("Analyzer Attribute Name already exist!");
-        } else {
+        } else {*/
             return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(),
                     analyzerAttributeService.updateAnalyzerAttribute(analyzerAttributeDto));
-        }
+
     }
 
     @DeleteMapping()

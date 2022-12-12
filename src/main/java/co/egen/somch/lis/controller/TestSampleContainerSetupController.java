@@ -40,12 +40,12 @@ public class TestSampleContainerSetupController {
     ResponseEntity<ApiResponse<TestSampleContainerDto>> updateTestSampleContainerSetup(
       @RequestBody TestSampleContainerDto testSampleContainerDto) {
         log.info("rest call updateTestSampleContainerSetup {}", testSampleContainerDto.toString());
-        if (testSampleContainerSetupService.isAlreadyTestSampleContainerExistByName(testSampleContainerDto.getSampleContainerName())) {
+        /*if (testSampleContainerSetupService.isAlreadyTestSampleContainerExistByName(testSampleContainerDto.getSampleContainerName())) {
             return apiResponseEntityFactory.conflict("Sample Container Name already exist!");
-        } else {
+        } else {*/
             return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(),
                     testSampleContainerSetupService.updateTestSampleContainerSetup(testSampleContainerDto));
-        }
+
     }
 
     @GetMapping()

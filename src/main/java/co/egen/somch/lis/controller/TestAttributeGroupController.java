@@ -40,13 +40,13 @@ public class TestAttributeGroupController {
     ResponseEntity<ApiResponse<TestItemAttributeGroupDto>> updateTestItemAttributeGroup(
       @RequestBody TestItemAttributeGroupDto testItemAttributeGroupDto) {
         log.info("req for save TestItemAttributeGroupDto {} : ", testItemAttributeGroupDto.toString());
-        if (testItemAttributeGroupService.isAlreadyTestItemAttributeGroupExistByTestItemAttributeGroupName(testItemAttributeGroupDto.getAttributeGroupName())) {
+        /*if (testItemAttributeGroupService.isAlreadyTestItemAttributeGroupExistByTestItemAttributeGroupName(testItemAttributeGroupDto.getAttributeGroupName())) {
             return apiResponseEntityFactory.conflict("Item Attribute Group Name already exist!");
-        } else {
+        } else {*/
             return apiResponseEntityFactory.updateResponse(
                     StatusEnum.UPDATE_SUCCESSFULLY.getValue(),
                     testItemAttributeGroupService.updateTestItemAttributeGroup(testItemAttributeGroupDto));
-        }
+        /*}*/
     }
 
     @GetMapping()
