@@ -2,7 +2,17 @@ package co.egen.somch.lis.service.patientTestResult;
 
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.utill.DateUtility;
-import co.egen.somch.lis.dto.*;
+import co.egen.somch.lis.dto.MicrobiologyReportObjDto;
+import co.egen.somch.lis.dto.PatientTestDetailDto;
+import co.egen.somch.lis.dto.PatientTestDto;
+import co.egen.somch.lis.dto.PatientTestResultDto;
+import co.egen.somch.lis.dto.PatientTestResultEntryItemDto;
+import co.egen.somch.lis.dto.PatientTestResultEntrySaveDto;
+import co.egen.somch.lis.dto.PatientTestResultPreviewReportDto;
+import co.egen.somch.lis.dto.PatientTestResultUpdateStatusDto;
+import co.egen.somch.lis.dto.ReportStatusUpdateDto;
+import co.egen.somch.lis.dto.ResultEntryFetchDto;
+import co.egen.somch.lis.dto.TestTemplateDto;
 import co.egen.somch.lis.entity.PatientTestDetail;
 import co.egen.somch.lis.entity.PatientTestResult;
 import co.egen.somch.lis.entity.QPatientTestDetail;
@@ -13,7 +23,6 @@ import co.egen.somch.lis.entity.TestItem;
 import co.egen.somch.lis.enums.PathologyReportName;
 import co.egen.somch.lis.enums.PathologyStatusEnum;
 import co.egen.somch.lis.exception.NotFoundException;
-import co.egen.somch.lis.projection.MicrobiologyReportObjProjection;
 import co.egen.somch.lis.projection.PathologyReportRequestProjection;
 import co.egen.somch.lis.projection.PatientTestResultEntryProjection;
 import co.egen.somch.lis.projection.PatientTestResultProjectionTwo;
@@ -391,7 +400,8 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
     public Boolean savePatientTestEntry(PatientTestResultEntrySaveDto patientTestResultEntrySaveDto) {
         PatientTestDetail patientTestDetailFromDB = new PatientTestDetail();
         TestItem testItem = null;
-        if (null == patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().get(0).getId() && null != patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().get(0).getPatientTestDetailId())
+//        null == patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().get(0).getId() &&
+        if (null != patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().get(0).getPatientTestDetailId())
             patientTestDetailFromDB = patientTestDetailRepository.findById(patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().get(0).getPatientTestDetailId()).orElseThrow(() -> new NotFoundException("Patient Test Result", "", patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().get(0).getPatientTestDetailId()));
         if (patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().size() > 0 && null != patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().get(0).getItemId()) {
             testItem = testItemRepository.findById(patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().get(0).getItemId()).orElse(null);
