@@ -452,9 +452,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
             patientTestDetail.setPreparedAt(LocalDateTime.now());
         if (null != patientTestResultEntrySaveDto.getVerifiedBy())
             patientTestDetail.setVerifiedAt(LocalDateTime.now());
-
-        patientTestDetailRepository.save(patientTestDetail);
-
+        patientTestDetail = patientTestDetailRepository.save(patientTestDetail);
         return true;
     }
 
