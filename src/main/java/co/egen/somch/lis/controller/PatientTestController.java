@@ -5,6 +5,7 @@ import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.PatientTestDto;
 import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.service.patientTest.PatientTestService;
+import javassist.bytecode.DuplicateMemberException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
@@ -23,7 +24,7 @@ public class PatientTestController {
     private final PatientTestService patientTestService;
 
     @PostMapping()
-    public ResponseEntity<ApiResponse<PatientTestDto>> save(@Valid @RequestBody PatientTestDto patientTestDto) {
+    public ResponseEntity<ApiResponse<PatientTestDto>> save(@Valid @RequestBody PatientTestDto patientTestDto) throws DuplicateMemberException {
         log.info("Saving patientTest", patientTestDto);
         return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), patientTestService.save(patientTestDto));
     }

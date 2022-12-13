@@ -397,7 +397,7 @@ public class PatientTestServiceImpl implements PatientTestService {
                 .collect(Collectors.toList());
 
         var uniquePatientTestResult = groupOnePatientTestDetails.stream().filter(Utils.distinctByKeys(TestUUIDGenerateHelperProjection::getDepartmentId, TestUUIDGenerateHelperProjection::getTestTemplateId,
-                TestUUIDGenerateHelperProjection::getReportGroup, TestUUIDGenerateHelperProjection::getSampleId, TestUUIDGenerateHelperProjection::getPatientTestId)).collect(Collectors.toList());
+                TestUUIDGenerateHelperProjection::getReportGroup, TestUUIDGenerateHelperProjection::getSampleId, TestUUIDGenerateHelperProjection::getPatientTestId, TestUUIDGenerateHelperProjection::getSubTemplateId)).collect(Collectors.toList());
 
         for (var testUUIDGenerateHelperProjection : uniquePatientTestResult) {
             List<String> ids = new ArrayList<>();
