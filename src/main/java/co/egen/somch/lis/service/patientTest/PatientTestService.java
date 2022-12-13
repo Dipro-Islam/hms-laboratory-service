@@ -4,11 +4,12 @@ import co.egen.somch.lis.dto.PatientTestDto;
 import co.egen.somch.lis.projection.PatientTestDetailForResultProjection;
 import co.egen.somch.lis.projection.PatientTestResultProjectionTwo;
 import co.egen.somch.lis.request_dto.PathologyReportRequestDto;
+import javassist.bytecode.DuplicateMemberException;
 
 import java.util.List;
 
 public interface PatientTestService {
-    PatientTestDto save(PatientTestDto patientTestDto);
+    PatientTestDto save(PatientTestDto patientTestDto) throws DuplicateMemberException;
 
     PatientTestDto update(PatientTestDto patientTestDto);
 
