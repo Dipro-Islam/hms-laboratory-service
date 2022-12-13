@@ -87,4 +87,10 @@ public class AnalyzerServiceImpl implements AnalyzerService {
         }
         return false;
     }
+
+    @Override
+    public boolean isAlreadyAnalyzerAvailable(AnalyzerDto analyzerDto) {
+        if(analyzerRepository.findByIdNotContainingAndAnalyzerName(analyzerDto.getId(), analyzerDto.getAnalyzerName()).isPresent()) return true;
+        return false;
+    }
 }
