@@ -8,6 +8,7 @@ import co.egen.somch.lis.dto.ReportStatusUpdateDto;
 import co.egen.somch.lis.dto.ResultEntryFetchDto;
 import co.egen.somch.lis.projection.PatientTestResultEntryProjection;
 import co.egen.somch.lis.request_dto.PathologyReportRequestDto;
+import co.egen.somch.lis.request_dto.PathologyReportRequestPatientTestDetailIdDto;
 import net.sf.jasperreports.engine.JRException;
 
 import java.util.List;
@@ -31,7 +32,7 @@ public interface PatientTestResultService {
 
     Boolean savePatientTestEntry(PatientTestResultEntrySaveDto patientTestResultEntrySaveDto);
 
-    PathologyReportRequestDto getPathologyReportRequestByPatientTestDetailId(String patientTestDetailId) throws JRException;
+    PathologyReportRequestDto getPathologyReportRequestByPatientTestDetailId(PathologyReportRequestPatientTestDetailIdDto pathologyReportRequestPatientTestDetailIdDto) throws JRException;
 
     void patientTestDetailStatusUpdate(PatientTestResultUpdateStatusDto patientTestResultUpdateStatusDto);
 
