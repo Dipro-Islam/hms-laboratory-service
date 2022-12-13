@@ -30,6 +30,7 @@ import co.egen.somch.lis.utils.Utils;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
+import javassist.bytecode.DuplicateMemberException;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
@@ -37,11 +38,13 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
+import javax.transaction.Transactional;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Slf4j
@@ -53,8 +56,13 @@ public class PatientTestServiceImpl implements PatientTestService {
     private final PatientTestDetailRepository patientTestDetailRepository;
     private final BillingSupport billingSupport;
 
+    @Transactional
     @Override
-    public PatientTestDto save(PatientTestDto patientTestDto) {
+    public PatientTestDto save(PatientTestDto patientTestDto) throws DuplicateMemberException {
+        Optional<PatientTest> optionalPatientTest = patientTestRepository.findByInvoiceNcId(patientTestDto.getInvoiceNcId());
+        if(optionalPatientTest.isPresent()) {
+            throw new DuplicateMemberException("This invoice is already Exist!");
+        }
         PatientTest patientTest = billingSupport.getPatientTestInfo(patientTestDto.getInvoiceId());
         patientTest = patientTestRepository.save(patientTest);
         String patientTestId = patientTest.getId();
