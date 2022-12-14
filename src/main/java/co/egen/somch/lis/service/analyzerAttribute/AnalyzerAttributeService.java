@@ -22,4 +22,6 @@ public interface AnalyzerAttributeService {
     List<AnalyzerAttributeDto> findAllAnalyzerAttribute(Boolean enabled);
     boolean isAlreadyAnalyzerAttributeExistByAnalyzerName(String itemName);
 
+    boolean isAlreadyAnalyzerAttributeExistByAnalyzerDto(AnalyzerAttributeDto analyzerAttributeDto);
+
 }

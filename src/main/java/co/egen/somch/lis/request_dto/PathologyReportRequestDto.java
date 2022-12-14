@@ -14,5 +14,6 @@ public class PathologyReportRequestDto {
     private Integer reportGroup;
     private String reportUUID;
     private String subTemplateId;
+    private boolean islogo;
 
 }

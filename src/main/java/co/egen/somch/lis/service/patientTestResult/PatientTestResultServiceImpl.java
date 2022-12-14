@@ -1,6 +1,7 @@
 package co.egen.somch.lis.service.patientTestResult;
 
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
+import co.egen.somch.common.enums.registration_service.ReportResourceEnum;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.lis.dto.MicrobiologyReportObjDto;
 import co.egen.somch.lis.dto.PatientTestDetailDto;
@@ -33,11 +34,13 @@ import co.egen.somch.lis.repository.PatientTestDetailRepository;
 import co.egen.somch.lis.repository.PatientTestResultRepository;
 import co.egen.somch.lis.repository.TestItemRepository;
 import co.egen.somch.lis.request_dto.PathologyReportRequestDto;
+import co.egen.somch.lis.request_dto.PathologyReportRequestPatientTestDetailIdDto;
 import co.egen.somch.lis.service.MicrobiologyResult.MicrobiologyResultService;
 import co.egen.somch.lis.service.patientTest.PatientTestService;
 import co.egen.somch.lis.service.patientTestDetail.PatientTestDetailService;
 import co.egen.somch.lis.service.patientTestResultLog.PatientTestResultLogService;
 import co.egen.somch.lis.service.predicate.PatientTestDetailPredicate;
+import co.egen.somch.lis.service.reportResourceService.ReportResourceService;
 import co.egen.somch.lis.service.testTemplateSetup.TestTemplateSetupService;
 import co.egen.somch.lis.service.transform.PatientTestResultTransformService;
 import co.egen.somch.lis.utils.Constants;
@@ -86,6 +89,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
     private final RegistrationSupport registrationSupport;
     private final MicrobiologyResultService microbiologyResultService;
     private final TestItemRepository testItemRepository;
+    private final ReportResourceService reportResourceService;
 
     @Override
     public PatientTestResultDto savePatientTestResult(PatientTestResultDto patientTestResultDto) {
@@ -247,7 +251,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
     }
 
     @Override
-    public PathologyReportRequestDto getPathologyReportRequestByPatientTestDetailId(String patientTestDetailId) throws JRException {
+    public PathologyReportRequestDto getPathologyReportRequestByPatientTestDetailId(PathologyReportRequestPatientTestDetailIdDto pathologyReportRequestPatientTestDetailIdDto) throws JRException {
         final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
         final QTestItem qTestItem = QTestItem.testItem;
 
@@ -268,7 +272,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
                                 )
                         ).from(qPatientTestDetail)
                         .leftJoin(qTestItem).on(qPatientTestDetail.testItemId.eq(qTestItem.id))
-                        .where(qPatientTestDetail.id.eq(patientTestDetailId)).fetchOne();
+                        .where(qPatientTestDetail.id.eq(pathologyReportRequestPatientTestDetailIdDto.getPatientTestDetailId())).fetchOne();
 
         pathologyReportRequestDto.setReportUUID(pathologyReportRequestProjection.getReportUUID());
         pathologyReportRequestDto.setPatientTestId(pathologyReportRequestProjection.getPatientTestId());
@@ -277,6 +281,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         pathologyReportRequestDto.setReportGroup(pathologyReportRequestProjection.getReportGroup());
         pathologyReportRequestDto.setTestTemplateId(pathologyReportRequestProjection.getTestTemplateId());
         pathologyReportRequestDto.setSubTemplateId(pathologyReportRequestProjection.getSubTemplateId());
+        pathologyReportRequestDto.setIslogo(pathologyReportRequestPatientTestDetailIdDto.isIslogo());
         return pathologyReportRequestDto;
 
     }
@@ -295,7 +300,10 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
             }
         } else if (testTemplateDto.getReportTitle().equalsIgnoreCase(PathologyReportName.BIOCHEMISTRY.getValue())
                 || testTemplateDto.getReportTitle().equalsIgnoreCase(PathologyReportName.SEROLOGY.getValue())) {
-            reportFile = this.getClass().getResourceAsStream("/reports/jrxml/biochemistry_report.jrxml");
+
+            reportFile = pathologyReportRequestDto.isIslogo() ? this.getClass().getResourceAsStream("/reports/jrxml/biochemistry_report_with_logo.jrxml")
+                    : this.getClass().getResourceAsStream("/reports/jrxml/biochemistry_report.jrxml");
+
         } else if (testTemplateDto.getTemplateName().equalsIgnoreCase(PathologyReportName.MICROBIOLOGY.getValue())) {
             reportFile = this.getClass().getResourceAsStream("/reports/jrxml/microbiology_report.jrxml");
         }
@@ -311,6 +319,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         finalizedByEmployeeDto = (null != patientTestResultProjectionTwos && patientTestResultProjectionTwos.size() > 0 && null != patientTestResultProjectionTwos.get(0).getFinalizedById()) ? registrationSupport.getEmployeeById(patientTestResultProjectionTwos.get(0).getFinalizedById()) : null;
 
         Map<String, Object> params = new HashMap<>();
+        params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
         params.put("reportTitle", patientTestResultProjectionTwos.get(0).getDepartmentName().toUpperCase());
         params.put("patientTestResultProjections", patientTestResultProjectionTwos);
         PatientTestDto patientTestDto = patientTestService.getById(pathologyReportRequestDto.getPatientTestId());
