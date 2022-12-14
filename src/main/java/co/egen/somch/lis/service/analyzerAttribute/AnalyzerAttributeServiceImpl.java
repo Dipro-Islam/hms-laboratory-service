@@ -82,7 +82,7 @@ public class AnalyzerAttributeServiceImpl implements AnalyzerAttributeService {
         final JPAQuery<AnalyzerAttribute> query = new JPAQuery<>(entityManager);
         query.from(qAnalyzerAttribute).where(analyzerAttributePredicate);
 
-        List<AnalyzerAttributeProjection> analyzerAttributeAligningProjectionList = query.select(new QAnalyzerAttributeProjection(qAnalyzerAttribute.id,
+        List<AnalyzerAttributeProjection> analyzerAttributeAligningProjectionList = query.select(new QAnalyzerAttributeProjection(qAnalyzerAttribute.id, qAnalyzerAttribute.id,
                 qAnalyzerAttribute.analyzerAttributeName
         )).fetch();
 
@@ -115,7 +115,7 @@ public class AnalyzerAttributeServiceImpl implements AnalyzerAttributeService {
 
     @Override
     public boolean isAlreadyAnalyzerAttributeExistByAnalyzerDto(AnalyzerAttributeDto analyzerAttributeDto) {
-        if (analyzerAttributeRepository.findByIdNotContainingAndAnalyzerAttributeName(analyzerAttributeDto.getId(),analyzerAttributeDto.getAnalyzerAttributeName()).isPresent()) {
+        if (analyzerAttributeRepository.findByIdNotContainingAndAnalyzerAttributeName(analyzerAttributeDto.getId(), analyzerAttributeDto.getAnalyzerAttributeName()).isPresent()) {
             return true;
         }
         return false;

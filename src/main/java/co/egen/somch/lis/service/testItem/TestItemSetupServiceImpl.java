@@ -193,8 +193,8 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
                 .leftJoin(qTestSampleContainer).on(qTestItem.testSampleContainer.id.eq(qTestSampleContainer.id))
                 .where(qTestItem.id.eq(id)).select(new QTestItemProjection(qTestItem.id,
                         qTestItem.itemId,
-                        qTestItem.itemName,
                         qTestItem.testItemCode,
+                        qTestItem.itemName,
                         qTestItem.departmentId,
                         qTestItem.departmentName,
                         qTestItem.testItemRate,

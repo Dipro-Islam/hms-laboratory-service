@@ -23,7 +23,7 @@ public class AnalyzerAttributeAligningTransformService {
     }
 
     public static AnalyzerAttributeAligningDto toAnalyzerAttributeAligningDto(AnalyzerAttributeAligningDto analyzerAttributeAligningDto, AnalyzerAttributeAligning analyzerAttributeAligning) {
-        return analyzerAttributeAligningDto.setAnalyzerAttributeId(analyzerAttributeAligning.getAnalyzerAttribute().getId())
+        return analyzerAttributeAligningDto.setAnalyzerAttributeId(null != analyzerAttributeAligning.getAnalyzerAttribute() ? analyzerAttributeAligning.getAnalyzerAttribute().getId() : null)
                 .setTestItemAttributeId(analyzerAttributeAligning.getTestItemAttributeId())
                 .setAnalyzerAttributeId(analyzerAttributeAligning.getAnalyzerAttributeId())
                 .setId(analyzerAttributeAligning.getId()).setEnabled(analyzerAttributeAligningDto.getEnabled());
