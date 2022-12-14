@@ -43,6 +43,8 @@
 	<field name="receivedAtStr" class="java.lang.String"/>
 	<field name="collectedAtStr" class="java.lang.String"/>
 	<field name="finalizedAtStr" class="java.lang.String"/>
+	<field name="comments" class="java.lang.String"/>
+	<field name="interpretation" class="java.lang.String"/>
 	<background>
 		<band height="11" splitType="Stretch"/>
 	</background>
@@ -676,6 +678,54 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Page No. "+$V{MASTER_CURRENT_PAGE}+" of "+$V{MASTER_TOTAL_PAGES}]]></textFieldExpression>
 			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="107" y="30" width="266" height="30" uuid="f9238ef9-0657-4dc6-8616-209402b3fa31">
+					<printWhenExpression><![CDATA[$F{comments} != null && !$F{comments}.isEmpty()]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="2" rightPadding="0"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{comments}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="5" y="30" width="102" height="30" uuid="87c2d79e-32e5-43fa-9b27-ad1f21324a3c">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$F{comments} != null && !$F{comments}.isEmpty()]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0" rightPadding="0">
+					<leftPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Comment:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="107" y="70" width="266" height="30" uuid="3847f75c-8ba5-40fd-a87f-f429d81c1e37">
+					<printWhenExpression><![CDATA[$F{interpretation} != null && !$F{interpretation}.isEmpty()]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="2" rightPadding="0"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{interpretation}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="5" y="70" width="102" height="30" uuid="ceaa21cd-3ad1-470a-ba89-44f64b271b34">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$F{interpretation} != null && !$F{interpretation}.isEmpty()]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0" rightPadding="0">
+					<leftPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Interpretation:]]></text>
+			</staticText>
 		</band>
 	</pageFooter>
 	<lastPageFooter>
@@ -729,6 +779,54 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{signatory}]]></textFieldExpression>
 			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="107" y="30" width="266" height="30" uuid="c7efafc3-6c31-49ad-ade5-cbb89d1ebb6b">
+					<printWhenExpression><![CDATA[$F{comments} != null && !$F{comments}.isEmpty()]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="2" rightPadding="0"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{comments}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="5" y="30" width="102" height="30" uuid="34849c82-bde1-4278-84f6-43f73cbee5f0">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$F{comments} != null && !$F{comments}.isEmpty()]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0" rightPadding="0">
+					<leftPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Comment:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="107" y="70" width="266" height="30" uuid="b739c1d6-9303-42cc-a860-e229d010908b">
+					<printWhenExpression><![CDATA[$F{interpretation} != null && !$F{interpretation}.isEmpty()]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="2" rightPadding="0"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{interpretation}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="5" y="70" width="102" height="30" uuid="f13feda1-e611-40f5-a627-25b57c6e62c5">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$F{interpretation} != null && !$F{interpretation}.isEmpty()]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0" rightPadding="0">
+					<leftPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Interpretation:]]></text>
+			</staticText>
 		</band>
 	</lastPageFooter>
 </jasperReport>
