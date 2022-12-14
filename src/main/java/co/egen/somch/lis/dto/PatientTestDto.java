@@ -69,6 +69,10 @@ public class PatientTestDto extends SearchDto {
 
     private String reportUUID;
 
+    private String comments;
+
+    private String interpretation;
+
     List<PatientTestDetailDto> patientTestDetailDtoList;
 
     MicrobiologyReportObjDto microbiologyResult;
