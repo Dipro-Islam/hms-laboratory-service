@@ -1,6 +1,7 @@
 package co.egen.somch.lis.service.reportPrint;
 
 import co.egen.somch.lis.dto.ReportDto;
+import co.egen.somch.lis.entity.PatientTestDetail;
 import co.egen.somch.lis.entity.QPatientTest;
 import co.egen.somch.lis.entity.QPatientTestDetail;
 import co.egen.somch.lis.entity.QTestItem;
@@ -45,70 +46,70 @@ public class ReportPrintService {
 
     @Transactional
     public ResponseEntity<byte[]> generateRadiologyReport(String id) throws DocumentException, IOException {
-
+        final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
         final QPatientTest qPatientTest = QPatientTest.patientTest;
-        final QPatientTestDetail patientTestDetail = QPatientTestDetail.patientTestDetail;
-        final QTestItem testItem = QTestItem.testItem;
+        final QTestItem qTestItem = QTestItem.testItem;
 
-        final JPAQuery<ReportProjection> query = new JPAQuery<>(entityManager);
-        var detail = query.from(qPatientTest)
-          .leftJoin(qPatientTest.patientTestDetailList, patientTestDetail)
-          .leftJoin(patientTestDetail.testItem, testItem)
-          .where(patientTestDetail.id.eq(id))
-          .select(new QReportProjection(
-            patientTestDetail.prescriptionNcId,
-            qPatientTest.admissionNcId,
-            qPatientTest.invoiceNcId,
-            patientTestDetail.reportUUID,
-            qPatientTest.patientNcId,
-            qPatientTest.patientName,
-            qPatientTest.genderName,
-            testItem.itemName,
-            testItem.itemName,
-            patientTestDetail.reportText,
-            patientTestDetail.preparedBy,
-            patientTestDetail.verifiedBy,
-            patientTestDetail.finalizedBy,
-            patientTestDetail.doctorName,
-            patientTestDetail.receivedAt,
-            qPatientTest.dob,
-            patientTestDetail.finalizedAt))
-          .fetchFirst();
+        final JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);
+        query.from(qPatientTestDetail)
+                .leftJoin(qPatientTestDetail.patientTest, qPatientTest)
+                .leftJoin(qPatientTestDetail.testItem, qTestItem)
+                .where(qPatientTestDetail.id.eq(id));
 
-        ReportDto reportDto=new ReportDto();
+        ReportProjection reportProjection = query.select(new QReportProjection(
+                        qPatientTestDetail.prescriptionNcId,
+                        qPatientTest.admissionNcId,
+                        qPatientTest.invoiceNcId,
+                        qPatientTestDetail.reportUUID,
+                        qPatientTest.patientNcId,
+                        qPatientTest.patientName,
+                        qPatientTest.genderName,
+                        qTestItem.itemName,
+                        qTestItem.itemName,
+                        qPatientTestDetail.reportText,
+                        qPatientTestDetail.preparedBy,
+                        qPatientTestDetail.verifiedBy,
+                        qPatientTestDetail.finalizedBy,
+                        qPatientTestDetail.doctorName,
+                        qPatientTestDetail.receivedAt,
+                        qPatientTest.dob,
+                        qPatientTestDetail.finalizedAt))
+                .fetchFirst();
+
+        ReportDto reportDto = new ReportDto();
         reportDto
-          .setHospitalLogo(Utils.getResouceAsBase64String("/reports/images/somch_logo.png"))
-          .setHospitalName("Sylhet MAG Osmani Medical College")
-          .setHospitalAddress("Medical College Rd, Sylhet")
-          .setReportTitle(detail.getReportTitle())
-          .setPrescriptionNcId(detail.getPrescriptionNcId())
-          .setAdmissionNcId(detail.getAdmissionNcId())
-          .setPatientBed(detail.getPatientBed())
-          .setInvoiceNcId(detail.getInvoiceNcId())
-          .setReportNcId(detail.getReportNcId())
-          .setPatientNcId(detail.getPatientNcId())
-          .setPatientName(detail.getPatientName())
-          .setGenderName(detail.getGenderName())
-          .setAge(detail.getAge())
-          .setTestName(detail.getItemName())
-          .setReportText(detail.getReportText())
-          .setPreparedByName(registrationSupport.getEmployeeName(detail.getPreparedBy()))
-          .setVerifiedByName(registrationSupport.getEmployeeName(detail.getVerifiedBy()))
-          .setFinalizedByName(registrationSupport.getEmployeeName(detail.getFinalizedBy()))
-          .setRefDoctor(detail.getDoctorName());
+                .setHospitalLogo(Utils.getResouceAsBase64String("/reports/images/somch_logo.png"))
+                .setHospitalName("Sylhet MAG Osmani Medical College")
+                .setHospitalAddress("Medical College Rd, Sylhet")
+                .setReportTitle(reportProjection.getReportTitle())
+                .setPrescriptionNcId(reportProjection.getPrescriptionNcId())
+                .setAdmissionNcId(reportProjection.getAdmissionNcId())
+                .setPatientBed(reportProjection.getPatientBed())
+                .setInvoiceNcId(reportProjection.getInvoiceNcId())
+                .setReportNcId(reportProjection.getReportNcId())
+                .setPatientNcId(reportProjection.getPatientNcId())
+                .setPatientName(reportProjection.getPatientName())
+                .setGenderName(reportProjection.getGenderName())
+                .setAge(reportProjection.getAge())
+                .setTestName(reportProjection.getItemName())
+                .setReportText(reportProjection.getReportText())
+                .setPreparedByName(registrationSupport.getEmployeeName(reportProjection.getPreparedBy()))
+                .setVerifiedByName(registrationSupport.getEmployeeName(reportProjection.getVerifiedBy()))
+                .setFinalizedByName(registrationSupport.getEmployeeName(reportProjection.getFinalizedBy()))
+                .setRefDoctor(reportProjection.getDoctorName());
 
 
         Context context = new Context();
         context.setVariable("data", reportDto);
         String image = "data:image/*;base64," + reportDto.getHospitalLogo();
-        context.setVariable("image",  image);
+        context.setVariable("image", image);
 
         String renderedHtmlContent = templateEngine.process("nonLabTemplate_", context);
         String xHtml = convertToXhtml(renderedHtmlContent);
 
         ITextRenderer renderer = new ITextRenderer();
         renderer.getSharedContext()
-          .setReplacedElementFactory(new BarcodeReplacedElementFactory(renderer.getOutputDevice()));
+                .setReplacedElementFactory(new BarcodeReplacedElementFactory(renderer.getOutputDevice()));
 
         renderer.getFontResolver().addFont("report-templates/Code39.ttf", IDENTITY_H, EMBEDDED);
         renderer.getFontResolver().addFont("report-templates/Segoe UI.ttf", IDENTITY_H, EMBEDDED);

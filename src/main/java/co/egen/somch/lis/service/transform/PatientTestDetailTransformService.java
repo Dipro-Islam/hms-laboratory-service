@@ -73,12 +73,12 @@ public class PatientTestDetailTransformService {
     public static ReportEntryDetailDto toReportEntryDetailDto(PatientTestDetail entity, ReportEntryDetailDto dto) {
         return dto.setId(entity.getId())
                 .setDepartmentName(entity.getTestItem().getDepartmentName())
-                .setTestItemId(entity.getTestItem().getId())
+                .setTestItemId(entity.getTestItemId())
                 .setItemName(entity.getTestItem().getItemName())
                 .setPatientNcId(entity.getPatientTest().getPatientNcId())
                 .setPatientName(entity.getPatientTest().getPatientName())
                 .setGenderName(entity.getPatientTest().getGenderName())
-                .setPatientAge(entity.getPatientTest().getDob() != null ? AgeUtil.getAge(entity.getPatientTest().getDob(), LocalDate.now(), AgeUtil.AGE_SHORT_FORMATTER) : "")
+                .setPatientAge(null != entity.getPatientTest().getDob() ? AgeUtil.getAge(entity.getPatientTest().getDob(), LocalDate.now(), AgeUtil.AGE_SHORT_FORMATTER) : "")
                 .setPrescriptionNcId(entity.getPatientTest().getPrescriptionNcId())
                 .setAdmissionNcId(entity.getPatientTest().getAdmissionNcId())
                 .setBarcodeNcId(entity.getSampleCollection().getBarcodeUid())
@@ -91,7 +91,7 @@ public class PatientTestDetailTransformService {
 
 
     public static List<PatientTestDetailDto> toPatientTestDetailDtoList(List<PatientTestDetail> patientTestDetails, List<PatientTestDetailDto> patientTestDetailDtoList) {
-        patientTestDetails.forEach( patientTestDetail-> patientTestDetailDtoList.add(toPatientTestDetailDto(patientTestDetail, new PatientTestDetailDto())));
+        patientTestDetails.forEach(patientTestDetail -> patientTestDetailDtoList.add(toPatientTestDetailDto(patientTestDetail, new PatientTestDetailDto())));
         return patientTestDetailDtoList;
     }
 

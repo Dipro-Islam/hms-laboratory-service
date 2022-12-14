@@ -12,6 +12,7 @@ import com.querydsl.core.types.Predicate;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -57,7 +58,13 @@ public class TestTemplateSetupServiceImpl implements TestTemplateSetupService {
         Predicate predicate = TestTemplatePredicate.searchTestTemplate(testTemplateSearchDto);
         log.info("get all test template search criteria : " + predicate.toString());
         Pageable pageable1 = PageRequest.of(testTemplateSearchDto.getPage(), testTemplateSearchDto.getSize(), Sort.by("id").descending());
-        return TestTemplateSetupTransformService.toTestSampleDtoPage(testTemplateRepository.findAll(predicate, pageable1), pageable);
+        Page<TestTemplateDto> testTemplateDtoPage = TestTemplateSetupTransformService.toTestSampleDtoPage(testTemplateRepository.findAll(predicate, pageable1), pageable);
+        List<TestTemplateDto> testTemplateDtoList = testTemplateDtoPage.getContent();
+        for (TestTemplateDto testTemplateDto : testTemplateDtoList) {
+            if (null != testTemplateDto.getParentId())
+                testTemplateDto.setParentName(testTemplateRepository.findById(testTemplateDto.getParentId()).orElse(new TestTemplate()).getTemplateName());
+        }
+        return new PageImpl<>(testTemplateDtoList, pageable, testTemplateDtoPage.getTotalElements());
     }
 
     @Override

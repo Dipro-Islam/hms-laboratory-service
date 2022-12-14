@@ -30,34 +30,33 @@ public class PatientTestResultDetailController {
     private final PatientTestResultService patientTestResultService;
 
     @PostMapping("/get-reports")
-    public ResponseEntity<ApiResponse<List<PatientTestResultEntryProjection>>> getPatientTestResultDetail(
-      @RequestBody ResultEntryFetchDto resultEntryFetchDto) {
+    public ResponseEntity<ApiResponse<List<PatientTestResultEntryProjection>>> patientTestDetailStatusUpdate(
+            @RequestBody ResultEntryFetchDto resultEntryFetchDto) {
         return apiResponseEntityFactory.getResponse(patientTestResultService.getAllPatientTestResultDetail(resultEntryFetchDto));
     }
 
     @PostMapping("/get-reports/microbiology")
     public ResponseEntity<ApiResponse<List<PatientTestResultEntryProjection>>> getAllPatientTestResultDetailMicrobiology(
-      @RequestBody ResultEntryFetchDto resultEntryFetchDto) {
+            @RequestBody ResultEntryFetchDto resultEntryFetchDto) {
         return apiResponseEntityFactory.getResponse(
-          patientTestResultService.getAllPatientTestResultDetailMicrobiology(resultEntryFetchDto));
+                patientTestResultService.getAllPatientTestResultDetailMicrobiology(resultEntryFetchDto));
     }
 
     @PostMapping("/update-test-status")
-    public ResponseEntity<?> getPatientTestResultDetail(
-      @RequestBody PatientTestResultUpdateStatusDto patientTestResultUpdateStatusDto) {
+    public ResponseEntity<?> patientTestDetailStatusUpdate(@RequestBody PatientTestResultUpdateStatusDto patientTestResultUpdateStatusDto) {
         patientTestResultService.patientTestDetailStatusUpdate(patientTestResultUpdateStatusDto);
         return apiResponseEntityFactory.getResponse(HttpStatus.OK);
     }
 
     @PostMapping("/update-report-status")
-    public ResponseEntity<?> getPatientTestResultDetail(
-      @RequestBody ReportStatusUpdateDto reportStatusUpdateDto) {
+    public ResponseEntity<?> patientTestDetailStatusUpdate(
+            @RequestBody ReportStatusUpdateDto reportStatusUpdateDto) {
         return apiResponseEntityFactory.updateResponse(patientTestResultService.reportStatusUpdateByReportUUID(reportStatusUpdateDto));
     }
 
     @PostMapping("/save-entry")
     public ResponseEntity<ApiResponse<List<PatientTestResultEntryProjection>>> saveResultEntry(
-      @RequestBody PatientTestResultEntrySaveDto patientTestResultEntrySaveDto) {
+            @RequestBody PatientTestResultEntrySaveDto patientTestResultEntrySaveDto) {
         return null;
     }
 
