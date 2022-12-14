@@ -121,7 +121,7 @@ public class ReportEntryService {
         return ReportEntryDetailDto.builder()
                 .id(reportEntryDetailProjection.getId())
                 .departmentName(reportEntryDetailProjection.getDepartmentName())
-                .id(reportEntryDetailProjection.getTestItemId())
+                .testItemId(reportEntryDetailProjection.getTestItemId())
                 .itemName(reportEntryDetailProjection.getItemName())
                 .patientNcId(reportEntryDetailProjection.getPatientNcId())
                 .patientName(reportEntryDetailProjection.getPatientName())
