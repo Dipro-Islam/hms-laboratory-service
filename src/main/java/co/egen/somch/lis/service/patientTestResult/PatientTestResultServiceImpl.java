@@ -294,9 +294,11 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         List<PatientTestResultProjectionTwo> patientTestResultProjectionTwos = null;
         if (testTemplateDto.getTemplateName().equalsIgnoreCase(PathologyReportName.HAEMATOLOGY.getValue())) {
             if (pathologyReportRequestDto.getReportGroup().equals(Constants.ONE)) {
-                reportFile = this.getClass().getResourceAsStream("/reports/jrxml/haematology_report_one.jrxml");
+                reportFile = pathologyReportRequestDto.isIslogo() ? this.getClass().getResourceAsStream("/reports/jrxml/haematology_report_one_logo.jrxml")
+                        : this.getClass().getResourceAsStream("/reports/jrxml/haematology_report_one.jrxml");
             } else {
-                reportFile = this.getClass().getResourceAsStream("/reports/jrxml/haematology_report_zero.jrxml");
+                reportFile = pathologyReportRequestDto.isIslogo() ? this.getClass().getResourceAsStream("/reports/jrxml/haematology_report_zero_logo.jrxml")
+                        : this.getClass().getResourceAsStream("/reports/jrxml/haematology_report_zero.jrxml");
             }
         } else if (testTemplateDto.getReportTitle().equalsIgnoreCase(PathologyReportName.BIOCHEMISTRY.getValue())
                 || testTemplateDto.getReportTitle().equalsIgnoreCase(PathologyReportName.SEROLOGY.getValue())) {
@@ -305,7 +307,8 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
                     : this.getClass().getResourceAsStream("/reports/jrxml/biochemistry_report.jrxml");
 
         } else if (testTemplateDto.getTemplateName().equalsIgnoreCase(PathologyReportName.MICROBIOLOGY.getValue())) {
-            reportFile = this.getClass().getResourceAsStream("/reports/jrxml/microbiology_report.jrxml");
+            reportFile = pathologyReportRequestDto.isIslogo() ? this.getClass().getResourceAsStream("/reports/jrxml/microbiology_report_logo.jrxml")
+                    : this.getClass().getResourceAsStream("/reports/jrxml/microbiology_report.jrxml");
         }
         if (Objects.isNull(reportFile)) {
             return new byte[0];
