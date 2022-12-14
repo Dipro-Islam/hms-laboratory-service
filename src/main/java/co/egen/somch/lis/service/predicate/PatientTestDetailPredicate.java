@@ -220,6 +220,14 @@ public class PatientTestDetailPredicate {
         return b;
     }
 
+    public static Predicate getPatientTestDetail(String id) {
+        BooleanBuilder b = new BooleanBuilder();
+        if (StringUtils.isNotBlank(id)) {
+            b.and(Q_PATIENT_TEST_DETAIL.id.eq(id));
+        }
+        return b;
+    }
+
     public static Predicate getPatientTestDetailByUUID(String uuid) {
         BooleanBuilder booleanBuilder = new BooleanBuilder();
 
