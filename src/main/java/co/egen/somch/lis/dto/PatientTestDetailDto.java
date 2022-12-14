@@ -112,6 +112,10 @@ public class PatientTestDetailDto extends SearchDto {
     private String fromDate;
     private String toDate;
 
+    private String comment;
+
+    private String interpretation;
+
     private List<String> departmentList;
 
     List<ResourceWiseAccessEnum> resourceWiseAccessEnumList;

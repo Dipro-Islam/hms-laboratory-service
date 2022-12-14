@@ -39,6 +39,8 @@ public class PatientTestDetailTransformService {
                 .setReportReceivedAt(patientTestDetail.getReportReceivedAt())
                 .setReportDeliveredBy(patientTestDetail.getReportDeliveredBy())
                 .setReportUUID(patientTestDetail.getReportUUID())
+                .setComment(patientTestDetail.getComment())
+                .setInterpretation(patientTestDetail.getInterpretation())
                 .setReportDeliveredAt(patientTestDetail.getReportDeliveredAt());
     }
 
@@ -64,6 +66,8 @@ public class PatientTestDetailTransformService {
                 .setPrintedCount(patientTestDetailDto.getPrintedCount())
                 .setPrintedBy(patientTestDetailDto.getPrintedBy())
                 .setPrintedAt(patientTestDetailDto.getPrintedAt())
+                .setReportUUID(patientTestDetailDto.getReportUUID())
+                .setComment(patientTestDetailDto.getComment())
                 .setReportReceivedBy(patientTestDetailDto.getReportReceivedBy())
                 .setReportReceivedAt(patientTestDetailDto.getReportReceivedAt())
                 .setReportDeliveredBy(patientTestDetailDto.getReportDeliveredBy())
