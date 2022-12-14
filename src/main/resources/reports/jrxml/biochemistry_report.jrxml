@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<!-- Created with Jaspersoft Studio version 6.16.0.final using JasperReports Library version 6.16.0-48579d909b7943b64690c65c71e07e0b80981928  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="pathology_report" pageWidth="595" pageHeight="842" columnWidth="545" leftMargin="25" rightMargin="25" topMargin="40" bottomMargin="30" uuid="dee5d0e2-3415-4610-9eff-671aebebba0a">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<subDataset name="pathDataSet" uuid="70a223c8-01ac-425f-bfc4-3e99f086ab4b">
@@ -690,13 +690,13 @@
 				<textFieldExpression><![CDATA[" Printing Date & Time : "+new SimpleDateFormat("dd/MM/yyyy hh:mm a").format(new Date())]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement positionType="FixRelativeToBottom" x="431" y="105" width="114" height="12" uuid="58864022-ae81-402a-aa33-4fc08a20e54b">
+				<reportElement positionType="FixRelativeToBottom" x="370" y="105" width="175" height="12" uuid="58864022-ae81-402a-aa33-4fc08a20e54b">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Right">
 					<font fontName="SansSerif" size="8" isBold="false"/>
 				</textElement>
-				<text><![CDATA[Powered by eGeneration]]></text>
+				<text><![CDATA[Powered by eGeneration Ltd. & MARS]]></text>
 			</staticText>
 			<textField evaluationTime="Master" isBlankWhenNull="true">
 				<reportElement positionType="FixRelativeToBottom" x="238" y="105" width="82" height="12" uuid="723bc2f7-1a1e-46d6-b56c-8718e8418f4c">
