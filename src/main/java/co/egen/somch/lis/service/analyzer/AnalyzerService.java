@@ -13,4 +13,5 @@ public interface AnalyzerService {
     Page<AnalyzerDto> searchAnalyzer(AnalyzerDto analyzerDto);
     List<AnalyzerDto> findAllAnalyzer(Boolean enabled);
     boolean isAlreadyAnalyzerAvailable(String analyzerName);
+    boolean isAlreadyAnalyzerAvailable(AnalyzerDto analyzerDto);
 }

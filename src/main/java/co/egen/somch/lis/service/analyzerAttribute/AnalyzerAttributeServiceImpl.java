@@ -112,4 +112,12 @@ public class AnalyzerAttributeServiceImpl implements AnalyzerAttributeService {
         }
         return false;
     }
+
+    @Override
+    public boolean isAlreadyAnalyzerAttributeExistByAnalyzerDto(AnalyzerAttributeDto analyzerAttributeDto) {
+        if (analyzerAttributeRepository.findByIdNotContainingAndAnalyzerAttributeName(analyzerAttributeDto.getId(),analyzerAttributeDto.getAnalyzerAttributeName()).isPresent()) {
+            return true;
+        }
+        return false;
+    }
 }

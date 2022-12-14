@@ -11,4 +11,6 @@ public interface AnalyzerAttributeRepository extends JpaRepository<AnalyzerAttri
     List<AnalyzerAttribute> findAllByEnabled(Boolean enabled);
 
     Optional<AnalyzerAttribute> findByAnalyzerAttributeName(String analyzerAttributeName);
+
+    Optional<AnalyzerAttribute> findByIdNotContainingAndAnalyzerAttributeName(String id, String analyzerAttributeName);
 }

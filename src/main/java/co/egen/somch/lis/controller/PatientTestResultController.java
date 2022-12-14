@@ -121,7 +121,7 @@ public class PatientTestResultController {
             return ResponseEntity.status(HttpStatus.OK).headers(headers)
                     .body(patientTestResultService.generateLaboratoryHematologyReport(
                       patientTestResultService.getPathologyReportRequestByPatientTestDetailId(
-                        pathologyReportRequestPatientTestDetailIdDto.getPatientTestDetailId()) ));
+                        pathologyReportRequestPatientTestDetailIdDto) ));
         } catch (Exception ex) {
             log.error("Error in pathology hematology report {}", ex.getMessage());
             return apiResponseEntityFactory.errorResponse("Error");
