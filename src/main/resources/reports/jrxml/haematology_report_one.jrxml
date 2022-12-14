@@ -503,7 +503,7 @@
 				</reportElement>
 				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
 					<datasetRun subDataset="pathDataSet" uuid="1fcafccd-0e5a-4b80-a779-510fc30ba7a3">
-                        <dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{patientTestResultProjectionTwos})]]></dataSourceExpression>
+						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{patientTestResultProjectionTwos})]]></dataSourceExpression>
 					</datasetRun>
 					<jr:columnGroup width="545" uuid="467b3cd0-6ecb-42eb-8118-53028a811f1a">
 						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Columns [3]"/>
@@ -690,13 +690,13 @@
 				<textFieldExpression><![CDATA[" Printing Date & Time : "+new SimpleDateFormat("dd/MM/yyyy hh:mm a").format(new Date())]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement positionType="FixRelativeToBottom" x="431" y="105" width="114" height="12" uuid="58864022-ae81-402a-aa33-4fc08a20e54b">
+				<reportElement positionType="FixRelativeToBottom" x="380" y="105" width="165" height="12" uuid="58864022-ae81-402a-aa33-4fc08a20e54b">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Right">
 					<font fontName="SansSerif" size="8" isBold="false"/>
 				</textElement>
-				<text><![CDATA[Powered by eGeneration]]></text>
+				<text><![CDATA[Powered by eGeneration Ltd. & MARS]]></text>
 			</staticText>
 			<textField evaluationTime="Master" isBlankWhenNull="true">
 				<reportElement positionType="FixRelativeToBottom" x="238" y="105" width="82" height="12" uuid="723bc2f7-1a1e-46d6-b56c-8718e8418f4c">

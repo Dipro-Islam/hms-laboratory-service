@@ -741,7 +741,7 @@
 				<textElement textAlignment="Right">
 					<font fontName="SansSerif" size="8" isBold="false"/>
 				</textElement>
-				<text><![CDATA[Powered by eGeneration & MARS]]></text>
+				<text><![CDATA[Powered by eGeneration Ltd. & MARS]]></text>
 			</staticText>
 			<textField evaluationTime="Master" isBlankWhenNull="true">
 				<reportElement positionType="FixRelativeToBottom" x="238" y="105" width="82" height="12" uuid="723bc2f7-1a1e-46d6-b56c-8718e8418f4c">
