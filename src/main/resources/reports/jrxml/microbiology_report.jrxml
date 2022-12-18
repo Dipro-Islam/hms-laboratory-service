@@ -487,7 +487,7 @@
 				<text><![CDATA[Invoice No]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="424" y="64" width="96" height="14" uuid="fd39ab2d-a19f-4a46-8ba1-9a8e8df32dd4"/>
+				<reportElement x="424" y="64" width="136" height="14" uuid="fd39ab2d-a19f-4a46-8ba1-9a8e8df32dd4"/>
 				<box leftPadding="2" rightPadding="0"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="SansSerif" size="8" isBold="true"/>
@@ -495,7 +495,7 @@
 				<textFieldExpression><![CDATA[$F{invoiceNcId}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="18" y="63" width="92" height="14" uuid="fb415a43-94fb-450d-ae0f-c67e9e23a5dc"/>
+				<reportElement x="18" y="63" width="128" height="14" uuid="fb415a43-94fb-450d-ae0f-c67e9e23a5dc"/>
 				<box leftPadding="2" rightPadding="0"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="SansSerif" size="8" isBold="true"/>
@@ -540,6 +540,7 @@
 			<textField>
 				<reportElement x="50" y="198" width="376" height="14" uuid="cd043d66-7ebd-445e-8d1f-c6a416367483">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$F{microbiologyResult.organismA} != null && !$F{microbiologyResult.organismA}.isEmpty()]]></printWhenExpression>
 				</reportElement>
 				<box leftPadding="2">
 					<pen lineWidth="0.25"/>
@@ -552,6 +553,7 @@
 			<textField>
 				<reportElement x="426" y="198" width="112" height="14" uuid="800c402a-f334-440b-ae41-b4d7b538a465">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$F{microbiologyResult.organismUnitA} != null && !$F{microbiologyResult.organismUnitA}.isEmpty()]]></printWhenExpression>
 				</reportElement>
 				<box leftPadding="2">
 					<pen lineWidth="0.25"/>
@@ -562,7 +564,9 @@
 				<textFieldExpression><![CDATA[$F{microbiologyResult.organismUnitA}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="18" y="198" width="32" height="14" uuid="54e51057-0194-4013-94bd-19d02e89bc89"/>
+				<reportElement x="18" y="198" width="32" height="14" uuid="54e51057-0194-4013-94bd-19d02e89bc89">
+					<printWhenExpression><![CDATA[$F{microbiologyResult.organismA} != null && !$F{microbiologyResult.organismA}.isEmpty()]]></printWhenExpression>
+				</reportElement>
 				<box>
 					<pen lineWidth="0.25"/>
 				</box>
@@ -574,6 +578,7 @@
 			<textField>
 				<reportElement x="426" y="212" width="112" height="14" uuid="ed799024-23d6-4fc7-a7de-2bedbde14a0f">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$F{microbiologyResult.organismUnitB} != null && !$F{microbiologyResult.organismUnitB}.isEmpty()]]></printWhenExpression>
 				</reportElement>
 				<box leftPadding="2">
 					<pen lineWidth="0.25"/>
@@ -586,6 +591,7 @@
 			<textField>
 				<reportElement x="50" y="212" width="376" height="14" uuid="dd2a591e-a656-4e2c-a1c8-17e950c06ffa">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$F{microbiologyResult.organismB} != null && !$F{microbiologyResult.organismB}.isEmpty()]]></printWhenExpression>
 				</reportElement>
 				<box leftPadding="2">
 					<pen lineWidth="0.25"/>
@@ -596,7 +602,9 @@
 				<textFieldExpression><![CDATA[$F{microbiologyResult.organismB}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="18" y="212" width="32" height="14" uuid="1d0bbf31-08f6-44e6-84ab-60a983c17e08"/>
+				<reportElement x="18" y="212" width="32" height="14" uuid="1d0bbf31-08f6-44e6-84ab-60a983c17e08">
+					<printWhenExpression><![CDATA[$F{microbiologyResult.organismB} != null && !$F{microbiologyResult.organismB}.isEmpty()]]></printWhenExpression>
+				</reportElement>
 				<box>
 					<pen lineWidth="0.25"/>
 				</box>
@@ -608,6 +616,7 @@
 			<textField>
 				<reportElement x="426" y="226" width="112" height="14" uuid="87b518fd-cbc1-4806-bbc4-5b57ddec0335">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$F{microbiologyResult.organismUnitC} != null && !$F{microbiologyResult.organismUnitC}.isEmpty()]]></printWhenExpression>
 				</reportElement>
 				<box leftPadding="2">
 					<pen lineWidth="0.25"/>
@@ -620,6 +629,7 @@
 			<textField>
 				<reportElement x="50" y="226" width="376" height="14" uuid="2741aeff-a818-470a-8c1f-dba56a224826">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$F{microbiologyResult.organismC} != null && !$F{microbiologyResult.organismC}.isEmpty()]]></printWhenExpression>
 				</reportElement>
 				<box leftPadding="2">
 					<pen lineWidth="0.25"/>
@@ -630,7 +640,9 @@
 				<textFieldExpression><![CDATA[$F{microbiologyResult.organismC}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="18" y="226" width="32" height="14" uuid="98c629c9-6583-4f6a-aa10-ee8ef6ff5615"/>
+				<reportElement x="18" y="226" width="32" height="14" uuid="98c629c9-6583-4f6a-aa10-ee8ef6ff5615">
+					<printWhenExpression><![CDATA[$F{microbiologyResult.organismC} != null && !$F{microbiologyResult.organismC}.isEmpty()]]></printWhenExpression>
+				</reportElement>
 				<box>
 					<pen lineWidth="0.25"/>
 				</box>
@@ -845,7 +857,7 @@
 				</graphicElement>
 			</line>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Transparent" x="421" y="114" width="144" height="52" uuid="7c519592-a861-42ae-aafb-99971a1db022">
+				<reportElement positionType="Float" mode="Transparent" x="421" y="62" width="144" height="104" uuid="7c519592-a861-42ae-aafb-99971a1db022">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -856,7 +868,7 @@
 				<textFieldExpression><![CDATA[$F{signatory}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="120" y="90" width="266" height="30" uuid="a6ebfde5-98bf-4e57-90e9-922e5be6ce6d">
+				<reportElement x="125" y="0" width="266" height="30" uuid="a6ebfde5-98bf-4e57-90e9-922e5be6ce6d">
 					<printWhenExpression><![CDATA[$F{comments} != null && !$F{comments}.isEmpty()]]></printWhenExpression>
 				</reportElement>
 				<box leftPadding="2" rightPadding="0"/>
@@ -866,7 +878,7 @@
 				<textFieldExpression><![CDATA[$F{comments}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="18" y="90" width="102" height="30" uuid="4377f653-01f7-4c53-ad6b-7de6b1ff88f1">
+				<reportElement x="23" y="0" width="102" height="30" uuid="4377f653-01f7-4c53-ad6b-7de6b1ff88f1">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<printWhenExpression><![CDATA[$F{comments} != null && !$F{comments}.isEmpty()]]></printWhenExpression>
@@ -880,7 +892,7 @@
 				<text><![CDATA[Comment:]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="120" y="130" width="266" height="30" uuid="cd6727f1-dc1b-4f84-b5d7-2a9c0cf68640">
+				<reportElement x="125" y="32" width="266" height="30" uuid="cd6727f1-dc1b-4f84-b5d7-2a9c0cf68640">
 					<printWhenExpression><![CDATA[$F{interpretation} != null && !$F{interpretation}.isEmpty()]]></printWhenExpression>
 				</reportElement>
 				<box leftPadding="2" rightPadding="0"/>
@@ -890,7 +902,7 @@
 				<textFieldExpression><![CDATA[$F{interpretation}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="18" y="130" width="102" height="30" uuid="cb9f8a0c-8c35-4c30-88a8-298e8d82f96d">
+				<reportElement x="23" y="32" width="102" height="30" uuid="cb9f8a0c-8c35-4c30-88a8-298e8d82f96d">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<printWhenExpression><![CDATA[$F{interpretation} != null && !$F{interpretation}.isEmpty()]]></printWhenExpression>

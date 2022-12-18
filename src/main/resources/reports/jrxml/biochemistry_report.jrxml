@@ -477,7 +477,7 @@
 				<text><![CDATA[Invoice No]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="404" y="28" width="96" height="14" uuid="fd39ab2d-a19f-4a46-8ba1-9a8e8df32dd4"/>
+				<reportElement x="404" y="28" width="126" height="14" uuid="fd39ab2d-a19f-4a46-8ba1-9a8e8df32dd4"/>
 				<box leftPadding="2" rightPadding="0"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="SansSerif" size="8" isBold="true"/>
@@ -651,8 +651,8 @@
 				</textElement>
 				<text><![CDATA[Comment:]]></text>
 			</staticText>
-			<textField isBlankWhenNull="true">
-				<reportElement x="102" y="90" width="266" height="30" uuid="4e0440e5-ebe2-4f2f-9e41-c5110f13ce90">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement stretchType="ElementGroupHeight" x="102" y="90" width="266" height="30" uuid="4e0440e5-ebe2-4f2f-9e41-c5110f13ce90">
 					<printWhenExpression><![CDATA[$F{comments} != null && !$F{comments}.isEmpty()]]></printWhenExpression>
 				</reportElement>
 				<box leftPadding="2" rightPadding="0"/>
@@ -662,7 +662,7 @@
 				<textFieldExpression><![CDATA[$F{comments}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="0" y="130" width="102" height="30" uuid="afe20f17-ea78-467f-bdc5-2238fc460f66">
+				<reportElement x="0" y="125" width="102" height="30" uuid="afe20f17-ea78-467f-bdc5-2238fc460f66">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<printWhenExpression><![CDATA[$F{interpretation} != null && !$F{interpretation}.isEmpty()]]></printWhenExpression>
@@ -675,8 +675,8 @@
 				</textElement>
 				<text><![CDATA[Interpretation:]]></text>
 			</staticText>
-			<textField isBlankWhenNull="true">
-				<reportElement x="102" y="130" width="266" height="30" uuid="a10d3153-b7ac-450c-b947-924e62937a8e">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="102" y="125" width="266" height="30" uuid="a10d3153-b7ac-450c-b947-924e62937a8e">
 					<printWhenExpression><![CDATA[$F{interpretation} != null && !$F{interpretation}.isEmpty()]]></printWhenExpression>
 				</reportElement>
 				<box leftPadding="2" rightPadding="0"/>
