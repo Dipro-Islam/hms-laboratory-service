@@ -399,7 +399,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
 
     @Override
     public boolean updatePrint(String patientTestDetailId) {
-        PatientTestDetail patientTestDetail = patientTestDetailRepository.findById(patientTestDetailId).orElseThrow(() -> new NotFoundException("Patient couldn't found " + patientTestDetailId));
+        PatientTestDetail patientTestDetail = patientTestDetailRepository.findById(patientTestDetailId).orElseThrow(() -> new NotFoundException("Patient test detail couldn't found " + patientTestDetailId));
         patientTestDetail.setPrintedAt(LocalDateTime.now());
 //        patientTestDetail.setPrintedBy()
         patientTestDetail.setPrintedCount(null != patientTestDetail.getPrintedCount() ? patientTestDetail.getPrintedCount() + 1 : 1);

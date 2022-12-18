@@ -101,7 +101,7 @@ public class PatientTestDetailController {
     }
 
     @PutMapping("/update-print")
-    public ResponseEntity<ApiResponse<Boolean>> updatePrintStatus(@RequestBody String patientTestDetailId) {
+    public ResponseEntity<ApiResponse<Boolean>> updatePrintStatus(@RequestParam String patientTestDetailId) {
         return apiResponseEntityFactory.getResponse(patientTestDetailService.updatePrint(patientTestDetailId));
     }
 }
