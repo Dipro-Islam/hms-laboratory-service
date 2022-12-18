@@ -543,7 +543,7 @@
 		<band height="160" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<componentElement>
-				<reportElement stretchType="ElementGroupBottom" x="0" y="0" width="545" height="80" uuid="b9373b3f-4b7a-42d9-b543-4cbaf233f744">
+				<reportElement stretchType="ElementGroupBottom" x="0" y="0" width="545" height="65" uuid="b9373b3f-4b7a-42d9-b543-4cbaf233f744">
 					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
 					<property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
 					<property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
@@ -683,7 +683,7 @@
 				</jr:table>
 			</componentElement>
 			<staticText>
-				<reportElement x="1" y="122" width="102" height="30" uuid="3538c1b7-0e2a-400c-8f75-345a03518842">
+				<reportElement positionType="Float" x="1" y="122" width="102" height="30" uuid="3538c1b7-0e2a-400c-8f75-345a03518842">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<printWhenExpression><![CDATA[$F{interpretation} != null && !$F{interpretation}.isEmpty()]]></printWhenExpression>
@@ -697,7 +697,7 @@
 				<text><![CDATA[Interpretation:]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="103" y="90" width="266" height="30" uuid="ea75913a-777f-4ce6-9810-73ecfe4baf11">
+				<reportElement positionType="Float" x="103" y="90" width="377" height="30" uuid="ea75913a-777f-4ce6-9810-73ecfe4baf11">
 					<printWhenExpression><![CDATA[$F{comments} != null && !$F{comments}.isEmpty()]]></printWhenExpression>
 				</reportElement>
 				<box leftPadding="2" rightPadding="0"/>
@@ -707,7 +707,7 @@
 				<textFieldExpression><![CDATA[$F{comments}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="1" y="90" width="102" height="30" uuid="a34c120e-2a49-4663-89a4-b97181cd27b8">
+				<reportElement positionType="Float" x="1" y="90" width="102" height="30" uuid="a34c120e-2a49-4663-89a4-b97181cd27b8">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<printWhenExpression><![CDATA[$F{comments} != null && !$F{comments}.isEmpty()]]></printWhenExpression>
@@ -721,7 +721,7 @@
 				<text><![CDATA[Comment:]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="103" y="122" width="266" height="30" uuid="69863196-b386-49d2-a906-6083d9c0b400">
+				<reportElement positionType="Float" x="103" y="122" width="377" height="30" uuid="69863196-b386-49d2-a906-6083d9c0b400">
 					<printWhenExpression><![CDATA[$F{interpretation} != null && !$F{interpretation}.isEmpty()]]></printWhenExpression>
 				</reportElement>
 				<box leftPadding="2" rightPadding="0"/>
