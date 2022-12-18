@@ -20,7 +20,7 @@
 	</subDataset>
 	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
 	<parameter name="TEST_RESULTS_DATA" class="java.util.List"/>
-	<parameter name="patientTestResultProjectionTwos" class="java.util.Collection"/>
+	<parameter name="patientTestResultProjections" class="java.util.Collection"/>
 	<parameter name="reportTitle" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[]]>
@@ -479,7 +479,7 @@
 			<textField isBlankWhenNull="true">
 				<reportElement x="0" y="27" width="139" height="14" uuid="21025b83-f0d0-4e1b-bcc9-b2920a779d23"/>
 				<box leftPadding="2" rightPadding="0"/>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
+				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="SansSerif" size="8" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{reportUUID}]]></textFieldExpression>
@@ -487,7 +487,7 @@
 			<textField isBlankWhenNull="true">
 				<reportElement x="404" y="28" width="139" height="14" uuid="2c19c133-a3cf-49ef-98ab-5a360443b479"/>
 				<box leftPadding="2" rightPadding="0"/>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
+				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="SansSerif" size="8" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{invoiceNcId}]]></textFieldExpression>
@@ -530,12 +530,12 @@
 		<band height="160" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<componentElement>
-				<reportElement stretchType="ElementGroupBottom" x="0" y="0" width="545" height="80" uuid="b9373b3f-4b7a-42d9-b543-4cbaf233f744">
+				<reportElement stretchType="ElementGroupBottom" x="0" y="0" width="545" height="65" uuid="b9373b3f-4b7a-42d9-b543-4cbaf233f744">
 					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
 				</reportElement>
 				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
-					<datasetRun subDataset="pathDataSet" uuid="1fcafccd-0e5a-4b80-a779-510fc30ba7a3">
-						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{patientTestResultProjectionTwos})]]></dataSourceExpression>
+					<datasetRun subDataset="pathDataSet" uuid="4d146745-c5e9-4546-b717-be297d1f5ec9">
+						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{patientTestResultProjections})]]></dataSourceExpression>
 					</datasetRun>
 					<jr:columnGroup width="545" uuid="6296ce82-ae3a-47dc-8a93-b6cad1481eaa">
 						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Columns [3]"/>
@@ -544,10 +544,12 @@
 							<jr:groupHeader groupName="Group1">
 								<jr:cell height="30" rowSpan="1">
 									<textField isBlankWhenNull="true">
-										<reportElement x="0" y="0" width="545" height="30" uuid="d2a8c31b-e78c-439d-ba55-2522d778e3e7"/>
+										<reportElement x="0" y="0" width="545" height="30" uuid="d2a8c31b-e78c-439d-ba55-2522d778e3e7">
+											<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+										</reportElement>
 										<box leftPadding="8"/>
 										<textElement textAlignment="Left" verticalAlignment="Middle">
-											<font fontName="SansSerif" size="12" isBold="false" isUnderline="true"/>
+											<font fontName="SansSerif" size="10" isBold="false" isUnderline="true"/>
 										</textElement>
 										<textFieldExpression><![CDATA[$F{attributeGroupName}]]></textFieldExpression>
 									</textField>
@@ -670,7 +672,7 @@
 				</jr:table>
 			</componentElement>
 			<textField isBlankWhenNull="true">
-				<reportElement x="102" y="130" width="266" height="30" uuid="524e1ebb-d96c-4d49-b317-ba7b740e3734">
+				<reportElement positionType="Float" x="102" y="122" width="266" height="30" uuid="524e1ebb-d96c-4d49-b317-ba7b740e3734">
 					<printWhenExpression><![CDATA[$F{interpretation} != null && !$F{interpretation}.isEmpty()]]></printWhenExpression>
 				</reportElement>
 				<box leftPadding="2" rightPadding="0"/>
@@ -680,7 +682,7 @@
 				<textFieldExpression><![CDATA[$F{interpretation}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="0" y="90" width="102" height="30" uuid="795fdd5c-5a74-45fb-b9c7-18c976e8ed57">
+				<reportElement positionType="Float" x="0" y="90" width="102" height="30" uuid="795fdd5c-5a74-45fb-b9c7-18c976e8ed57">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<printWhenExpression><![CDATA[$F{comments} != null && !$F{comments}.isEmpty()]]></printWhenExpression>
@@ -694,7 +696,7 @@
 				<text><![CDATA[Comment:]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="102" y="90" width="266" height="30" uuid="8524dcb1-6863-4dc5-be8c-16b6ce0670f1">
+				<reportElement positionType="Float" x="102" y="90" width="266" height="30" uuid="8524dcb1-6863-4dc5-be8c-16b6ce0670f1">
 					<printWhenExpression><![CDATA[$F{comments} != null && !$F{comments}.isEmpty()]]></printWhenExpression>
 				</reportElement>
 				<box leftPadding="2" rightPadding="0"/>
@@ -704,7 +706,7 @@
 				<textFieldExpression><![CDATA[$F{comments}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="0" y="130" width="102" height="30" uuid="6989fefd-52ec-4a3c-89c7-b4bed9852adb">
+				<reportElement positionType="Float" x="0" y="122" width="102" height="30" uuid="6989fefd-52ec-4a3c-89c7-b4bed9852adb">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<printWhenExpression><![CDATA[$F{interpretation} != null && !$F{interpretation}.isEmpty()]]></printWhenExpression>

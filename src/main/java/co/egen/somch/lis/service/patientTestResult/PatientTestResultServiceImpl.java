@@ -329,9 +329,9 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
             patientTestDto.setComments(patientTestDetailDto.getComment());
             patientTestDto.setInterpretation(patientTestDetailDto.getInterpretation());
 
-            patientTestDto.setCollectedAtStr(DateUtility.getStringFromDateTime(patientTestDetailDto.getCollectedAt(), "dd-MM-yy hh:mm a"));
-            patientTestDto.setReceivedAtStr(DateUtility.getStringFromDateTime(patientTestDetailDto.getReceivedAt(), "dd-MM-yy hh:mm a"));
-            patientTestDto.setFinalizedAtStr(DateUtility.getStringFromDateTime(patientTestDetailDto.getFinalizedAt(), "dd-MM-yy hh:mm a"));
+            patientTestDto.setCollectedAtStr(DateUtility.getStringFromDateTime(patientTestDetailDto.getCollectedAt(), "dd/MM/yy hh:mm a"));
+            patientTestDto.setReceivedAtStr(DateUtility.getStringFromDateTime(patientTestDetailDto.getReceivedAt(), "dd/MM/yy hh:mm a"));
+            patientTestDto.setFinalizedAtStr(DateUtility.getStringFromDateTime(patientTestDetailDto.getFinalizedAt(), "dd/MM/yy hh:mm a"));
 
             patientTestDto.setReportUUID(patientTestDetailDto.getReportUUID());
         }
