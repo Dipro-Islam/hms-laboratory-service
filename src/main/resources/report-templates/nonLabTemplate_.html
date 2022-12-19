@@ -301,17 +301,19 @@
 				</div>
 				
 			</div>
-	
-			<hr>
-			
-		    <div class="page-count-dateTime float-left margin-top">
-		      Printing Date & Time : <span th:text="${#dates.format(#dates.createNow(), 'dd MMM yyyy HH:mm a')}"> : 01-06- 2019 09:42 AM</span>
-		    </div>
-		    
-		    <div class="page-count float-right margin-top">
-		        Page <span id="pagenumber"></span> of <span id="pagecount"></span>
-		    </div>
-		    
+			<div th:if="${data.includeHeaderFooter}" style="width: 100%">
+				<hr>
+				<div class="page-count-dateTime float-left margin-top left" style="width: 40%">
+					Printing Date & Time : <span th:text="${#dates.format(#dates.createNow(), 'dd MMM yyyy hh:mm a')}"> : 01-06- 2019 09:42 AM</span>
+				</div>
+				<div class="page-count float-right margin-top right"  style="width: 40%">
+					Provided By: eGeneration Ltd. & MARS
+				</div>
+				<div class="page-count float-right margin-top center"  style="width: 18%">
+					Page No: <span id="pagenumber"></span> of <span id="pagecount"></span>
+				</div>
+			</div>
+			<div th:if="${data.includeHeaderFooter==false}" style="width: 100%; height: 50px;"></div>
         </div>
     </body>
 

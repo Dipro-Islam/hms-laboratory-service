@@ -37,5 +37,6 @@ public class ReportDto {
     private String preparedByName;
     private String verifiedByName;
     private String finalizedByName;
+    private boolean includeHeaderFooter=true;
 
 }
