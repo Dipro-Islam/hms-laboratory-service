@@ -13,15 +13,15 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class ReportPrintController {
 
-    private final ReportPrintService reportPrintService;
+  private final ReportPrintService reportPrintService;
 
-    @GetMapping("/print")
-    public ResponseEntity<byte[]> printReport(@RequestParam("id") String id) {
-        try {
-            return reportPrintService.generateRadiologyReport(id);
-        } catch (Exception e) {
-            log.error("Error in printing report {}", e.getMessage());
-            return null;
-        }
+  @GetMapping("/print")
+  public ResponseEntity<byte[]> printReport(@RequestParam String id, @RequestParam boolean headerFooter) {
+    try {
+      return reportPrintService.generateReport(id, headerFooter);
+    } catch (Exception e) {
+      log.error("Error in printing report {}", e.getMessage());
+      return null;
     }
+  }
 }

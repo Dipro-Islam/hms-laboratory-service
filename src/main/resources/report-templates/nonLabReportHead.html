@@ -1,11 +1,13 @@
 <div th:fragment="nonLabReportHead">
     <table>
-        <tr>
+        <tr th:if="${data.includeHeaderFooter}">
             <td class="center" style="padding: 0;" colspan="3">
                 <img th:src="${image}" style="height:50px;"/>
                 <p th:text="${data.hospitalName}" style="font-size: 20px; font-weight: bold;">Sylhet MAG Osmani Medical College</p>
                 <p th:text="${data.hospitalAddress}" style="font-size: 15px; font-weight: normal;">Medical College Rd, Sylhet</p>
             </td>
+        </tr>
+        <tr th:if="${data.includeHeaderFooter==false}" style="height: 80px;">
         </tr>
         <tr>
             <td class="left">
