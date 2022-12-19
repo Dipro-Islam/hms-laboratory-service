@@ -81,6 +81,7 @@ public class TestItemTransformSetupService {
   public static TestDetailForBillingDto toTestDetailForBillingDto(TestItem testItem, TestDetailForBillingDto dto) {
     return dto.setTestId(testItem.getId())
             .setId(testItem.getId())
+            .setItemId(testItem.getItemId())
             .setTestName(testItem.getItemName())
             .setTestCode(testItem.getTestItemCode())
             .setDepartmentType(DepartmentCategoryEnum.PATHOLOGY.getValue())
