@@ -13,6 +13,7 @@ public class TestDetailForBillingDto {
     private String id;
     private String testId;
     private String testCode;
+    private String itemId;
     private String testName;
     private String departmentType;
     private String departmentId;
