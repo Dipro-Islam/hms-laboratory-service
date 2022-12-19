@@ -48,8 +48,8 @@ import co.egen.somch.lis.utils.Utils;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
-import lombok.AllArgsConstructor;
 import lombok.Builder;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperCompileManager;
@@ -64,7 +64,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
 import java.io.InputStream;
-import java.security.PublicKey;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.ArrayList;
@@ -78,7 +77,7 @@ import java.util.Optional;
 
 @Slf4j
 @Service
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class PatientTestResultServiceImpl implements PatientTestResultService {
     private final PatientTestResultRepository patientTestResultRepository;
     private final EntityManager entityManager;
@@ -425,19 +424,23 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         PatientTestDetail patientTestDetailFromDB = new PatientTestDetail();
         TestItem testItem = null;
 //        null == patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().get(0).getId() &&
-        if (null != patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().get(0).getPatientTestDetailId())
-            patientTestDetailFromDB = patientTestDetailRepository.findById(patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().get(0).getPatientTestDetailId()).orElseThrow(() -> new NotFoundException("Patient Test Result", "", patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().get(0).getPatientTestDetailId()));
-        if (patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().size() > 0 && null != patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().get(0).getItemId()) {
-            testItem = testItemRepository.findById(patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().get(0).getItemId()).orElse(null);
-        }
+
 
         for (PatientTestResultEntryItemDto patientTestResultEntryItemDto : patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList()) {
+            if (null != patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().get(0).getPatientTestDetailId())
+                patientTestDetailFromDB = patientTestDetailRepository.findById(patientTestResultEntryItemDto.getPatientTestDetailId()).orElseThrow(() -> new NotFoundException("Patient Test Result", "", patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().get(0).getPatientTestDetailId()));
+
+            if (patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().size() > 0 && null != patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().get(0).getItemId()) {
+                testItem = testItemRepository.findById(patientTestResultEntryItemDto.getItemId()).orElse(null);
+            }
             PatientTestResult patientTestResult =
                     null != patientTestResultEntryItemDto.getId() ?
                             patientTestResultRepository.findById(patientTestResultEntryItemDto.getId()).orElseThrow(() -> new NotFoundException("Patient Test Result", "", patientTestResultEntryItemDto.getId()))
                             : new PatientTestResult();
             if (null != patientTestResultEntryItemDto.getItemId()) {
                 patientTestResult.setTestItem(testItem);
+                if (null != testItem.getItemId())
+                    log.info("Test Item Set  id : {} , name : {} ", testItem.getItemId(), testItem.getItemName());
             }
 
             patientTestResult.setResult(patientTestResultEntryItemDto.getResult());
