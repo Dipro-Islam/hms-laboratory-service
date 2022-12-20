@@ -1,5 +1,6 @@
 package co.egen.somch.lis.controller;
 
+import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.PatientTestDto;
@@ -8,10 +9,12 @@ import co.egen.somch.lis.service.patientTest.PatientTestService;
 import javassist.bytecode.DuplicateMemberException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.ObjectUtils;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
+import java.util.List;
 
 @RestController
 @RequestMapping(path = "/patient-test")
@@ -54,5 +57,18 @@ public class PatientTestController {
     @PostMapping("/search-patient-test")
     public ResponseEntity<ApiResponse<PatientTestDto>> searchPatientTest(@RequestBody PatientTestDto patientTestDto) {
         return apiResponseEntityFactory.getResponse(patientTestService.searchPatientTest(patientTestDto));
+    }
+
+    @PutMapping("/cancel-patient-test-details")
+    public ResponseEntity<ApiResponse<List<String>>> cancelPatientTest(@RequestBody List<String> invoiceDetailIdList) {
+        if (ObjectUtils.isEmpty(invoiceDetailIdList)) {
+            throw new RuntimeException("Cancellation Invoice Detail Id list cannot be empty");
+        }
+        var cancelledInvoiceDetailList = patientTestService.cancelBilling(invoiceDetailIdList);
+        if (cancelledInvoiceDetailList.size() > 0) {
+            return apiResponseEntityFactory.updateResponse("Listed item(s) has been cancelled", cancelledInvoiceDetailList);
+        } else {
+            return apiResponseEntityFactory.updateResponse("There is no invoice item to be cancelled");
+        }
     }
 }
