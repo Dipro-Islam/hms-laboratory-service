@@ -3,6 +3,7 @@ package co.egen.somch.lis.proxy.billingService;
 import co.egen.somch.common.dto.billing_service.InvoiceDetailDto;
 import co.egen.somch.common.feign.FeignProxyConfig;
 import co.egen.somch.common.feign.LaboratoryMicroServiceUsingFeignApi;
+import co.egen.somch.common.feign.RadiologyMicroServiceUsingFeignApi;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.lis.dto.InvoiceDto;
 import co.egen.somch.lis.proxy.registrationService.RegistrationAPIFallbackFactory;
@@ -24,4 +25,7 @@ public interface BillingApi {
 
     @PostMapping(LaboratoryMicroServiceUsingFeignApi.BillingAPISApproveDraftBillItemS)
     ResponseEntity<ApiResponse<List<InvoiceDetailDto>>> approveDraftBillItems(@RequestBody List<String> invoiceDetailIdList);
+
+    @PostMapping(RadiologyMicroServiceUsingFeignApi.BillingServiceAPIPerformedItems)
+    ResponseEntity<ApiResponse<List<InvoiceDetailDto>>> performedBillItems(@RequestBody List<String> invoiceDetailIdList);
 }

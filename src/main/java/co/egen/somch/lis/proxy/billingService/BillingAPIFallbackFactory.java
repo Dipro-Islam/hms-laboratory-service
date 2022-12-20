@@ -30,6 +30,11 @@ public class BillingAPIFallbackFactory implements FallbackFactory<BillingApi> {
             public ResponseEntity<ApiResponse<List<InvoiceDetailDto>>> approveDraftBillItems(List<String> invoiceDetailIdList) {
                 return apiResponseEntityFactory.errorResponse("Draft approval Billing Invoice-service Error");
             }
+
+            @Override
+            public ResponseEntity<ApiResponse<List<InvoiceDetailDto>>> performedBillItems(List<String> invoiceDetailIdList) {
+                return apiResponseEntityFactory.errorResponse("Performed items-service Error");
+            }
         };
     }
 }
