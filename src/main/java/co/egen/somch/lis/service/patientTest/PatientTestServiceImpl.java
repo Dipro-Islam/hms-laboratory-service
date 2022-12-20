@@ -1,6 +1,7 @@
 package co.egen.somch.lis.service.patientTest;
 
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.lis.dto.PatientTestDto;
 import co.egen.somch.lis.entity.PatientTest;
@@ -14,6 +15,8 @@ import co.egen.somch.lis.entity.QTestItemAttribute;
 import co.egen.somch.lis.entity.QTestItemAttributeGroup;
 import co.egen.somch.lis.entity.QTestReferenceValue;
 import co.egen.somch.lis.entity.QTestSample;
+import co.egen.somch.lis.enums.PathologyStatusEnum;
+import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.projection.PatientTestDetailForResultProjection;
 import co.egen.somch.lis.projection.PatientTestResultProjectionTwo;
 import co.egen.somch.lis.projection.QPatientTestDetailForResultProjection;
@@ -40,6 +43,7 @@ import org.springframework.stereotype.Service;
 import javax.persistence.EntityManager;
 import javax.transaction.Transactional;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
@@ -55,6 +59,7 @@ public class PatientTestServiceImpl implements PatientTestService {
     private final EntityManager entityManager;
     private final PatientTestDetailRepository patientTestDetailRepository;
     private final BillingSupport billingSupport;
+    private final CurrentEmployeeProvider currentEmployeeProvider;
 
     @Transactional
     @Override
@@ -474,6 +479,28 @@ public class PatientTestServiceImpl implements PatientTestService {
                     .orderBy(qPatientTestDetail.reportUUID.desc())
                     .fetchFirst();
         }
+    }
+    @Override
+    public List<String> cancelBilling(List<String> invoiceDetailIdList) {
+
+        QPatientTestDetail ptd = QPatientTestDetail.patientTestDetail;
+        BooleanBuilder bb = new BooleanBuilder();
+        bb.and(ptd.invoiceDetailId.in(invoiceDetailIdList));
+        BooleanBuilder bb1 = new BooleanBuilder();
+        bb1.or(ptd.status.eq(PathologyStatusEnum.PENDING.getValue()));
+        bb1.or(ptd.status.eq(PathologyStatusEnum.SAMPLE_COLLECTION.getValue()));
+        bb1.or(ptd.status.eq(PathologyStatusEnum.SAMPLE_RECEIVED.getValue()));
+        bb.and(bb1);
+
+        var patientTestDetailIterable = patientTestDetailRepository.findAll(bb);
+
+        patientTestDetailIterable.forEach(patientTestDetail -> patientTestDetail
+                .setCanceled(Integer.getInteger(StatusEnum.CANCELED.getValue()))
+                .setCanceledBy(currentEmployeeProvider.getCurrentEmployee().getId())
+                .setCanceledAt(LocalDateTime.now()));
+
+        var patientTestDetailList = patientTestDetailRepository.saveAll(patientTestDetailIterable);
+        return patientTestDetailList.stream().map(PatientTestDetail::getInvoiceDetailId).collect(Collectors.toList());
     }
 
 }

@@ -74,6 +74,9 @@ public class PatientTestDetail extends Auditable {
     @Column(name = "status")
     private Integer status;
 
+    @Column(name = "canceled")
+    private Integer canceled;
+
     @Column(name = "canceled_by")
     private String canceledBy;
 

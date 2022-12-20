@@ -13,7 +13,9 @@ public enum StatusEnum {
     DATA_IS_NOT_FOUND("Data is not found!"),
     UPDATE_SUCCESSFULLY("Update successfully!"),
     ERROR("ERROR!"),
-    ONLY_LAB_ID_IS_WORKING_HERE("Only lab id is working here!");
+    ONLY_LAB_ID_IS_WORKING_HERE("Only lab id is working here!"),
+
+    CANCELED("1");
 
     private final String value;
 

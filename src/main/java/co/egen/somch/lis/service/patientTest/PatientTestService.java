@@ -30,4 +30,6 @@ public interface PatientTestService {
     void generatingUUIDForSameDepartmentReports(String patientTestId);
 
     List<PatientTestResultProjectionTwo> getPatientTestByReportByUUIDForMicrobiology(PathologyReportRequestDto pathologyReportRequestDto);
+
+    List<String> cancelBilling(List<String> invoiceDetailIdList);
 }
