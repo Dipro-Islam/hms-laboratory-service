@@ -26,6 +26,6 @@ public interface BillingApi {
     @PostMapping(LaboratoryMicroServiceUsingFeignApi.BillingAPISApproveDraftBillItemS)
     ResponseEntity<ApiResponse<List<InvoiceDetailDto>>> approveDraftBillItems(@RequestBody List<String> invoiceDetailIdList);
 
-    @PostMapping(RadiologyMicroServiceUsingFeignApi.BillingServiceAPIPerformedItems)
+    @PostMapping(LaboratoryMicroServiceUsingFeignApi.BillingServiceAPIPerformedItems)
     ResponseEntity<ApiResponse<List<InvoiceDetailDto>>> performedBillItems(@RequestBody List<String> invoiceDetailIdList);
 }
