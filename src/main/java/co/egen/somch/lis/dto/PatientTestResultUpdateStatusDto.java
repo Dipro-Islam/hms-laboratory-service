@@ -23,4 +23,7 @@ public class PatientTestResultUpdateStatusDto {
     String receivedByEmployeeId;
     String reportDeliveredByEmployeeId;
     String reportPrintByEmployeeId;
+    String reportGroup;
+    String departmentId;
+    String reportUUID;
 }
