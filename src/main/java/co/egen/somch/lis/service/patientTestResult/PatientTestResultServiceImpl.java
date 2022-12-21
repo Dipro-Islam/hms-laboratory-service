@@ -1,7 +1,9 @@
 package co.egen.somch.lis.service.patientTestResult;
 
+import co.egen.somch.common.dto.billing_service.InvoiceDetailDto;
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.enums.registration_service.ReportResourceEnum;
+import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.lis.dto.MicrobiologyReportObjDto;
 import co.egen.somch.lis.dto.PatientTestDetailDto;
@@ -29,6 +31,7 @@ import co.egen.somch.lis.projection.PatientTestResultEntryProjection;
 import co.egen.somch.lis.projection.PatientTestResultProjectionTwo;
 import co.egen.somch.lis.projection.QPathologyReportRequestProjection;
 import co.egen.somch.lis.projection.QPatientTestResultEntryProjection;
+import co.egen.somch.lis.proxy.support.BillingSupport;
 import co.egen.somch.lis.proxy.support.RegistrationSupport;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
 import co.egen.somch.lis.repository.PatientTestResultRepository;
@@ -74,6 +77,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Service
@@ -90,6 +94,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
     private final MicrobiologyResultService microbiologyResultService;
     private final TestItemRepository testItemRepository;
     private final ReportResourceService reportResourceService;
+    private final BillingSupport billingSupport;
 
     @Override
     public PatientTestResultDto savePatientTestResult(PatientTestResultDto patientTestResultDto) {
@@ -203,6 +208,9 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
             log.info("Updating with patient test detail id : {} ", patientTestResultEntryProjection.getPatientTestDetailId());
             patientTestResultUpdateStatusDto.setPatientTestDetailId(patientTestResultEntryProjection.getPatientTestDetailId());
             patientTestDetailList.add(updatePatientTestDetailStatus(patientTestResultUpdateStatusDto));
+        }
+        if(!billingSupport.performedBillItems(patientTestDetailList.stream().map(PatientTestDetail::getInvoiceDetailId).collect(Collectors.toList()))) {
+            throw new RuntimeException("Billing perform throw exception!");
         }
     }
 
