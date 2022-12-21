@@ -190,8 +190,24 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
     }
 
     @Override
+    @Transactional
     public void patientTestDetailStatusUpdate(PatientTestResultUpdateStatusDto patientTestResultUpdateStatusDto) {
+        List<PatientTestDetail> patientTestDetailList = new ArrayList<>();
         log.info("Request to update patientTestDetailStatusUpdate");
+        ResultEntryFetchDto dto = new ResultEntryFetchDto();
+        dto.setDepartmentId(patientTestResultUpdateStatusDto.getDepartmentId());
+        dto.setReportGroup(Integer.parseInt(patientTestResultUpdateStatusDto.getReportGroup()));
+        dto.setReportUUID(patientTestResultUpdateStatusDto.getReportUUID());
+
+        for (PatientTestResultEntryProjection patientTestResultEntryProjection : getAllPatientTestResultDetail(dto)) {
+            log.info("Updating with patient test detail id : {} ", patientTestResultEntryProjection.getPatientTestDetailId());
+            patientTestResultUpdateStatusDto.setPatientTestDetailId(patientTestResultEntryProjection.getPatientTestDetailId());
+            patientTestDetailList.add(updatePatientTestDetailStatus(patientTestResultUpdateStatusDto));
+        }
+    }
+
+    private PatientTestDetail updatePatientTestDetailStatus(PatientTestResultUpdateStatusDto patientTestResultUpdateStatusDto) {
+        log.info("Updating with patient test detail id : {} ", patientTestResultUpdateStatusDto.getPatientTestDetailId());
         PatientTestDetail patientTestDetail = patientTestDetailRepository.findById(patientTestResultUpdateStatusDto.getPatientTestDetailId())
                 .orElseThrow(() -> new NotFoundException("Patient Test detail", "id", patientTestResultUpdateStatusDto.getPatientTestDetailId()));
         if (PathologyStatusEnum.RESULT_ENTRY.equals(patientTestResultUpdateStatusDto.getSampleCollectionStatus())) {
@@ -221,7 +237,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         }
         log.info("Setting patient test detail status to " + patientTestResultUpdateStatusDto.getSampleCollectionStatus().getValue());
         patientTestDetail.setStatus(patientTestResultUpdateStatusDto.getSampleCollectionStatus().getValue());
-        patientTestDetailRepository.save(patientTestDetail);
+        return patientTestDetailRepository.save(patientTestDetail);
     }
 
     @Override
@@ -239,7 +255,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
 
             }
             patientTestDetailList.forEach(patientTestDetail -> {
-                patientTestDetailStatusUpdate(PatientTestResultUpdateStatusDto.builder().patientTestDetailId(patientTestDetail.getId()).sampleCollectionStatus(reportStatusUpdateDto.getSampleCollectionStatus()).build());
+                updatePatientTestDetailStatus(PatientTestResultUpdateStatusDto.builder().patientTestDetailId(patientTestDetail.getId()).sampleCollectionStatus(reportStatusUpdateDto.getSampleCollectionStatus()).build());
             });
             if (Objects.equals(patientTestDetailList.iterator().next().getStatus(), PathologyStatusEnum.REPORT_RECEIVED.getValue()))
                 return "Report Successfully Received";
