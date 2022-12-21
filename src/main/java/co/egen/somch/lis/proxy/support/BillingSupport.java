@@ -27,4 +27,10 @@ public class BillingSupport {
         assert response != null;
         return response.getMessage().contains("Success");
     }
+
+    public Boolean performedBillItems(List<String> invoiceDetailIdList){
+        ApiResponse<List<InvoiceDetailDto>> response=billingApi.performedBillItems(invoiceDetailIdList).getBody();
+        assert response != null;
+        return response.getMessage().contains("Success");
+    }
 }
