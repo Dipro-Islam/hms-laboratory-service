@@ -173,7 +173,9 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
         }
         SampleCollection sampleCollection = sampleCollectionRepository.findByBarcodeUid(barcode);
         if (Objects.nonNull(sampleCollection)) {
-            List<PatientTestDetail> patientTestDetails = patientTestDetailRepository.findBySampleCollectionId(sampleCollection.getId());
+            List<PatientTestDetail> patientTestDetails = patientTestDetailRepository.findBySampleCollectionId(sampleCollection.getId()).stream()
+                    .filter(patientTestDetail -> patientTestDetail.getCanceled()!=1).collect(Collectors.toList());
+
             if (patientTestDetails.size() > 0) {
                 patientTestDetails.forEach(patientTestDetail -> {
                     patientTestDetail.setReceivedBy(currentEmployeeProvider.getCurrentEmployee().getId());

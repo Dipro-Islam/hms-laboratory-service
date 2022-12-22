@@ -32,13 +32,15 @@ public class ResultEntryProjection {
     private String barcode;
     private String departmentInd;
 
+    private Integer canceled;
+
     @QueryProjection
     public ResultEntryProjection(
             String patientTestDetailId, String patientId, String patientName,
             String admissionId, String invoiceNo, String testName,
             String departmentName, String analyzerName, String prescriptionId,
             Integer status, Integer generateType, String departmentId,
-            String reportUUID, Integer reportGroup, String barcode, String departmentInd) {
+            String reportUUID, Integer reportGroup, String barcode, String departmentInd, Integer canceled) {
         this.patientTestDetailId = patientTestDetailId;
         this.patientId = patientId;
         this.patientName = patientName;
@@ -55,5 +57,6 @@ public class ResultEntryProjection {
         this.reportGroup = reportGroup;
         this.barcode = barcode;
         this.departmentInd = departmentInd;
+        this.canceled = canceled;
     }
 }

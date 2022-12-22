@@ -37,6 +37,7 @@ public class PatientTestDetailProjection {
     private String containerName;
     private String containerId;
     private Integer status;
+    private Integer canceled;
     private String patientId;
     private String gender;
     private String patientName;
@@ -81,7 +82,7 @@ public class PatientTestDetailProjection {
     @QueryProjection
     public PatientTestDetailProjection(String id, String patientTestId, String invoiceNo, String invoiceId, String prescriptionId, String admissionId, LocalDate dob, String testName, String testItemId, String departmentName, String departmentId, String specimen, String testSampleId, String containerName, String containerId, Integer status, String patientId, String gender, String patientName, LocalDateTime invoiceDate, LocalDateTime deliveryDate, LocalDateTime finalizationDate, Integer urgentFlag, Integer urgentReportTime, Integer normalReportTime, String barcode, String sampleCollectionId, String testItemCode, LocalDateTime collectedDate, String collectedBy,
                                        String interpretation, String comments, String testMethod,
-                                       String finalizedBy, String verifiedBy, String preparedBy, LocalDateTime preparedDate, LocalDateTime verifiedDate) {
+                                       String finalizedBy, String verifiedBy, String preparedBy, LocalDateTime preparedDate, LocalDateTime verifiedDate, Integer canceled) {
         this.id = id;
         this.patientTestId = patientTestId;
         this.invoiceNo = invoiceNo;
@@ -120,6 +121,7 @@ public class PatientTestDetailProjection {
         this.preparedBy = preparedBy;
         this.preparedDate = preparedDate;
         this.verifiedDate = verifiedDate;
+        this.canceled = canceled;
 
 
     }
@@ -127,7 +129,7 @@ public class PatientTestDetailProjection {
 
     @QueryProjection
 
-    public PatientTestDetailProjection(String patientTestId, String invoiceNo, String invoiceId, String prescriptionId, String admissionId, LocalDate dob, String testName, String testItemId, String departmentName, String departmentId, String specimen, String testSampleId, String containerName, String containerId, Integer status, String patientId, String gender, String patientName, LocalDateTime invoiceDate, LocalDateTime deliveryDate, LocalDateTime finalizationDate, Integer urgentFlag, Integer urgentReportTime, Integer normalReportTime, String barcode, String sampleCollectionId, String testItemCode) {
+    public PatientTestDetailProjection(String patientTestId, String invoiceNo, String invoiceId, String prescriptionId, String admissionId, LocalDate dob, String testName, String testItemId, String departmentName, String departmentId, String specimen, String testSampleId, String containerName, String containerId, Integer status, String patientId, String gender, String patientName, LocalDateTime invoiceDate, LocalDateTime deliveryDate, LocalDateTime finalizationDate, Integer urgentFlag, Integer urgentReportTime, Integer normalReportTime, String barcode, String sampleCollectionId, String testItemCode, Integer canceled) {
         this.patientTestId = patientTestId;
         this.invoiceNo = invoiceNo;
         this.invoiceId = invoiceId;
@@ -155,5 +157,6 @@ public class PatientTestDetailProjection {
         this.barcode = barcode;
         this.sampleCollectionId = sampleCollectionId;
         this.testItemCode = testItemCode;
+        this.canceled = canceled;
     }
 }
