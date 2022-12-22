@@ -190,7 +190,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
                 patientTestDetailRepository.saveAll(patientTestDetailsWithoutCancel);
                 return StatusEnum.SAMPLE_RECEIVED.getValue();
             } else if (patientTestDetailsCancelList.size()>0){
-                return StatusEnum.THIS_ITEM_IS_CANCEL.getValue();
+                return StatusEnum.THIS_ITEM_IS_CANCELED.getValue();
             }
         }
         return StatusEnum.ONLY_LAB_ID_IS_WORKING_HERE.getValue();

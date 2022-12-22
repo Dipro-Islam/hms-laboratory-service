@@ -14,7 +14,7 @@ public enum StatusEnum {
     UPDATE_SUCCESSFULLY("Update successfully!"),
     ERROR("ERROR!"),
     ONLY_LAB_ID_IS_WORKING_HERE("Only lab id is working here!"),
-    THIS_ITEM_IS_CANCEL("This item is cancel!"),
+    THIS_ITEM_IS_CANCELED("This item is canceled!"),
 
     CANCELED("1");
 
