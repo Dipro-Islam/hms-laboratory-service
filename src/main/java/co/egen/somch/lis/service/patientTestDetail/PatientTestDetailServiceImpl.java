@@ -154,7 +154,8 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                 qPatientTestDetail.verifiedBy,
                 qPatientTestDetail.preparedBy,
                 qPatientTestDetail.preparedAt,
-                qPatientTestDetail.verifiedAt
+                qPatientTestDetail.verifiedAt,
+                qPatientTestDetail.canceled
         )).fetchFirst();
     }
 
@@ -247,7 +248,8 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                         qPatientTestDetail.verifiedBy,
                         qPatientTestDetail.preparedBy,
                         qPatientTestDetail.preparedAt,
-                        qPatientTestDetail.verifiedAt
+                        qPatientTestDetail.verifiedAt,
+                        qPatientTestDetail.canceled
                 )).fetch();
         return new PageImpl<>(patientTestDetailProjections, pageable, query.fetchCount());
     }
@@ -301,7 +303,8 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                         qPatientTestDetail.reportUUID,
                         qTestItem.reportGroup,
                         qSampleCollection.barcodeUid,
-                        qPatientTestDetail.departmentInd
+                        qPatientTestDetail.departmentInd,
+                        qPatientTestDetail.canceled
                 )).fetch();
         return new PageImpl<>(resultEntryProjectionList, pageable, patientTestDetailJPAQuery.fetchCount());
 

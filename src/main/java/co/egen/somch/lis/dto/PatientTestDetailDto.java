@@ -45,6 +45,8 @@ public class PatientTestDetailDto extends SearchDto {
     //(0=pending, 1=sample_collection, 2=sample_received, 3=result entry, 4=report verified, 5= report finalized, 6= report addendum, 7=report_printed, 8=report_delivered)
     private Integer status;
 
+    private Integer canceled;
+
     private String canceledBy;
 
     private LocalDateTime canceledAt;

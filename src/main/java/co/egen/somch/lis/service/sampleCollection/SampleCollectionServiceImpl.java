@@ -174,14 +174,23 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
         SampleCollection sampleCollection = sampleCollectionRepository.findByBarcodeUid(barcode);
         if (Objects.nonNull(sampleCollection)) {
             List<PatientTestDetail> patientTestDetails = patientTestDetailRepository.findBySampleCollectionId(sampleCollection.getId());
-            if (patientTestDetails.size() > 0) {
-                patientTestDetails.forEach(patientTestDetail -> {
+
+            List<PatientTestDetail> patientTestDetailsWithoutCancel = patientTestDetails.stream()
+                    .filter(patientTestDetail -> patientTestDetail.getCanceled()!=1).collect(Collectors.toList());
+
+            List<PatientTestDetail> patientTestDetailsCancelList = patientTestDetails.stream()
+                    .filter(patientTestDetail -> patientTestDetail.getCanceled()==1).collect(Collectors.toList());
+
+            if (patientTestDetailsWithoutCancel.size() > 0) {
+                patientTestDetailsWithoutCancel.forEach(patientTestDetail -> {
                     patientTestDetail.setReceivedBy(currentEmployeeProvider.getCurrentEmployee().getId());
                     patientTestDetail.setReceivedAt(LocalDateTime.now());
                     patientTestDetail.setStatus(PathologyStatusEnum.SAMPLE_RECEIVED.getValue());
                 });
-                patientTestDetailRepository.saveAll(patientTestDetails);
+                patientTestDetailRepository.saveAll(patientTestDetailsWithoutCancel);
                 return StatusEnum.SAMPLE_RECEIVED.getValue();
+            } else if (patientTestDetailsCancelList.size()>0){
+                return StatusEnum.THIS_ITEM_IS_CANCELED.getValue();
             }
         }
         return StatusEnum.ONLY_LAB_ID_IS_WORKING_HERE.getValue();
