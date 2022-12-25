@@ -14,4 +14,8 @@ public interface AnalyzerRepository extends JpaRepository<Analyzer, String>,
     List<Analyzer> findAllByEnabled(Boolean enabled);
     Optional<Analyzer> findByAnalyzerName(String analyzerName);
     Optional<Analyzer> findByIdNotContainingAndAnalyzerName(String id, String analyzerName);
+
+    Optional<Analyzer> findFirstByAnalyzerName(String analyzerName);
+    Optional<Analyzer> findFirstByAnalyzerUid(String analyzerUid);
+
 }

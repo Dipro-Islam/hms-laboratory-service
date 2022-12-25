@@ -25,4 +25,5 @@ public class TestItemAttributeDto {
     private Integer graphInd;
     private Integer hidePermanent;
     private Boolean enabled;
+    private String measurementUnit;
 }

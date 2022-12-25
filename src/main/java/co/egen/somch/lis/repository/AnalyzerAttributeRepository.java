@@ -13,4 +13,8 @@ public interface AnalyzerAttributeRepository extends JpaRepository<AnalyzerAttri
     Optional<AnalyzerAttribute> findByAnalyzerAttributeName(String analyzerAttributeName);
 
     Optional<AnalyzerAttribute> findByIdNotContainingAndAnalyzerAttributeName(String id, String analyzerAttributeName);
+
+    Optional<AnalyzerAttribute> findFirstByAnalyzerAttributeCode(String analyzerAttributeCode);
+    Optional<AnalyzerAttribute> findFirstByAnalyzerAttributeName(String analyzerAttributeName);
+
 }
