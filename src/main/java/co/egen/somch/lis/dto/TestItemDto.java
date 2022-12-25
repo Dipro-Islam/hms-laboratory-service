@@ -30,6 +30,7 @@ public class TestItemDto {
     private Integer urgentReportTime;
     private String sampleCollectionNote;
     private Boolean enabled;
+    private Integer reportGroup;
     private List<TestItemAttributeDto> testItemAttributeDtoList;
     private List<AnalyzerAttributeAligningDto> analyzerAttributeAligningDtoList;
     private List<PatientTestDetailDto> patientTestDetailDtoList;

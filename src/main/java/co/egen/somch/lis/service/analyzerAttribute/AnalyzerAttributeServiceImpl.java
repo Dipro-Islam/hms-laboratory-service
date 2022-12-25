@@ -33,6 +33,13 @@ public class AnalyzerAttributeServiceImpl implements AnalyzerAttributeService {
 
     @Override
     public AnalyzerAttributeDto saveAnalyzerAttribute(AnalyzerAttributeDto analyzerAttributeDto) {
+
+        if (analyzerAttributeRepository.findFirstByAnalyzerAttributeCode(analyzerAttributeDto.getAnalyzerAttributeCode()).isPresent()) {
+            throw new IllegalArgumentException(String.format("[%s] Analyzer attribute code already exist", analyzerAttributeDto.getAnalyzerAttributeCode()));
+        }
+        if (analyzerAttributeRepository.findFirstByAnalyzerAttributeName(analyzerAttributeDto.getAnalyzerAttributeName()).isPresent()) {
+            throw new IllegalArgumentException(String.format("[%s] Analyzer attribute name already exist", analyzerAttributeDto.getAnalyzerAttributeName()));
+        }
         AnalyzerAttribute analyzerAttribute = analyzerAttributeRepository.save(AnalyzerAttributeTransformService.toAnalyzerAttribute(new AnalyzerAttribute(), analyzerAttributeDto));
         analyzerAttribute.setEnabled(analyzerAttributeDto.getEnabled());
         return AnalyzerAttributeTransformService.toAnalyzerAttributeDto(new AnalyzerAttributeDto(), analyzerAttribute);
@@ -44,6 +51,16 @@ public class AnalyzerAttributeServiceImpl implements AnalyzerAttributeService {
         if (analyzerAttributeOptional.isEmpty()) {
             throw new NotFoundException(String.format("Analyzer Attribute is not found with id [%s]", analyzerAttributeDto.getId()));
         }
+
+        if (analyzerAttributeRepository.findFirstByAnalyzerAttributeName(analyzerAttributeDto.getAnalyzerAttributeName()).isPresent() &&
+                !analyzerAttributeDto.getAnalyzerAttributeName().equals(analyzerAttributeOptional.get().getAnalyzerAttributeName())) {
+            throw new IllegalArgumentException(String.format("[%s] Analyzer attribute name already exist", analyzerAttributeOptional.get().getAnalyzerAttributeName()));
+        }
+        if (analyzerAttributeRepository.findFirstByAnalyzerAttributeCode(analyzerAttributeDto.getAnalyzerAttributeCode()).isPresent() &&
+                !analyzerAttributeDto.getAnalyzerAttributeCode().equals(analyzerAttributeOptional.get().getAnalyzerAttributeCode())) {
+            throw new IllegalArgumentException(String.format("[%s] Analyzer attribute code already exist", analyzerAttributeOptional.get().getAnalyzerAttributeCode()));
+        }
+
         AtomicReference<AnalyzerAttribute> analyzerAttributeAtom = new AtomicReference<>();
         analyzerAttributeOptional.ifPresent(analyzer -> {
             AnalyzerAttribute analyzerAttribute = AnalyzerAttributeTransformService.toAnalyzerAttribute(analyzerAttributeOptional.get(), analyzerAttributeDto);

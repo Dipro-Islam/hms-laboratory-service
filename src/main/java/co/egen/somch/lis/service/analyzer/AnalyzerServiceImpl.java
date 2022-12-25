@@ -28,6 +28,14 @@ public class AnalyzerServiceImpl implements AnalyzerService {
 
     @Override
     public AnalyzerDto saveAnalyzer(AnalyzerDto analyzerDto) {
+
+        if (analyzerRepository.findFirstByAnalyzerName(analyzerDto.getAnalyzerName()).isPresent()) {
+            throw new IllegalArgumentException(String.format("[%s] Analyzer name already exist", analyzerDto.getAnalyzerName()));
+        }
+        if (analyzerRepository.findFirstByAnalyzerUid(analyzerDto.getAnalyzerUid()).isPresent()) {
+            throw new IllegalArgumentException(String.format("[%s] Analyzer UID already exist", analyzerDto.getAnalyzerUid()));
+        }
+
         Analyzer analyzer = analyzerRepository.save(AnalyzerTransformService.toAnalyzer(new Analyzer(), analyzerDto));
         analyzer.setEnabled(analyzerDto.getEnabled());
         return AnalyzerTransformService.toAnalyzerDto(new AnalyzerDto(), analyzer);
@@ -38,6 +46,14 @@ public class AnalyzerServiceImpl implements AnalyzerService {
         Optional<Analyzer> analyzerOptional = analyzerRepository.findById(analyzerDto.getId());
         if (analyzerOptional.isEmpty()) {
             throw new NotFoundException(String.format("Analyzer is not found with id [%s]", analyzerDto.getId()));
+        }
+        if (analyzerRepository.findFirstByAnalyzerName(analyzerDto.getAnalyzerName()).isPresent() &&
+                !analyzerDto.getAnalyzerName().equals(analyzerOptional.get().getAnalyzerName())) {
+            throw new IllegalArgumentException(String.format("[%s] Analyzer name already exist", analyzerDto.getAnalyzerName()));
+        }
+        if (analyzerRepository.findFirstByAnalyzerUid(analyzerDto.getAnalyzerUid()).isPresent() &&
+                !analyzerDto.getAnalyzerUid().equals(analyzerOptional.get().getAnalyzerUid())) {
+            throw new IllegalArgumentException(String.format("[%s] Analyzer UID already exist", analyzerDto.getAnalyzerUid()));
         }
         AtomicReference<Analyzer> analyzerAtom = new AtomicReference<>();
         analyzerOptional.ifPresent(analyzer -> {
