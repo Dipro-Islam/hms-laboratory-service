@@ -194,6 +194,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         )).fetch();
     }
 
+    //todo check transactional , uniqueness , get multiple and save multiple at once
     @Override
     @Transactional
     public void patientTestDetailStatusUpdate(PatientTestResultUpdateStatusDto patientTestResultUpdateStatusDto) {

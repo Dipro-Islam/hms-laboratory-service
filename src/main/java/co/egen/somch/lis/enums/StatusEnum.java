@@ -15,7 +15,7 @@ public enum StatusEnum {
     ERROR("ERROR!"),
     ONLY_LAB_ID_IS_WORKING_HERE("Only lab id is working here!"),
     THIS_ITEM_IS_CANCELED("This item is canceled!"),
-
+    NOT_CANCELED("0"),
     CANCELED("1");
 
     private final String value;

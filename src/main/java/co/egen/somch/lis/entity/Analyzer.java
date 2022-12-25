@@ -16,8 +16,11 @@ import javax.persistence.Table;
 import javax.persistence.UniqueConstraint;
 import java.util.List;
 
+// todo first remove duplicate data then do uniqueConstraints
 @Entity
-@Table(name = "lis_analyzer", uniqueConstraints = {@UniqueConstraint(name = "uk_lis_test_analyzer_analyzer_name", columnNames = {"analyzer_name"})})
+@Table(name = "lis_analyzer"/*,
+  uniqueConstraints = {@UniqueConstraint(name = "uk_lis_test_analyzer_analyzer_name", columnNames = {"analyzer_name"})}*/
+)
 @Data
 @NoArgsConstructor
 @Accessors(chain = true)

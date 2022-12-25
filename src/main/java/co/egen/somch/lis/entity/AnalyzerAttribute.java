@@ -15,12 +15,13 @@ import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 import javax.persistence.UniqueConstraint;
 
+// todo first remove duplicate data then do uniqueConstraints
 @Entity
-@Table(name = "lis_analyzer_attribute",
+@Table(name = "lis_analyzer_attribute"/*,
         uniqueConstraints = {
                 @UniqueConstraint(name = "uk_lis_analyzer_attribute_analyzer_attribute_name",
                         columnNames = {"analyzer_attribute_name"})
-        })
+        }*/)
 @Data
 @NoArgsConstructor
 @Accessors(chain = true)
@@ -51,7 +52,6 @@ public class AnalyzerAttribute extends Auditable {
     private String normalRange;
 
     public AnalyzerAttribute(String id) {
-
         this.id = id;
     }
 }
