@@ -74,7 +74,7 @@ public class PatientTestServiceImpl implements PatientTestService {
 
         patientTest.getPatientTestDetailList().forEach(patientTestDetail -> {
             patientTestDetail.setPatientTest(new PatientTest().setId(patientTestId));
-            patientTestDetail.setCanceled(Integer.getInteger(StatusEnum.NOT_CANCELED.getValue()));
+            patientTestDetail.setCanceled(Integer.parseInt(StatusEnum.NOT_CANCELED.getValue()));
         });
 
         patientTestDetailRepository.saveAll(patientTest.getPatientTestDetailList());
@@ -496,7 +496,7 @@ public class PatientTestServiceImpl implements PatientTestService {
         var patientTestDetailIterable = patientTestDetailRepository.findAll(bb);
 
         patientTestDetailIterable.forEach(patientTestDetail -> patientTestDetail
-                .setCanceled(Integer.getInteger(StatusEnum.CANCELED.getValue()))
+                .setCanceled(Integer.parseInt(StatusEnum.CANCELED.getValue()))
                 .setCanceledBy(currentEmployeeProvider.getCurrentEmployee().getId())
                 .setCanceledAt(LocalDateTime.now()));
 
