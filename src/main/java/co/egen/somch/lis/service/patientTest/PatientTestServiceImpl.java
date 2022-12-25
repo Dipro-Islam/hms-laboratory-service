@@ -74,6 +74,7 @@ public class PatientTestServiceImpl implements PatientTestService {
 
         patientTest.getPatientTestDetailList().forEach(patientTestDetail -> {
             patientTestDetail.setPatientTest(new PatientTest().setId(patientTestId));
+            patientTestDetail.setCanceled(Integer.getInteger(StatusEnum.NOT_CANCELED.getValue()));
         });
 
         patientTestDetailRepository.saveAll(patientTest.getPatientTestDetailList());
