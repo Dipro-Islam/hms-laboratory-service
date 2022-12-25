@@ -33,6 +33,7 @@ public class BillingAPIFallbackFactory implements FallbackFactory<BillingApi> {
 
             @Override
             public ResponseEntity<ApiResponse<List<InvoiceDetailDto>>> performedBillItems(List<String> invoiceDetailIdList) {
+
                 return apiResponseEntityFactory.errorResponse("Performed items-service Error");
             }
         };
