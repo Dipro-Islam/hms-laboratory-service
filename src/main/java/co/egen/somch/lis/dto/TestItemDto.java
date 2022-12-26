@@ -35,7 +35,7 @@ public class TestItemDto {
     private Integer laboratoryInd;
     private Integer pathologyInd;
     private Integer bloodBankInd;
-    private String testSubTemplate;
+    private String subTemplateId;
     private ReportTemplateEnum templateName;
     private List<TestItemAttributeDto> testItemAttributeDtoList;
     private List<AnalyzerAttributeAligningDto> analyzerAttributeAligningDtoList;

@@ -1,5 +1,6 @@
 package co.egen.somch.lis.controller;
 
+import co.egen.somch.common.exception.BadRequestHandler;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.TestDetailBillingRequestDto;
@@ -25,7 +26,8 @@ import java.util.List;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping(path = "/test-item-setup")
-public class TestItemSetupController {
+public class TestItemSetupController extends BadRequestHandler {
+
     private final TestItemSetupService testItemSetupService;
     private final ApiResponseEntityFactory apiResponseEntityFactory;
     private final ApiResponseEntityFactory responseFactory;

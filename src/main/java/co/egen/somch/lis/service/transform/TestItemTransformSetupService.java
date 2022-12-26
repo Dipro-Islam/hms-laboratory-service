@@ -57,6 +57,7 @@ public class TestItemTransformSetupService {
             .setPathologyInd(testItemDto.getPathologyInd())
             .setBloodBankInd(testItemDto.getBloodBankInd())
             .setUrgentReportTime(testItemDto.getUrgentReportTime())
+            .setSubTemplateId(testItemDto.getSubTemplateId())
             .setSampleCollectionNote(testItemDto.getSampleCollectionNote());
   }
 
