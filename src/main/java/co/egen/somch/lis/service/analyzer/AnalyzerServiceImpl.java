@@ -1,6 +1,8 @@
 package co.egen.somch.lis.service.analyzer;
 
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.model.ApiResponse;
+import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.AnalyzerDto;
 import co.egen.somch.lis.entity.Analyzer;
 import co.egen.somch.lis.repository.AnalyzerRepository;
@@ -25,6 +27,7 @@ import java.util.concurrent.atomic.AtomicReference;
 public class AnalyzerServiceImpl implements AnalyzerService {
 
     private final AnalyzerRepository analyzerRepository;
+    private final ApiResponseEntityFactory apiResponseEntityFactory;
 
     @Override
     public AnalyzerDto saveAnalyzer(AnalyzerDto analyzerDto) {
@@ -108,5 +111,34 @@ public class AnalyzerServiceImpl implements AnalyzerService {
     public boolean isAlreadyAnalyzerAvailable(AnalyzerDto analyzerDto) {
         if(analyzerRepository.findByIdNotContainingAndAnalyzerName(analyzerDto.getId(), analyzerDto.getAnalyzerName()).isPresent()) return true;
         return false;
+    }
+
+    public String  analyzerSaveValidation(AnalyzerDto analyzerDto) {
+
+        if (analyzerRepository.findFirstByAnalyzerName(analyzerDto.getAnalyzerName()).isPresent()) {
+            return String.format("[%s] Analyzer name already exist", analyzerDto.getAnalyzerName());
+        }
+        if (analyzerRepository.findFirstByAnalyzerUid(analyzerDto.getAnalyzerUid()).isPresent()) {
+            return String.format("[%s] Analyzer UID already exist", analyzerDto.getAnalyzerUid());
+        }
+        return null;
+    }
+
+    public String  analyzerUpdateValidation(AnalyzerDto analyzerDto) {
+
+        Optional<Analyzer> analyzerOptional = analyzerRepository.findById(analyzerDto.getId());
+        if (analyzerOptional.isEmpty()) {
+            throw new NotFoundException(String.format("Analyzer is not found with id [%s]", analyzerDto.getId()));
+        }
+        if (analyzerRepository.findFirstByAnalyzerName(analyzerDto.getAnalyzerName()).isPresent() &&
+                !analyzerDto.getAnalyzerName().equalsIgnoreCase(analyzerOptional.get().getAnalyzerName())) {
+            return String.format("[%s] Analyzer name already exist", analyzerDto.getAnalyzerName());
+        }
+        if (analyzerRepository.findFirstByAnalyzerUid(analyzerDto.getAnalyzerUid()).isPresent() &&
+                !analyzerDto.getAnalyzerUid().equalsIgnoreCase(analyzerOptional.get().getAnalyzerUid())) {
+            return String.format("[%s] Analyzer UID already exist", analyzerDto.getAnalyzerUid());
+        }
+        return null;
+
     }
 }

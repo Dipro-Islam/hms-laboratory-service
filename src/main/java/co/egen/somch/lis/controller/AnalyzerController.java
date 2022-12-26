@@ -1,5 +1,6 @@
 package co.egen.somch.lis.controller;
 
+import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.AnalyzerDto;
@@ -7,6 +8,7 @@ import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.service.analyzer.AnalyzerService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -34,8 +36,9 @@ public class AnalyzerController {
     public ResponseEntity<ApiResponse<AnalyzerDto>> save(
       @Valid @RequestBody AnalyzerDto analyzerDto) {
         log.info("Saving analyzer", analyzerDto);
-        if(analyzerService.isAlreadyAnalyzerAvailable(analyzerDto.getAnalyzerName())) {
-            return apiResponseEntityFactory.conflict("Analyzer Name already exist!");
+        String message = analyzerService.analyzerSaveValidation(analyzerDto);
+        if(StringUtils.isNotBlank(message)) {
+            return apiResponseEntityFactory.conflict(message);
         } else {
             return apiResponseEntityFactory.saveResponse(
                     StatusEnum.SAVE_SUCCESSFULLY.getValue(), analyzerService.saveAnalyzer(analyzerDto));
@@ -44,9 +47,10 @@ public class AnalyzerController {
 
     @PutMapping()
     public ResponseEntity<ApiResponse<AnalyzerDto>> update(@Valid @RequestBody AnalyzerDto analyzerDto) {
-        if (false) {
-//        if(analyzerService.isAlreadyAnalyzerAvailable(analyzerDto.getAnalyzerName())) {
-            return apiResponseEntityFactory.conflict("Analyzer Name already exist!");
+
+        String message = analyzerService.analyzerUpdateValidation(analyzerDto);
+        if (StringUtils.isNotBlank(message)) {
+            return apiResponseEntityFactory.conflict(message);
         } else {
             return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(),
                     analyzerService.updateAnalyzer(analyzerDto));

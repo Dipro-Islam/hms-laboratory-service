@@ -32,31 +32,31 @@ public class TestTemplate extends Auditable  {
     private String id;
 
     @Column(name = "template_name")
-    private String templateName;
+    private String templateName;     //subTemplateName
 
     @Column(name = "template_description")
-    private String templateDescription;
-
-    @Column(name = "result_entry_form")
-    private String resultEntryForm;
-
-    @Column(name = "report_print_file")
-    private String reportPrintFile;
+    private String templateDescription; //subTemplateDescription
+//
+//    @Column(name = "result_entry_form")
+//    private String resultEntryForm;  //todo remove
+//
+//    @Column(name = "report_print_file")
+//    private String reportPrintFile;//todo remove
 
     @Column(name = "report_title")
-    private String reportTitle;
+    private String reportTitle;  //subTemplateTitle
 
-    @Column(name = "test_method")
-    private String testMethod;
-
-    @Column(name = "interpretation")
-    private String interpretation;
-
-    @Column(name = "report_comment")
-    private String reportComment;
+//    @Column(name = "test_method")
+//    private String testMethod; //todo remove
+//
+//    @Column(name = "interpretation")
+//    private String interpretation;//todo remove
+//
+//    @Column(name = "report_comment")
+//    private String reportComment; //todo remove
 
     @Column(name = "parent_id")
-    private String parentId;
+    private String parentId;  //templateEnumKey
 
     @OneToMany(mappedBy = "testTemplate", fetch = FetchType.LAZY)
     private List<TestItem> testItemList;

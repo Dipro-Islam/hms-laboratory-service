@@ -1,6 +1,6 @@
 package co.egen.somch.lis.enums;
 
-public enum PathologyReportName {
+public enum ReportTemplateEnum {
     HAEMATOLOGY("haematology"),
     SEROLOGY("serology"),
     BIOCHEMISTRY("biochemistry"),
@@ -10,7 +10,7 @@ public enum PathologyReportName {
 
     private final String value;
 
-    PathologyReportName(String value) {
+    ReportTemplateEnum(String value) {
         this.value = value;
     }
 

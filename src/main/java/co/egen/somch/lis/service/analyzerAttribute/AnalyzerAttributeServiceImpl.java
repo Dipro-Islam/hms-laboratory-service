@@ -2,6 +2,8 @@ package co.egen.somch.lis.service.analyzerAttribute;
 
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.lis.dto.AnalyzerAttributeDto;
+import co.egen.somch.lis.dto.AnalyzerDto;
+import co.egen.somch.lis.entity.Analyzer;
 import co.egen.somch.lis.entity.AnalyzerAttribute;
 import co.egen.somch.lis.entity.QAnalyzerAttribute;
 import co.egen.somch.lis.projection.AnalyzerAttributeProjection;
@@ -136,5 +138,35 @@ public class AnalyzerAttributeServiceImpl implements AnalyzerAttributeService {
             return true;
         }
         return false;
+    }
+
+    public String  analyzerSaveValidation(AnalyzerAttributeDto analyzerAttributeDto) {
+
+        if (analyzerAttributeRepository.findFirstByAnalyzerAttributeCode(analyzerAttributeDto.getAnalyzerAttributeCode()).isPresent()) {
+            throw new IllegalArgumentException(String.format("[%s] Analyzer attribute code already exist", analyzerAttributeDto.getAnalyzerAttributeCode()));
+        }
+        if (analyzerAttributeRepository.findFirstByAnalyzerAttributeName(analyzerAttributeDto.getAnalyzerAttributeName()).isPresent()) {
+            throw new IllegalArgumentException(String.format("[%s] Analyzer attribute name already exist", analyzerAttributeDto.getAnalyzerAttributeName()));
+        }
+        return null;
+    }
+
+    public String  analyzerUpdateValidation(AnalyzerAttributeDto analyzerAttributeDto) {
+
+        Optional<AnalyzerAttribute> analyzerAttributeOptional = analyzerAttributeRepository.findById(analyzerAttributeDto.getId());
+        if (analyzerAttributeOptional.isEmpty()) {
+            throw new NotFoundException(String.format("Analyzer Attribute is not found with id [%s]", analyzerAttributeDto.getId()));
+        }
+
+        if (analyzerAttributeRepository.findFirstByAnalyzerAttributeName(analyzerAttributeDto.getAnalyzerAttributeName()).isPresent() &&
+                !analyzerAttributeDto.getAnalyzerAttributeName().equals(analyzerAttributeOptional.get().getAnalyzerAttributeName())) {
+            throw new IllegalArgumentException(String.format("[%s] Analyzer attribute name already exist", analyzerAttributeOptional.get().getAnalyzerAttributeName()));
+        }
+        if (analyzerAttributeRepository.findFirstByAnalyzerAttributeCode(analyzerAttributeDto.getAnalyzerAttributeCode()).isPresent() &&
+                !analyzerAttributeDto.getAnalyzerAttributeCode().equals(analyzerAttributeOptional.get().getAnalyzerAttributeCode())) {
+            throw new IllegalArgumentException(String.format("[%s] Analyzer attribute code already exist", analyzerAttributeOptional.get().getAnalyzerAttributeCode()));
+        }
+        return null;
+
     }
 }

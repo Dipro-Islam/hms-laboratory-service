@@ -14,4 +14,6 @@ public interface AnalyzerService {
     List<AnalyzerDto> findAllAnalyzer(Boolean enabled);
     boolean isAlreadyAnalyzerAvailable(String analyzerName);
     boolean isAlreadyAnalyzerAvailable(AnalyzerDto analyzerDto);
+    String analyzerSaveValidation(AnalyzerDto analyzerDto);
+    String analyzerUpdateValidation(AnalyzerDto analyzerDto);
 }

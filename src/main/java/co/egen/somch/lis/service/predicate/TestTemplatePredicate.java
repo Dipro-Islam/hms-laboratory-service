@@ -14,9 +14,9 @@ public class TestTemplatePredicate {
         if (null != testTemplateSearchDto.getGlobalSearchText() && StringUtils.isNotBlank(testTemplateSearchDto.getGlobalSearchText())) {
             BooleanBuilder storeBB = new BooleanBuilder();
             storeBB.or(qTestTemplate.templateName.like("%" + testTemplateSearchDto.getGlobalSearchText() + "%"))
-                    .or(qTestTemplate.reportTitle.like("%" + testTemplateSearchDto.getGlobalSearchText() + "%"))
-                    .or(qTestTemplate.resultEntryForm.like("%" + testTemplateSearchDto.getGlobalSearchText() + "%"))
-                    .or(qTestTemplate.reportPrintFile.like("%" + testTemplateSearchDto.getGlobalSearchText() + "%"));
+                    .or(qTestTemplate.reportTitle.like("%" + testTemplateSearchDto.getGlobalSearchText() + "%"));
+//                    .or(qTestTemplate.resultEntryForm.like("%" + testTemplateSearchDto.getGlobalSearchText() + "%"))
+//                    .or(qTestTemplate.reportPrintFile.like("%" + testTemplateSearchDto.getGlobalSearchText() + "%"));
 
             b.and(storeBB);
         } else {
@@ -32,12 +32,12 @@ public class TestTemplatePredicate {
             }
             if (null != testTemplateSearchDto.getResultEntryForm() && StringUtils.isNotBlank(testTemplateSearchDto.getResultEntryForm())) {
                 BooleanBuilder storeBB = new BooleanBuilder();
-                storeBB.and(qTestTemplate.resultEntryForm.like("%" + testTemplateSearchDto.getResultEntryForm() + "%"));
+//                storeBB.and(qTestTemplate.resultEntryForm.like("%" + testTemplateSearchDto.getResultEntryForm() + "%"));
                 b.and(storeBB);
             }
             if (null != testTemplateSearchDto.getReportPrintFile() && StringUtils.isNotBlank(testTemplateSearchDto.getReportPrintFile())) {
                 BooleanBuilder storeBB = new BooleanBuilder();
-                storeBB.and(qTestTemplate.reportPrintFile.like("%" + testTemplateSearchDto.getReportPrintFile() + "%"));
+//                storeBB.and(qTestTemplate.reportPrintFile.like("%" + testTemplateSearchDto.getReportPrintFile() + "%"));
                 b.and(storeBB);
             }
         }

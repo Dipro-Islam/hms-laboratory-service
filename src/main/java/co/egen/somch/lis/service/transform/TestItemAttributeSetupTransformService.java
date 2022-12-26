@@ -42,6 +42,7 @@ public class TestItemAttributeSetupTransformService {
                 .setTestItemAttributeGroup(StringUtils.isNotBlank(testItemAttributeDto.getAttributeGroupId()) ? new TestItemAttributeGroup().setId(testItemAttributeDto.getAttributeGroupId()): null)
                 .setDefaultValue(testItemAttributeDto.getDefaultValue())
                 .setResultUnit(testItemAttributeDto.getResultUnit())
+                .setMeasurementUnit(testItemAttribute.getMeasurementUnit())
                 .setNormalRange(testItemAttributeDto.getNormalRange())
                 .setShowInd(testItemAttributeDto.getShowInd())
                 .setGraphInd(testItemAttributeDto.getGraphInd())

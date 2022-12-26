@@ -8,6 +8,7 @@ import co.egen.somch.lis.projection.AnalyzerAttributeProjection;
 import co.egen.somch.lis.service.analyzerAttribute.AnalyzerAttributeService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -27,8 +28,9 @@ public class AnalyzerAttributeController {
     @PostMapping()
     public ResponseEntity<ApiResponse<AnalyzerAttributeDto>> save(@Valid @RequestBody AnalyzerAttributeDto analyzerAttributeDto) {
         log.info("Saving analyzer attribute", analyzerAttributeDto);
-        if(analyzerAttributeService.isAlreadyAnalyzerAttributeExistByAnalyzerName(analyzerAttributeDto.getAnalyzerAttributeName())) {
-            return apiResponseEntityFactory.conflict("Analyzer Attribute Name already exist!");
+        String message = analyzerAttributeService.analyzerSaveValidation(analyzerAttributeDto);
+        if(StringUtils.isNotBlank(message)) {
+            return apiResponseEntityFactory.conflict(message);
         } else {
             return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), analyzerAttributeService.saveAnalyzerAttribute(analyzerAttributeDto));
         }
@@ -37,12 +39,13 @@ public class AnalyzerAttributeController {
     @PutMapping()
     public ResponseEntity<ApiResponse<AnalyzerAttributeDto>> update(@Valid @RequestBody AnalyzerAttributeDto analyzerAttributeDto) {
         log.info("Saving analyzer attribute", analyzerAttributeDto);
-        /*if(analyzerAttributeService.isAlreadyAnalyzerAttributeExistByAnalyzerName(analyzerAttributeDto.getAnalyzerAttributeName())) {
-            return apiResponseEntityFactory.conflict("Analyzer Attribute Name already exist!");
-        } else {*/
+        String message = analyzerAttributeService.analyzerUpdateValidation(analyzerAttributeDto);
+        if(StringUtils.isNotBlank(message)) {
+            return apiResponseEntityFactory.conflict(message);
+        } else {
             return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(),
                     analyzerAttributeService.updateAnalyzerAttribute(analyzerAttributeDto));
-
+        }
     }
 
     @DeleteMapping()
