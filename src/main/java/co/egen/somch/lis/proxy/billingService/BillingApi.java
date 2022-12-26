@@ -5,7 +5,6 @@ import co.egen.somch.common.feign.FeignProxyConfig;
 import co.egen.somch.common.feign.LaboratoryMicroServiceUsingFeignApi;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.lis.dto.InvoiceDto;
-import co.egen.somch.lis.proxy.registrationService.RegistrationAPIFallbackFactory;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,7 +14,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
-@FeignClient(name = "billing-service", fallbackFactory = RegistrationAPIFallbackFactory.class,
+@FeignClient(name = "billing-service", fallbackFactory = BillingAPIFallbackFactory.class,
         configuration = FeignProxyConfig.class)
 public interface BillingApi {
 
