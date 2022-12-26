@@ -24,4 +24,8 @@ public interface AnalyzerAttributeService {
 
     boolean isAlreadyAnalyzerAttributeExistByAnalyzerDto(AnalyzerAttributeDto analyzerAttributeDto);
 
+    String analyzerSaveValidation(AnalyzerAttributeDto analyzerAttributeDto);
+
+    public String analyzerUpdateValidation(AnalyzerAttributeDto analyzerAttributeDto);
+
 }

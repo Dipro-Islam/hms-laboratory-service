@@ -13,13 +13,13 @@ public class TestTemplateSetupTransformService {
     public static TestTemplateDto toTestTemplateDto(TestTemplate testTemplate, TestTemplateDto testTemplateDto) {
         return testTemplateDto.setId(testTemplate.getId())
                 .setTemplateName(testTemplate.getTemplateName())
-                .setInterpretation(testTemplate.getInterpretation())
-                .setResultEntryForm(testTemplate.getResultEntryForm())
+//                .setInterpretation(testTemplate.getInterpretation())
+//                .setResultEntryForm(testTemplate.getResultEntryForm())
                 .setTemplateDescription(testTemplate.getTemplateDescription())
-                .setReportPrintFile(testTemplate.getReportPrintFile())
+//                .setReportPrintFile(testTemplate.getReportPrintFile())
                 .setReportTitle(testTemplate.getReportTitle())
-                .setTestMethod(testTemplate.getTestMethod())
-                .setReportComment(testTemplate.getReportComment())
+//                .setTestMethod(testTemplate.getTestMethod())
+//                .setReportComment(testTemplate.getReportComment())
                 .setParentId(testTemplate.getParentId())
                 .setEnabled(testTemplate.getEnabled());
     }
@@ -27,13 +27,13 @@ public class TestTemplateSetupTransformService {
     public static TestTemplate toTestTemplate(TestTemplate testTemplate, TestTemplateDto testTemplateDto) {
         return testTemplate.setId(testTemplateDto.getId())
                 .setTemplateName(testTemplateDto.getTemplateName())
-                .setInterpretation(testTemplateDto.getInterpretation())
-                .setResultEntryForm(testTemplateDto.getResultEntryForm())
+//                .setInterpretation(testTemplateDto.getInterpretation())
+//                .setResultEntryForm(testTemplateDto.getResultEntryForm())
                 .setTemplateDescription(testTemplateDto.getTemplateDescription())
-                .setReportPrintFile(testTemplateDto.getReportPrintFile())
+//                .setReportPrintFile(testTemplateDto.getReportPrintFile())
                 .setReportTitle(testTemplateDto.getReportTitle())
-                .setTestMethod(testTemplateDto.getTestMethod())
-                .setReportComment(testTemplateDto.getReportComment())
+//                .setTestMethod(testTemplateDto.getTestMethod())
+//                .setReportComment(testTemplateDto.getReportComment())
                 .setParentId(testTemplateDto.getParentId());
     }
 

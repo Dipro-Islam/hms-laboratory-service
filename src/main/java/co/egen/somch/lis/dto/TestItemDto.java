@@ -1,5 +1,6 @@
 package co.egen.somch.lis.dto;
 
+import co.egen.somch.lis.enums.ReportTemplateEnum;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -31,6 +32,11 @@ public class TestItemDto {
     private String sampleCollectionNote;
     private Boolean enabled;
     private Integer reportGroup;
+    private Integer laboratoryInd;
+    private Integer pathologyInd;
+    private Integer bloodBankInd;
+    private String subTemplateId;
+    private ReportTemplateEnum templateName;
     private List<TestItemAttributeDto> testItemAttributeDtoList;
     private List<AnalyzerAttributeAligningDto> analyzerAttributeAligningDtoList;
     private List<PatientTestDetailDto> patientTestDetailDtoList;

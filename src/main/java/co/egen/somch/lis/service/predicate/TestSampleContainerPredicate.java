@@ -13,7 +13,7 @@ public class TestSampleContainerPredicate {
         BooleanBuilder b = new BooleanBuilder();
         if (null != testSampleContainerSearchDto.getSampleContainerName() && StringUtils.isNotBlank(testSampleContainerSearchDto.getSampleContainerName())) {
             BooleanBuilder storeBB = new BooleanBuilder();
-            storeBB.and(qTestSampleContainer.sampleContainerName.like("%" + testSampleContainerSearchDto.getSampleContainerName() + "%"));
+            storeBB.and(qTestSampleContainer.sampleContainerName.containsIgnoreCase(testSampleContainerSearchDto.getSampleContainerName()));
             b.and(storeBB);
         }
         return b;

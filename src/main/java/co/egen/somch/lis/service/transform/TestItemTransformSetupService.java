@@ -52,7 +52,12 @@ public class TestItemTransformSetupService {
             .setTestTemplateId(testItemDto.getTestTemplateId())
             .setNormalReportTime(testItemDto.getNormalReportTime())
             .setItemName(testItemDto.getItemName())
+            .setReportGroup(testItemDto.getReportGroup())
+            .setLaboratoryInd(testItemDto.getLaboratoryInd())
+            .setPathologyInd(testItemDto.getPathologyInd())
+            .setBloodBankInd(testItemDto.getBloodBankInd())
             .setUrgentReportTime(testItemDto.getUrgentReportTime())
+            .setSubTemplateId(testItemDto.getSubTemplateId())
             .setSampleCollectionNote(testItemDto.getSampleCollectionNote());
   }
 

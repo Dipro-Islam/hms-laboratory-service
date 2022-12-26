@@ -18,8 +18,8 @@ import java.util.List;
 
 // todo first remove duplicate data then do uniqueConstraints
 @Entity
-@Table(name = "lis_analyzer"/*,
-  uniqueConstraints = {@UniqueConstraint(name = "uk_lis_test_analyzer_analyzer_name", columnNames = {"analyzer_name"})}*/
+@Table(name = "lis_analyzer",
+  uniqueConstraints = {@UniqueConstraint(name = "uk_lis_test_analyzer_analyzer_name_analyzer_uid", columnNames = {"analyzer_name","analyzer_uid"})}
 )
 @Data
 @NoArgsConstructor
