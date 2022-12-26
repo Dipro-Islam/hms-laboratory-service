@@ -6,7 +6,7 @@ import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.lis.dto.PatientTestDto;
 import co.egen.somch.lis.entity.PatientTest;
 import co.egen.somch.lis.entity.PatientTestDetail;
-import co.egen.somch.lis.entity.QAnalyzerAttributeNew;
+import co.egen.somch.lis.entity.QAnalyzerAttribute;
 import co.egen.somch.lis.entity.QPatientTest;
 import co.egen.somch.lis.entity.QPatientTestDetail;
 import co.egen.somch.lis.entity.QPatientTestResult;
@@ -74,7 +74,7 @@ public class PatientTestServiceImpl implements PatientTestService {
 
         patientTest.getPatientTestDetailList().forEach(patientTestDetail -> {
             patientTestDetail.setPatientTest(new PatientTest().setId(patientTestId));
-            patientTestDetail.setCanceled(Integer.getInteger(StatusEnum.NOT_CANCELED.getValue()));
+            patientTestDetail.setCanceled(Integer.parseInt(StatusEnum.NOT_CANCELED.getValue()));
         });
 
         patientTestDetailRepository.saveAll(patientTest.getPatientTestDetailList());
@@ -132,7 +132,7 @@ public class PatientTestServiceImpl implements PatientTestService {
         final QTestItemAttribute qTestItemAttribute = QTestItemAttribute.testItemAttribute;
         final QTestItemAttributeGroup qTestItemAttributeGroup = QTestItemAttributeGroup.testItemAttributeGroup;
         final QTestReferenceValue qTestReferenceValue = QTestReferenceValue.testReferenceValue;
-        final QAnalyzerAttributeNew qAnalyzerAttributeNew = QAnalyzerAttributeNew.analyzerAttributeNew;
+        final QAnalyzerAttribute qAnalyzerAttribute = QAnalyzerAttribute.analyzerAttribute;
         BooleanBuilder booleanBuilder = new BooleanBuilder();
         booleanBuilder.and(qPatientTest.id.containsIgnoreCase(patientTestId));
         booleanBuilder.and(qPatientTestDetail.testItem.id.containsIgnoreCase(testItemId));
@@ -145,7 +145,7 @@ public class PatientTestServiceImpl implements PatientTestService {
                 .join(qPatientTestDetail.testItem, qTestItem)
                 .join(qTestItem.testItemAttributeList, qTestItemAttribute)
                 .leftJoin(qTestItemAttribute.testItemAttributeGroup, qTestItemAttributeGroup)
-                .leftJoin(qTestItemAttribute.analyzerAttributeNewList, qAnalyzerAttributeNew)
+                .leftJoin(qTestItemAttribute.analyzerAttributeList, qAnalyzerAttribute)
                 .leftJoin(qTestItemAttribute.testReferenceValueList, qTestReferenceValue)
                 .where(booleanBuilder);
 
@@ -156,12 +156,12 @@ public class PatientTestServiceImpl implements PatientTestService {
                         qPatientTest.invoiceId,
                         qPatientTestDetail.invoiceDetailId,
                         qPatientTestDetail.testItemId,
-                        qAnalyzerAttributeNew.analyzerNo,
+                        qAnalyzerAttribute.analyzerNo,
                         qTestItemAttribute.attributeGroupSerialNo,
                         qTestItemAttribute.attributeGroupId,
                         qTestItemAttribute.attributeName,
-                        qAnalyzerAttributeNew.machineAttribute,
-                        qAnalyzerAttributeNew.analyzerName,
+                        qAnalyzerAttribute.machineAttribute,
+                        qAnalyzerAttribute.analyzerName,
                         qTestItemAttribute.resultUnit,
                         qTestItemAttributeGroup.id,
                         qTestReferenceValue.id,
@@ -496,7 +496,7 @@ public class PatientTestServiceImpl implements PatientTestService {
         var patientTestDetailIterable = patientTestDetailRepository.findAll(bb);
 
         patientTestDetailIterable.forEach(patientTestDetail -> patientTestDetail
-                .setCanceled(Integer.getInteger(StatusEnum.CANCELED.getValue()))
+                .setCanceled(Integer.parseInt(StatusEnum.CANCELED.getValue()))
                 .setCanceledBy(currentEmployeeProvider.getCurrentEmployee().getId())
                 .setCanceledAt(LocalDateTime.now()));
 
