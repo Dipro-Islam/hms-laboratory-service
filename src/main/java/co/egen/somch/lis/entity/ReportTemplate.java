@@ -50,4 +50,5 @@ public class ReportTemplate extends Auditable {
 
     @Column(name = "is_sharable")
     private Boolean isSharable;
+
 }

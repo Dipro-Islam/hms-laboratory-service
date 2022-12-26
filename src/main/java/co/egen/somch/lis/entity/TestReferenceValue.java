@@ -19,8 +19,10 @@ import javax.persistence.Table;
 @Setter
 @Accessors(chain = true)
 @Entity
+//todo change table name
 @Table(name = "lis_s_testreferencevalue")
 public class TestReferenceValue extends Auditable {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false)
@@ -61,7 +63,7 @@ public class TestReferenceValue extends Auditable {
     private Double highCriticalResult; // critical range
 
     @Column(name = "analyzerdtl_no")
-    private Double analyzerdtlNo;
+    private Double analyzerdtlNo;   //todo what is this
 
     @Column(name = "low_age_yy")
     private Integer lowAgeYy; //yy
@@ -80,4 +82,5 @@ public class TestReferenceValue extends Auditable {
 
     @Column(name = "high_age_dd")
     private Integer highAgeDd;
+
 }

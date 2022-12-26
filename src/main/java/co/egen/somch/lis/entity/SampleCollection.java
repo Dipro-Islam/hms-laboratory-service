@@ -40,7 +40,8 @@ public class SampleCollection extends Auditable {
     private String sampleId;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "sample_container_id", nullable = false, foreignKey = @ForeignKey(name = "fk_lis_sample_collection_sample_container_id"))
+    @JoinColumn(name = "sample_container_id", nullable = false,
+            foreignKey = @ForeignKey(name = "fk_lis_sample_collection_sample_container_id"))
     private TestSampleContainer testSampleContainer;
 
     @Column(name = "sample_container_id", insertable = false, updatable = false)
@@ -56,7 +57,8 @@ public class SampleCollection extends Auditable {
     private String invoiceId;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "patient_test_id", nullable = false, foreignKey = @ForeignKey(name = "fk_ris_patient_test_detail_patient_test_id"))
+    @JoinColumn(name = "patient_test_id", nullable = false,
+            foreignKey = @ForeignKey(name = "fk_ris_patient_test_detail_patient_test_id"))
     private PatientTest patientTest;
 
     @Column(name = "patient_test_id", insertable = false, updatable = false)

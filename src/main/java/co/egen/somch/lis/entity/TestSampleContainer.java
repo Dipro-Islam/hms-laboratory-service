@@ -9,11 +9,9 @@ import javax.persistence.*;
 import java.util.List;
 
 @Entity
-@Table(name = "lis_test_sample_container",
-        uniqueConstraints = {
-                @UniqueConstraint(name = "uk_lis_test_sample_container_sample_container_name",
-                        columnNames = {"sample_container_name"})
-        })
+@Table(name = "lis_test_sample_container", uniqueConstraints = {
+        @UniqueConstraint(name = "uk_lis_test_sample_container_sample_container_name",
+                columnNames = {"sample_container_name"}  )})
 @Data
 @NoArgsConstructor
 @Accessors(chain = true)
@@ -35,4 +33,5 @@ public class TestSampleContainer extends Auditable  {
 
     @OneToMany(mappedBy = "testSampleContainer", fetch = FetchType.LAZY)
     private List<SampleCollection> sampleCollectionList;
+
 }

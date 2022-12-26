@@ -44,7 +44,8 @@ public class PatientTestResult extends Auditable {
     private Long testAttributeId;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "attribute_group_id", nullable = false, foreignKey = @ForeignKey(name = "fk_lis_patient_test_result_attribute_group_id"))
+    @JoinColumn(name = "attribute_group_id", nullable = false,
+            foreignKey = @ForeignKey(name = "fk_lis_patient_test_result_attribute_group_id"))
     private TestItemAttributeGroup testItemAttributeGroup;
 
     @Column(name = "attribute_group_id", insertable = false, updatable = false)
@@ -154,7 +155,8 @@ public class PatientTestResult extends Auditable {
     private Double repeatQty;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "patient_test_detail_id", nullable = false, foreignKey = @ForeignKey(name = "fk_lis_patient_test_result_patient_test_detail_id"))
+    @JoinColumn(name = "patient_test_detail_id", nullable = false,
+            foreignKey = @ForeignKey(name = "fk_lis_patient_test_result_patient_test_detail_id"))
     private PatientTestDetail patientTestDetail;
 
     @Column(name = "patient_test_detail_id", insertable = false, updatable = false)

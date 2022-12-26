@@ -19,11 +19,8 @@ import javax.persistence.UniqueConstraint;
 import java.util.List;
 
 @Entity
-@Table(name = "lis_test_item",
-        uniqueConstraints = {
-                @UniqueConstraint(name = "uk_lis_test_item_item_name_test_item_code",
-                        columnNames = {"item_name", "test_item_code"})
-        })
+@Table(name = "lis_test_item", uniqueConstraints = { @UniqueConstraint(name = "uk_lis_test_item_item_name_test_item_code",
+        columnNames = {"item_name", "test_item_code"})  })
 @Data
 @NoArgsConstructor
 @Accessors(chain = true)
@@ -40,17 +37,17 @@ public class TestItem extends Auditable {
     @Column(name = "test_item_code")
     private String testItemCode;
 
-    @Column(name = "department_id")
-    private String departmentId;
-
-    @Column(name = "department_name")
-    private String departmentName;
-
     @Column(name = "test_item_rate")
     private Double testItemRate;
 
     @Column(name = "item_name")
     private String itemName;
+
+    @Column(name = "department_id")
+    private String departmentId;
+
+    @Column(name = "department_name")
+    private String departmentName;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "sample_id", nullable = false, foreignKey = @ForeignKey(name = "fk_lis_test_item_sample_id"))
@@ -95,7 +92,7 @@ public class TestItem extends Auditable {
     private Integer bloodBankInd;
 
     @Column(name = "report_type")
-    private String reportType;//V=by Value, T=by Text
+    private String reportType;     //V=by Value, T=by Text
 
     @Column(name = "sub_template_id")
     private String subTemplateId;
@@ -111,4 +108,5 @@ public class TestItem extends Auditable {
 
     @OneToMany(mappedBy = "testItem", fetch = FetchType.LAZY)
     private List<ReportTemplate> reportTemplateList;
+
 }

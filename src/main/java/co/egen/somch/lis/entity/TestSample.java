@@ -17,15 +17,13 @@ import javax.persistence.UniqueConstraint;
 import java.util.List;
 
 @Entity
-@Table(name = "lis_test_sample",
-        uniqueConstraints = {
-                @UniqueConstraint(name = "uk_lis_test_sample_sample_name",
-                        columnNames = {"sample_name"})
-        })
+@Table(name = "lis_test_sample",  uniqueConstraints = {   @UniqueConstraint(name = "uk_lis_test_sample_sample_name",
+                        columnNames = {"sample_name"})  })
 @Data
 @NoArgsConstructor
 @Accessors(chain = true)
 public class TestSample extends Auditable {
+
     @Id
     @GeneratedValue(generator = "uuid")
     @GenericGenerator(name = "uuid", strategy = "uuid2")
@@ -42,4 +40,5 @@ public class TestSample extends Auditable {
 
     @OneToMany(mappedBy = "testSample", fetch = FetchType.LAZY)
     private List<SampleCollection> sampleCollectionList;
+
 }

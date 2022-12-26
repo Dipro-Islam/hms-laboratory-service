@@ -16,11 +16,8 @@ import javax.persistence.UniqueConstraint;
 import java.util.List;
 
 @Entity
-@Table(name = "lis_test_item_attribute_group",
-        uniqueConstraints = {
-                @UniqueConstraint(name = "uk_lis_test_item_attribute_group_attribute_group_name",
-                        columnNames = {"attribute_group_name"})
-        })
+@Table(name = "lis_test_item_attribute_group", uniqueConstraints = {   @UniqueConstraint(name = "uk_lis_test_item_attribute_group_attribute_group_name",
+                        columnNames = {"attribute_group_name"})     })
 @Data
 @NoArgsConstructor
 @Accessors(chain = true)
@@ -42,4 +39,5 @@ public class TestItemAttributeGroup extends Auditable {
 
     @OneToMany(mappedBy = "testItemAttributeGroup", fetch = FetchType.LAZY)
     private List<PatientTestResult> patientTestResultList;
+
 }

@@ -65,5 +65,4 @@ public class MicrobiologyResult extends Auditable {
     @JoinColumn(name = "patient_test_detail_id", nullable = false)
     private PatientTestDetail patientTestDetail;
 
-
 }

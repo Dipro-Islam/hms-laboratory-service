@@ -22,6 +22,7 @@ import javax.persistence.Table;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
+//todo where is the use
 public class MultiDepartment extends Auditable {
 
     @Id

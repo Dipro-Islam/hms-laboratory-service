@@ -25,6 +25,7 @@ import java.time.LocalDateTime;
 @Data
 @NoArgsConstructor
 @Accessors(chain = true)
+//todo what is the use
 public class PatientTestResultLog extends Auditable {
     @Id
     @GeneratedValue(generator = "uuid")
@@ -56,7 +57,8 @@ public class PatientTestResultLog extends Auditable {
     private Long testAttributeId;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "attribute_group_id", nullable = false, foreignKey = @ForeignKey(name = "fk_lis_patient_test_result_attribute_group_id"))
+    @JoinColumn(name = "attribute_group_id", nullable = false,
+            foreignKey = @ForeignKey(name = "fk_lis_patient_test_result_attribute_group_id"))
     private TestItemAttributeGroup testItemAttributeGroup;
 
     @Column(name = "attribute_group_id", insertable = false, updatable = false)

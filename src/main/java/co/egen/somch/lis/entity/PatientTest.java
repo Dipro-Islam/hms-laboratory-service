@@ -20,11 +20,8 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
-@Table(name = "lis_patient_test",
-        uniqueConstraints = {
-                @UniqueConstraint(name = "uk_lis_patient_test_invoice_ncid",
-                        columnNames = {"invoice_ncid"})
-        })
+@Table(name = "lis_patient_test",  uniqueConstraints = {  @UniqueConstraint(name = "uk_lis_patient_test_invoice_ncid",
+                        columnNames = {"invoice_ncid"})  })
 @Data
 @NoArgsConstructor
 @Accessors(chain = true)

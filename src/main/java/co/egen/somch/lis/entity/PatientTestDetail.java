@@ -36,7 +36,8 @@ public class PatientTestDetail extends Auditable {
     private String id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "patient_test_id", nullable = false, foreignKey = @ForeignKey(name = "fk_lis_patient_test_detail_patient_test_id"))
+    @JoinColumn(name = "patient_test_id", nullable = false,
+            foreignKey = @ForeignKey(name = "fk_lis_patient_test_detail_patient_test_id"))
     private PatientTest patientTest;
 
     @Column(name = "patient_test_id", insertable = false, updatable = false)
@@ -47,21 +48,24 @@ public class PatientTestDetail extends Auditable {
     private String invoiceDetailId;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "test_item_id", nullable = false, foreignKey = @ForeignKey(name = "fk_lis_patient_test_detail_test_item_id"))
+    @JoinColumn(name = "test_item_id", nullable = false,
+            foreignKey = @ForeignKey(name = "fk_lis_patient_test_detail_test_item_id"))
     private TestItem testItem;
 
     @Column(name = "test_item_id", insertable = false, updatable = false)
     private String testItemId;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "sample_id", nullable = false, foreignKey = @ForeignKey(name = "fk_lis_patient_test_detail_sample_id"))
+    @JoinColumn(name = "sample_id", nullable = false,
+            foreignKey = @ForeignKey(name = "fk_lis_patient_test_detail_sample_id"))
     private TestSample testSample;
 
     @Column(name = "sample_id", insertable = false, updatable = false)
     private String sampleId;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "sample_container_id", nullable = false, foreignKey = @ForeignKey(name = "fk_lis_patient_test_detail_sample_container_id"))
+    @JoinColumn(name = "sample_container_id", nullable = false,
+            foreignKey = @ForeignKey(name = "fk_lis_patient_test_detail_sample_container_id"))
     private TestSampleContainer testSampleContainer;
 
     @Column(name = "sample_container_id", insertable = false, updatable = false)
@@ -70,7 +74,9 @@ public class PatientTestDetail extends Auditable {
     @Column(name = "auto_approved", nullable = false)
     private Boolean autoApproved = true;
 
-    //(0=pending, 1=sample_collection, 2=sample_received, 3=result entry, 4=report verified, 5= report finalized, 6= report addendum, 7=report_printed, 8=report_delivered)
+    //todo make enum
+    //(0=pending, 1=sample_collection, 2=sample_received, 3=result entry, 4=report verified,
+    // 5= report finalized, 6= report addendum, 7=report_printed, 8=report_delivered)
     @Column(name = "status")
     private Integer status;
 
@@ -86,7 +92,8 @@ public class PatientTestDetail extends Auditable {
     private LocalDateTime canceledAt;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "sample_collection_id", nullable = true, foreignKey = @ForeignKey(name = "fk_lis_patient_test_detail_sample_collection_id"))
+    @JoinColumn(name = "sample_collection_id", nullable = true,
+            foreignKey = @ForeignKey(name = "fk_lis_patient_test_detail_sample_collection_id"))
     private SampleCollection sampleCollection;
 
     @Column(name = "sample_collection_id", insertable = false, updatable = false)

@@ -24,12 +24,14 @@ public class MicrobiologyMiscSetup extends Auditable {
     @GenericGenerator(name = "uuid", strategy = "uuid2")
     private String id;
 
+    //todo make enum
     @Column(name = "key")
     private String key;
 
     @Column(name = "value")
     private String value;
 
+    //todo make enum
     @Column(name = "indicator")
     private String indicator;
 

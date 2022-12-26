@@ -16,11 +16,8 @@ import javax.persistence.UniqueConstraint;
 import java.util.List;
 
 @Entity
-@Table(name = "lis_test_template",
-        uniqueConstraints = {
-                @UniqueConstraint(name = "uk_lis_test_template_template_name",
-                        columnNames = {"template_name"})
-        })
+@Table(name = "lis_test_template", uniqueConstraints = {  @UniqueConstraint(name = "uk_lis_test_template_template_name",
+                        columnNames = {"template_name"})   })
 @Data
 @NoArgsConstructor
 @Accessors(chain = true)
