@@ -15,7 +15,6 @@ import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
-import javax.persistence.UniqueConstraint;
 import java.util.List;
 
 // todo first remove duplicate data then do uniqueConstraints
@@ -83,7 +82,7 @@ public class TestItemAttribute extends Auditable{
     private Integer groupSequence;
 
     @OneToMany(mappedBy = "testItemAttribute", fetch = FetchType.LAZY)
-    private List<AnalyzerAttributeNew> analyzerAttributeNewList;
+    private List<AnalyzerAttribute> analyzerAttributeList;
 
     @OneToMany(mappedBy = "testItemAttribute", fetch = FetchType.LAZY)
     private List<TestReferenceValue> testReferenceValueList;

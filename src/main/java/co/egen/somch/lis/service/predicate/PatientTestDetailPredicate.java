@@ -97,7 +97,7 @@ public class PatientTestDetailPredicate {
 
         BooleanBuilder booleanBuilder = new BooleanBuilder();
         if (!CollectionUtils.isEmpty(patientDetailsSearchDto.getDepartmentList()) && patientDetailsSearchDto.getDepartmentList().size() > 0) {
-            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.testItem.departmentName.in(patientDetailsSearchDto.getDepartmentList()));
+            booleanBuilder.and(Q_TEST_ITEM.departmentName.in(patientDetailsSearchDto.getDepartmentList()));
         }
         if (!CollectionUtils.isEmpty(patientDetailsSearchDto.getDepartmentIndList())) {
             booleanBuilder.and(Q_PATIENT_TEST_DETAIL.departmentInd.in(patientDetailsSearchDto.getDepartmentIndList()));
@@ -115,7 +115,7 @@ public class PatientTestDetailPredicate {
             booleanBuilder.and(Q_PATIENT_TEST_DETAIL.patientTest.admissionId.containsIgnoreCase(patientDetailsSearchDto.getAdmissionId()));
         }
         if (StringUtils.isNotBlank(patientDetailsSearchDto.getDepartmentName())) {
-            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.testItem.departmentName.containsIgnoreCase(patientDetailsSearchDto.getDepartmentName()));
+            booleanBuilder.and(Q_TEST_ITEM.departmentName.containsIgnoreCase(patientDetailsSearchDto.getDepartmentName()));
         }
         if (StringUtils.isNotBlank(patientDetailsSearchDto.getInvoiceNo())) {
             booleanBuilder.and(Q_PATIENT_TEST.invoiceNcId.containsIgnoreCase(patientDetailsSearchDto.getInvoiceNo()));
