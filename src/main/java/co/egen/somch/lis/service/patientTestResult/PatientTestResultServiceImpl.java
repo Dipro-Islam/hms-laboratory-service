@@ -20,6 +20,7 @@ import co.egen.somch.lis.entity.QPatientTestDetail;
 import co.egen.somch.lis.entity.QPatientTestResult;
 import co.egen.somch.lis.entity.QTestItem;
 import co.egen.somch.lis.entity.QTestItemAttributeGroup;
+import co.egen.somch.lis.entity.SampleCollection;
 import co.egen.somch.lis.entity.TestItem;
 import co.egen.somch.lis.enums.ReportTemplateEnum;
 import co.egen.somch.lis.enums.PathologyStatusEnum;
@@ -203,11 +204,15 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         dto.setReportGroup(Integer.parseInt(patientTestResultUpdateStatusDto.getReportGroup()));
         dto.setReportUUID(patientTestResultUpdateStatusDto.getReportUUID());
 
-        for (PatientTestResultEntryProjection patientTestResultEntryProjection : getAllPatientTestResultDetail(dto)) {
+        List<PatientTestResultEntryProjection> patientTestResultEntryProjectionList = getAllPatientTestResultDetail(dto).stream().filter(
+                Utils.distinctByKeys(PatientTestResultEntryProjection::getPatientTestDetailId)).collect(Collectors.toList());
+
+        for (PatientTestResultEntryProjection patientTestResultEntryProjection : patientTestResultEntryProjectionList) {
             log.info("Updating with patient test detail id : {} ", patientTestResultEntryProjection.getPatientTestDetailId());
             patientTestResultUpdateStatusDto.setPatientTestDetailId(patientTestResultEntryProjection.getPatientTestDetailId());
             patientTestDetailList.add(updatePatientTestDetailStatus(patientTestResultUpdateStatusDto));
         }
+        patientTestDetailList = patientTestDetailRepository.saveAll(patientTestDetailList);
         if(!billingSupport.performedBillItems(patientTestDetailList.stream().map(PatientTestDetail::getInvoiceDetailId).collect(Collectors.toList()))) {
             throw new RuntimeException("Billing perform throw exception!");
         }
@@ -243,8 +248,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
             patientTestDetail.setReportDeliveredBy(patientTestResultUpdateStatusDto.getReportDeliveredByEmployeeId());
         }
         log.info("Setting patient test detail status to " + patientTestResultUpdateStatusDto.getSampleCollectionStatus().getValue());
-        patientTestDetail.setStatus(patientTestResultUpdateStatusDto.getSampleCollectionStatus().getValue());
-        return patientTestDetailRepository.save(patientTestDetail);
+        return patientTestDetail.setStatus(patientTestResultUpdateStatusDto.getSampleCollectionStatus().getValue());
     }
 
     @Override
