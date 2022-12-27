@@ -4,7 +4,10 @@ import lombok.Getter;
 
 @Getter
 public enum DepartmentCategoryEnum {
-    RADIOLOGY("Radiology"), PATHOLOGY("Pathology");
+
+    RADIOLOGY("Radiology"),
+    PATHOLOGY("Pathology");
+
     private final String value;
 
     DepartmentCategoryEnum(String value) {

@@ -1,10 +1,5 @@
-### request to authentication service to authenticate using KC
-POST http://116.68.206.155:9012/api/v1/authentication/authenticate
-Content-Type: application/json
 
-
-### request to authentication service to authenticate using KC
-POST http://localhost:9009/api/v1/lis/authenticate
+POST http://localhost:9021/api/v1/lis/api-test/test1
 Content-Type: application/json
 
 

@@ -5,6 +5,7 @@ import lombok.Data;
 
 @Data
 public class RoomSearchDto extends SearchDto {
+
     private String departmentId;
     private String genderId;
     private String globalSearch;

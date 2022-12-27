@@ -1,6 +1,7 @@
 package co.egen.somch.lis.enums;
 
 public enum ReportTemplateEnum {
+
     HAEMATOLOGY("haematology"),
     SEROLOGY("serology"),
     BIOCHEMISTRY("biochemistry"),

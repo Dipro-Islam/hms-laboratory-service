@@ -48,4 +48,5 @@ public class Room extends Auditable {
 
   @Column(name = "is_default")
   protected Boolean isDefault = false;
+
 }

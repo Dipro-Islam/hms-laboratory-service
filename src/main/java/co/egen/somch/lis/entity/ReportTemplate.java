@@ -32,7 +32,8 @@ public class ReportTemplate extends Auditable {
     private String reportTemplateName;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "test_item_id", nullable = false, foreignKey = @ForeignKey(name = "fk_lis_report_template_test_item_id"))
+    @JoinColumn(name = "test_item_id", nullable = false,
+      foreignKey = @ForeignKey(name = "fk_lis_report_template_test_item_id"))
     private TestItem testItem;
 
     @Column(name = "test_item_id", insertable = false, updatable = false)

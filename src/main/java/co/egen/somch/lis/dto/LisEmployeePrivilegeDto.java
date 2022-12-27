@@ -11,6 +11,7 @@ import java.time.Instant;
 @NoArgsConstructor
 @AllArgsConstructor
 @Accessors(chain = true)
+//todo remove
 public class LisEmployeePrivilegeDto {
     private String id;
     private String regEmployeeId;

@@ -29,7 +29,8 @@ public class TestReferenceValue extends Auditable {
     private String id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "lis_test_attribute_id", nullable = true, foreignKey = @ForeignKey(name = "fk_lis_test_item_attribute_id"))
+    @JoinColumn(name = "lis_test_attribute_id", nullable = true,
+      foreignKey = @ForeignKey(name = "fk_lis_test_item_attribute_id"))
     private TestItemAttribute testItemAttribute;
 
     @Column(name = "lis_test_attribute_id", insertable = false, updatable = false)

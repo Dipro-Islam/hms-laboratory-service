@@ -14,6 +14,7 @@ import java.time.Instant;
 @NoArgsConstructor
 @Accessors(chain = true)
 public class PatientTestResult extends Auditable {
+
     @Id
     @GeneratedValue(generator = "uuid")
     @GenericGenerator(name = "uuid", strategy = "uuid2")
@@ -143,7 +144,7 @@ public class PatientTestResult extends Auditable {
     private String stampId;
 
     @Column(name = "analyzerdtl_id")
-    private String analyzerdtlId;
+    private String analyzerdtlId;   //todo what?
 
     @Column(name = "repeat_request_ind")
     private Integer repeatRequestInd;

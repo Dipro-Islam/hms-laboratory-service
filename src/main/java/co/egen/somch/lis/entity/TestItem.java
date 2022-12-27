@@ -57,14 +57,16 @@ public class TestItem extends Auditable {
     private String sampleId;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "sample_container_id", nullable = false, foreignKey = @ForeignKey(name = "fk_lis_test_item_sample_container_id"))
+    @JoinColumn(name = "sample_container_id", nullable = false,
+      foreignKey = @ForeignKey(name = "fk_lis_test_item_sample_container_id"))
     private TestSampleContainer testSampleContainer;
 
     @Column(name = "sample_container_id", insertable = false, updatable = false)
     private String sampleContainerId;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "test_template_id", nullable = false, foreignKey = @ForeignKey(name = "fk_lis_test_item_template_id"))
+    @JoinColumn(name = "test_template_id", nullable = false,
+      foreignKey = @ForeignKey(name = "fk_lis_test_item_template_id"))
     private TestTemplate testTemplate;
 
     @Column(name = "test_template_id", insertable = false, updatable = false)
