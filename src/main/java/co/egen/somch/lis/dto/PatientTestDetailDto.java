@@ -30,7 +30,7 @@ public class PatientTestDetailDto extends SearchDto {
 
     private String testItemId;
 
-    private String testItemName;
+    private String testItemName; //todo extra property
 
     private TestSampleDto testSampleDto;
 
