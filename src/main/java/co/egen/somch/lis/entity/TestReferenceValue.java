@@ -19,8 +19,7 @@ import javax.persistence.Table;
 @Setter
 @Accessors(chain = true)
 @Entity
-//todo change table name
-@Table(name = "lis_s_testreferencevalue")
+@Table(name = "lis_test_reference_value")
 public class TestReferenceValue extends Auditable {
 
     @Id
@@ -29,11 +28,11 @@ public class TestReferenceValue extends Auditable {
     private String id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "lis_test_attribute_id", nullable = true,
+    @JoinColumn(name = "lis_test_item_attribute_id", nullable = true,
       foreignKey = @ForeignKey(name = "fk_lis_test_item_attribute_id"))
     private TestItemAttribute testItemAttribute;
 
-    @Column(name = "lis_test_attribute_id", insertable = false, updatable = false)
+    @Column(name = "lis_test_item_attribute_id", insertable = false, updatable = false)
     private String testItemAttributeId; // foreign key test item attribute id
 
     @Column(name = "gender")
@@ -62,9 +61,6 @@ public class TestReferenceValue extends Auditable {
 
     @Column(name = "high_critical_result")
     private Double highCriticalResult; // critical range
-
-    @Column(name = "analyzerdtl_no")
-    private Double analyzerdtlNo;   //todo what is this
 
     @Column(name = "low_age_yy")
     private Integer lowAgeYy; //yy
