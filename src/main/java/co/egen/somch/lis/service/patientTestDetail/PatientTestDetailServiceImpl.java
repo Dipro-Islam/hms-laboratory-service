@@ -10,13 +10,11 @@ import co.egen.somch.lis.dto.PatientTestDetailReportDto;
 import co.egen.somch.lis.dto.SampleCollectionBarcodeDto;
 import co.egen.somch.lis.entity.PatientTestDetail;
 import co.egen.somch.lis.entity.QAnalyzer;
-import co.egen.somch.lis.entity.QAnalyzerAttribute;
 import co.egen.somch.lis.entity.QAnalyzerAttributeAligning;
 import co.egen.somch.lis.entity.QPatientTest;
 import co.egen.somch.lis.entity.QPatientTestDetail;
 import co.egen.somch.lis.entity.QSampleCollection;
 import co.egen.somch.lis.entity.QTestItem;
-import co.egen.somch.lis.entity.QTestItemAttribute;
 import co.egen.somch.lis.entity.QTestSample;
 import co.egen.somch.lis.entity.QTestSampleContainer;
 import co.egen.somch.lis.enums.DepartmentCategoryEnum;
@@ -273,21 +271,14 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
         final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
         final QPatientTest qPatientTest = QPatientTest.patientTest;
         final QTestItem qTestItem = QTestItem.testItem;
-        final QAnalyzerAttributeAligning qAnalyzerAttributeAligning = QAnalyzerAttributeAligning.analyzerAttributeAligning;
-        final QAnalyzer qAnalyzer = QAnalyzer.analyzer;
         final QSampleCollection qSampleCollection = QSampleCollection.sampleCollection;
-        final QTestItemAttribute qTestItemAttribute = QTestItemAttribute.testItemAttribute;
-        final QAnalyzerAttribute qAnalyzerAttribute = QAnalyzerAttribute.analyzerAttribute;
+
 
         final JPAQuery<PatientTestDetail> patientTestDetailJPAQuery = new JPAQuery<>(entityManager);
         patientTestDetailJPAQuery.from(qPatientTestDetail)
                 .leftJoin(qPatientTest).on(qPatientTestDetail.patientTest.id.eq(qPatientTest.id))
                 .leftJoin(qTestItem).on(qPatientTestDetail.testItemId.eq(qTestItem.id))
                 .leftJoin(qSampleCollection).on(qPatientTestDetail.sampleCollectionId.eq(qSampleCollection.id))
-                .leftJoin(qTestItemAttribute).on(qTestItem.id.eq(qTestItemAttribute.testItemId))
-                .leftJoin(qAnalyzerAttributeAligning).on(qAnalyzerAttributeAligning.testItemAttributeId.eq(qTestItemAttribute.id))
-                .leftJoin(qAnalyzerAttribute).on(qAnalyzerAttributeAligning.analyzerAttributeId.eq(qAnalyzerAttribute.id))
-                .leftJoin(qAnalyzer).on(qAnalyzerAttribute.analyzer.id.eq(qAnalyzer.id))
                 .where(predicate)
                 .orderBy(qPatientTestDetail.createdDate.desc())
                 .limit(pageable.getPageSize())
@@ -302,7 +293,6 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                         qPatientTest.invoiceNcId,
                         qTestItem.name,
                         qTestItem.departmentName,
-                        qAnalyzer.analyzerName,
                         qPatientTest.prescriptionNcId,
                         qPatientTestDetail.status,
                         qPatientTestDetail.generateType,

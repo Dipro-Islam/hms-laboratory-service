@@ -1,6 +1,8 @@
 package co.egen.somch.lis.entity;
 
 
+import co.egen.somch.lis.enums.MBMiscIndicator;
+import co.egen.somch.lis.enums.MBMiscKey;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
@@ -8,6 +10,8 @@ import org.hibernate.annotations.GenericGenerator;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.EnumType;
+import javax.persistence.Enumerated;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 import javax.persistence.Table;
@@ -24,15 +28,15 @@ public class MicrobiologyMiscSetup extends Auditable {
     @GenericGenerator(name = "uuid", strategy = "uuid2")
     private String id;
 
-    //todo make enum
+    @Enumerated(EnumType.STRING)
     @Column(name = "key")
-    private String key;
+    private MBMiscKey key;
 
     @Column(name = "value")
     private String value;
 
-    //todo make enum
+    @Enumerated(EnumType.STRING)
     @Column(name = "indicator")
-    private String indicator;
+    private MBMiscIndicator indicator;
 
 }

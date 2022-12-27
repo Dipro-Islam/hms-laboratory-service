@@ -41,7 +41,7 @@ public class MicrobiologyMiscSetupTransformService {
         return microbiologyMiscSetupDtoList;
     }
 
-    public static Page<MicrobiologyMiscSetupDto> totoMicrobiologyMiscSetupDtoPage(Page<MicrobiologyMiscSetup> microbiologyMiscSetups, Pageable pageable) {
+    public static Page<MicrobiologyMiscSetupDto> toMicrobiologyMiscSetupDtoPage(Page<MicrobiologyMiscSetup> microbiologyMiscSetups, Pageable pageable) {
         List<MicrobiologyMiscSetupDto> microbiologyMiscSetupDtoArrayList = new ArrayList<>();
         return new PageImpl<>(toMicrobiologyMiscSetupDtoList(microbiologyMiscSetups.getContent(), microbiologyMiscSetupDtoArrayList), pageable, microbiologyMiscSetups.getTotalElements());
     }

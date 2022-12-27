@@ -2,6 +2,8 @@ package co.egen.somch.lis.service.MicrobiologyMiscSetup;
 
 import co.egen.somch.lis.dto.MicrobiologyMiscSetupDto;
 import co.egen.somch.lis.entity.MicrobiologyMiscSetup;
+import co.egen.somch.lis.enums.MBMiscIndicator;
+import co.egen.somch.lis.enums.MBMiscKey;
 import co.egen.somch.lis.exception.NotFoundException;
 import co.egen.somch.lis.repository.MicrobiologyMiscSetupRepository;
 import co.egen.somch.lis.service.predicate.MicrobiologyMiscSetupPredicate;
@@ -56,7 +58,7 @@ public class MicrobiologyMiscSetupServiceImpl implements MicrobiologyMiscSetupSe
     }
 
     @Override
-    public List<MicrobiologyMiscSetupDto> getMicrobiologyMiscSetupByKey(String key) {
+    public List<MicrobiologyMiscSetupDto> getMicrobiologyMiscSetupByKey(MBMiscKey key) {
         log.info("getAllMicrobiologyMiscSetup");
         List<MicrobiologyMiscSetupDto> microbiologyMiscSetupDtoArrayList = new ArrayList<>();
         Predicate microbiologySetupByKeySearchPredicate = MicrobiologyMiscSetupPredicate.findByKey(key);
@@ -64,7 +66,7 @@ public class MicrobiologyMiscSetupServiceImpl implements MicrobiologyMiscSetupSe
     }
 
     @Override
-    public List<MicrobiologyMiscSetupDto> getMicrobiologyMiscSetupByIndicator(String key) {
+    public List<MicrobiologyMiscSetupDto> getMicrobiologyMiscSetupByIndicator(MBMiscIndicator key) {
         log.info("getAllMicrobiologyMiscSetup");
         List<MicrobiologyMiscSetupDto> microbiologyMiscSetupDtoArrayList = new ArrayList<>();
         Predicate microbiologySetupByIndicatorSearchPredicate = MicrobiologyMiscSetupPredicate.findByIndicator(key);
@@ -72,7 +74,7 @@ public class MicrobiologyMiscSetupServiceImpl implements MicrobiologyMiscSetupSe
     }
 
     @Override
-    public List<MicrobiologyMiscSetupDto> getMicrobiologyMiscSetupByKeyAndIndicator(String key, String indicator) {
+    public List<MicrobiologyMiscSetupDto> getMicrobiologyMiscSetupByKeyAndIndicator(MBMiscKey key, MBMiscIndicator indicator) {
         log.info("getMicrobiologyMiscSetupByKeyAndIndicator {} {}", key, indicator);
         List<MicrobiologyMiscSetupDto> microbiologyMiscSetupDtoArrayList = new ArrayList<>();
         Predicate microbiologySetupByIndicatorSearchPredicate = MicrobiologyMiscSetupPredicate.findByKeyAndIndicator(key, indicator);
@@ -93,6 +95,6 @@ public class MicrobiologyMiscSetupServiceImpl implements MicrobiologyMiscSetupSe
         }
         Pageable pageable = PageRequest.of(microbiologyMiscSetupDto.getPage(), microbiologyMiscSetupDto.getSize());
         Predicate searchMicrobiologyMiscSetup = MicrobiologyMiscSetupPredicate.searchMicrobiologyMiscSetup(microbiologyMiscSetupDto);
-        return MicrobiologyMiscSetupTransformService.totoMicrobiologyMiscSetupDtoPage(microbiologyMiscSetupRepository.findAll(searchMicrobiologyMiscSetup, pageable), pageable);
+        return MicrobiologyMiscSetupTransformService.toMicrobiologyMiscSetupDtoPage(microbiologyMiscSetupRepository.findAll(searchMicrobiologyMiscSetup, pageable), pageable);
     }
 }
