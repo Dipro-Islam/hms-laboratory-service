@@ -5,6 +5,7 @@ import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.PatientDetailsSearchDto;
 import co.egen.somch.lis.dto.PatientDetailsSearchRadiologyDto;
 import co.egen.somch.lis.dto.PatientTestDetailDto;
+import co.egen.somch.lis.dto.PatientTestDetailReportDto;
 import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.projection.PatientTestDetailProjection;
 import co.egen.somch.lis.projection.ResultDataForRadiologyReportProjection;
@@ -65,10 +66,10 @@ public class PatientTestDetailController {
     }
 
     @PostMapping("/search-patient-test-detail")
-    public ResponseEntity<ApiResponse<Page<PatientTestDetailProjection>>> searchPatientTest(@RequestBody PatientTestDetailDto patientTestDetailDto) {
+    public ResponseEntity<ApiResponse<Page<PatientTestDetailProjection>>> searchPatientTest(@RequestBody PatientTestDetailReportDto patientTestDetailReportDto) {
         try {
-            if (CollectionUtils.isEmpty(patientTestDetailDto.getDepartmentList())) return apiResponseEntityFactory.badRequest("Department list cannot be empty");
-            return apiResponseEntityFactory.getResponse(patientTestDetailService.searchPatientTestDetailPage(patientTestDetailDto));
+            if (CollectionUtils.isEmpty(patientTestDetailReportDto.getDepartmentList())) return apiResponseEntityFactory.badRequest("Department list cannot be empty");
+            return apiResponseEntityFactory.getResponse(patientTestDetailService.searchPatientTestDetailPage(patientTestDetailReportDto));
         } catch (Exception ex) {
             ex.printStackTrace();
             throw new RuntimeException();

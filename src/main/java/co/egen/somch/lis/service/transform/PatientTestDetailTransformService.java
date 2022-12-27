@@ -80,7 +80,7 @@ public class PatientTestDetailTransformService {
         return dto.setId(entity.getId())
                 .setDepartmentName(entity.getTestItem().getDepartmentName())
                 .setTestItemId(entity.getTestItemId())
-                .setItemName(entity.getTestItem().getItemName())
+                .setItemName(entity.getTestItem().getName())
                 .setPatientNcId(entity.getPatientTest().getPatientNcId())
                 .setPatientName(entity.getPatientTest().getPatientName())
                 .setGenderName(entity.getPatientTest().getGenderName())

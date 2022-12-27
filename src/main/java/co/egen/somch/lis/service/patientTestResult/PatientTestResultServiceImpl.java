@@ -6,6 +6,7 @@ import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.lis.dto.MicrobiologyReportObjDto;
 import co.egen.somch.lis.dto.PatientTestDetailDto;
 import co.egen.somch.lis.dto.PatientTestDto;
+import co.egen.somch.lis.dto.PatientTestReportDto;
 import co.egen.somch.lis.dto.PatientTestResultDto;
 import co.egen.somch.lis.dto.PatientTestResultEntryItemDto;
 import co.egen.somch.lis.dto.PatientTestResultEntrySaveDto;
@@ -60,6 +61,7 @@ import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.JasperReport;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -153,7 +155,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
                 qPatientTestResult.result2,
                 qPatientTestResult.result3,
                 qPatientTestResult.showInd,
-                qTestItem.itemName,
+                qTestItem.name,
                 qTestItem.id,
                 qPatientTestResult.patientTestDetailId
         )).fetch();
@@ -186,7 +188,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
                 qPatientTestResult.result2,
                 qPatientTestResult.result3,
                 qPatientTestResult.showInd,
-                qTestItem.itemName,
+                qTestItem.name,
                 qTestItem.id,
                 qPatientTestResult.patientTestDetailId
         )).fetch();
@@ -203,11 +205,15 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         dto.setReportGroup(Integer.parseInt(patientTestResultUpdateStatusDto.getReportGroup()));
         dto.setReportUUID(patientTestResultUpdateStatusDto.getReportUUID());
 
-        for (PatientTestResultEntryProjection patientTestResultEntryProjection : getAllPatientTestResultDetail(dto)) {
+        List<PatientTestResultEntryProjection> patientTestResultEntryProjectionList = getAllPatientTestResultDetail(dto).stream().filter(
+                Utils.distinctByKeys(PatientTestResultEntryProjection::getPatientTestDetailId)).collect(Collectors.toList());
+
+        for (PatientTestResultEntryProjection patientTestResultEntryProjection : patientTestResultEntryProjectionList) {
             log.info("Updating with patient test detail id : {} ", patientTestResultEntryProjection.getPatientTestDetailId());
             patientTestResultUpdateStatusDto.setPatientTestDetailId(patientTestResultEntryProjection.getPatientTestDetailId());
             patientTestDetailList.add(updatePatientTestDetailStatus(patientTestResultUpdateStatusDto));
         }
+        patientTestDetailList = patientTestDetailRepository.saveAll(patientTestDetailList);
         if(!billingSupport.performedBillItems(patientTestDetailList.stream().map(PatientTestDetail::getInvoiceDetailId).collect(Collectors.toList()))) {
             throw new RuntimeException("Billing perform throw exception!");
         }
@@ -243,8 +249,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
             patientTestDetail.setReportDeliveredBy(patientTestResultUpdateStatusDto.getReportDeliveredByEmployeeId());
         }
         log.info("Setting patient test detail status to " + patientTestResultUpdateStatusDto.getSampleCollectionStatus().getValue());
-        patientTestDetail.setStatus(patientTestResultUpdateStatusDto.getSampleCollectionStatus().getValue());
-        return patientTestDetailRepository.save(patientTestDetail);
+        return patientTestDetail.setStatus(patientTestResultUpdateStatusDto.getSampleCollectionStatus().getValue());
     }
 
     @Override
@@ -332,43 +337,47 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         params.put("reportTitle", patientTestResultProjectionTwos.get(0).getDepartmentName().toUpperCase());
         params.put("patientTestResultProjections", patientTestResultProjectionTwos);
         PatientTestDto patientTestDto = patientTestService.getById(pathologyReportRequestDto.getPatientTestId());
+
+        PatientTestReportDto patientTestReportDto = new PatientTestReportDto();
+        BeanUtils.copyProperties(patientTestDto, patientTestReportDto);
+
         PatientTestDetailDto patientTestDetailDto;
         MicrobiologyReportObjDto microbiologyReportObjDto = null;
         if (null != patientTestDto.getDob())
-            patientTestDto.setAge(Utils.getAge(patientTestDto.getDob()));
+            patientTestReportDto.setAge(Utils.getAge(patientTestReportDto.getDob()));
         if (patientTestResultProjectionTwos.size() > 0) {
-            patientTestDto.setDepartmentName(patientTestResultProjectionTwos.get(0).getDepartmentName());
-            patientTestDto.setSampleName(patientTestResultProjectionTwos.get(0).getTestSampleName());
+            patientTestReportDto.setDepartmentName(patientTestResultProjectionTwos.get(0).getDepartmentName());
+            patientTestReportDto.setSampleName(patientTestResultProjectionTwos.get(0).getTestSampleName());
             patientTestDetailDto = patientTestDetailService.getByTestItemIdAndPatientTestId(patientTestResultProjectionTwos.get(0).getTestItemId(), pathologyReportRequestDto.getPatientTestId());
             if (testTemplateDto.getTemplateName().equalsIgnoreCase(ReportTemplateEnum.MICROBIOLOGY.getValue())) {
                 microbiologyReportObjDto = microbiologyResultService.getMicrobiologyResultObjByPatientTestDetailId(patientTestDetailDto.getId());
-                patientTestDto.setMicrobiologyResult(microbiologyReportObjDto);
+                patientTestReportDto.setMicrobiologyResult(microbiologyReportObjDto);
                 params.put("microbiologyResult", microbiologyReportObjDto);
             }
-            patientTestDto.setCollectedAt(dateTimeConverter(patientTestDetailDto.getCollectedAt()));
-            patientTestDto.setReceivedAt(dateTimeConverter(patientTestDetailDto.getReceivedAt()));
-            patientTestDto.setFinalizedAt(dateTimeConverter(patientTestDetailDto.getFinalizedAt()));
-            patientTestDto.setComments(patientTestDetailDto.getComment());
-            patientTestDto.setInterpretation(patientTestDetailDto.getInterpretation());
+            patientTestReportDto.setCollectedAt(dateTimeConverter(patientTestDetailDto.getCollectedAt()));
+            patientTestReportDto.setReceivedAt(dateTimeConverter(patientTestDetailDto.getReceivedAt()));
+            patientTestReportDto.setFinalizedAt(dateTimeConverter(patientTestDetailDto.getFinalizedAt()));
+            patientTestReportDto.setComments(patientTestDetailDto.getComment());
+            patientTestReportDto.setInterpretation(patientTestDetailDto.getInterpretation());
 
-            patientTestDto.setCollectedAtStr(DateUtility.getStringFromDateTime(patientTestDetailDto.getCollectedAt(), "dd/MM/yy hh:mm a"));
-            patientTestDto.setReceivedAtStr(DateUtility.getStringFromDateTime(patientTestDetailDto.getReceivedAt(), "dd/MM/yy hh:mm a"));
-            patientTestDto.setFinalizedAtStr(DateUtility.getStringFromDateTime(patientTestDetailDto.getFinalizedAt(), "dd/MM/yy hh:mm a"));
+            patientTestReportDto.setCollectedAtStr(DateUtility.getStringFromDateTime(patientTestDetailDto.getCollectedAt(), "dd/MM/yy hh:mm a"));
+            patientTestReportDto.setReceivedAtStr(DateUtility.getStringFromDateTime(patientTestDetailDto.getReceivedAt(), "dd/MM/yy hh:mm a"));
+            patientTestReportDto.setFinalizedAtStr(DateUtility.getStringFromDateTime(patientTestDetailDto.getFinalizedAt(), "dd/MM/yy hh:mm a"));
 
-            patientTestDto.setReportUUID(patientTestDetailDto.getReportUUID());
+            patientTestReportDto.setReportUUID(patientTestDetailDto.getReportUUID());
         }
 
         if (testTemplateDto.getTemplateName().equalsIgnoreCase(ReportTemplateEnum.HAEMATOLOGY.getValue()) || testTemplateDto.getTemplateName().equalsIgnoreCase(ReportTemplateEnum.MICROBIOLOGY.getValue())) {
-            patientTestDto.setTestItemName(patientTestResultProjectionTwos.get(0).getTestItemName());
+            patientTestReportDto.setTestItemName(patientTestResultProjectionTwos.get(0).getTestItemName());
         }
 
         if (null != finalizedByEmployeeDto) {
-            patientTestDto.setFinalizedByName(finalizedByEmployeeDto.getFullName());
-            patientTestDto.setSignatory(finalizedByEmployeeDto.getSignatory());
+            patientTestReportDto.setFinalizedByName(finalizedByEmployeeDto.getFullName());
+            patientTestReportDto.setSignatory(finalizedByEmployeeDto.getSignatory());
         }
 
         JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
-        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(patientTestDto)));
+        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(patientTestReportDto)));
 
         return JasperExportManager.exportReportToPdf(jasperPrint);
     }
@@ -409,13 +418,17 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         List<PatientTestResultProjectionTwo> patientTestResultProjectionTwos = getSingleAttributeItemEmpty(patientTestService.getPatientTestForTestResult(pathologyReportRequestDto));
         PatientTestDto patientTestDto = patientTestService.getById(pathologyReportRequestDto.getPatientTestId());
         PatientTestDetailDto patientTestDetailDto;
-        patientTestDto.setAge(Utils.getAge(patientTestDto.getDob()));
+
+        PatientTestReportDto patientTestReportDto = new PatientTestReportDto();
+        BeanUtils.copyProperties(patientTestDto, patientTestReportDto);
+
+        patientTestReportDto.setAge(Utils.getAge(patientTestReportDto.getDob()));
         if (patientTestResultProjectionTwos.size() > 0) {
-            patientTestDto.setDepartmentName(patientTestResultProjectionTwos.get(0).getDepartmentName());
-            patientTestDto.setSampleName(patientTestResultProjectionTwos.get(0).getTestSampleName());
+            patientTestReportDto.setDepartmentName(patientTestResultProjectionTwos.get(0).getDepartmentName());
+            patientTestReportDto.setSampleName(patientTestResultProjectionTwos.get(0).getTestSampleName());
             patientTestDetailDto = patientTestDetailService.getByTestItemIdAndPatientTestId(patientTestResultProjectionTwos.get(0).getTestItemId(), pathologyReportRequestDto.getPatientTestId());
-            patientTestDto.setCollectedAt(dateTimeConverter(patientTestDetailDto.getCollectedAt()));
-            patientTestDto.setReceivedAt(dateTimeConverter(patientTestDetailDto.getReceivedAt()));
+            patientTestReportDto.setCollectedAt(dateTimeConverter(patientTestDetailDto.getCollectedAt()));
+            patientTestReportDto.setReceivedAt(dateTimeConverter(patientTestDetailDto.getReceivedAt()));
         }
         return PatientTestResultPreviewReportDto.builder().patientTestDto(patientTestDto).testTemplateDto(testTemplateDto).patientTestResultProjectionTwos(patientTestResultProjectionTwos).build();
 
@@ -463,7 +476,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
             if (null != patientTestResultEntryItemDto.getItemId()) {
                 patientTestResult.setTestItem(testItem);
                 if (null != testItem.getItemId())
-                    log.info("Test Item Set  id : {} , name : {} ", testItem.getItemId(), testItem.getItemName());
+                    log.info("Test Item Set  id : {} , name : {} ", testItem.getItemId(), testItem.getName());
             }
 
             patientTestResult.setResult(patientTestResultEntryItemDto.getResult());

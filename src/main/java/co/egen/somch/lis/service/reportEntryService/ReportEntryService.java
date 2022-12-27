@@ -102,7 +102,7 @@ public class ReportEntryService {
                 qPatientTestDetail.id,
                 qTestItem.departmentName,
                 qTestItem.id,
-                qTestItem.itemName,
+                qTestItem.name,
                 qPatientTest.patientNcId,
                 qPatientTest.patientName,
                 qPatientTest.genderName,

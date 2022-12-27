@@ -80,11 +80,11 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
         List<TestItemProjection> testItemProjectionList = qTestItemJPAQuery.select(new QTestItemProjection(
                 qTestItem.id,
                 qTestItem.itemId,
-                qTestItem.testItemCode,
-                qTestItem.itemName,
+                qTestItem.code,
+                qTestItem.name,
                 qTestItem.departmentId,
                 qTestItem.departmentName,
-                qTestItem.testItemRate,
+                qTestItem.rate,
                 qTestSample.sampleName,
                 qTestItem.sampleId,
                 qTestSampleContainer.sampleContainerName,
@@ -119,11 +119,11 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
         List<TestItemProjection> testItemProjectionList = qTestItemJPAQuery.select(new QTestItemProjection(
                 qTestItem.id,
                 qTestItem.itemId,
-                qTestItem.testItemCode,
-                qTestItem.itemName,
+                qTestItem.code,
+                qTestItem.name,
                 qTestItem.departmentId,
                 qTestItem.departmentName,
-                qTestItem.testItemRate,
+                qTestItem.rate,
                 qTestSample.sampleName,
                 qTestItem.sampleId,
                 qTestSampleContainer.sampleContainerName,
@@ -142,7 +142,7 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
     @Override
     public Page<TestItemDto> getAllTestItemByEnabled(TestItemSearchDto testItemSearchDto, Pageable pageable) {
         Predicate predicate = TestItemPredicateService.searchEnabledTestItem(testItemSearchDto);
-        Pageable pageable1 = PageRequest.of(testItemSearchDto.getPage(), testItemSearchDto.getSize(), Sort.by("itemName").ascending());
+        Pageable pageable1 = PageRequest.of(testItemSearchDto.getPage(), testItemSearchDto.getSize(), Sort.by("name").ascending());
         return TestItemTransformSetupService.toTestItemDtoPage(testItemRepository.findAll(predicate, pageable1), pageable1);
     }
 
@@ -161,11 +161,11 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
         List<TestItemProjection> testItemProjectionList = qTestItemJPAQuery.select(new QTestItemProjection(
                 qTestItem.id,
                 qTestItem.itemId,
-                qTestItem.testItemCode,
-                qTestItem.itemName,
+                qTestItem.code,
+                qTestItem.name,
                 qTestItem.departmentId,
                 qTestItem.departmentName,
-                qTestItem.testItemRate,
+                qTestItem.rate,
                 qTestSample.sampleName,
                 qTestItem.sampleId,
                 qTestSampleContainer.sampleContainerName,
@@ -193,11 +193,11 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
                 .leftJoin(qTestSampleContainer).on(qTestItem.testSampleContainer.id.eq(qTestSampleContainer.id))
                 .where(qTestItem.id.eq(id)).select(new QTestItemProjection(qTestItem.id,
                         qTestItem.itemId,
-                        qTestItem.testItemCode,
-                        qTestItem.itemName,
+                        qTestItem.code,
+                        qTestItem.name,
                         qTestItem.departmentId,
                         qTestItem.departmentName,
-                        qTestItem.testItemRate,
+                        qTestItem.rate,
                         qTestSample.sampleName,
                         qTestItem.sampleId,
                         qTestSampleContainer.sampleContainerName,
@@ -221,7 +221,7 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
         BooleanBuilder booleanBuilder = new BooleanBuilder();
         BooleanBuilder booleanBuilder1 = new BooleanBuilder();
         BooleanBuilder booleanBuilder2 = new BooleanBuilder();
-        booleanBuilder1.and(qTestItem.itemName.containsIgnoreCase(search.getSearch()).or(qTestItem.testItemCode.containsIgnoreCase(search.getSearch())).or(qTestItem.departmentName.containsIgnoreCase(search.getSearch())));
+        booleanBuilder1.and(qTestItem.name.containsIgnoreCase(search.getSearch()).or(qTestItem.code.containsIgnoreCase(search.getSearch())).or(qTestItem.departmentName.containsIgnoreCase(search.getSearch())));
         booleanBuilder2.and(qTestItem.enabled.eq(true));
         booleanBuilder.and(booleanBuilder1).and(booleanBuilder2);
         return query
@@ -254,10 +254,10 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
         }
 
         if (StringUtils.isNotBlank(search.getSearch())) {
-            booleanBuilder1.and(ti.itemName.containsIgnoreCase(search.getSearch()).or(ti.testItemCode.containsIgnoreCase(search.getSearch())).or(ti.departmentName.containsIgnoreCase(search.getSearch())));
+            booleanBuilder1.and(ti.name.containsIgnoreCase(search.getSearch()).or(ti.code.containsIgnoreCase(search.getSearch())).or(ti.departmentName.containsIgnoreCase(search.getSearch())));
         }
         if (StringUtils.isNotBlank(search.getTestNameOrCodeParam())) {
-            booleanBuilder3.and(ti.itemName.containsIgnoreCase(search.getTestNameOrCodeParam()).or(ti.testItemCode.containsIgnoreCase(search.getTestNameOrCodeParam())));
+            booleanBuilder3.and(ti.name.containsIgnoreCase(search.getTestNameOrCodeParam()).or(ti.code.containsIgnoreCase(search.getTestNameOrCodeParam())));
         }
         booleanBuilder2.and(ti.enabled.eq(true));
         booleanBuilder.and(booleanBuilder1).and(booleanBuilder2).and(booleanBuilder3);
@@ -336,7 +336,7 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
 
     @Override
     public boolean isAlreadyItemExistByItemName(String itemName) {
-        if (testItemRepository.findByItemNameEqualsIgnoreCase(itemName).isPresent()) {
+        if (testItemRepository.findByNameEqualsIgnoreCase(itemName).isPresent()) {
             return true;
         }
         return false;
@@ -344,7 +344,7 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
 
     @Override
     public boolean isAlreadyItemExistByItemCode(String itemCode) {
-        if (testItemRepository.findByTestItemCodeEqualsIgnoreCase(itemCode).isPresent()) {
+        if (testItemRepository.findByCodeEqualsIgnoreCase(itemCode).isPresent()) {
             return true;
         }
         return false;
@@ -352,7 +352,7 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
 
     @Override
     public boolean isAlreadyItemExistByItemNameAndItemCode(String itemName, String itemCode) {
-        if (testItemRepository.findByItemNameAndTestItemCodeEqualsIgnoreCase(itemName, itemCode).isPresent()) {
+        if (testItemRepository.findByNameAndCodeEqualsIgnoreCase(itemName, itemCode).isPresent()) {
             return true;
         }
         return false;

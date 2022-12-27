@@ -16,9 +16,9 @@ public class TestItemPredicateService {
         BooleanBuilder b = new BooleanBuilder();
         if (null != testItemSearchDto.getGlobalSearchText() && StringUtils.isNotBlank(testItemSearchDto.getGlobalSearchText())) {
             BooleanBuilder storeBB = new BooleanBuilder();
-            storeBB.or(Q_TEST_ITEM.testItemRate.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
+            storeBB.or(Q_TEST_ITEM.rate.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
                     .or(Q_TEST_ITEM.departmentId.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
-                    .or(Q_TEST_ITEM.testItemCode.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
+                    .or(Q_TEST_ITEM.code.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
                     .or(Q_TEST_ITEM.testSample.sampleName.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
                     .or(Q_TEST_ITEM.testSampleContainer.sampleContainerName.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
                     .or(Q_TEST_ITEM.testTemplate.templateName.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
@@ -32,9 +32,9 @@ public class TestItemPredicateService {
         BooleanBuilder b = new BooleanBuilder();
         if (null != testItemSearchDto.getGlobalSearchText() && StringUtils.isNotBlank(testItemSearchDto.getGlobalSearchText())) {
             BooleanBuilder storeBB = new BooleanBuilder();
-            storeBB.or(Q_TEST_ITEM.testItemRate.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
+            storeBB.or(Q_TEST_ITEM.rate.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
                     .or(Q_TEST_ITEM.departmentId.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
-                    .or(Q_TEST_ITEM.testItemCode.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
+                    .or(Q_TEST_ITEM.code.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
                     .or(Q_TEST_ITEM.testSample.sampleName.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
                     .or(Q_TEST_ITEM.testSampleContainer.sampleContainerName.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
                     .or(Q_TEST_ITEM.testTemplate.templateName.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
@@ -43,7 +43,7 @@ public class TestItemPredicateService {
         }
 
         if (StringUtils.isNotBlank(testItemSearchDto.getTestItemName())) {
-            b.and(Q_TEST_ITEM.itemName.containsIgnoreCase(testItemSearchDto.getTestItemName()));
+            b.and(Q_TEST_ITEM.name.containsIgnoreCase(testItemSearchDto.getTestItemName()));
         }
 
         if (StringUtils.isNotBlank(testItemSearchDto.getSampleId())) {
@@ -69,7 +69,7 @@ public class TestItemPredicateService {
         BooleanBuilder b = new BooleanBuilder();
         if (null != testItemSearchDto.getGlobalSearchText() && StringUtils.isNotBlank(testItemSearchDto.getGlobalSearchText())) {
             BooleanBuilder storeBB = new BooleanBuilder();
-            storeBB.or(Q_TEST_ITEM.itemName.toLowerCase().like("%" + testItemSearchDto.getGlobalSearchText().toLowerCase() + "%"));
+            storeBB.or(Q_TEST_ITEM.name.toLowerCase().like("%" + testItemSearchDto.getGlobalSearchText().toLowerCase() + "%"));
             b.and(storeBB);
         }
         return b;

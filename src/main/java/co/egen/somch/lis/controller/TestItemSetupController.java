@@ -35,11 +35,11 @@ public class TestItemSetupController extends BadRequestHandler {
     @PostMapping()
     ResponseEntity<ApiResponse<TestItemDto>> saveTestItemSetup(@RequestBody TestItemDto testItemDto) {
         log.info("req for save test item {}", testItemDto.toString());
-        if(testItemSetupService.isAlreadyItemExistByItemName(testItemDto.getItemName())) {
+        if(testItemSetupService.isAlreadyItemExistByItemName(testItemDto.getName())) {
             return apiResponseEntityFactory.conflict("Item name already exist!");
-        } else if (testItemSetupService.isAlreadyItemExistByItemCode(testItemDto.getTestItemCode())) {
+        } else if (testItemSetupService.isAlreadyItemExistByItemCode(testItemDto.getCode())) {
             return apiResponseEntityFactory.conflict("Item code already exist!");
-        } else if (testItemSetupService.isAlreadyItemExistByItemNameAndItemCode(testItemDto.getItemName(), testItemDto.getTestItemCode())) {
+        } else if (testItemSetupService.isAlreadyItemExistByItemNameAndItemCode(testItemDto.getName(), testItemDto.getCode())) {
             return apiResponseEntityFactory.conflict("Item Name and code already exist!");
         } else {
             return apiResponseEntityFactory.saveResponse(

@@ -1,6 +1,6 @@
 INSERT INTO lis_test_item (id, created_by, created_at, enabled, bloodbank_ind, department_id, department_name, item_id,
-item_name, laboratory_ind, normal_report_time, pathology_ind, report_group, report_type, sample_collection_note,
-sample_container_id, sample_id, sub_template_id, test_item_code, test_item_rate, test_template_id, urgent_report_time)
+name, laboratory_ind, normal_report_time, pathology_ind, report_group, report_type, sample_collection_note,
+sample_container_id, sample_id, sub_template_id, code, rate, test_template_id, urgent_report_time)
 VALUES
 ('test-item-0', 'employee-0', NOW(), true,  null, 'department-2', 'Biochemistry', 'B1007', 'Serum Bilirubin', 1, 345, null, 1, null, '345',   'test-sample-container-1', 'test-sample-2', '100211', 'S.BIL', 700, 'test-template-2', 345),
 ('test-item-1', 'employee-0', NOW(), true,  null, 'department-2', 'Biochemistry', 'B1001', 'Random Blood Sugar', 1, 234, null, 1, null, '23', 'test-sample-container-2', 'test-sample-3', '100211', 'RBS', 150, 'test-template-1', 234),

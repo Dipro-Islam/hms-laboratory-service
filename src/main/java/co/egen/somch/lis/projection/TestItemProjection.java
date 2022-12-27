@@ -18,15 +18,15 @@ public class TestItemProjection {
 
     private String itemId;
 
-    private String testItemCode;
+    private String code;
 
-    private String itemName;
+    private String name;
 
     private String departmentId;
 
     private String departmentName;
 
-    private Double testItemRate;
+    private Double rate;
 
     private String testSampleName;
 
@@ -49,13 +49,13 @@ public class TestItemProjection {
     private Boolean enabled;
 
     @QueryProjection
-    public TestItemProjection(String itemId, String testItemCode, String itemName, String departmentId, String departmentName, Double testItemRate, String testSampleName, String sampleId, String testSampleContainerName, String sampleContainerId, String testTemplateName, String testTemplateId, Integer normalReportTime, Integer urgentReportTime, String sampleCollectionNote, Boolean enabled) {
+    public TestItemProjection(String itemId, String code, String name, String departmentId, String departmentName, Double rate, String testSampleName, String sampleId, String testSampleContainerName, String sampleContainerId, String testTemplateName, String testTemplateId, Integer normalReportTime, Integer urgentReportTime, String sampleCollectionNote, Boolean enabled) {
         this.itemId = itemId;
-        this.testItemCode = testItemCode;
-        this.itemName = itemName;
+        this.code = code;
+        this.name = name;
         this.departmentId = departmentId;
         this.departmentName = departmentName;
-        this.testItemRate = testItemRate;
+        this.rate = rate;
         this.testSampleName = testSampleName;
         this.sampleId = sampleId;
         this.testSampleContainerName = testSampleContainerName;
@@ -69,14 +69,14 @@ public class TestItemProjection {
     }
 
     @QueryProjection
-    public TestItemProjection(String id, String itemId, String testItemCode, String itemName, String departmentId, String departmentName, Double testItemRate, String testSampleName, String sampleId, String testSampleContainerName, String sampleContainerId, String testTemplateName, String testTemplateId, Integer normalReportTime, Integer urgentReportTime, String sampleCollectionNote, Boolean enabled) {
+    public TestItemProjection(String id, String itemId, String code, String name, String departmentId, String departmentName, Double rate, String testSampleName, String sampleId, String testSampleContainerName, String sampleContainerId, String testTemplateName, String testTemplateId, Integer normalReportTime, Integer urgentReportTime, String sampleCollectionNote, Boolean enabled) {
         this.id = id;
         this.itemId = itemId;
-        this.testItemCode = testItemCode;
-        this.itemName = itemName;
+        this.code = code;
+        this.name = name;
         this.departmentId = departmentId;
         this.departmentName = departmentName;
-        this.testItemRate = testItemRate;
+        this.rate = rate;
         this.testSampleName = testSampleName;
         this.sampleId = sampleId;
         this.testSampleContainerName = testSampleContainerName;

@@ -42,38 +42,11 @@ public class PatientTestDto extends SearchDto {
     private String invoiceNcId;
 
     private LocalDateTime invoiceDate;
-
-    private String age;
-
-    private String departmentName;
-
-    private String sampleName;
-
-    private Date receivedAt;
-
-    private Date collectedAt;
-
-    private Date finalizedAt;
-
-    private String receivedAtStr;
-
-    private String collectedAtStr;
-
-    private String finalizedAtStr;
-
-    private String finalizedByName;
-
-    private String signatory;
-
-    private String testItemName;
-
-    private String reportUUID;
-
-    private String comments;
-
-    private String interpretation;
-
+    private String contactNo;
+    private String doctorId;
+    private String doctorName;
+    private String bloodGroupId;
+    private String bloodGroupName;
     List<PatientTestDetailDto> patientTestDetailDtoList;
-
-    MicrobiologyReportObjDto microbiologyResult;
+    private String age;
 }
