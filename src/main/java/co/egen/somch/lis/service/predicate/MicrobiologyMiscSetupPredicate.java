@@ -2,6 +2,8 @@ package co.egen.somch.lis.service.predicate;
 
 import co.egen.somch.lis.dto.MicrobiologyMiscSetupDto;
 import co.egen.somch.lis.entity.QMicrobiologyMiscSetup;
+import co.egen.somch.lis.enums.MBMiscIndicator;
+import co.egen.somch.lis.enums.MBMiscKey;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
@@ -13,39 +15,43 @@ public class MicrobiologyMiscSetupPredicate {
         super();
     }
 
-    public static Predicate findByKey(String key) {
+    public static Predicate findByKey(MBMiscKey key) {
         BooleanBuilder booleanBuilder = new BooleanBuilder();
-        if (StringUtils.isNotBlank(key)) {
-            booleanBuilder.and(Q_MICROBIOLOGY_MISC_SETUP.key.equalsIgnoreCase(key));
+        if (null != key) {
+            booleanBuilder.and(Q_MICROBIOLOGY_MISC_SETUP.key.eq(key));
         }
         return booleanBuilder;
     }
 
-    public static Predicate findByIndicator(String indicator) {
+    public static Predicate findByIndicator(MBMiscIndicator indicator) {
         BooleanBuilder booleanBuilder = new BooleanBuilder();
-        if (StringUtils.isNotBlank(indicator)) {
-            booleanBuilder.and(Q_MICROBIOLOGY_MISC_SETUP.indicator.equalsIgnoreCase(indicator));
+        if (null != indicator) {
+            booleanBuilder.and(Q_MICROBIOLOGY_MISC_SETUP.indicator.eq(indicator));
         }
         return booleanBuilder;
     }
 
-    public static Predicate findByKeyAndIndicator(String key, String indicator) {
+    public static Predicate findByKeyAndIndicator(MBMiscKey key, MBMiscIndicator indicator) {
         BooleanBuilder booleanBuilder = new BooleanBuilder();
-        if (StringUtils.isNotBlank(indicator)) {
-            booleanBuilder.and(Q_MICROBIOLOGY_MISC_SETUP.indicator.equalsIgnoreCase(indicator));
+        if (null != indicator) {
+            booleanBuilder.and(Q_MICROBIOLOGY_MISC_SETUP.indicator.eq(indicator));
         }
-        if (StringUtils.isNotBlank(key)) {
-            booleanBuilder.and(Q_MICROBIOLOGY_MISC_SETUP.key.equalsIgnoreCase(key));
+        if (null != key) {
+            booleanBuilder.and(Q_MICROBIOLOGY_MISC_SETUP.key.eq(key));
         }
         return booleanBuilder;
     }
 
     public static Predicate searchMicrobiologyMiscSetup(MicrobiologyMiscSetupDto microbiologyMiscSetupDto) {
         BooleanBuilder booleanBuilder = new BooleanBuilder();
-        if (StringUtils.isNotBlank(microbiologyMiscSetupDto.getSearchTerm())) {
-            booleanBuilder.or(Q_MICROBIOLOGY_MISC_SETUP.key.containsIgnoreCase(microbiologyMiscSetupDto.getSearchTerm()));
-            booleanBuilder.or(Q_MICROBIOLOGY_MISC_SETUP.value.containsIgnoreCase(microbiologyMiscSetupDto.getSearchTerm()));
-            booleanBuilder.or(Q_MICROBIOLOGY_MISC_SETUP.indicator.containsIgnoreCase(microbiologyMiscSetupDto.getSearchTerm()));
+        if (null != microbiologyMiscSetupDto.getKey()) {
+            booleanBuilder.or(Q_MICROBIOLOGY_MISC_SETUP.key.eq(microbiologyMiscSetupDto.getKey()));
+        }
+        if (StringUtils.isNotBlank(microbiologyMiscSetupDto.getValue())) {
+            booleanBuilder.or(Q_MICROBIOLOGY_MISC_SETUP.value.eq(microbiologyMiscSetupDto.getValue()));
+        }
+        if (null != microbiologyMiscSetupDto.getIndicator()) {
+            booleanBuilder.or(Q_MICROBIOLOGY_MISC_SETUP.indicator.eq(microbiologyMiscSetupDto.getIndicator()));
         }
         return booleanBuilder;
     }

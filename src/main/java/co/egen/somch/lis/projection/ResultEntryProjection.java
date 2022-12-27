@@ -22,7 +22,6 @@ public class ResultEntryProjection {
     private String invoiceNo;
     private String testName;
     private String departmentName;
-    private String analyzerName;
     private String prescriptionId;
     private Integer status;
     private Integer generateType;
@@ -38,7 +37,7 @@ public class ResultEntryProjection {
     public ResultEntryProjection(
             String patientTestDetailId, String patientId, String patientName,
             String admissionId, String invoiceNo, String testName,
-            String departmentName, String analyzerName, String prescriptionId,
+            String departmentName, String prescriptionId,
             Integer status, Integer generateType, String departmentId,
             String reportUUID, Integer reportGroup, String barcode, String departmentInd, Integer canceled) {
         this.patientTestDetailId = patientTestDetailId;
@@ -48,7 +47,6 @@ public class ResultEntryProjection {
         this.invoiceNo = invoiceNo;
         this.testName = testName;
         this.departmentName = departmentName;
-        this.analyzerName = analyzerName;
         this.prescriptionId = prescriptionId;
         this.status = status;
         this.generateType = generateType;

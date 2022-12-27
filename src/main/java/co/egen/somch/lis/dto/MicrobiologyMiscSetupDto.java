@@ -1,10 +1,15 @@
 package co.egen.somch.lis.dto;
 
+import co.egen.somch.lis.enums.MBMiscIndicator;
+import co.egen.somch.lis.enums.MBMiscKey;
 import co.egen.somch.lis.request_dto.SearchDto;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
+
+import javax.persistence.EnumType;
+import javax.persistence.Enumerated;
 
 @Data
 @NoArgsConstructor
@@ -13,9 +18,15 @@ import lombok.experimental.Accessors;
 public class MicrobiologyMiscSetupDto extends SearchDto {
 
     private String id;
-    private String key;
+
+    @Enumerated(EnumType.STRING)
+    private MBMiscKey key;
+
     private String value;
-    private String indicator;
+
+    @Enumerated(EnumType.STRING)
+    private MBMiscIndicator indicator;
+
     private Boolean enabled;
 
 }
