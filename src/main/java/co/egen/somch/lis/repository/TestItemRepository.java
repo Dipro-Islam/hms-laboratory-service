@@ -11,7 +11,7 @@ import java.util.Optional;
 @Repository
 public interface TestItemRepository extends JpaRepository<TestItem, String>, QuerydslPredicateExecutor<TestItem> {
     Optional<List<TestItem>> findAllByEnabled(boolean enabled);
-    Optional<TestItem> findByItemNameEqualsIgnoreCase(String name);
-    Optional<TestItem> findByTestItemCodeEqualsIgnoreCase(String code);
-    Optional<TestItem> findByItemNameAndTestItemCodeEqualsIgnoreCase(String itemName, String code);
+    Optional<TestItem> findByNameEqualsIgnoreCase(String name);
+    Optional<TestItem> findByCodeEqualsIgnoreCase(String code);
+    Optional<TestItem> findByNameAndCodeEqualsIgnoreCase(String itemName, String code);
 }

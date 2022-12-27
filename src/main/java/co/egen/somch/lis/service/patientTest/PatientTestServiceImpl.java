@@ -208,7 +208,7 @@ public class PatientTestServiceImpl implements PatientTestService {
                 .leftJoin(qTestItem.testSample, qTestSample)
                 .leftJoin(qPatientTestResult.testItemAttributeGroup, qTestItemAttributeGroup)
                 .where(booleanBuilder)
-                .orderBy(qTestItem.itemName.asc())
+                .orderBy(qTestItem.name.asc())
                 .orderBy(qTestItemAttributeGroup.attributeGroupName.asc())
                 .orderBy(qTestItemAttributeGroup.attributeGroupSerialNo.asc());
 
@@ -225,7 +225,7 @@ public class PatientTestServiceImpl implements PatientTestService {
         List<PatientTestResultProjectionTwo> patientTestResultProjectionTwos =
                 patientTestJPAQuery.select(
                         new QPatientTestResultProjectionTwo(
-                                Objects.nonNull(qTestItem) ? qTestItem.itemName : null,
+                                Objects.nonNull(qTestItem) ? qTestItem.name : null,
                                 Objects.nonNull(qPatientTestResult) ? qPatientTestResult.result : null,
                                 Objects.nonNull(qPatientTestResult) ? qPatientTestResult.result1 : null,
                                 Objects.nonNull(qPatientTestResult) ? qPatientTestResult.result2 : null,
@@ -279,14 +279,14 @@ public class PatientTestServiceImpl implements PatientTestService {
                 .leftJoin(qTestItem.testSample, qTestSample)
                 .leftJoin(qPatientTestResult.testItemAttributeGroup, qTestItemAttributeGroup)
                 .where(booleanBuilder)
-                .orderBy(qTestItem.itemName.asc())
+                .orderBy(qTestItem.name.asc())
                 .orderBy(qTestItemAttributeGroup.attributeGroupName.asc())
                 .orderBy(qTestItemAttributeGroup.attributeGroupSerialNo.asc());
 
         List<PatientTestResultProjectionTwo> patientTestResultProjectionTwos =
                 patientTestJPAQuery.select(
                         new QPatientTestResultProjectionTwo(
-                                Objects.nonNull(qTestItem) ? qTestItem.itemName : null,
+                                Objects.nonNull(qTestItem) ? qTestItem.name : null,
                                 Objects.nonNull(qPatientTestResult) ? qPatientTestResult.result : null,
                                 Objects.nonNull(qPatientTestResult) ? qPatientTestResult.result1 : null,
                                 Objects.nonNull(qPatientTestResult) ? qPatientTestResult.result2 : null,
@@ -339,14 +339,14 @@ public class PatientTestServiceImpl implements PatientTestService {
                 .leftJoin(qTestItem.testSample, qTestSample)
                 .leftJoin(qPatientTestResult.testItemAttributeGroup, qTestItemAttributeGroup)
                 .where(booleanBuilder)
-                .orderBy(qTestItem.itemName.asc())
+                .orderBy(qTestItem.name.asc())
                 .orderBy(qTestItemAttributeGroup.attributeGroupName.asc())
                 .orderBy(qTestItemAttributeGroup.attributeGroupSerialNo.asc());
 
         List<PatientTestResultProjectionTwo> patientTestResultProjectionTwos =
                 patientTestJPAQuery.select(
                         new QPatientTestResultProjectionTwo(
-                                Objects.nonNull(qTestItem) ? qTestItem.itemName : null,
+                                Objects.nonNull(qTestItem) ? qTestItem.name : null,
                                 Objects.nonNull(qPatientTestResult) ? qPatientTestResult.result1 : null,
                                 Objects.nonNull(qPatientTestResult) ? qPatientTestResult.result2 : null,
                                 Objects.nonNull(qPatientTestResult) ? qPatientTestResult.result3 : null,

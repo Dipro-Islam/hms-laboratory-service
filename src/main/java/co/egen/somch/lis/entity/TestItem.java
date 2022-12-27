@@ -20,7 +20,7 @@ import java.util.List;
 
 @Entity
 @Table(name = "lis_test_item", uniqueConstraints = { @UniqueConstraint(name = "uk_lis_test_item_item_name_test_item_code",
-        columnNames = {"item_name", "test_item_code"})  })
+        columnNames = {"name", "code"})  })
 @Data
 @NoArgsConstructor
 @Accessors(chain = true)
@@ -34,14 +34,14 @@ public class TestItem extends Auditable {
     @Column(name = "item_id")
     private String itemId;
 
-    @Column(name = "test_item_code")
-    private String testItemCode;
+    @Column(name = "code")
+    private String code;
 
-    @Column(name = "test_item_rate")
-    private Double testItemRate;
+    @Column(name = "rate")
+    private Double rate;
 
-    @Column(name = "item_name")
-    private String itemName;
+    @Column(name = "name")
+    private String name;
 
     @Column(name = "department_id")
     private String departmentId;
@@ -90,7 +90,7 @@ public class TestItem extends Auditable {
     @Column(name = "laboratory_ind")
     private Integer laboratoryInd;
 
-    @Column(name = "bloodBank_ind")
+    @Column(name = "blood_bank_ind")
     private Integer bloodBankInd;
 
     @Column(name = "report_type")

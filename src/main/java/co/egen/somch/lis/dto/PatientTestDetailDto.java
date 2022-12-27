@@ -91,34 +91,26 @@ public class PatientTestDetailDto extends SearchDto {
 
     private LocalDateTime reportDeliveredAt;
 
-    private List<PatientTestResultDto> patientTestResultDtoList;
-
-    private String barcode;
-
-    private String reportUUID;
-    private String departmentInd;
-
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    protected LocalDateTime startDate;
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    protected LocalDateTime endDate;
     private String departmentId;
+
     private Integer urgentFlag;
-    private String patientNcId;
-    private String prescriptionNcId;
-    private String admissionNcId;
-    private String invoiceNcId;
 
-    private String fromDate;
-    private String toDate;
-
-    private String comment;
+    private List<PatientTestResultDto> patientTestResultDtoList;
 
     private String interpretation;
 
-    private List<String> departmentList;
+    private String comment;
 
+    private Integer addendumStatus;
+
+    private String reportUUID;
+    private Integer generateType;
+    private String reportText;
+    private String prescriptionId;
+    private String prescriptionNcId;
+
+    private String doctorId;
+    private String departmentInd;
+    private String doctorName;
     List<ResourceWiseAccessEnum> resourceWiseAccessEnumList;
 }

@@ -6,6 +6,7 @@ import co.egen.somch.lis.dto.EmployeeDepartmentDto;
 import co.egen.somch.lis.dto.PatientDetailsSearchDto;
 import co.egen.somch.lis.dto.PatientDetailsSearchRadiologyDto;
 import co.egen.somch.lis.dto.PatientTestDetailDto;
+import co.egen.somch.lis.dto.PatientTestDetailReportDto;
 import co.egen.somch.lis.dto.SampleCollectionBarcodeDto;
 import co.egen.somch.lis.entity.PatientTestDetail;
 import co.egen.somch.lis.entity.QAnalyzer;
@@ -126,7 +127,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                 qPatientTest.prescriptionNcId,
                 qPatientTest.admissionNcId,
                 qPatientTest.dob,
-                qTestItem.itemName,
+                qTestItem.name,
                 qTestItem.id,
                 qTestItem.departmentName,
                 qTestItem.departmentId,
@@ -146,7 +147,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                 qTestItem.normalReportTime,
                 qSampleCollection.barcodeUid,
                 qSampleCollection.id,
-                qTestItem.testItemCode,
+                qTestItem.code,
                 qPatientTestDetail.collectedAt,
                 qPatientTestDetail.collectedBy,
                 qPatientTestDetail.interpretation,
@@ -182,16 +183,16 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
     }
 
     @Override
-    public Page<PatientTestDetailProjection> searchPatientTestDetailPage(PatientTestDetailDto patientTestDetailDto) {
-        if (patientTestDetailDto == null) {
-            throw new NotFoundException("patientTestDetailDto cannot be empty!");
+    public Page<PatientTestDetailProjection> searchPatientTestDetailPage(PatientTestDetailReportDto patientTestDetailReportDto) {
+        if (patientTestDetailReportDto == null) {
+            throw new NotFoundException("patientTestDetailReportDto cannot be empty!");
         }
-        if (isUserHasDepartmentAccess(patientTestDetailDto.getResourceWiseAccessEnumList(), patientTestDetailDto.getDepartmentList())) {
+        if (isUserHasDepartmentAccess(patientTestDetailReportDto.getResourceWiseAccessEnumList(), patientTestDetailReportDto.getDepartmentList())) {
             throw new IllegalArgumentException("Current user has no right access!");
         }
 
-        Pageable pageable = PageRequest.of(patientTestDetailDto.getPage(), patientTestDetailDto.getSize(), Sort.by("id").descending());
-        Predicate predicate = PatientTestDetailPredicate.searchPatientTestDetail(patientTestDetailDto);
+        Pageable pageable = PageRequest.of(patientTestDetailReportDto.getPage(), patientTestDetailReportDto.getSize(), Sort.by("id").descending());
+        Predicate predicate = PatientTestDetailPredicate.searchPatientTestDetail(patientTestDetailReportDto);
 
         final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
         final QTestSample qTestSample = QTestSample.testSample;
@@ -220,7 +221,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                         qPatientTest.prescriptionNcId,
                         qPatientTest.admissionNcId,
                         qPatientTest.dob,
-                        qTestItem.itemName,
+                        qTestItem.name,
                         qTestItem.id,
                         qTestItem.departmentName,
                         qTestItem.departmentId,
@@ -240,7 +241,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                         qTestItem.normalReportTime,
                         qSampleCollection.barcodeUid,
                         qSampleCollection.id,
-                        qTestItem.testItemCode,
+                        qTestItem.code,
                         qPatientTestDetail.collectedAt,
                         qPatientTestDetail.collectedBy,
                         qPatientTestDetail.interpretation,
@@ -299,7 +300,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                         qPatientTest.patientName,
                         qPatientTest.admissionNcId,
                         qPatientTest.invoiceNcId,
-                        qTestItem.itemName,
+                        qTestItem.name,
                         qTestItem.departmentName,
                         qAnalyzer.analyzerName,
                         qPatientTest.prescriptionNcId,
@@ -344,7 +345,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                         qPatientTest.patientName,
                         qPatientTest.admissionId,
                         qPatientTest.invoiceNcId,
-                        qTestItem.itemName,
+                        qTestItem.name,
                         qTestItem.departmentName,
                         qAnalyzer.analyzerName,
                         qPatientTest.prescriptionNcId,

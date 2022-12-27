@@ -101,8 +101,8 @@ public class AnalyzerAttributeAligningServiceImpl implements AnalyzerAttributeAl
                 qAnalyzerAttribute.analyzerAttributeCode,
                 qAnalyzerAttribute.analyzerAttributeName,
                 qTestItemAttribute.testItemId,
-                qTestItemAttribute.testItem.testItemCode,
-                qTestItemAttribute.testItem.itemName,
+                qTestItemAttribute.testItem.code,
+                qTestItemAttribute.testItem.name,
                 qTestItemAttribute.id,
                 qTestItemAttribute.attributeName
         )).fetch();

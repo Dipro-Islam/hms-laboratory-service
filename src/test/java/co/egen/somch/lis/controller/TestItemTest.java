@@ -90,9 +90,9 @@ public class TestItemTest {
         testSampleDto.setId(testSampleSetupDto.getId());
 
         TestItemDto testItemDto = new TestItemDto();
-        testItemDto.setItemName("Blood Test");
+        testItemDto.setName("Blood Test");
         testItemDto.setItemId("test-001");
-        testItemDto.setTestItemCode("test001");
+        testItemDto.setCode("test001");
         testItemDto.setEnabled(true);
         testItemDto.setTestSampleDto(testSampleDto);
         testItemDto.setTestTemplateDto(testTemplateSetupService.getAllTestTemplateSetup().get(0));
@@ -122,9 +122,9 @@ public class TestItemTest {
         testSampleDto.setId(testSampleDto.getId());
 
         TestItemDto testItemDto = new TestItemDto();
-        testItemDto.setItemName("Blood Test");
+        testItemDto.setName("Blood Test");
         testItemDto.setItemId("test-001");
-        testItemDto.setTestItemCode("test001");
+        testItemDto.setCode("test001");
         testItemDto.setEnabled(true);
         testItemDto.setTestSampleDto(testSampleDto);
         testItemDto.setTestTemplateDto(testTemplateSetupService.getAllTestTemplateSetup().get(0));
