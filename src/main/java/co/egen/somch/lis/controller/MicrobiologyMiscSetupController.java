@@ -3,6 +3,8 @@ package co.egen.somch.lis.controller;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.MicrobiologyMiscSetupDto;
+import co.egen.somch.lis.enums.MBMiscIndicator;
+import co.egen.somch.lis.enums.MBMiscKey;
 import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.service.MicrobiologyMiscSetup.MicrobiologyMiscSetupService;
 import lombok.RequiredArgsConstructor;
@@ -31,18 +33,18 @@ public class MicrobiologyMiscSetupController {
 
     @PostMapping()
     ResponseEntity<ApiResponse<MicrobiologyMiscSetupDto>> saveMicrobiologyMiscSetup(
-      @RequestBody MicrobiologyMiscSetupDto microbiologyMiscSetupDto) {
+            @RequestBody MicrobiologyMiscSetupDto microbiologyMiscSetupDto) {
         log.info("req for MicrobiologyMiscSetup {}", microbiologyMiscSetupDto.toString());
         return apiResponseEntityFactory.saveResponse(
-          StatusEnum.SAVE_SUCCESSFULLY.getValue(), microbiologyMiscSetupService.saveMicrobiologyMiscSetup(microbiologyMiscSetupDto));
+                StatusEnum.SAVE_SUCCESSFULLY.getValue(), microbiologyMiscSetupService.saveMicrobiologyMiscSetup(microbiologyMiscSetupDto));
     }
 
     @PutMapping()
     ResponseEntity<ApiResponse<MicrobiologyMiscSetupDto>> updateMicrobiologyMiscSetup(
-      @RequestBody MicrobiologyMiscSetupDto testSampleSetupDto) {
+            @RequestBody MicrobiologyMiscSetupDto testSampleSetupDto) {
         log.info("req for MicrobiologyMiscSetup {} : ", testSampleSetupDto.toString());
         return apiResponseEntityFactory.updateResponse(
-          StatusEnum.UPDATE_SUCCESSFULLY.getValue(), microbiologyMiscSetupService.updateMicrobiologyMiscSetup(testSampleSetupDto));
+                StatusEnum.UPDATE_SUCCESSFULLY.getValue(), microbiologyMiscSetupService.updateMicrobiologyMiscSetup(testSampleSetupDto));
     }
 
     @GetMapping()
@@ -58,13 +60,13 @@ public class MicrobiologyMiscSetupController {
     }
 
     @GetMapping("/by-key")
-    ResponseEntity<ApiResponse<List<MicrobiologyMiscSetupDto>>> findMicrobiologyMiscSetupByKey(@RequestParam("key") String key) {
+    ResponseEntity<ApiResponse<List<MicrobiologyMiscSetupDto>>> findMicrobiologyMiscSetupByKey(@RequestParam("key") MBMiscKey key) {
         log.info("req get findMicrobiologyMiscSetupByIndicator by key {}: ", key);
         return apiResponseEntityFactory.getResponse(microbiologyMiscSetupService.getMicrobiologyMiscSetupByKey(key));
     }
 
     @GetMapping("/by-indicator")
-    ResponseEntity<ApiResponse<List<MicrobiologyMiscSetupDto>>> findMicrobiologyMiscSetupByIndicator(@RequestParam("indicator") String indicator) {
+    ResponseEntity<ApiResponse<List<MicrobiologyMiscSetupDto>>> findMicrobiologyMiscSetupByIndicator(@RequestParam("indicator") MBMiscIndicator indicator) {
         log.info("req get findMicrobiologyMiscSetupByIndicator by indicator   :  {}", indicator);
         return apiResponseEntityFactory.getResponse(
                 microbiologyMiscSetupService.getMicrobiologyMiscSetupByIndicator(indicator));
@@ -72,10 +74,10 @@ public class MicrobiologyMiscSetupController {
 
     @GetMapping("/by-key-indicator")
     ResponseEntity<ApiResponse<List<MicrobiologyMiscSetupDto>>> getMicrobiologyMiscSetupByKeyAndIndicator(
-            @RequestParam("key") String key, @RequestParam("indicator") String indicator) {
+            @RequestParam("key") MBMiscKey key, @RequestParam("indicator") MBMiscIndicator indicator) {
         log.info("req get getMicrobiologyMiscSetupByKeyAndIndicator by  key indicator   : {} {}", key, indicator);
         return apiResponseEntityFactory.getResponse(
-          microbiologyMiscSetupService.getMicrobiologyMiscSetupByKeyAndIndicator(key, indicator));
+                microbiologyMiscSetupService.getMicrobiologyMiscSetupByKeyAndIndicator(key, indicator));
     }
 
     @DeleteMapping()
@@ -87,7 +89,7 @@ public class MicrobiologyMiscSetupController {
 
     @PostMapping("/search")
     public ResponseEntity<ApiResponse<Page<MicrobiologyMiscSetupDto>>> searchMicrobiologyMiscSetup(
-      @RequestBody MicrobiologyMiscSetupDto microbiologyMiscSetupDto) {
+            @RequestBody MicrobiologyMiscSetupDto microbiologyMiscSetupDto) {
         return apiResponseEntityFactory.getResponse(microbiologyMiscSetupService.searchMiscSetup(microbiologyMiscSetupDto));
     }
 }
