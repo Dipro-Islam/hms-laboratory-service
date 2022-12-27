@@ -33,24 +33,9 @@ public class TestTemplate extends Auditable  {
 
     @Column(name = "template_description")
     private String templateDescription; //subTemplateDescription
-//
-//    @Column(name = "result_entry_form")
-//    private String resultEntryForm;  //todo remove
-//
-//    @Column(name = "report_print_file")
-//    private String reportPrintFile;//todo remove
 
     @Column(name = "report_title")
     private String reportTitle;  //subTemplateTitle
-
-//    @Column(name = "test_method")
-//    private String testMethod; //todo remove
-//
-//    @Column(name = "interpretation")
-//    private String interpretation;//todo remove
-//
-//    @Column(name = "report_comment")
-//    private String reportComment; //todo remove
 
     @Column(name = "parent_id")
     private String parentId;  //templateEnumKey
