@@ -22,8 +22,8 @@ import co.egen.somch.lis.entity.QPatientTestResult;
 import co.egen.somch.lis.entity.QTestItem;
 import co.egen.somch.lis.entity.QTestItemAttributeGroup;
 import co.egen.somch.lis.entity.TestItem;
-import co.egen.somch.lis.enums.ReportTemplateEnum;
 import co.egen.somch.lis.enums.PathologyStatusEnum;
+import co.egen.somch.lis.enums.ReportTemplateEnum;
 import co.egen.somch.lis.exception.NotFoundException;
 import co.egen.somch.lis.projection.PathologyReportRequestProjection;
 import co.egen.somch.lis.projection.PatientTestResultEntryProjection;
@@ -367,7 +367,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
             patientTestReportDto.setReportUUID(patientTestDetailDto.getReportUUID());
         }
 
-        if (testTemplateDto.getTemplateName().equalsIgnoreCase(ReportTemplateEnum.HAEMATOLOGY.getValue()) || testTemplateDto.getTemplateName().equalsIgnoreCase(ReportTemplateEnum.MICROBIOLOGY.getValue())) {
+        if (testTemplateDto.getTemplateName().equalsIgnoreCase(ReportTemplateEnum.HEMATOLOGY.getValue()) || testTemplateDto.getTemplateName().equalsIgnoreCase(ReportTemplateEnum.MICROBIOLOGY.getValue())) {
             patientTestReportDto.setTestItemName(patientTestResultProjectionTwos.get(0).getTestItemName());
         }
 
@@ -388,7 +388,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
 
     public InputStream getReportFile(TestTemplateDto testTemplateDto, PathologyReportRequestDto pathologyReportRequestDto) {
         InputStream reportFile = null;
-        if (testTemplateDto.getTemplateName().equalsIgnoreCase(ReportTemplateEnum.HAEMATOLOGY.getValue())) {
+        if (testTemplateDto.getTemplateName().equalsIgnoreCase(ReportTemplateEnum.HEMATOLOGY.getValue())) {
             if (pathologyReportRequestDto.getReportGroup().equals(Constants.ONE)) {
                 reportFile = pathologyReportRequestDto.isIslogo() ? this.getClass().getResourceAsStream("/reports/jrxml/haematology_report_one_logo.jrxml")
                         : this.getClass().getResourceAsStream("/reports/jrxml/haematology_report_one.jrxml");
