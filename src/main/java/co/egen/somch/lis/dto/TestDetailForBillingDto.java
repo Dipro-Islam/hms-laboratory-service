@@ -12,9 +12,9 @@ import lombok.experimental.Accessors;
 public class TestDetailForBillingDto {
     private String id;
     private String testId;
-    private String testCode;
+    private String code;
     private String itemId;
-    private String testName;
+    private String name;
     private String departmentType;
     private String departmentId;
     private String departmentName;
