@@ -320,7 +320,7 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
 
     public List<TestDetailForBillingDto> testDetailListForBilling(TestDetailBillingRequestDto testDetailBillingRequestDto) {
         JPAQuery<TestItem> query = new JPAQuery<>(entityManager);
-        QTestItem ti = QTestItem.testItem;
+        QTestItem qTestItem = QTestItem.testItem;
         BooleanBuilder booleanBuilder = new BooleanBuilder();
         BooleanBuilder booleanBuilder1 = new BooleanBuilder();
         BooleanBuilder booleanBuilder2 = new BooleanBuilder();
@@ -328,27 +328,27 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
         if (null != testDetailBillingRequestDto.getLisDepartmentEnums() && !testDetailBillingRequestDto.getLisDepartmentEnums().isEmpty()) {
             for (LisDepartmentEnum lisDepartmentEnum : testDetailBillingRequestDto.getLisDepartmentEnums()) {
                 if (lisDepartmentEnum.getValue().equals(Constants.LABORATORY)) {
-                    booleanBuilder.or(ti.laboratoryInd.eq(1));
+                    booleanBuilder.or(qTestItem.laboratoryInd.eq(1));
                 } else if (lisDepartmentEnum.getValue().equals(Constants.PATHOLOGY)) {
-                    booleanBuilder.or(ti.pathologyInd.eq(1));
+                    booleanBuilder.or(qTestItem.pathologyInd.eq(1));
                 } else if (lisDepartmentEnum.getValue().equals(Constants.BLOOD_BANK)) {
-                    booleanBuilder.or(ti.bloodBankInd.eq(1));
+                    booleanBuilder.or(qTestItem.bloodBankInd.eq(1));
                 }
             }
         }
         if (null != testDetailBillingRequestDto.getIds() && testDetailBillingRequestDto.getIds().size() > 0) {
-            booleanBuilder1.and(ti.id.in(testDetailBillingRequestDto.getIds()));
+            booleanBuilder1.and(qTestItem.id.in(testDetailBillingRequestDto.getIds()));
         }
 
         if (null != testDetailBillingRequestDto.getDepartmentIdList() && testDetailBillingRequestDto.getDepartmentIdList().size() > 0) {
-            booleanBuilder3.and(ti.departmentId.in(testDetailBillingRequestDto.getDepartmentIdList()));
+            booleanBuilder3.and(qTestItem.departmentId.in(testDetailBillingRequestDto.getDepartmentIdList()));
         }
 
-        booleanBuilder2.and(ti.enabled.eq(true));
+        booleanBuilder2.and(qTestItem.enabled.eq(true));
         booleanBuilder.and(booleanBuilder1).and(booleanBuilder2).and(booleanBuilder3);
 
         return query
-                .from(ti)
+                .from(qTestItem)
                 .where(booleanBuilder)
                 .fetch()
                 .stream()

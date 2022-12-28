@@ -12,4 +12,5 @@ import lombok.experimental.Accessors;
 @Accessors(chain = true)
 public class GlobalTextSearchDto extends SearchDto {
   private String globalText;
+  private String globalSearchText;
 }
