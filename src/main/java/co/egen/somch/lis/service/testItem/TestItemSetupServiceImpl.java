@@ -14,10 +14,12 @@ import co.egen.somch.lis.entity.QTestSample;
 import co.egen.somch.lis.entity.QTestSampleContainer;
 import co.egen.somch.lis.entity.QTestTemplate;
 import co.egen.somch.lis.entity.TestItem;
+import co.egen.somch.lis.entity.TestTemplate;
 import co.egen.somch.lis.exception.NotFoundException;
 import co.egen.somch.lis.projection.QTestItemProjection;
 import co.egen.somch.lis.projection.TestItemProjection;
 import co.egen.somch.lis.repository.TestItemRepository;
+import co.egen.somch.lis.repository.TestTemplateRepository;
 import co.egen.somch.lis.service.predicate.TestItemPredicateService;
 import co.egen.somch.lis.service.transform.TestItemTransformSetupService;
 import co.egen.somch.lis.utils.Constants;
@@ -45,15 +47,24 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
     private final TestItemRepository testItemRepository;
     private final EntityManager entityManager;
 
+    private final TestTemplateRepository testTemplateRepository;
+
     @Override
     public TestItemDto saveTestItemSetup(TestItemDto testItemDto) {
-        return TestItemTransformSetupService.toTestItemDto(testItemRepository.save(TestItemTransformSetupService.toTestItem(new TestItem(), testItemDto)), new TestItemDto());
+        TestItem testItem = TestItemTransformSetupService.toTestItem(new TestItem(), testItemDto);
+        TestTemplate testTemplate = testTemplateRepository.findByTemplateName(testItemDto.getTemplateName().getValue()).orElseThrow(() -> new NotFoundException("Template", "Template Name", testItemDto.getTemplateName()));
+        testItem.setTestTemplate(testTemplate);
+        testItem.setTestTemplateId(testTemplate.getId());
+        return TestItemTransformSetupService.toTestItemDto(testItemRepository.save(testItem), new TestItemDto());
     }
 
     @Override
     public TestItemDto updateTestItemSetup(TestItemDto testItemDto) {
         TestItem testItem = testItemRepository.save(TestItemTransformSetupService.toTestItem(new TestItem(), testItemDto));
-        return TestItemTransformSetupService.toTestItemDto(testItem, new TestItemDto());
+        TestTemplate testTemplate = testTemplateRepository.findByTemplateName(testItemDto.getTemplateName().getValue()).orElseThrow(() -> new NotFoundException("Template", "Template Name", testItemDto.getTemplateName()));
+        testItem.setTestTemplate(testTemplate);
+        testItem.setTestTemplateId(testTemplate.getId());
+        return TestItemTransformSetupService.toTestItemDto(testItemRepository.save(testItem), new TestItemDto());
     }
 
     @Override
@@ -85,16 +96,19 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
                 qTestItem.departmentId,
                 qTestItem.departmentName,
                 qTestItem.rate,
-                qTestSample.sampleName,
                 qTestItem.sampleId,
-                qTestSampleContainer.sampleContainerName,
                 qTestItem.sampleContainerId,
-                qTestTemplate.templateName,
                 qTestItem.testTemplateId,
                 qTestItem.normalReportTime,
                 qTestItem.urgentReportTime,
                 qTestItem.sampleCollectionNote,
-                qTestItem.enabled
+                qTestItem.enabled,
+                qTestItem.pathologyInd,
+                qTestItem.laboratoryInd,
+                qTestItem.bloodBankInd,
+                qTestSample.sampleName,
+                qTestTemplate.templateName,
+                qTestSampleContainer.sampleContainerName
         )).fetch();
         return new PageImpl<>(testItemProjectionList, pageable, qTestItemJPAQuery.stream().count());
 //        return TestItemTransformSetupService.toTestItemDtoPage(testItemRepository.findAll(predicate, pageable), pageable);
@@ -124,16 +138,19 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
                 qTestItem.departmentId,
                 qTestItem.departmentName,
                 qTestItem.rate,
-                qTestSample.sampleName,
                 qTestItem.sampleId,
-                qTestSampleContainer.sampleContainerName,
                 qTestItem.sampleContainerId,
-                qTestTemplate.templateName,
                 qTestItem.testTemplateId,
                 qTestItem.normalReportTime,
                 qTestItem.urgentReportTime,
                 qTestItem.sampleCollectionNote,
-                qTestItem.enabled
+                qTestItem.enabled,
+                qTestItem.pathologyInd,
+                qTestItem.laboratoryInd,
+                qTestItem.bloodBankInd,
+                qTestSample.sampleName,
+                qTestTemplate.templateName,
+                qTestSampleContainer.sampleContainerName
         )).fetch();
         return new PageImpl<>(testItemProjectionList, pageable, testItemProjectionList.size());
 //        return TestItemTransformSetupService.toTestItemDtoPage(testItemRepository.findAll(predicate, pageable), pageable);
@@ -166,16 +183,19 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
                 qTestItem.departmentId,
                 qTestItem.departmentName,
                 qTestItem.rate,
-                qTestSample.sampleName,
                 qTestItem.sampleId,
-                qTestSampleContainer.sampleContainerName,
                 qTestItem.sampleContainerId,
-                qTestTemplate.templateName,
                 qTestItem.testTemplateId,
                 qTestItem.normalReportTime,
                 qTestItem.urgentReportTime,
                 qTestItem.sampleCollectionNote,
-                qTestItem.enabled
+                qTestItem.enabled,
+                qTestItem.pathologyInd,
+                qTestItem.laboratoryInd,
+                qTestItem.bloodBankInd,
+                qTestSample.sampleName,
+                qTestTemplate.templateName,
+                qTestSampleContainer.sampleContainerName
         )).fetch();
         return testItemProjectionList;
     }
@@ -198,16 +218,19 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
                         qTestItem.departmentId,
                         qTestItem.departmentName,
                         qTestItem.rate,
-                        qTestSample.sampleName,
                         qTestItem.sampleId,
-                        qTestSampleContainer.sampleContainerName,
                         qTestItem.sampleContainerId,
-                        qTestTemplate.templateName,
                         qTestItem.testTemplateId,
                         qTestItem.normalReportTime,
                         qTestItem.urgentReportTime,
                         qTestItem.sampleCollectionNote,
-                        qTestItem.enabled
+                        qTestItem.enabled,
+                        qTestItem.pathologyInd,
+                        qTestItem.laboratoryInd,
+                        qTestItem.bloodBankInd,
+                        qTestSample.sampleName,
+                        qTestTemplate.templateName,
+                        qTestSampleContainer.sampleContainerName
                 )).fetchFirst();
     }
 

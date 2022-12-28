@@ -28,15 +28,9 @@ public class TestItemProjection {
 
     private Double rate;
 
-    private String testSampleName;
-
     private String sampleId;
 
-    private String testSampleContainerName;
-
     private String sampleContainerId;
-
-    private String testTemplateName;
 
     private String testTemplateId;
 
@@ -48,28 +42,50 @@ public class TestItemProjection {
 
     private Boolean enabled;
 
+    private Integer pathologyInd;
+
+    private Integer laboratoryInd;
+
+    private Integer bloodBankInd;
+
+    private String testSampleName;
+    private String templateName;
+    private String testSampleContainerName;
+
     @QueryProjection
-    public TestItemProjection(String itemId, String code, String name, String departmentId, String departmentName, Double rate, String testSampleName, String sampleId, String testSampleContainerName, String sampleContainerId, String testTemplateName, String testTemplateId, Integer normalReportTime, Integer urgentReportTime, String sampleCollectionNote, Boolean enabled) {
+    public TestItemProjection(String itemId, String code, String name, String departmentId, String departmentName, Double rate,
+                              String sampleId, String sampleContainerId,
+                              String testTemplateId, Integer normalReportTime, Integer urgentReportTime,
+                              String sampleCollectionNote, Boolean enabled, Integer pathologyInd, Integer laboratoryInd, Integer bloodBankInd,
+                              String testSampleName, String templateName, String testSampleContainerName) {
         this.itemId = itemId;
         this.code = code;
         this.name = name;
         this.departmentId = departmentId;
         this.departmentName = departmentName;
         this.rate = rate;
-        this.testSampleName = testSampleName;
         this.sampleId = sampleId;
-        this.testSampleContainerName = testSampleContainerName;
         this.sampleContainerId = sampleContainerId;
-        this.testTemplateName = testTemplateName;
         this.testTemplateId = testTemplateId;
         this.normalReportTime = normalReportTime;
         this.urgentReportTime = urgentReportTime;
         this.sampleCollectionNote = sampleCollectionNote;
         this.enabled = enabled;
+        this.pathologyInd = pathologyInd;
+        this.laboratoryInd = laboratoryInd;
+        this.bloodBankInd = bloodBankInd;
+        this.testSampleName = testSampleName;
+        this.templateName = templateName;
+        this.testSampleContainerName = testSampleContainerName;
     }
 
     @QueryProjection
-    public TestItemProjection(String id, String itemId, String code, String name, String departmentId, String departmentName, Double rate, String testSampleName, String sampleId, String testSampleContainerName, String sampleContainerId, String testTemplateName, String testTemplateId, Integer normalReportTime, Integer urgentReportTime, String sampleCollectionNote, Boolean enabled) {
+    public TestItemProjection(String id, String itemId, String code, String name, String departmentId, String departmentName,
+                              Double rate, String sampleId, String sampleContainerId,
+                              String testTemplateId, Integer normalReportTime, Integer urgentReportTime,
+                              String sampleCollectionNote, Boolean enabled,
+                              Integer pathologyInd, Integer laboratoryInd, Integer bloodBankInd,
+                              String testSampleName, String templateName, String testSampleContainerName) {
         this.id = id;
         this.itemId = itemId;
         this.code = code;
@@ -77,15 +93,18 @@ public class TestItemProjection {
         this.departmentId = departmentId;
         this.departmentName = departmentName;
         this.rate = rate;
-        this.testSampleName = testSampleName;
         this.sampleId = sampleId;
-        this.testSampleContainerName = testSampleContainerName;
         this.sampleContainerId = sampleContainerId;
-        this.testTemplateName = testTemplateName;
         this.testTemplateId = testTemplateId;
         this.normalReportTime = normalReportTime;
         this.urgentReportTime = urgentReportTime;
         this.sampleCollectionNote = sampleCollectionNote;
         this.enabled = enabled;
+        this.pathologyInd = pathologyInd;
+        this.laboratoryInd = laboratoryInd;
+        this.bloodBankInd = bloodBankInd;
+        this.testSampleName = testSampleName;
+        this.templateName = templateName;
+        this.testSampleContainerName = testSampleContainerName;
     }
 }
