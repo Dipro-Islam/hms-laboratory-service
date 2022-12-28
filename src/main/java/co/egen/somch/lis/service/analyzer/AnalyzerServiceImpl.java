@@ -89,7 +89,7 @@ public class AnalyzerServiceImpl implements AnalyzerService {
         if (analyzerDto == null) {
             throw new IllegalArgumentException("analyzerDto cannot be empty!");
         }
-        Pageable pageable = PageRequest.of(analyzerDto.getOffset(), analyzerDto.getSize(), Sort.by("id").descending());
+        Pageable pageable = PageRequest.of(analyzerDto.getPage(), analyzerDto.getSize(), Sort.by("id").descending());
         Predicate analyzerPredicate = AnalyzerPredicate.searchAnalyzer(analyzerDto);
         return AnalyzerTransformService.toAnalyzerDtoPage(analyzerRepository.findAll(analyzerPredicate, pageable), pageable);
     }
