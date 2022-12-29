@@ -77,7 +77,8 @@ public class TestItemAttributeServiceImpl implements TestItemAttributeService {
             qTestItemAttribute.normalRange,
             qTestItemAttribute.showInd,
             qTestItemAttribute.hidePermanent,
-            qTestItemAttribute.enabled
+            qTestItemAttribute.enabled,
+            qTestItemAttribute.measurementUnit
     )).fetch();
     return new PageImpl<>(testItemAttributeProjectionList, pageable, IterableUtils.size(testItemAttributeRepository.findAll(predicate)));
   }
@@ -103,7 +104,8 @@ public class TestItemAttributeServiceImpl implements TestItemAttributeService {
             qTestItemAttribute.normalRange,
             qTestItemAttribute.showInd,
             qTestItemAttribute.hidePermanent,
-            qTestItemAttribute.enabled
+            qTestItemAttribute.enabled,
+            qTestItemAttribute.measurementUnit
     )).fetch();
 
     return testItemAttributeProjectionList;
@@ -130,7 +132,8 @@ public class TestItemAttributeServiceImpl implements TestItemAttributeService {
                     qTestItemAttribute.normalRange,
                     qTestItemAttribute.showInd,
                     qTestItemAttribute.hidePermanent,
-                    qTestItemAttribute.enabled
+                    qTestItemAttribute.enabled,
+                    qTestItemAttribute.measurementUnit
             )).fetchFirst();
 
 
@@ -160,7 +163,8 @@ public class TestItemAttributeServiceImpl implements TestItemAttributeService {
                     qTestItemAttribute.enabled,
                     qTestItemAttributeGroup.attributeGroupName,
                     qTestItemAttribute.groupSequence,
-                    qTestItemAttribute.graphInd
+                    qTestItemAttribute.graphInd,
+                    qTestItemAttribute.measurementUnit
             )).fetch();
 
 
