@@ -1,14 +1,8 @@
 package co.egen.somch.lis.service.testItem;
 
 import co.egen.somch.common.enums.billing_service.LisDepartmentEnum;
-import co.egen.somch.lis.dto.TestDetailBillingRequestDto;
-import co.egen.somch.lis.dto.TestDetailForBillingDto;
-import co.egen.somch.lis.dto.TestDetailForPrescriptionDto;
-import co.egen.somch.lis.dto.TestDetailSearchDto;
-import co.egen.somch.lis.dto.TestItemDto;
-import co.egen.somch.lis.dto.TestItemSearchDto;
-import co.egen.somch.lis.entity.QPatientTest;
-import co.egen.somch.lis.entity.QPatientTestDetail;
+import co.egen.somch.lis.dto.*;
+import co.egen.somch.lis.dto.TestItemDtoForPrescription;
 import co.egen.somch.lis.entity.QTestItem;
 import co.egen.somch.lis.entity.QTestSample;
 import co.egen.somch.lis.entity.QTestSampleContainer;
@@ -238,21 +232,20 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
         return testItemRepository.findById(id).orElseThrow(() -> new NotFoundException("Test id", "id", id));
     }
 
-    public List<TestDetailForPrescriptionDto> testDetailForPrescription(TestDetailSearchDto search) {
+    public List<TestItemDtoForPrescription> testDetailForPrescription(TestDetailSearchDto search) {
         JPAQuery<TestItem> query = new JPAQuery<>(entityManager);
         QTestItem qTestItem = QTestItem.testItem;
-        BooleanBuilder booleanBuilder = new BooleanBuilder();
-        BooleanBuilder booleanBuilder1 = new BooleanBuilder();
-        BooleanBuilder booleanBuilder2 = new BooleanBuilder();
-        booleanBuilder1.and(qTestItem.name.containsIgnoreCase(search.getSearch()).or(qTestItem.code.containsIgnoreCase(search.getSearch())).or(qTestItem.departmentName.containsIgnoreCase(search.getSearch())));
-        booleanBuilder2.and(qTestItem.enabled.eq(true));
-        booleanBuilder.and(booleanBuilder1).and(booleanBuilder2);
-        return query
-                .from(qTestItem)
-                .where(booleanBuilder)
+        BooleanBuilder bb = new BooleanBuilder();
+        bb.and(qTestItem.enabled.eq(true))
+          .and(qTestItem.name.containsIgnoreCase(search.getSearch()).
+          or(qTestItem.code.containsIgnoreCase(search.getSearch())).
+          or(qTestItem.departmentName.containsIgnoreCase(search.getSearch())));
+
+        return query.from(qTestItem)
+                .where(bb)
                 .fetch()
                 .stream()
-                .map(testItem -> TestItemTransformSetupService.toTestDetailForPrescriptionDto(testItem, new TestDetailForPrescriptionDto()))
+                .map(testItem -> TestItemTransformSetupService.toTestDetailForPrescriptionDto(testItem, new TestItemDtoForPrescription()))
                 .collect(Collectors.toList());
     }
 
@@ -294,7 +287,7 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
                 .collect(Collectors.toList());
     }
 
-    public List<TestDetailForPrescriptionDto> testDetailByPrescription(TestDetailSearchDto search) {
+    /*public List<TestItemDtoForPrescription> testDetailByPrescription(TestDetailSearchDto search) {
         JPAQuery<TestItem> query = new JPAQuery<>(entityManager);
         QPatientTest qPatientTest = QPatientTest.patientTest;
         QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
@@ -314,9 +307,9 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
                 .where(booleanBuilder)
                 .fetch()
                 .stream()
-                .map(testItem -> TestItemTransformSetupService.toTestDetailForPrescriptionDto(testItem, new TestDetailForPrescriptionDto()))
+                .map(testItem -> TestItemTransformSetupService.toTestDetailForPrescriptionDto(testItem, new TestItemDtoForPrescription()))
                 .collect(Collectors.toList());
-    }
+    }*/
 
     public List<TestDetailForBillingDto> testDetailListForBilling(TestDetailBillingRequestDto testDetailBillingRequestDto) {
         JPAQuery<TestItem> query = new JPAQuery<>(entityManager);

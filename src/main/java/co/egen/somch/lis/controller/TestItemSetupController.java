@@ -3,12 +3,8 @@ package co.egen.somch.lis.controller;
 import co.egen.somch.common.exception.BadRequestHandler;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
-import co.egen.somch.lis.dto.TestDetailBillingRequestDto;
-import co.egen.somch.lis.dto.TestDetailForBillingDto;
-import co.egen.somch.lis.dto.TestDetailForPrescriptionDto;
-import co.egen.somch.lis.dto.TestDetailSearchDto;
-import co.egen.somch.lis.dto.TestItemDto;
-import co.egen.somch.lis.dto.TestItemSearchDto;
+import co.egen.somch.lis.dto.*;
+import co.egen.somch.lis.dto.TestItemDtoForPrescription;
 import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.projection.TestItemProjection;
 import co.egen.somch.lis.service.testItem.TestItemSetupService;
@@ -119,16 +115,16 @@ public class TestItemSetupController extends BadRequestHandler {
     }
 
     @PostMapping("/search-test-item-for-prescription")
-    public ResponseEntity<ApiResponse<List<TestDetailForPrescriptionDto>>> testDetailForPrescription(
+    public ResponseEntity<ApiResponse<List<TestItemDtoForPrescription>>> testDetailForPrescription(
       @Valid @RequestBody TestDetailSearchDto search) {
         return responseFactory.getResponse(testItemSetupService.testDetailForPrescription(search));
     }
 
-    @PostMapping("/search-by-prescription")
-    ResponseEntity<ApiResponse<List<TestDetailForPrescriptionDto>>> testDetailByPrescription(
+    /*@PostMapping("/search-by-prescription")
+    ResponseEntity<ApiResponse<List<TestItemDtoForPrescription>>> testDetailByPrescription(
       @RequestBody TestDetailSearchDto testDetailSearchDto) {
         log.info("req for testDetailByPrescription {}", testDetailSearchDto.toString());
         return apiResponseEntityFactory.getResponse(testItemSetupService.testDetailByPrescription(testDetailSearchDto));
-    }
+    }*/
 
 }
