@@ -9,7 +9,9 @@ import lombok.experimental.Accessors;
 @NoArgsConstructor
 @AllArgsConstructor
 @Accessors(chain = true)
-public class TestDetailForPrescriptionDto {
+public class TestItemDtoForPrescription {
+
+    private String id;
     private String investigationId;
     private String investigationCode;
     private String investigationName;
@@ -17,4 +19,9 @@ public class TestDetailForPrescriptionDto {
     private String departmentId;
     private String departmentName;
     private String branchId;
+
+    private Integer pathologyInd;
+    private Integer laboratoryInd;
+    private Integer bloodBankInd;
+
 }
