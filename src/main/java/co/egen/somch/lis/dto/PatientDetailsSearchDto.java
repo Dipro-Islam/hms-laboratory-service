@@ -29,5 +29,5 @@ public class PatientDetailsSearchDto {
 
     private List<String> departmentList;
 
-    List<ResourceWiseAccessEnum> resourceWiseAccessEnumList;
+    private List<ResourceWiseAccessEnum> resourceWiseAccessEnumList;
 }

@@ -14,12 +14,12 @@ import java.util.List;
 @EqualsAndHashCode(of = {"id"})
 @NoArgsConstructor
 public class PatientTestResultEntrySaveDto {
-    List<PatientTestResultEntryItemDto> patientTestResultEntryItemDtoList;
-    String verifiedBy;
-    String finalizedBy;
-    String testMethod;
-    String comments;
-    String interpretation;
-    String preparedBy;
-    String patientTestDetailId;
+    private List<PatientTestResultEntryItemDto> patientTestResultEntryItemDtoList;
+    private String verifiedBy;
+    private String finalizedBy;
+    private String testMethod;
+    private String comments;
+    private String interpretation;
+    private String preparedBy;
+    private String patientTestDetailId;
 }

@@ -18,7 +18,7 @@ import java.util.List;
 @AllArgsConstructor
 
 public class PatientTestResultPreviewReportDto {
-    TestTemplateDto testTemplateDto;
-    List<PatientTestResultProjectionTwo> patientTestResultProjectionTwos;
-    PatientTestDto patientTestDto;
+    private TestTemplateDto testTemplateDto;
+    private List<PatientTestResultProjectionTwo> patientTestResultProjectionTwos;
+    private PatientTestDto patientTestDto;
 }

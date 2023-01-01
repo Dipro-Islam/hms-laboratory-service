@@ -9,6 +9,7 @@ import lombok.experimental.Accessors;
 @NoArgsConstructor
 @AllArgsConstructor
 @Accessors(chain = true)
+// todo unused dto
 public class EmployeePrivilegeSearchDto {
 
     private Integer verifiedInd;

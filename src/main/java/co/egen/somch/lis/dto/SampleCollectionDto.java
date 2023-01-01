@@ -23,5 +23,5 @@ public class SampleCollectionDto extends SearchDto {
     private String departmentId;
     private List<PatientTestDetailDto> patientTestDetailDtoList;
     private String invoiceId;
-    // todo need to add patientTestId property
+    // todo if need pls add patientTestId property
 }

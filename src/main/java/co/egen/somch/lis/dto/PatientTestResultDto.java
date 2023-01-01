@@ -13,9 +13,9 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @Accessors(chain = true)
 public class PatientTestResultDto {
-    private LocalDateTime createdDate; //todo  remove extra field
-    private String lastModifiedBy; //todo  remove extra field
-    private LocalDateTime lastModifiedDate; //todo remove  extra field
+    private LocalDateTime createdDate;
+    private String lastModifiedBy;
+    private LocalDateTime lastModifiedDate;
     private String id;
     private String testResult;
     private String pathinvoicedtlId;
@@ -51,7 +51,7 @@ public class PatientTestResultDto {
     private String macResDone;
     private String originalResult;
     private String factorValue;
-    private Integer groupSerialNo; // todo change property to: attributeGroupSerialNo
+    private Integer groupSerialNo;
     private String stampId;
     private String analyzerdtlId;
     private Integer repeatRequestInd;

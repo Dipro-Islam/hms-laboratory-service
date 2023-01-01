@@ -29,16 +29,16 @@ public class TestTemplate extends Auditable  {
     private String id;
 
     @Column(name = "template_name")
-    private String templateName;     // todo change column and property name to subTemplateName
+    private String templateName;
 
     @Column(name = "template_description")
-    private String templateDescription; //todo change column and property name to subTemplateDescription
+    private String templateDescription;
 
     @Column(name = "report_title")
-    private String reportTitle;  //todo change column and property name to subTemplateTitle
+    private String reportTitle;
 
     @Column(name = "parent_id")
-    private String parentId;  //todo change column and property name to templateEnumKey
+    private String parentId;
 
     @OneToMany(mappedBy = "testTemplate", fetch = FetchType.LAZY)
     private List<TestItem> testItemList;

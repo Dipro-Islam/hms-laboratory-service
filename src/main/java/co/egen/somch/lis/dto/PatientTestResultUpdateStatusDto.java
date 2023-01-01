@@ -15,15 +15,15 @@ import lombok.experimental.Accessors;
 @AllArgsConstructor
 @NoArgsConstructor
 public class PatientTestResultUpdateStatusDto {
-    String patientTestDetailId;
-    PathologyStatusEnum sampleCollectionStatus;
-    String verifiedByEmployeeId;
-    String finalizeByEmployeeId;
-    String preparedByEmployeeId;
-    String receivedByEmployeeId;
-    String reportDeliveredByEmployeeId;
-    String reportPrintByEmployeeId;
-    String reportGroup;
-    String departmentId;
-    String reportUUID;
+    private String patientTestDetailId;
+    private PathologyStatusEnum sampleCollectionStatus;
+    private String verifiedByEmployeeId;
+    private String finalizeByEmployeeId;
+    private String preparedByEmployeeId;
+    private String receivedByEmployeeId;
+    private String reportDeliveredByEmployeeId;
+    private String reportPrintByEmployeeId;
+    private String reportGroup;
+    private String departmentId;
+    private String reportUUID;
 }

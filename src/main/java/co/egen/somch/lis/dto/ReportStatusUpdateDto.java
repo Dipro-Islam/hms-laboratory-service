@@ -11,6 +11,6 @@ import lombok.experimental.Accessors;
 @Accessors(chain = true)
 @NoArgsConstructor
 public class ReportStatusUpdateDto {
-    String reportUUID;
-    PathologyStatusEnum sampleCollectionStatus;
+    private String reportUUID;
+    private PathologyStatusEnum sampleCollectionStatus;
 }

@@ -41,5 +41,5 @@ public class TestItemDto {
     private List<AnalyzerAttributeAligningDto> analyzerAttributeAligningDtoList;
     private List<PatientTestDetailDto> patientTestDetailDtoList;
     private List<PatientTestResultDto> patientTestResultDtoList;
-    // todo need to add reportType, templateName properties
+        // todo if need pls add reportType
 }
