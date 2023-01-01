@@ -33,7 +33,6 @@ public class TestItemTransformSetupService {
       .setNormalReportTime(testItem.getNormalReportTime())
       .setName(testItem.getName())
       .setUrgentReportTime(testItem.getUrgentReportTime())
-      .setSampleCollectionNote(testItem.getSampleCollectionNote())
       .setEnabled(testItem.getEnabled());
   }
 
@@ -57,8 +56,7 @@ public class TestItemTransformSetupService {
       .setPathologyInd(testItemDto.getPathologyInd())
       .setBloodBankInd(testItemDto.getBloodBankInd())
       .setUrgentReportTime(testItemDto.getUrgentReportTime())
-      .setSubTemplateId(testItemDto.getSubTemplateId())
-      .setSampleCollectionNote(testItemDto.getSampleCollectionNote());
+      .setSubTemplateId(testItemDto.getSubTemplateId());
   }
 
   public static TestItemDtoForPrescription toTestDetailForPrescriptionDto(TestItem testItem, TestItemDtoForPrescription testItemDtoForPrescription) {

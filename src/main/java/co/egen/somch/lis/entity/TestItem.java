@@ -78,9 +78,6 @@ public class TestItem extends Auditable {
     @Column(name = "urgent_report_time")
     private Integer urgentReportTime;
 
-    @Column(name = "sample_collection_note")
-    private String sampleCollectionNote;
-
     @Column(name = "report_group")
     private Integer reportGroup;
 
@@ -92,9 +89,6 @@ public class TestItem extends Auditable {
 
     @Column(name = "blood_bank_ind")
     private Integer bloodBankInd;
-
-    @Column(name = "report_type")
-    private String reportType;     //V=by Value, T=by Text
 
     @Column(name = "sub_template_id")
     private String subTemplateId;
