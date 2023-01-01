@@ -1,7 +1,7 @@
 package co.egen.somch.lis.service.transform;
 
 import co.egen.somch.lis.dto.TestDetailForBillingDto;
-import co.egen.somch.lis.dto.TestDetailForPrescriptionDto;
+import co.egen.somch.lis.dto.TestItemDtoForPrescription;
 import co.egen.somch.lis.dto.TestItemDto;
 import co.egen.somch.lis.dto.TestSampleDto;
 import co.egen.somch.lis.entity.TestItem;
@@ -19,56 +19,61 @@ import java.util.List;
 public class TestItemTransformSetupService {
   public static TestItemDto toTestItemDto(TestItem testItem, TestItemDto testItemDto) {
     return testItemDto.setId(testItem.getId())
-            .setItemId(testItem.getItemId())
-            .setName(testItem.getName())
-            .setCode(testItem.getCode())
-            .setDepartmentId(testItem.getDepartmentId())
-            .setDepartmentName(testItem.getDepartmentName())
-            .setRate(testItemDto.getRate())
-            .setTestSampleDto(null != testItem.getTestSample() ? new TestSampleDto().setId(testItem.getTestSample().getId()) : null)
-            .setSampleId(testItem.getSampleId())
-            .setTestSampleContainerDto(testItemDto.getTestSampleContainerDto())
-            .setTestTemplateDto(testItemDto.getTestTemplateDto())
-            .setTestTemplateId(testItem.getTestTemplateId())
-            .setNormalReportTime(testItem.getNormalReportTime())
-            .setName(testItem.getName())
-            .setUrgentReportTime(testItem.getUrgentReportTime())
-            .setSampleCollectionNote(testItem.getSampleCollectionNote())
-            .setEnabled(testItem.getEnabled());
+      .setItemId(testItem.getItemId())
+      .setName(testItem.getName())
+      .setCode(testItem.getCode())
+      .setDepartmentId(testItem.getDepartmentId())
+      .setDepartmentName(testItem.getDepartmentName())
+      .setRate(testItemDto.getRate())
+      .setTestSampleDto(null != testItem.getTestSample() ? new TestSampleDto().setId(testItem.getTestSample().getId()) : null)
+      .setSampleId(testItem.getSampleId())
+      .setTestSampleContainerDto(testItemDto.getTestSampleContainerDto())
+      .setTestTemplateDto(testItemDto.getTestTemplateDto())
+      .setTestTemplateId(testItem.getTestTemplateId())
+      .setNormalReportTime(testItem.getNormalReportTime())
+      .setName(testItem.getName())
+      .setUrgentReportTime(testItem.getUrgentReportTime())
+      .setSampleCollectionNote(testItem.getSampleCollectionNote())
+      .setEnabled(testItem.getEnabled());
   }
 
   public static TestItem toTestItem(TestItem testItem, TestItemDto testItemDto) {
     return testItem.setId(testItemDto.getId())
-            .setItemId(testItemDto.getItemId())
-            .setName(testItemDto.getName())
-            .setCode(testItemDto.getCode())
-            .setDepartmentId(testItemDto.getDepartmentId())
-            .setDepartmentName(testItemDto.getDepartmentName())
-            .setTestSample(null != testItemDto.getTestSampleDto() ? new TestSample().setId(testItemDto.getTestSampleDto().getId()) : (null != testItemDto.getSampleId() ? new TestSample().setId(testItemDto.getSampleId()) : null))
-            .setRate(testItemDto.getRate())
-            .setSampleId(testItemDto.getSampleId())
-            .setTestSampleContainer(null != testItemDto.getTestSampleContainerDto() ? new TestSampleContainer().setId(testItemDto.getTestSampleContainerDto().getId()) : (null != testItemDto.getSampleContainerId() ? new TestSampleContainer().setId(testItemDto.getSampleContainerId()) : null))
-            .setTestTemplate(null != testItemDto.getTestTemplateDto() ? new TestTemplate().setId(testItemDto.getTestTemplateDto().getId()) : (null != testItemDto.getTestTemplateId() ? new TestTemplate().setId(testItemDto.getTestTemplateId()) : null))
-            .setTestTemplateId(testItemDto.getTestTemplateId())
-            .setNormalReportTime(testItemDto.getNormalReportTime())
-            .setName(testItemDto.getName())
-            .setReportGroup(testItemDto.getReportGroup())
-            .setLaboratoryInd(testItemDto.getLaboratoryInd())
-            .setPathologyInd(testItemDto.getPathologyInd())
-            .setBloodBankInd(testItemDto.getBloodBankInd())
-            .setUrgentReportTime(testItemDto.getUrgentReportTime())
-            .setSubTemplateId(testItemDto.getSubTemplateId())
-            .setSampleCollectionNote(testItemDto.getSampleCollectionNote());
+      .setItemId(testItemDto.getItemId())
+      .setName(testItemDto.getName())
+      .setCode(testItemDto.getCode())
+      .setDepartmentId(testItemDto.getDepartmentId())
+      .setDepartmentName(testItemDto.getDepartmentName())
+      .setTestSample(null != testItemDto.getTestSampleDto() ? new TestSample().setId(testItemDto.getTestSampleDto().getId()) : (null != testItemDto.getSampleId() ? new TestSample().setId(testItemDto.getSampleId()) : null))
+      .setRate(testItemDto.getRate())
+      .setSampleId(testItemDto.getSampleId())
+      .setTestSampleContainer(null != testItemDto.getTestSampleContainerDto() ? new TestSampleContainer().setId(testItemDto.getTestSampleContainerDto().getId()) : (null != testItemDto.getSampleContainerId() ? new TestSampleContainer().setId(testItemDto.getSampleContainerId()) : null))
+      .setTestTemplate(null != testItemDto.getTestTemplateDto() ? new TestTemplate().setId(testItemDto.getTestTemplateDto().getId()) : (null != testItemDto.getTestTemplateId() ? new TestTemplate().setId(testItemDto.getTestTemplateId()) : null))
+      .setTestTemplateId(testItemDto.getTestTemplateId())
+      .setNormalReportTime(testItemDto.getNormalReportTime())
+      .setName(testItemDto.getName())
+      .setReportGroup(testItemDto.getReportGroup())
+      .setLaboratoryInd(testItemDto.getLaboratoryInd())
+      .setPathologyInd(testItemDto.getPathologyInd())
+      .setBloodBankInd(testItemDto.getBloodBankInd())
+      .setUrgentReportTime(testItemDto.getUrgentReportTime())
+      .setSubTemplateId(testItemDto.getSubTemplateId())
+      .setSampleCollectionNote(testItemDto.getSampleCollectionNote());
   }
 
-  public static TestDetailForPrescriptionDto toTestDetailForPrescriptionDto(TestItem testItem, TestDetailForPrescriptionDto dto) {
-    return dto.setInvestigationId(testItem.getId())
-            .setInvestigationName(testItem.getName())
-            .setInvestigationCode(testItem.getCode())
-            .setDepartmentType("Pathology")
-            .setDepartmentId(testItem.getDepartmentId())
-            .setDepartmentName(testItem.getDepartmentName())
-            .setBranchId("1");
+  public static TestItemDtoForPrescription toTestDetailForPrescriptionDto(TestItem testItem, TestItemDtoForPrescription testItemDtoForPrescription) {
+    return testItemDtoForPrescription
+      .setId(testItem.getId())
+      .setInvestigationId(testItem.getId())
+      .setInvestigationName(testItem.getName())
+      .setInvestigationCode(testItem.getCode())
+      .setDepartmentType("Pathology")
+      .setDepartmentId(testItem.getDepartmentId())
+      .setDepartmentName(testItem.getDepartmentName())
+      .setPathologyInd(testItem.getPathologyInd())
+      .setLaboratoryInd(testItem.getLaboratoryInd())
+      .setBloodBankInd(testItem.getBloodBankInd())
+      .setBranchId("1");
   }
 
   public static List<TestItemDto> toTestItemDtoList(List<TestItem> TestItemSetups, List<TestItemDto> testItemDtoList) {
@@ -85,15 +90,15 @@ public class TestItemTransformSetupService {
 
   public static TestDetailForBillingDto toTestDetailForBillingDto(TestItem testItem, TestDetailForBillingDto dto) {
     return dto.setTestId(testItem.getId())
-            .setId(testItem.getId())
-            .setItemId(testItem.getItemId())
-            .setName(testItem.getName())
-            .setCode(testItem.getCode())
-            .setDepartmentType(DepartmentCategoryEnum.PATHOLOGY.getValue())
-            .setDepartmentId(testItem.getDepartmentId())
-            .setDepartmentName(testItem.getDepartmentName())
-            .setTestRate(testItem.getRate())
-            .setNormalReportHour(testItem.getNormalReportTime())
-            .setAutoApproved(true);
+      .setId(testItem.getId())
+      .setItemId(testItem.getItemId())
+      .setName(testItem.getName())
+      .setCode(testItem.getCode())
+      .setDepartmentType(DepartmentCategoryEnum.PATHOLOGY.getValue())
+      .setDepartmentId(testItem.getDepartmentId())
+      .setDepartmentName(testItem.getDepartmentName())
+      .setTestRate(testItem.getRate())
+      .setNormalReportHour(testItem.getNormalReportTime())
+      .setAutoApproved(true);
   }
 }

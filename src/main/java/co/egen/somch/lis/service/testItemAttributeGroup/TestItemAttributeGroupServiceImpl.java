@@ -62,7 +62,7 @@ public class TestItemAttributeGroupServiceImpl implements TestItemAttributeGroup
 
     @Override
     public boolean isAlreadyTestItemAttributeGroupExistByTestItemAttributeGroupName(String groupName) {
-        if(testItemAttributeGroupRepository.findByAttributeGroupName(groupName).isPresent()) {
+        if (testItemAttributeGroupRepository.findByAttributeGroupName(groupName).isPresent()) {
             return true;
         }
         return false;
@@ -72,7 +72,7 @@ public class TestItemAttributeGroupServiceImpl implements TestItemAttributeGroup
     public Page<TestItemAttributeGroupDto> getTestItemAttributeGroupPage(GlobalTextSearchDto globalTextSearchDto, Pageable pageable) {
         log.info("getTestItemAttributeGroupPage");
         Predicate predicate = TestAttributeGroupPredicate.searchTestItemAttributeGroup(globalTextSearchDto);
-        Pageable pageable1 = PageRequest.of(globalTextSearchDto.getPage(), globalTextSearchDto.getSize(), Sort.by("id").descending());
+        Pageable pageable1 = PageRequest.of(null != globalTextSearchDto.getPage() ? globalTextSearchDto.getPage() : 0, null != globalTextSearchDto.getSize() ? globalTextSearchDto.getSize() : 10, Sort.by("id").descending());
         return TestItemAttributeGroupTransformService.toTestSampleDtoPage(testItemAttributeGroupRepository.findAll(predicate, pageable1), pageable);
 
     }

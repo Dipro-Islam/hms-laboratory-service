@@ -16,6 +16,11 @@ public class TestAttributeGroupPredicate {
             storeBB.and(qTestItemAttributeGroup.attributeGroupName.like("%" + globalTextSearchDto.getGlobalText() + "%"));
             b.and(storeBB);
         }
+        if (null != globalTextSearchDto.getGlobalSearchText() && StringUtils.isNotBlank(globalTextSearchDto.getGlobalSearchText())) {
+            BooleanBuilder storeBB = new BooleanBuilder();
+            storeBB.and(qTestItemAttributeGroup.attributeGroupName.like("%" + globalTextSearchDto.getGlobalSearchText() + "%"));
+            b.and(storeBB);
+        }
         return b;
     }
 }

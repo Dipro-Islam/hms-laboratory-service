@@ -1,14 +1,8 @@
 package co.egen.somch.lis.service.testItem;
 
 import co.egen.somch.common.enums.billing_service.LisDepartmentEnum;
-import co.egen.somch.lis.dto.TestDetailBillingRequestDto;
-import co.egen.somch.lis.dto.TestDetailForBillingDto;
-import co.egen.somch.lis.dto.TestDetailForPrescriptionDto;
-import co.egen.somch.lis.dto.TestDetailSearchDto;
-import co.egen.somch.lis.dto.TestItemDto;
-import co.egen.somch.lis.dto.TestItemSearchDto;
-import co.egen.somch.lis.entity.QPatientTest;
-import co.egen.somch.lis.entity.QPatientTestDetail;
+import co.egen.somch.lis.dto.*;
+import co.egen.somch.lis.dto.TestItemDtoForPrescription;
 import co.egen.somch.lis.entity.QTestItem;
 import co.egen.somch.lis.entity.QTestSample;
 import co.egen.somch.lis.entity.QTestSampleContainer;
@@ -238,21 +232,20 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
         return testItemRepository.findById(id).orElseThrow(() -> new NotFoundException("Test id", "id", id));
     }
 
-    public List<TestDetailForPrescriptionDto> testDetailForPrescription(TestDetailSearchDto search) {
+    public List<TestItemDtoForPrescription> testDetailForPrescription(TestDetailSearchDto search) {
         JPAQuery<TestItem> query = new JPAQuery<>(entityManager);
         QTestItem qTestItem = QTestItem.testItem;
-        BooleanBuilder booleanBuilder = new BooleanBuilder();
-        BooleanBuilder booleanBuilder1 = new BooleanBuilder();
-        BooleanBuilder booleanBuilder2 = new BooleanBuilder();
-        booleanBuilder1.and(qTestItem.name.containsIgnoreCase(search.getSearch()).or(qTestItem.code.containsIgnoreCase(search.getSearch())).or(qTestItem.departmentName.containsIgnoreCase(search.getSearch())));
-        booleanBuilder2.and(qTestItem.enabled.eq(true));
-        booleanBuilder.and(booleanBuilder1).and(booleanBuilder2);
-        return query
-                .from(qTestItem)
-                .where(booleanBuilder)
+        BooleanBuilder bb = new BooleanBuilder();
+        bb.and(qTestItem.enabled.eq(true))
+          .and(qTestItem.name.containsIgnoreCase(search.getSearch()).
+          or(qTestItem.code.containsIgnoreCase(search.getSearch())).
+          or(qTestItem.departmentName.containsIgnoreCase(search.getSearch())));
+
+        return query.from(qTestItem)
+                .where(bb)
                 .fetch()
                 .stream()
-                .map(testItem -> TestItemTransformSetupService.toTestDetailForPrescriptionDto(testItem, new TestDetailForPrescriptionDto()))
+                .map(testItem -> TestItemTransformSetupService.toTestDetailForPrescriptionDto(testItem, new TestItemDtoForPrescription()))
                 .collect(Collectors.toList());
     }
 
@@ -294,7 +287,7 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
                 .collect(Collectors.toList());
     }
 
-    public List<TestDetailForPrescriptionDto> testDetailByPrescription(TestDetailSearchDto search) {
+    /*public List<TestItemDtoForPrescription> testDetailByPrescription(TestDetailSearchDto search) {
         JPAQuery<TestItem> query = new JPAQuery<>(entityManager);
         QPatientTest qPatientTest = QPatientTest.patientTest;
         QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
@@ -314,13 +307,13 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
                 .where(booleanBuilder)
                 .fetch()
                 .stream()
-                .map(testItem -> TestItemTransformSetupService.toTestDetailForPrescriptionDto(testItem, new TestDetailForPrescriptionDto()))
+                .map(testItem -> TestItemTransformSetupService.toTestDetailForPrescriptionDto(testItem, new TestItemDtoForPrescription()))
                 .collect(Collectors.toList());
-    }
+    }*/
 
     public List<TestDetailForBillingDto> testDetailListForBilling(TestDetailBillingRequestDto testDetailBillingRequestDto) {
         JPAQuery<TestItem> query = new JPAQuery<>(entityManager);
-        QTestItem ti = QTestItem.testItem;
+        QTestItem qTestItem = QTestItem.testItem;
         BooleanBuilder booleanBuilder = new BooleanBuilder();
         BooleanBuilder booleanBuilder1 = new BooleanBuilder();
         BooleanBuilder booleanBuilder2 = new BooleanBuilder();
@@ -328,27 +321,27 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
         if (null != testDetailBillingRequestDto.getLisDepartmentEnums() && !testDetailBillingRequestDto.getLisDepartmentEnums().isEmpty()) {
             for (LisDepartmentEnum lisDepartmentEnum : testDetailBillingRequestDto.getLisDepartmentEnums()) {
                 if (lisDepartmentEnum.getValue().equals(Constants.LABORATORY)) {
-                    booleanBuilder.or(ti.laboratoryInd.eq(1));
+                    booleanBuilder.or(qTestItem.laboratoryInd.eq(1));
                 } else if (lisDepartmentEnum.getValue().equals(Constants.PATHOLOGY)) {
-                    booleanBuilder.or(ti.pathologyInd.eq(1));
+                    booleanBuilder.or(qTestItem.pathologyInd.eq(1));
                 } else if (lisDepartmentEnum.getValue().equals(Constants.BLOOD_BANK)) {
-                    booleanBuilder.or(ti.bloodBankInd.eq(1));
+                    booleanBuilder.or(qTestItem.bloodBankInd.eq(1));
                 }
             }
         }
         if (null != testDetailBillingRequestDto.getIds() && testDetailBillingRequestDto.getIds().size() > 0) {
-            booleanBuilder1.and(ti.id.in(testDetailBillingRequestDto.getIds()));
+            booleanBuilder1.and(qTestItem.id.in(testDetailBillingRequestDto.getIds()));
         }
 
         if (null != testDetailBillingRequestDto.getDepartmentIdList() && testDetailBillingRequestDto.getDepartmentIdList().size() > 0) {
-            booleanBuilder3.and(ti.departmentId.in(testDetailBillingRequestDto.getDepartmentIdList()));
+            booleanBuilder3.and(qTestItem.departmentId.in(testDetailBillingRequestDto.getDepartmentIdList()));
         }
 
-        booleanBuilder2.and(ti.enabled.eq(true));
+        booleanBuilder2.and(qTestItem.enabled.eq(true));
         booleanBuilder.and(booleanBuilder1).and(booleanBuilder2).and(booleanBuilder3);
 
         return query
-                .from(ti)
+                .from(qTestItem)
                 .where(booleanBuilder)
                 .fetch()
                 .stream()
