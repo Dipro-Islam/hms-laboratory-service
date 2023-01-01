@@ -47,6 +47,6 @@ public class PatientTestDto extends SearchDto {
     private String doctorName;
     private String bloodGroupId;
     private String bloodGroupName;
-    List<PatientTestDetailDto> patientTestDetailDtoList;
+    private List<PatientTestDetailDto> patientTestDetailDtoList;
     private String age;
 }

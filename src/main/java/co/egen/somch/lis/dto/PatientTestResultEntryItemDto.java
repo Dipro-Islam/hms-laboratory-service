@@ -12,17 +12,16 @@ import lombok.experimental.Accessors;
 @EqualsAndHashCode(of = {"id"})
 @NoArgsConstructor
 public class PatientTestResultEntryItemDto {
-    String id;
-    String itemId;
-    String attributeGroupName;
-    String attributeName;
-    String unit;
-    String normalRange;
-    String result;
-    String result1;
-    String result2;
-    String result3;
-    String patientTestDetailId;
-    Integer showInd;
-
+    private String id;
+    private String itemId;
+    private String attributeGroupName;
+    private String attributeName;
+    private String unit;
+    private String normalRange;
+    private String result;
+    private String result1;
+    private String result2;
+    private String result3;
+    private String patientTestDetailId;
+    private Integer showInd;
 }
