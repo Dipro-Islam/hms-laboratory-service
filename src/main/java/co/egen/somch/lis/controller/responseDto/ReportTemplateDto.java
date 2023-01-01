@@ -16,4 +16,6 @@ public class ReportTemplateDto {
     private Boolean enabled;
     private Boolean isDefault;
     private Boolean isSharable;
+
+    // todo need to add testItemId, reportText, userId properties
 }

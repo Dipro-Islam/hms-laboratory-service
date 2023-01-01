@@ -5,7 +5,8 @@ import lombok.Data;
 
 @Builder
 @Data
+// todo unused dto
 public class EmployeeDto {
-    String employeeName;
-    String employeePkId;
+    private String employeeName;
+    private String employeePkId;
 }

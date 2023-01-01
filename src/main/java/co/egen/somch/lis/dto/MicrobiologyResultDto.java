@@ -13,14 +13,14 @@ import lombok.experimental.Accessors;
 @Accessors(chain = true)
 public class MicrobiologyResultDto {
     private String id;
-    private MicrobiologyMiscSetup growthNoGrowthMethod;
-    private MicrobiologyMiscSetup incubation;
-    private MicrobiologyMiscSetup growthNoGrowthText;
-    private MicrobiologyMiscSetup organsimA;
-    private MicrobiologyMiscSetup organsimUnitA;
-    private MicrobiologyMiscSetup organsimB;
-    private MicrobiologyMiscSetup organsimUnitB;
-    private MicrobiologyMiscSetup organsimC;
-    private MicrobiologyMiscSetup organsimUnitC;
-    private PatientTestDetail patientTestDetail;
+    private MicrobiologyMiscSetup growthNoGrowthMethod; // todo dto
+    private MicrobiologyMiscSetup incubation;// todo dto
+    private MicrobiologyMiscSetup growthNoGrowthText;// todo dto
+    private MicrobiologyMiscSetup organsimA;// todo dto
+    private MicrobiologyMiscSetup organsimUnitA;// todo dto
+    private MicrobiologyMiscSetup organsimB;// todo dto
+    private MicrobiologyMiscSetup organsimUnitB;// todo dto
+    private MicrobiologyMiscSetup organsimC;// todo dto
+    private MicrobiologyMiscSetup organsimUnitC;// todo dto
+    private PatientTestDetail patientTestDetail; // todo dto
 }

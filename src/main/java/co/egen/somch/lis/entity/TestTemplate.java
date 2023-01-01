@@ -29,16 +29,16 @@ public class TestTemplate extends Auditable  {
     private String id;
 
     @Column(name = "template_name")
-    private String templateName;     //subTemplateName
+    private String templateName;
 
     @Column(name = "template_description")
-    private String templateDescription; //subTemplateDescription
+    private String templateDescription;
 
     @Column(name = "report_title")
-    private String reportTitle;  //subTemplateTitle
+    private String reportTitle;
 
     @Column(name = "parent_id")
-    private String parentId;  //templateEnumKey
+    private String parentId;
 
     @OneToMany(mappedBy = "testTemplate", fetch = FetchType.LAZY)
     private List<TestItem> testItemList;

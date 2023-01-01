@@ -10,9 +10,9 @@ import lombok.experimental.Accessors;
 @AllArgsConstructor
 @Accessors(chain = true)
 public class ResultEntryFetchDto {
-    String departmentId;
-    String reportUUID;
-    Integer reportGroup;
-    String patientTestDetailsId;
+    private String departmentId;
+    private String reportUUID;
+    private Integer reportGroup;
+    private String patientTestDetailsId;
 
 }

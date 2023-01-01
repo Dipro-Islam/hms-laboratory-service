@@ -26,7 +26,7 @@ public class TestTemplateDto {
     private String reportComment;
     private String parentId;
     private String parentName;
-    private List<TestItem> testItemList;
-    private List<PatientTestResult> patientTestResultList;
+    private List<TestItem> testItemList; // todo TestItemDto
+    private List<PatientTestResult> patientTestResultList; //todo  PatientTestResultDto
     private Boolean enabled;
 }
