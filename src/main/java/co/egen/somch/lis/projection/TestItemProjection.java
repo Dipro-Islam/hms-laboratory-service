@@ -38,8 +38,6 @@ public class TestItemProjection {
 
     private Integer urgentReportTime;
 
-    private String sampleCollectionNote;
-
     private Boolean enabled;
 
     private Integer pathologyInd;
@@ -51,12 +49,13 @@ public class TestItemProjection {
     private String testSampleName;
     private String templateName;
     private String testSampleContainerName;
+    private String subTemplateId;
 
     @QueryProjection
     public TestItemProjection(String itemId, String code, String name, String departmentId, String departmentName, Double rate,
                               String sampleId, String sampleContainerId,
                               String testTemplateId, Integer normalReportTime, Integer urgentReportTime,
-                              String sampleCollectionNote, Boolean enabled, Integer pathologyInd, Integer laboratoryInd, Integer bloodBankInd,
+                              Boolean enabled, Integer pathologyInd, Integer laboratoryInd, Integer bloodBankInd,
                               String testSampleName, String templateName, String testSampleContainerName) {
         this.itemId = itemId;
         this.code = code;
@@ -69,7 +68,6 @@ public class TestItemProjection {
         this.testTemplateId = testTemplateId;
         this.normalReportTime = normalReportTime;
         this.urgentReportTime = urgentReportTime;
-        this.sampleCollectionNote = sampleCollectionNote;
         this.enabled = enabled;
         this.pathologyInd = pathologyInd;
         this.laboratoryInd = laboratoryInd;
@@ -83,8 +81,8 @@ public class TestItemProjection {
     public TestItemProjection(String id, String itemId, String code, String name, String departmentId, String departmentName,
                               Double rate, String sampleId, String sampleContainerId,
                               String testTemplateId, Integer normalReportTime, Integer urgentReportTime,
-                              String sampleCollectionNote, Boolean enabled,
-                              Integer pathologyInd, Integer laboratoryInd, Integer bloodBankInd,
+                              Boolean enabled,
+                              Integer pathologyInd, Integer laboratoryInd, Integer bloodBankInd, String subTemplateId,
                               String testSampleName, String templateName, String testSampleContainerName) {
         this.id = id;
         this.itemId = itemId;
@@ -98,7 +96,6 @@ public class TestItemProjection {
         this.testTemplateId = testTemplateId;
         this.normalReportTime = normalReportTime;
         this.urgentReportTime = urgentReportTime;
-        this.sampleCollectionNote = sampleCollectionNote;
         this.enabled = enabled;
         this.pathologyInd = pathologyInd;
         this.laboratoryInd = laboratoryInd;
@@ -106,5 +103,6 @@ public class TestItemProjection {
         this.testSampleName = testSampleName;
         this.templateName = templateName;
         this.testSampleContainerName = testSampleContainerName;
+        this.subTemplateId = subTemplateId;
     }
 }

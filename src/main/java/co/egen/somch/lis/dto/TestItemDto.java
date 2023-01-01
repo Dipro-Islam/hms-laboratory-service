@@ -29,7 +29,6 @@ public class TestItemDto {
     private String testTemplateId;
     private Integer normalReportTime;
     private Integer urgentReportTime;
-    private String sampleCollectionNote;
     private Boolean enabled;
     private Integer reportGroup;
     private Integer laboratoryInd;
@@ -41,5 +40,4 @@ public class TestItemDto {
     private List<AnalyzerAttributeAligningDto> analyzerAttributeAligningDtoList;
     private List<PatientTestDetailDto> patientTestDetailDtoList;
     private List<PatientTestResultDto> patientTestResultDtoList;
-        // todo if need pls add reportType
 }
