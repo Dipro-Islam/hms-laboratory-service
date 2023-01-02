@@ -4,9 +4,7 @@ import co.egen.somch.lis.dto.MicrobiologyReportObjDto;
 import co.egen.somch.lis.dto.MicrobiologyResultDto;
 import co.egen.somch.lis.entity.MicrobiologyResult;
 import co.egen.somch.lis.entity.QMicrobiologyResult;
-import co.egen.somch.lis.projection.MicrobiologyReportObjProjection;
 import co.egen.somch.lis.projection.MicrobiologyReportProjection;
-import co.egen.somch.lis.projection.QMicrobiologyReportObjProjection;
 import co.egen.somch.lis.projection.QMicrobiologyReportProjection;
 import co.egen.somch.lis.repository.MicrobiologyResultRepository;
 import co.egen.somch.lis.service.predicate.MicrobiologyResultPredicate;
@@ -65,12 +63,12 @@ public class MicrobiologyResultServiceImpl implements MicrobiologyResultService 
                 qMicrobiologyResult.growthNoGrowthMethod.id,
                 qMicrobiologyResult.incubation.id,
                 qMicrobiologyResult.growthNoGrowthText.id,
-                qMicrobiologyResult.organsimA.id,
-                qMicrobiologyResult.organsimUnitA.id,
-                qMicrobiologyResult.organsimB.id,
-                qMicrobiologyResult.organsimUnitB.id,
-                qMicrobiologyResult.organsimC.id,
-                qMicrobiologyResult.organsimUnitC.id
+                qMicrobiologyResult.organismA.id,
+                qMicrobiologyResult.organismUnitA.id,
+                qMicrobiologyResult.organismB.id,
+                qMicrobiologyResult.organismUnitB.id,
+                qMicrobiologyResult.organismC.id,
+                qMicrobiologyResult.organismUnitC.id
         )).fetchFirst();
 
     }
@@ -94,12 +92,12 @@ public class MicrobiologyResultServiceImpl implements MicrobiologyResultService 
                 .growthNoGrowthMethod(Objects.nonNull(microbiologyResult.getGrowthNoGrowthMethod())? microbiologyResult.getGrowthNoGrowthMethod().getValue() : null)
                 .incubation(Objects.nonNull(microbiologyResult.getIncubation())?microbiologyResult.getIncubation().getValue() : null)
                 .growthNoGrowthText(Objects.nonNull(microbiologyResult.getGrowthNoGrowthText())?microbiologyResult.getGrowthNoGrowthText().getValue() : null)
-                .organismA(Objects.nonNull(microbiologyResult.getOrgansimA())?microbiologyResult.getOrgansimA().getValue() : null)
-                .organismUnitA(Objects.nonNull(microbiologyResult.getOrgansimUnitA())?microbiologyResult.getOrgansimUnitA().getValue() : null)
-                .organismB(Objects.nonNull(microbiologyResult.getOrgansimB())?microbiologyResult.getOrgansimB().getValue() : null)
-                .organismUnitB(Objects.nonNull(microbiologyResult.getOrgansimUnitB())?microbiologyResult.getOrgansimUnitB().getValue() : null)
-                .organismC(Objects.nonNull(microbiologyResult.getOrgansimC())?microbiologyResult.getOrgansimC().getValue() : null)
-                .organismUnitC(Objects.nonNull(microbiologyResult.getOrgansimUnitC())?microbiologyResult.getOrgansimUnitC().getValue() : null)
+                .organismA(Objects.nonNull(microbiologyResult.getOrganismA())?microbiologyResult.getOrganismA().getValue() : null)
+                .organismUnitA(Objects.nonNull(microbiologyResult.getOrganismUnitA())?microbiologyResult.getOrganismUnitA().getValue() : null)
+                .organismB(Objects.nonNull(microbiologyResult.getOrganismB())?microbiologyResult.getOrganismB().getValue() : null)
+                .organismUnitB(Objects.nonNull(microbiologyResult.getOrganismUnitB())?microbiologyResult.getOrganismUnitB().getValue() : null)
+                .organismC(Objects.nonNull(microbiologyResult.getOrganismC())?microbiologyResult.getOrganismC().getValue() : null)
+                .organismUnitC(Objects.nonNull(microbiologyResult.getOrganismUnitC())?microbiologyResult.getOrganismUnitC().getValue() : null)
                 .build();
 
     }

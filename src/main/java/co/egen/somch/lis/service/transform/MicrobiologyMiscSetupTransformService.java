@@ -14,7 +14,7 @@ public class MicrobiologyMiscSetupTransformService {
         return microbiologyMiscSetupDto.setId(microbiologyMiscSetup.getId())
                 .setKey(microbiologyMiscSetup.getKey())
                 .setValue(microbiologyMiscSetup.getValue())
-                .setIndicator(microbiologyMiscSetup.getIndicator())
+                .setIndicator(null != microbiologyMiscSetup.getIndicator() ? microbiologyMiscSetup.getIndicator() : null)
                 .setEnabled(microbiologyMiscSetup.getEnabled());
 
     }
@@ -23,7 +23,7 @@ public class MicrobiologyMiscSetupTransformService {
         return microbiologyMiscSetup.setId(microbiologyMiscSetupDto.getId())
                 .setKey(microbiologyMiscSetupDto.getKey())
                 .setValue(microbiologyMiscSetupDto.getValue())
-                .setIndicator(microbiologyMiscSetupDto.getIndicator());
+                .setIndicator(null != microbiologyMiscSetupDto.getIndicator() ? microbiologyMiscSetupDto.getIndicator() : null);
 
     }
 
