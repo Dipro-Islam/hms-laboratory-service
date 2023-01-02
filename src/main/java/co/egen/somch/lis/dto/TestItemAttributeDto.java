@@ -26,5 +26,5 @@ public class TestItemAttributeDto {
     private Integer hidePermanent;
     private Boolean enabled;
     private String measurementUnit;
-    // todo need to add groupSequence property
+    private Integer groupSequence;
 }

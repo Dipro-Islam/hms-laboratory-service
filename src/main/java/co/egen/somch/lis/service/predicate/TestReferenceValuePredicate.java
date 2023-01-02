@@ -19,8 +19,7 @@ public class TestReferenceValuePredicate {
 
         if(StringUtils.isNotBlank(testReferenceValueDto.getSearchTerm())) {
             BooleanBuilder b = new BooleanBuilder();
-            b.or(Q_TEST_REFERENCE_VALUE.analyzerdtlNo.like("%" + testReferenceValueDto.getSearchTerm() + "%"))
-                    .or(Q_TEST_REFERENCE_VALUE.testItemAttribute.attributeName.containsIgnoreCase(testReferenceValueDto.getSearchTerm()));
+            b.or(Q_TEST_REFERENCE_VALUE.testItemAttribute.attributeName.containsIgnoreCase(testReferenceValueDto.getSearchTerm()));
             booleanBuilder.and(b);
         }
 

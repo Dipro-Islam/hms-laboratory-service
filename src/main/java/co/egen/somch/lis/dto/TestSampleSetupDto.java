@@ -17,8 +17,8 @@ import java.util.List;
 public class TestSampleSetupDto {
     private String id;
     private String sampleName;
-    private List<TestItem> testItemList; // todo change TestItemDto type
-    private List<PatientTestDetail> patientTestDetailList; // todo change PatientTestDetailDto type
-    private List<SampleCollection> sampleCollectionList; // todo change SampleCollectionDto type
+    private List<TestItemDto> testItemList;
+    private List<PatientTestDetailDto> patientTestDetailList;
+    private List<SampleCollectionDto> sampleCollectionList;
     private Boolean enabled;
 }
