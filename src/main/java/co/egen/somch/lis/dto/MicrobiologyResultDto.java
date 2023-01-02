@@ -1,6 +1,5 @@
 package co.egen.somch.lis.dto;
 
-import co.egen.somch.lis.entity.PatientTestDetail;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -21,5 +20,5 @@ public class MicrobiologyResultDto {
     private MicrobiologyMiscSetupDto organismUnitB;
     private MicrobiologyMiscSetupDto organismC;
     private MicrobiologyMiscSetupDto organismUnitC;
-    private PatientTestDetail patientTestDetail;
+    private PatientTestDetailDto patientTestDetailDto;
 }
