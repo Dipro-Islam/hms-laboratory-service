@@ -145,7 +145,6 @@ public class PatientTestServiceImpl implements PatientTestService {
                 .join(qPatientTestDetail.testItem, qTestItem)
                 .join(qTestItem.testItemAttributeList, qTestItemAttribute)
                 .leftJoin(qTestItemAttribute.testItemAttributeGroup, qTestItemAttributeGroup)
-                .leftJoin(qTestItemAttribute.analyzerAttributeList, qAnalyzerAttribute)
                 .leftJoin(qTestItemAttribute.testReferenceValueList, qTestReferenceValue)
                 .where(booleanBuilder);
 
@@ -156,12 +155,9 @@ public class PatientTestServiceImpl implements PatientTestService {
                         qPatientTest.invoiceId,
                         qPatientTestDetail.invoiceDetailId,
                         qPatientTestDetail.testItemId,
-                        qAnalyzerAttribute.analyzerNo,
                         qTestItemAttribute.attributeGroupSerialNo,
                         qTestItemAttribute.attributeGroupId,
                         qTestItemAttribute.attributeName,
-                        qAnalyzerAttribute.machineAttribute,
-                        qAnalyzerAttribute.analyzerName,
                         qTestItemAttribute.resultUnit,
                         qTestItemAttributeGroup.id,
                         qTestReferenceValue.id,

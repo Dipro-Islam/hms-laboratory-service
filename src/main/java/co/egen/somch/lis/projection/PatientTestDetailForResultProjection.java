@@ -16,12 +16,9 @@ public class PatientTestDetailForResultProjection {
     private String invoiceId;
     private String invoiceDtlId;
     private String testItemId;
-    private String analyzerId;
     private Integer testItemAttributeSerialNo;
     private String attributeGroupId;
     private String testItemAttributeName;
-    private String machineAttribute;
-    private String analyzerName;
     private String testItemAttributeUnit;
     private String testGroupId; // attribute_group_id
     private String referenceID;
@@ -37,18 +34,21 @@ public class PatientTestDetailForResultProjection {
     private Integer showInd;
 
     @QueryProjection
-    public PatientTestDetailForResultProjection(String patientTestId, String testItemAttributeId, String invoiceId, String invoiceDtlId, String testItemId, String analyzerId, Integer testItemAttributeSerialNo, String attributeGroupId, String testItemAttributeName, String machineAttribute, String analyzerName, String testItemAttributeUnit, String testGroupId, String referenceID, String referenceValue, Integer attributeGroupSerialNo, String measurementUnit, String departmentId, String departmentName, Integer urgentReportTime, String patientTestDetailId, String normalRange, String testTemplateId, Integer showInd) {
+    public PatientTestDetailForResultProjection(String patientTestId, String testItemAttributeId, String invoiceId,
+                                                String invoiceDtlId, String testItemId, Integer testItemAttributeSerialNo,
+                                                String attributeGroupId, String testItemAttributeName, String testItemAttributeUnit, String testGroupId,
+                                                String referenceID, String referenceValue, Integer attributeGroupSerialNo,
+                                                String measurementUnit, String departmentId, String departmentName,
+                                                Integer urgentReportTime, String patientTestDetailId, String normalRange,
+                                                String testTemplateId, Integer showInd) {
         this.patientTestId = patientTestId;
         this.testItemAttributeId = testItemAttributeId;
         this.invoiceId = invoiceId;
         this.invoiceDtlId = invoiceDtlId;
         this.testItemId = testItemId;
-        this.analyzerId = analyzerId;
         this.testItemAttributeSerialNo = testItemAttributeSerialNo;
         this.attributeGroupId = attributeGroupId;
         this.testItemAttributeName = testItemAttributeName;
-        this.machineAttribute = machineAttribute;
-        this.analyzerName = analyzerName;
         this.testItemAttributeUnit = testItemAttributeUnit;
         this.testGroupId = testGroupId;
         this.referenceID = referenceID;

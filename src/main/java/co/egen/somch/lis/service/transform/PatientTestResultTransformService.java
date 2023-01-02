@@ -106,7 +106,6 @@ public class PatientTestResultTransformService {
     public static PatientTestResult toPatientTestResult(PatientTestResult patientTestResult, PatientTestDetailForResultProjection patientTestDetailForResultProjection) {
         return patientTestResult.setInvoiceId(patientTestResult.getInvoiceId())
                 .setInvoicedtlId(patientTestDetailForResultProjection.getInvoiceDtlId())
-                .setAnalyzerId(patientTestDetailForResultProjection.getAnalyzerId())
                 .setAttributeName(patientTestDetailForResultProjection.getTestItemAttributeName())
                 .setAttributeSerialNo(patientTestDetailForResultProjection.getTestItemAttributeSerialNo())
                 .setTestItemAttributeGroup(new TestItemAttributeGroup().setId(patientTestDetailForResultProjection.getAttributeGroupId()))
@@ -119,8 +118,7 @@ public class PatientTestResultTransformService {
                 .setShowInd(patientTestDetailForResultProjection.getShowInd())
                 .setTestItemAttributeId(patientTestDetailForResultProjection.getTestItemAttributeId())
                 .setTestItem(new TestItem().setId(patientTestDetailForResultProjection.getTestItemId()))
-                .setTestTemplateId(patientTestDetailForResultProjection.getTestTemplateId())
-                .setMachineAttribute(patientTestDetailForResultProjection.getMachineAttribute());
+                .setTestTemplateId(patientTestDetailForResultProjection.getTestTemplateId());
 
     }
 
