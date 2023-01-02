@@ -53,6 +53,7 @@ import java.util.stream.Collectors;
 @Slf4j
 @Service
 public class SampleCollectionServiceImpl implements SampleCollectionService {
+
     private final SampleCollectionRepository sampleCollectionRepository;
     private final EntityManager entityManager;
     private final PatientTestDetailRepository patientTestDetailRepository;
@@ -63,18 +64,22 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
     @Override
     public SampleCollectionDto save(SampleCollectionDto sampleCollectionDto) {
         return SampleCollectionTransformService.toSampleCollectionDto(new SampleCollectionDto(),
-                sampleCollectionRepository.save(SampleCollectionTransformService.toSampleCollection(new SampleCollection(), sampleCollectionDto)));
+                sampleCollectionRepository.save(SampleCollectionTransformService.toSampleCollection(
+                  new SampleCollection(), sampleCollectionDto)));
     }
 
     @Transactional
     @Override
     public String save(List<PatientTestDetailProjection> patientTestDetailProjections) {
-        List<SampleCollection> sampleCollection = SampleCollectionTransformService.toSampleCollectionList(new ArrayList<>(), patientTestDetailProjections);
+        List<SampleCollection> sampleCollection = SampleCollectionTransformService.toSampleCollectionList(
+          new ArrayList<>(), patientTestDetailProjections);
         var sampleCollections = sampleCollection.stream().filter(
-                Utils.distinctByKeys(SampleCollection::getDepartmentId, SampleCollection::getSampleId, SampleCollection::getSampleContainerId)).collect(Collectors.toList());
+                Utils.distinctByKeys(SampleCollection::getDepartmentId, SampleCollection::getSampleId,
+                  SampleCollection::getSampleContainerId)).collect(Collectors.toList());
         List<SampleCollection> sampleCollectionList = new ArrayList<>();
         for (SampleCollection sampleCollection1 : sampleCollections) {
-            Predicate sampleCollectionPredicate = SampleCollectionPredicate.searchSampleCollectionByDepartmentIdAndSampleIdAndSampleContainerIdAndInvoiceId(sampleCollection1);
+            Predicate sampleCollectionPredicate = SampleCollectionPredicate
+              .searchSampleCollectionByDepartmentIdAndSampleIdAndSampleContainerIdAndInvoiceId(sampleCollection1);
             Optional<SampleCollection> sampleCollectionOptional = sampleCollectionRepository.findOne(sampleCollectionPredicate);
 
             if (sampleCollectionOptional.isPresent()) {
@@ -84,9 +89,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
                 log.info("barcode for sample collection {}", sampleCollection1.getBarcodeUid());
                 sampleCollectionList.add(sampleCollectionRepository.save(sampleCollection1));
             }
-
         }
-
         List<String> ids = new ArrayList<>();
         patientTestDetailProjections.forEach((e) -> ids.add(e.getId()));
         Predicate predicate = PatientTestDetailPredicate.getPatientTestDetail(ids);
@@ -104,7 +107,6 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
                     if (patientTestDetailProjections.get(i).getDepartmentId().equalsIgnoreCase(sampleCollectionList.get(j).getDepartmentId())
                             && patientTestDetailProjections.get(i).getTestSampleId().equalsIgnoreCase(sampleCollectionList.get(j).getSampleId())
                             && patientTestDetailProjections.get(i).getContainerId().equalsIgnoreCase(sampleCollectionList.get(j).getSampleContainerId())) {
-
                         patientTestDetails.get(i).setSampleCollection(new SampleCollection().setId(sampleCollectionList.get(j).getId()));
                         patientTestDetails.get(i).setStatus(PathologyStatusEnum.SAMPLE_COLLECTION.getValue());
                         patientTestDetails.get(i).setDepartmentId(patientTestDetailProjections.get(i).getDepartmentId());
@@ -121,13 +123,14 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
                     }
                 }
             }
-
         }
 
         patientTestDetails = patientTestDetailRepository.saveAll(patientTestDetails);
         for (PatientTestDetail patientTestDetail : patientTestDetails) {
             if (Objects.equals(patientTestDetail.getStatus(), PathologyStatusEnum.SAMPLE_COLLECTION.getValue())) {
-                List<PatientTestResult> patientTestResults = PatientTestResultTransformService.toPatientTestResultList(new ArrayList<PatientTestResult>(), patientTestService.searchPatientTestForTestResult(patientTestDetail.getPatientTestId(), patientTestDetail.getTestItemId()));
+                List<PatientTestResult> patientTestResults = PatientTestResultTransformService
+                  .toPatientTestResultList(new ArrayList<PatientTestResult>(),
+                    patientTestService.searchPatientTestForTestResult(patientTestDetail.getPatientTestId(), patientTestDetail.getTestItemId()));
                 if (patientTestResults.size() > 0)
                     patientTestResultRepository.saveAll(patientTestResults);
 
@@ -145,7 +148,8 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
         }
         AtomicReference<SampleCollection> sampleCollectionAtomicReference = new AtomicReference<>();
         sampleCollectionOptional.ifPresent(analyzer -> {
-            sampleCollectionAtomicReference.set(sampleCollectionRepository.save(SampleCollectionTransformService.toSampleCollection(sampleCollectionOptional.get(), sampleCollectionDto)));
+            sampleCollectionAtomicReference.set(sampleCollectionRepository.save(SampleCollectionTransformService
+              .toSampleCollection(sampleCollectionOptional.get(), sampleCollectionDto)));
         });
         return SampleCollectionTransformService.toSampleCollectionDto(new SampleCollectionDto(), sampleCollectionAtomicReference.get());
     }
@@ -177,10 +181,12 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
             List<PatientTestDetail> patientTestDetails = patientTestDetailRepository.findBySampleCollectionId(sampleCollection.getId());
 
             List<PatientTestDetail> patientTestDetailsWithoutCancel = patientTestDetails.stream()
-                    .filter(patientTestDetail -> null !=  patientTestDetail.getCanceled() && patientTestDetail.getCanceled()!=1).collect(Collectors.toList());
+                    .filter(patientTestDetail -> null !=  patientTestDetail.getCanceled()
+                      && patientTestDetail.getCanceled()!=1).collect(Collectors.toList());
 
             List<PatientTestDetail> patientTestDetailsCancelList = patientTestDetails.stream()
-                    .filter(patientTestDetail -> null != patientTestDetail.getCanceled() && patientTestDetail.getCanceled()==1).collect(Collectors.toList());
+                    .filter(patientTestDetail -> null != patientTestDetail.getCanceled()
+                      && patientTestDetail.getCanceled()==1).collect(Collectors.toList());
 
             if (patientTestDetailsWithoutCancel.size() > 0) {
                 patientTestDetailsWithoutCancel.forEach(patientTestDetail -> {
@@ -220,7 +226,8 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
         if (sampleCollectionDto == null) {
             throw new NotFoundException("sampleCollectionDto cannot be empty!");
         }
-        Pageable pageable = PageRequest.of(sampleCollectionDto.getOffset(), sampleCollectionDto.getSize(), Sort.by("id").descending());
+        Pageable pageable = PageRequest.of(sampleCollectionDto.getOffset(),
+          sampleCollectionDto.getSize(), Sort.by("id").descending());
         Predicate predicate = SampleCollectionPredicate.searchSampleCollection(sampleCollectionDto);
 
         final QTestSample qTestSample = QTestSample.testSample;
@@ -262,9 +269,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
             final JPAQuery<SampleCollection> query = new JPAQuery<>(entityManager);
 
             return query.from(qSampleCollection)
-                    .where(
-                            qSampleCollection.barcodeUid.like("%" + barcodeValue + "%")
-                    )
+                    .where( qSampleCollection.barcodeUid.like("%" + barcodeValue + "%") )
                     .orderBy(qSampleCollection.id.desc())
                     .fetchFirst();
         }
