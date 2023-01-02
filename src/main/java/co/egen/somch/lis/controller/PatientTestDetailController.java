@@ -1,5 +1,6 @@
 package co.egen.somch.lis.controller;
 
+import co.egen.somch.common.exception.BadRequestHandler;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.PatientDetailsSearchDto;
@@ -37,7 +38,7 @@ import java.util.UUID;
 @RequestMapping(path = "/patient-test-detail", produces = {"application/json"})
 @Slf4j
 @RequiredArgsConstructor
-public class PatientTestDetailController {
+public class PatientTestDetailController extends BadRequestHandler {
 
     private final ApiResponseEntityFactory apiResponseEntityFactory;
     private final ApiResponseEntityFactory responseFactory;
@@ -66,9 +67,11 @@ public class PatientTestDetailController {
     }
 
     @PostMapping("/search-patient-test-detail")
-    public ResponseEntity<ApiResponse<Page<PatientTestDetailProjection>>> searchPatientTest(@RequestBody PatientTestDetailReportDto patientTestDetailReportDto) {
+    public ResponseEntity<ApiResponse<Page<PatientTestDetailProjection>>> searchPatientTest(
+            @RequestBody PatientTestDetailReportDto patientTestDetailReportDto) {
         try {
-            if (CollectionUtils.isEmpty(patientTestDetailReportDto.getDepartmentList())) return apiResponseEntityFactory.badRequest("Department list cannot be empty");
+            if (CollectionUtils.isEmpty(patientTestDetailReportDto.getDepartmentList()))
+                return apiResponseEntityFactory.badRequest("Department list cannot be empty");
             return apiResponseEntityFactory.getResponse(patientTestDetailService.searchPatientTestDetailPage(patientTestDetailReportDto));
         } catch (Exception ex) {
             ex.printStackTrace();

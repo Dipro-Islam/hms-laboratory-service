@@ -210,6 +210,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                 .limit(pageable.getPageSize())
                 .offset(pageable.getOffset());
 
+        //todo map it to TestDetailDto
         List<PatientTestDetailProjection> patientTestDetailProjections =
                 query.select(new QPatientTestDetailProjection(
                         qPatientTestDetail.id,
@@ -244,7 +245,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                         qPatientTestDetail.collectedBy,
                         qPatientTestDetail.interpretation,
                         qPatientTestDetail.comment,
-                        qPatientTestDetail.comment,
+                        qPatientTestDetail.comment,//todo make it to testMethod
                         qPatientTestDetail.finalizedBy,
                         qPatientTestDetail.verifiedBy,
                         qPatientTestDetail.preparedBy,
