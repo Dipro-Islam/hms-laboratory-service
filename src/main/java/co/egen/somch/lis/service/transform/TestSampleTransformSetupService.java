@@ -18,8 +18,7 @@ public class TestSampleTransformSetupService {
 
     public static TestSample toTestSample(TestSample testSample, TestSampleSetupDto testSampleSetupDto) {
         return testSample.setId(testSampleSetupDto.getId())
-                .setSampleName(testSampleSetupDto.getSampleName())
-                .setSampleCollectionList(testSampleSetupDto.getSampleCollectionList());
+                .setSampleName(testSampleSetupDto.getSampleName());
     }
 
     public static List<TestSampleSetupDto> toTestSampleDtoList(List<TestSample> testSampleSetups, List<TestSampleSetupDto> testSampleSetupDtoList) {

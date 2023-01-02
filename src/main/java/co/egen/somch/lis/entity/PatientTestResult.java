@@ -143,9 +143,6 @@ public class PatientTestResult extends Auditable {
     @Column(name = "stamp_id")
     private String stampId;
 
-    @Column(name = "analyzerdtl_id")
-    private String analyzerdtlId;   //todo what?
-
     @Column(name = "repeat_request_ind")
     private Integer repeatRequestInd;
 

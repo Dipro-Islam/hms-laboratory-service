@@ -15,7 +15,6 @@ public class TestReferenceValueTransformService {
     public static TestReferenceValue toTestReferenceValue(TestReferenceValue testReferenceValue, TestReferenceValueDto testReferenceValueDto) {
         return testReferenceValue.setId(testReferenceValueDto.getId())
                 .setGender(testReferenceValueDto.getGender())
-                .setAnalyzerdtlNo(testReferenceValueDto.getAnalyzerdtlNo())
                 .setHighAgeMm(testReferenceValueDto.getHighAgeMm())
                 .setComparisonOperator(testReferenceValueDto.getComparisonOperator())
                 .setLowAgeDd(testReferenceValueDto.getLowAgeDd())
@@ -31,14 +30,12 @@ public class TestReferenceValueTransformService {
                 .setNormalResult(testReferenceValueDto.getNormalResult())
                 .setRefGroupPkNo(testReferenceValueDto.getRefGroupPkNo())
                 .setLowCriticalResult(testReferenceValueDto.getLowCriticalResult())
-                .setHighCriticalResult(testReferenceValueDto.getHighCriticalResult())
-                .setAnalyzerdtlNo(testReferenceValueDto.getAnalyzerdtlNo());
+                .setHighCriticalResult(testReferenceValueDto.getHighCriticalResult());
     }
 
     public static TestReferenceValueDto toTestReferenceValueDto(TestReferenceValueDto testReferenceValueDto, TestReferenceValue testReferenceValue) {
         return testReferenceValueDto.setId(testReferenceValue.getId())
                 .setGender(testReferenceValue.getGender())
-                .setAnalyzerdtlNo(testReferenceValue.getAnalyzerdtlNo())
                 .setHighAgeMm(testReferenceValue.getHighAgeMm())
                 .setComparisonOperator(testReferenceValue.getComparisonOperator())
                 .setLowAgeDd(testReferenceValue.getLowAgeDd())
@@ -54,8 +51,7 @@ public class TestReferenceValueTransformService {
                 .setNormalResult(testReferenceValue.getNormalResult())
                 .setRefGroupPkNo(testReferenceValue.getRefGroupPkNo())
                 .setLowCriticalResult(testReferenceValue.getLowCriticalResult())
-                .setHighCriticalResult(testReferenceValue.getHighCriticalResult())
-                .setAnalyzerdtlNo(testReferenceValue.getAnalyzerdtlNo());
+                .setHighCriticalResult(testReferenceValue.getHighCriticalResult());
     }
 
     public static List<TestReferenceValueDto> toTestReferenceValueDtoList(List<TestReferenceValue> testReferenceValueList, List<TestReferenceValueDto> testReferenceValueDtoList) {

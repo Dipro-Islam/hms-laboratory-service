@@ -33,8 +33,6 @@ public class TestReferenceValueDto extends SearchDto {
 
     private Double highCriticalResult;
 
-    private Double analyzerdtlNo;
-
     private Integer lowAgeYy;
 
     private Integer lowAgeMm;

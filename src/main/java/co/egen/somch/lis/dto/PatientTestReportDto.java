@@ -43,5 +43,5 @@ public class PatientTestReportDto extends PatientTestDto {
 
     private String interpretation;
 
-    MicrobiologyReportObjDto microbiologyResult;  // todo private property
+    private MicrobiologyReportObjDto microbiologyResult;
 }
