@@ -31,7 +31,7 @@ public class TestItemAttributeGroup extends Auditable {
     @Column(name = "attribute_group_name")
     private String attributeGroupName;
 
-    @Column(name = "attriroup_sl")
+    @Column(name = "attriroup_sl")  //todo change this
     private Integer attributeGroupSerialNo;
 
     @OneToMany(mappedBy = "testItemAttributeGroup", fetch = FetchType.LAZY)
