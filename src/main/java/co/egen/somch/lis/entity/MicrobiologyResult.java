@@ -37,30 +37,29 @@ public class MicrobiologyResult extends Auditable {
     @JoinColumn(name = "growth_no_growth_text")
     private MicrobiologyMiscSetup growthNoGrowthText;
 
-    //todo fix typo error organism
     @ManyToOne
     @JoinColumn(name = "growth_show_a")
-    private MicrobiologyMiscSetup organsimA;
+    private MicrobiologyMiscSetup organismA;
 
     @ManyToOne
     @JoinColumn(name = "growth_unit_a")
-    private MicrobiologyMiscSetup organsimUnitA;
+    private MicrobiologyMiscSetup organismUnitA;
 
     @ManyToOne
     @JoinColumn(name = "growth_show_b")
-    private MicrobiologyMiscSetup organsimB;
+    private MicrobiologyMiscSetup organismB;
 
     @ManyToOne
     @JoinColumn(name = "growth_unit_b")
-    private MicrobiologyMiscSetup organsimUnitB;
+    private MicrobiologyMiscSetup organismUnitB;
 
     @ManyToOne
     @JoinColumn(name = "growth_show_c")
-    private MicrobiologyMiscSetup organsimC;
+    private MicrobiologyMiscSetup organismC;
 
     @ManyToOne
     @JoinColumn(name = "growth_unit_c")
-    private MicrobiologyMiscSetup organsimUnitC;
+    private MicrobiologyMiscSetup organismUnitC;
 
     @ManyToOne
     @JoinColumn(name = "patient_test_detail_id", nullable = false)
