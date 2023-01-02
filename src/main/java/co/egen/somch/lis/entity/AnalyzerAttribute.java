@@ -52,18 +52,6 @@ public class AnalyzerAttribute extends Auditable {
     @Column(name = "normal_range")
     private String normalRange;
 
-    @Column(name = "analyzer_name")
-    private String analyzerName;
-
-    @Column(name = "analyzer_no")
-    private String analyzerNo;
-
-    @Column(name = "machine_attribute")
-    private String machineAttribute;
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "test_attribute_no", nullable = true, foreignKey = @ForeignKey(name = "fk_lis_test_item_attribute_id"))
-    private TestItemAttribute testItemAttribute;
-
     public AnalyzerAttribute(String id) {
         this.id = id;
     }

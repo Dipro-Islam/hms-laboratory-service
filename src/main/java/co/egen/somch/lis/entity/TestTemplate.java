@@ -37,8 +37,8 @@ public class TestTemplate extends Auditable  {
     @Column(name = "report_title")
     private String reportTitle;
 
-    @Column(name = "parent_id")
-    private String parentId;
+    @Column(name = "parent_id", nullable = false)
+    private String parentId; // this is templateEnumKey
 
     @OneToMany(mappedBy = "testTemplate", fetch = FetchType.LAZY)
     private List<TestItem> testItemList;

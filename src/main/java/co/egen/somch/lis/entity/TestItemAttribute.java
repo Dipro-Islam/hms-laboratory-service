@@ -83,9 +83,6 @@ public class TestItemAttribute extends Auditable{
     private Integer groupSequence;
 
     @OneToMany(mappedBy = "testItemAttribute", fetch = FetchType.LAZY)
-    private List<AnalyzerAttribute> analyzerAttributeList;
-
-    @OneToMany(mappedBy = "testItemAttribute", fetch = FetchType.LAZY)
     private List<TestReferenceValue> testReferenceValueList;
 
 }
