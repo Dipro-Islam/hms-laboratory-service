@@ -57,5 +57,11 @@ public class PatientTestResultDto {
     private Integer repeatRequestInd;
     private Integer repeatDoneInd;
     private Double repeatQty;
-    // todo need to add 5 more properties to sync with Entity(patientTestDetailId,normalRange, testItemAttributeId, testItemId, testTemplateId )
+    private PatientTestDetailDto patientTestDetailDto;
+    private String patientTestDetailId;
+    private String normalRange;
+    private String testItemAttributeId;
+    private TestItemDto testItemDto;
+    private String testItemId;
+    private String testTemplateId;
 }
