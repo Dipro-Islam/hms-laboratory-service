@@ -11,10 +11,9 @@ public class TestAttributeGroupPredicate {
 
     public static Predicate searchTestItemAttributeGroup(GlobalTextSearchDto globalTextSearchDto) {
         BooleanBuilder b = new BooleanBuilder();
-        //todo use containsIgnoreCase instead like
         if (null != globalTextSearchDto.getGlobalText() && StringUtils.isNotBlank(globalTextSearchDto.getGlobalText())) {
             BooleanBuilder storeBB = new BooleanBuilder();
-            storeBB.and(qTestItemAttributeGroup.attributeGroupName.like("%" + globalTextSearchDto.getGlobalText() + "%"));
+            storeBB.and(qTestItemAttributeGroup.attributeGroupName.containsIgnoreCase(globalTextSearchDto.getGlobalText()));
             b.and(storeBB);
         }
         if (null != globalTextSearchDto.getGlobalSearchText() && StringUtils.isNotBlank(globalTextSearchDto.getGlobalSearchText())) {
