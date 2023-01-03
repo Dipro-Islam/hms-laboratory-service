@@ -42,7 +42,7 @@ public class TestReferenceValue extends Auditable {
     private String ageGroup;
 
     @Column(name = "ref_group_pk_no")
-    private Long refGroupPkNo;
+    private Long refGroupPkNo; //todo need to remove
 
     @Column(name = "normal_result")
     private String normalResult;
@@ -72,12 +72,12 @@ public class TestReferenceValue extends Auditable {
     private Integer lowAgeDd; //dd
 
     @Column(name = "high_age_yy")
-    private Integer highAgeYy;
+    private Integer highAgeYy; //todo need to remove
 
     @Column(name = "high_age_mm")
-    private Integer highAgeMm;
+    private Integer highAgeMm; //todo need to remove
 
     @Column(name = "high_age_dd")
-    private Integer highAgeDd;
+    private Integer highAgeDd;//todo need to remove
 
 }
