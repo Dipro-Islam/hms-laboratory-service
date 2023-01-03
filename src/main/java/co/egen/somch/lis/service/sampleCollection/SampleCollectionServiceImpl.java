@@ -161,16 +161,17 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
                 patientTestDetailForResultProjection.setNormalRange(
                         patientTestDetailForResultProjection.getNormalRange() + ", " + patientTestDetailForResultProjectionList.get(i + 1).getGender() +": " + patientTestDetailForResultProjectionList.get(i + 1).getNormalRange());
 
-            } else if(Objects.nonNull(patientTestDetailForResultProjection) && patientTestDetailForResultProjectionList.size()== i + 1) {
-                patientTestDetailForResultProjectionList1.add(patientTestDetailForResultProjection);
-                patientTestDetailForResultProjection = null;
             } else {
+                patientTestDetailForResultProjectionList1.add(patientTestDetailForResultProjectionList.get(i));
                 if(Objects.nonNull(patientTestDetailForResultProjection)) {
                     patientTestDetailForResultProjectionList1.add(patientTestDetailForResultProjection);
                     patientTestDetailForResultProjection = null;
-                } else {
-                    patientTestDetailForResultProjectionList1.add(patientTestDetailForResultProjectionList.get(i));
                 }
+            }
+
+            if(Objects.nonNull(patientTestDetailForResultProjection) && patientTestDetailForResultProjectionList.size()== i + 1) {
+                patientTestDetailForResultProjectionList1.add(patientTestDetailForResultProjection);
+                patientTestDetailForResultProjection = null;
             }
         }
         return patientTestDetailForResultProjectionList1;
