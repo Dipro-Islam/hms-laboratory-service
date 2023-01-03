@@ -170,7 +170,8 @@ public class PatientTestServiceImpl implements PatientTestService {
                         qPatientTestDetail.id,
                         qTestReferenceValue.normalResult,
                         qTestItem.testTemplate.id,
-                        qTestItemAttribute.showInd
+                        qTestItemAttribute.showInd,
+                        qTestReferenceValue.gender
                 )).fetch();
 
         return patientTestDetailForResultProjections;
