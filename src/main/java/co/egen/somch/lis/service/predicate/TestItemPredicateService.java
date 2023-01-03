@@ -16,6 +16,7 @@ public class TestItemPredicateService {
         BooleanBuilder b = new BooleanBuilder();
         if (null != testItemSearchDto.getGlobalSearchText() && StringUtils.isNotBlank(testItemSearchDto.getGlobalSearchText())) {
             BooleanBuilder storeBB = new BooleanBuilder();
+            //todo need to use containsIgnoreCase instead like
             storeBB.or(Q_TEST_ITEM.rate.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
                     .or(Q_TEST_ITEM.departmentId.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
                     .or(Q_TEST_ITEM.code.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
@@ -32,6 +33,7 @@ public class TestItemPredicateService {
         BooleanBuilder b = new BooleanBuilder();
         if (null != testItemSearchDto.getGlobalSearchText() && StringUtils.isNotBlank(testItemSearchDto.getGlobalSearchText())) {
             BooleanBuilder storeBB = new BooleanBuilder();
+            //todo use containsIgnoreCase instead like
             storeBB.or(Q_TEST_ITEM.rate.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
                     .or(Q_TEST_ITEM.departmentId.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
                     .or(Q_TEST_ITEM.code.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
@@ -45,15 +47,15 @@ public class TestItemPredicateService {
         if (StringUtils.isNotBlank(testItemSearchDto.getTestItemName())) {
             b.and(Q_TEST_ITEM.name.containsIgnoreCase(testItemSearchDto.getTestItemName()));
         }
-
+        // todo for PK search pls use eq
         if (StringUtils.isNotBlank(testItemSearchDto.getSampleId())) {
             b.and(Q_TEST_ITEM.sampleId.containsIgnoreCase(testItemSearchDto.getSampleId()));
         }
 
         if (StringUtils.isNotBlank(testItemSearchDto.getDepartmentId())) {
-            b.and(Q_TEST_ITEM.departmentId.containsIgnoreCase(testItemSearchDto.getDepartmentId()));
+            b.and(Q_TEST_ITEM.departmentId.eq(testItemSearchDto.getDepartmentId()));
         }
-
+        // todo for PK search pls use eq
         if (StringUtils.isNotBlank(testItemSearchDto.getTemplateId())) {
             b.and(Q_TEST_ITEM.testTemplateId.containsIgnoreCase(testItemSearchDto.getTemplateId()));
         }
@@ -69,6 +71,7 @@ public class TestItemPredicateService {
         BooleanBuilder b = new BooleanBuilder();
         if (null != testItemSearchDto.getGlobalSearchText() && StringUtils.isNotBlank(testItemSearchDto.getGlobalSearchText())) {
             BooleanBuilder storeBB = new BooleanBuilder();
+            //todo use containsIgnoreCase instead like
             storeBB.or(Q_TEST_ITEM.name.toLowerCase().like("%" + testItemSearchDto.getGlobalSearchText().toLowerCase() + "%"));
             b.and(storeBB);
         }

@@ -45,6 +45,7 @@ public class PatientTestDetailPredicate {
                     .or(Q_PATIENT_TEST_DETAIL.testItem.name.containsIgnoreCase(patientTestDetailReportDto.getSearchTerm()));
             b.and(booleanBuilder);
         }
+        // todo for PK search pls use eq
         if (Objects.nonNull(patientTestDetailReportDto.getDepartmentInd())) {
             b.and(Q_PATIENT_TEST_DETAIL.departmentInd.equalsIgnoreCase(patientTestDetailReportDto.getDepartmentInd()));
         }
@@ -54,6 +55,7 @@ public class PatientTestDetailPredicate {
         if (Objects.nonNull(patientTestDetailReportDto.getTestItemName())) {
             b.and(Q_PATIENT_TEST_DETAIL.testItem.name.containsIgnoreCase(patientTestDetailReportDto.getTestItemName()));
         }
+        // todo for PK search pls use eq
         if (StringUtils.isNotBlank(patientTestDetailReportDto.getPatientTestId())) {
             b.and(Q_PATIENT_TEST_DETAIL.patientTestId.containsIgnoreCase(patientTestDetailReportDto.getPatientTestId()));
         }
@@ -105,6 +107,7 @@ public class PatientTestDetailPredicate {
         if (!CollectionUtils.isEmpty(patientDetailsSearchDto.getDepartmentIndList())) {
             booleanBuilder.and(Q_PATIENT_TEST_DETAIL.departmentInd.in(patientDetailsSearchDto.getDepartmentIndList()));
         }
+        // todo for PK search pls use eq
         if (StringUtils.isNotBlank(patientDetailsSearchDto.getDepartmentInd())) {
             booleanBuilder.and(Q_PATIENT_TEST_DETAIL.departmentInd.equalsIgnoreCase(patientDetailsSearchDto.getDepartmentInd()));
         }
