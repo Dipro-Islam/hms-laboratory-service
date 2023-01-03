@@ -31,11 +31,11 @@ public class TestItemAttributeGroup extends Auditable {
     @Column(name = "attribute_group_name")
     private String attributeGroupName;
 
-    @Column(name = "attriroup_sl")  //todo change this
+    @Column(name = "attribute_group_serial_no")
     private Integer attributeGroupSerialNo;
 
     @OneToMany(mappedBy = "testItemAttributeGroup", fetch = FetchType.LAZY)
-    private List<TestItemAttribute> TestItemAttributeList;
+    private List<TestItemAttribute> testItemAttributeList;
 
     @OneToMany(mappedBy = "testItemAttributeGroup", fetch = FetchType.LAZY)
     private List<PatientTestResult> patientTestResultList;
