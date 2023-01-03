@@ -77,7 +77,6 @@ public class TestItemAttributeServiceImpl implements TestItemAttributeService {
             qTestItemAttribute.resultUnit,
             qTestItemAttribute.normalRange,
             qTestItemAttribute.showInd,
-            qTestItemAttribute.hidePermanent,
             qTestItemAttribute.enabled,
             qTestItemAttribute.measurementUnit
     )).fetch();
@@ -104,7 +103,6 @@ public class TestItemAttributeServiceImpl implements TestItemAttributeService {
             qTestItemAttribute.resultUnit,
             qTestItemAttribute.normalRange,
             qTestItemAttribute.showInd,
-            qTestItemAttribute.hidePermanent,
             qTestItemAttribute.enabled,
             qTestItemAttribute.measurementUnit
     )).fetch();
@@ -132,7 +130,6 @@ public class TestItemAttributeServiceImpl implements TestItemAttributeService {
                     qTestItemAttribute.resultUnit,
                     qTestItemAttribute.normalRange,
                     qTestItemAttribute.showInd,
-                    qTestItemAttribute.hidePermanent,
                     qTestItemAttribute.enabled,
                     qTestItemAttribute.measurementUnit
             )).fetchFirst();
@@ -160,7 +157,6 @@ public class TestItemAttributeServiceImpl implements TestItemAttributeService {
                     qTestItemAttribute.resultUnit,
                     qTestItemAttribute.normalRange,
                     qTestItemAttribute.showInd,
-                    qTestItemAttribute.hidePermanent,
                     qTestItemAttribute.enabled,
                     qTestItemAttributeGroup.attributeGroupName,
                     qTestItemAttribute.groupSequence,

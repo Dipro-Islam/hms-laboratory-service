@@ -16,13 +16,12 @@ public class TestItemPredicateService {
         BooleanBuilder b = new BooleanBuilder();
         if (null != testItemSearchDto.getGlobalSearchText() && StringUtils.isNotBlank(testItemSearchDto.getGlobalSearchText())) {
             BooleanBuilder storeBB = new BooleanBuilder();
-            //todo need to use containsIgnoreCase instead like
-            storeBB.or(Q_TEST_ITEM.rate.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
-                    .or(Q_TEST_ITEM.departmentId.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
-                    .or(Q_TEST_ITEM.code.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
-                    .or(Q_TEST_ITEM.testSample.sampleName.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
-                    .or(Q_TEST_ITEM.testSampleContainer.sampleContainerName.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
-                    .or(Q_TEST_ITEM.testTemplate.templateName.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
+            storeBB.or(Q_TEST_ITEM.rate.eq(Double.parseDouble(testItemSearchDto.getGlobalSearchText())))
+                    .or(Q_TEST_ITEM.departmentId.eq(testItemSearchDto.getGlobalSearchText()))
+                    .or(Q_TEST_ITEM.code.containsIgnoreCase(testItemSearchDto.getGlobalSearchText()))
+                    .or(Q_TEST_ITEM.testSample.sampleName.containsIgnoreCase(testItemSearchDto.getGlobalSearchText()))
+                    .or(Q_TEST_ITEM.testSampleContainer.sampleContainerName.containsIgnoreCase(testItemSearchDto.getGlobalSearchText()))
+                    .or(Q_TEST_ITEM.testTemplate.templateName.containsIgnoreCase(testItemSearchDto.getGlobalSearchText()))
             ;
             b.and(storeBB);
         }
@@ -33,13 +32,12 @@ public class TestItemPredicateService {
         BooleanBuilder b = new BooleanBuilder();
         if (null != testItemSearchDto.getGlobalSearchText() && StringUtils.isNotBlank(testItemSearchDto.getGlobalSearchText())) {
             BooleanBuilder storeBB = new BooleanBuilder();
-            //todo use containsIgnoreCase instead like
-            storeBB.or(Q_TEST_ITEM.rate.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
-                    .or(Q_TEST_ITEM.departmentId.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
-                    .or(Q_TEST_ITEM.code.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
-                    .or(Q_TEST_ITEM.testSample.sampleName.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
-                    .or(Q_TEST_ITEM.testSampleContainer.sampleContainerName.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
-                    .or(Q_TEST_ITEM.testTemplate.templateName.like("%" + testItemSearchDto.getGlobalSearchText() + "%"))
+            storeBB.or(Q_TEST_ITEM.rate.eq(Double.parseDouble(testItemSearchDto.getGlobalSearchText())))
+                    .or(Q_TEST_ITEM.departmentId.eq(testItemSearchDto.getGlobalSearchText()))
+                    .or(Q_TEST_ITEM.code.containsIgnoreCase(testItemSearchDto.getGlobalSearchText()))
+                    .or(Q_TEST_ITEM.testSample.sampleName.containsIgnoreCase(testItemSearchDto.getGlobalSearchText()))
+                    .or(Q_TEST_ITEM.testSampleContainer.sampleContainerName.containsIgnoreCase(testItemSearchDto.getGlobalSearchText()))
+                    .or(Q_TEST_ITEM.testTemplate.templateName.containsIgnoreCase(testItemSearchDto.getGlobalSearchText()))
             ;
             b.and(storeBB);
         }
@@ -47,17 +45,15 @@ public class TestItemPredicateService {
         if (StringUtils.isNotBlank(testItemSearchDto.getTestItemName())) {
             b.and(Q_TEST_ITEM.name.containsIgnoreCase(testItemSearchDto.getTestItemName()));
         }
-        // todo for PK search pls use eq
         if (StringUtils.isNotBlank(testItemSearchDto.getSampleId())) {
-            b.and(Q_TEST_ITEM.sampleId.containsIgnoreCase(testItemSearchDto.getSampleId()));
+            b.and(Q_TEST_ITEM.sampleId.eq(testItemSearchDto.getSampleId()));
         }
 
         if (StringUtils.isNotBlank(testItemSearchDto.getDepartmentId())) {
             b.and(Q_TEST_ITEM.departmentId.eq(testItemSearchDto.getDepartmentId()));
         }
-        // todo for PK search pls use eq
         if (StringUtils.isNotBlank(testItemSearchDto.getTemplateId())) {
-            b.and(Q_TEST_ITEM.testTemplateId.containsIgnoreCase(testItemSearchDto.getTemplateId()));
+            b.and(Q_TEST_ITEM.testTemplateId.eq(testItemSearchDto.getTemplateId()));
         }
         if (null != testItemSearchDto.getEnabled() && testItemSearchDto.getEnabled().equals(true)) {
             b.and(Q_TEST_ITEM.enabled.eq(true));
@@ -71,8 +67,7 @@ public class TestItemPredicateService {
         BooleanBuilder b = new BooleanBuilder();
         if (null != testItemSearchDto.getGlobalSearchText() && StringUtils.isNotBlank(testItemSearchDto.getGlobalSearchText())) {
             BooleanBuilder storeBB = new BooleanBuilder();
-            //todo use containsIgnoreCase instead like
-            storeBB.or(Q_TEST_ITEM.name.toLowerCase().like("%" + testItemSearchDto.getGlobalSearchText().toLowerCase() + "%"));
+            storeBB.or(Q_TEST_ITEM.name.containsIgnoreCase(testItemSearchDto.getGlobalSearchText()));
             b.and(storeBB);
         }
         return b;

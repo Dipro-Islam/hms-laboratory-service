@@ -25,14 +25,13 @@ public class TestItemAttributeProjection {
     private String resultUnit;
     private String normalRange;
     private Integer showInd;
-    private Integer hidePermanent;
     private Boolean enabled;
     private Integer graphInd;
 
     private String measurementUnit;
 
     @QueryProjection
-    public TestItemAttributeProjection(String testItemId, Integer attributeSerialNo, String attributeName, Integer attributeGroupSerialNo, String attributeGroupId, String defaultValue, String resultUnit, String normalRange, Integer showInd, Integer hidePermanent, Boolean enabled, String measurementUnit) {
+    public TestItemAttributeProjection(String testItemId, Integer attributeSerialNo, String attributeName, Integer attributeGroupSerialNo, String attributeGroupId, String defaultValue, String resultUnit, String normalRange, Integer showInd, Boolean enabled, String measurementUnit) {
         this.testItemId = testItemId;
         this.attributeSerialNo = attributeSerialNo;
         this.attributeName = attributeName;
@@ -42,13 +41,12 @@ public class TestItemAttributeProjection {
         this.resultUnit = resultUnit;
         this.normalRange = normalRange;
         this.showInd = showInd;
-        this.hidePermanent = hidePermanent;
         this.enabled = enabled;
         this.measurementUnit = measurementUnit;
     }
 
     @QueryProjection
-    public TestItemAttributeProjection(String id, String testItemId, Integer attributeSerialNo, String attributeName, Integer attributeGroupSerialNo, String attributeGroupId, String defaultValue, String resultUnit, String normalRange, Integer showInd, Integer hidePermanent, Boolean enabled, String measurementUnit) {
+    public TestItemAttributeProjection(String id, String testItemId, Integer attributeSerialNo, String attributeName, Integer attributeGroupSerialNo, String attributeGroupId, String defaultValue, String resultUnit, String normalRange, Integer showInd, Boolean enabled, String measurementUnit) {
         this.id = id;
         this.testItemId = testItemId;
         this.attributeSerialNo = attributeSerialNo;
@@ -59,13 +57,12 @@ public class TestItemAttributeProjection {
         this.resultUnit = resultUnit;
         this.normalRange = normalRange;
         this.showInd = showInd;
-        this.hidePermanent = hidePermanent;
         this.enabled = enabled;
         this.measurementUnit = measurementUnit;
     }
 
     @QueryProjection
-    public TestItemAttributeProjection(String id, String testItemId, Integer attributeSerialNo, String attributeName, Integer attributeGroupSerialNo, String attributeGroupId, String defaultValue, String resultUnit, String normalRange, Integer showInd, Integer hidePermanent, Boolean enabled, String attributeGroupName, Integer groupSequence, Integer graphInd, String measurementUnit) {
+    public TestItemAttributeProjection(String id, String testItemId, Integer attributeSerialNo, String attributeName, Integer attributeGroupSerialNo, String attributeGroupId, String defaultValue, String resultUnit, String normalRange, Integer showInd, Boolean enabled, String attributeGroupName, Integer groupSequence, Integer graphInd, String measurementUnit) {
         this.id = id;
         this.testItemId = testItemId;
         this.attributeSerialNo = attributeSerialNo;
@@ -76,7 +73,6 @@ public class TestItemAttributeProjection {
         this.resultUnit = resultUnit;
         this.normalRange = normalRange;
         this.showInd = showInd;
-        this.hidePermanent = hidePermanent;
         this.enabled = enabled;
         this.attributeGroupName = attributeGroupName;
         this.groupSequence = groupSequence;
