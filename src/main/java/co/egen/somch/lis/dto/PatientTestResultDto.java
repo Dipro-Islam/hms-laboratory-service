@@ -28,7 +28,7 @@ public class PatientTestResultDto {
     private Integer attributeSerialNo;
     private String attributeName;
     private String machineAttribute;
-    private String analyzerDesc; // todo need to add reportText property
+    private String reportText;
     private String result;
     private String result1;
     private String result2;
@@ -43,7 +43,7 @@ public class PatientTestResultDto {
     private String referencevalueId;
     private String referencevalue;
     private String testMethod;
-    private Integer showInRep; // todo need to add showInd property
+    private Integer showInd;
     private Integer resultType;
     private Integer machineInt;
     private Integer machineValArrived;
