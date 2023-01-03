@@ -12,6 +12,7 @@ public class RoomPredicate {
 
     public static Predicate searchRoom(GlobalTextSearchDto globalTextSearchDto) {
         BooleanBuilder booleanBuilder = new BooleanBuilder();
+        //todo use containsIgnoreCase instead like
         if (null != globalTextSearchDto.getGlobalText() && StringUtils.isNotBlank(globalTextSearchDto.getGlobalText())) {
             booleanBuilder.or(qRoom.departmentName.like("%" + globalTextSearchDto.getGlobalText() + "%"))
                     .or(qRoom.roomName.like("%" + globalTextSearchDto.getGlobalText() + "%"))

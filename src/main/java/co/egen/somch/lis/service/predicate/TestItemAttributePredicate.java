@@ -13,6 +13,7 @@ public class TestItemAttributePredicate {
         BooleanBuilder b = new BooleanBuilder();
         if (null != globalTextSearchDto.getGlobalText() && StringUtils.isNotBlank(globalTextSearchDto.getGlobalText())) {
             BooleanBuilder booleanBuilder = new BooleanBuilder();
+            //todo use containsIgnoreCase instead like
             booleanBuilder.or(qTestItemAttribute.testItem.name.like("%" + globalTextSearchDto.getGlobalText() + "%"))
                     .or(qTestItemAttribute.attributeSerialNo.like("%" + globalTextSearchDto.getGlobalText() + "%"))
                     .or(qTestItemAttribute.attributeName.like("%" + globalTextSearchDto.getGlobalText() + "%"))

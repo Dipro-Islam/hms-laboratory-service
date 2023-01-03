@@ -104,6 +104,7 @@ public class PatientTestDetailPredicate {
         if (!CollectionUtils.isEmpty(patientDetailsSearchDto.getDepartmentIndList())) {
             booleanBuilder.and(Q_PATIENT_TEST_DETAIL.departmentInd.in(patientDetailsSearchDto.getDepartmentIndList()));
         }
+        // todo for PK search pls use eq
         if (StringUtils.isNotBlank(patientDetailsSearchDto.getDepartmentInd())) {
             booleanBuilder.and(Q_PATIENT_TEST_DETAIL.departmentInd.equalsIgnoreCase(patientDetailsSearchDto.getDepartmentInd()));
         }

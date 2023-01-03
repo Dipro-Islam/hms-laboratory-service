@@ -11,11 +11,12 @@ public class TestTemplatePredicate {
 
     public static Predicate searchTestTemplate(TestTemplateSearchDto testTemplateSearchDto) {
         BooleanBuilder b = new BooleanBuilder();
+        //todo use containsIgnoreCase instead like
         if (null != testTemplateSearchDto.getGlobalSearchText() && StringUtils.isNotBlank(testTemplateSearchDto.getGlobalSearchText())) {
             BooleanBuilder storeBB = new BooleanBuilder();
-            storeBB.or(qTestTemplate.templateName.like("%" + testTemplateSearchDto.getGlobalSearchText() + "%"))
-                    .or(qTestTemplate.reportTitle.like("%" + testTemplateSearchDto.getGlobalSearchText() + "%"));
-//                    .or(qTestTemplate.resultEntryForm.like("%" + testTemplateSearchDto.getGlobalSearchText() + "%"))
+            storeBB.or(qTestTemplate.templateName.containsIgnoreCase(testTemplateSearchDto.getGlobalSearchText()))
+                    .or(qTestTemplate.reportTitle.containsIgnoreCase(testTemplateSearchDto.getGlobalSearchText()));
+//                    .or(qTestTemplate.resultEntryForm.containsIgnoreCase(testTemplateSearchDto.getGlobalSearchText()))
 //                    .or(qTestTemplate.reportPrintFile.like("%" + testTemplateSearchDto.getGlobalSearchText() + "%"));
 
             b.and(storeBB);
