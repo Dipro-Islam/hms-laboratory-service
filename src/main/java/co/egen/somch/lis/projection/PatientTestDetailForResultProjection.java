@@ -32,6 +32,7 @@ public class PatientTestDetailForResultProjection {
     private String normalRange;
     private String testTemplateId;
     private Integer showInd;
+    private String gender;
 
     @QueryProjection
     public PatientTestDetailForResultProjection(String patientTestId, String testItemAttributeId, String invoiceId,
@@ -40,7 +41,7 @@ public class PatientTestDetailForResultProjection {
                                                 String referenceID, String referenceValue, Integer attributeGroupSerialNo,
                                                 String measurementUnit, String departmentId, String departmentName,
                                                 Integer urgentReportTime, String patientTestDetailId, String normalRange,
-                                                String testTemplateId, Integer showInd) {
+                                                String testTemplateId, Integer showInd, String gender) {
         this.patientTestId = patientTestId;
         this.testItemAttributeId = testItemAttributeId;
         this.invoiceId = invoiceId;
@@ -62,5 +63,6 @@ public class PatientTestDetailForResultProjection {
         this.normalRange = normalRange;
         this.testTemplateId = testTemplateId;
         this.showInd = showInd;
+        this.gender = gender;
     }
 }

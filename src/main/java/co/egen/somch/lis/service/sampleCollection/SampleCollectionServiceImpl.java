@@ -14,6 +14,7 @@ import co.egen.somch.lis.entity.TestSample;
 import co.egen.somch.lis.entity.TestSampleContainer;
 import co.egen.somch.lis.enums.PathologyStatusEnum;
 import co.egen.somch.lis.enums.StatusEnum;
+import co.egen.somch.lis.projection.PatientTestDetailForResultProjection;
 import co.egen.somch.lis.projection.PatientTestDetailProjection;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
 import co.egen.somch.lis.repository.PatientTestResultRepository;
@@ -130,7 +131,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
             if (Objects.equals(patientTestDetail.getStatus(), PathologyStatusEnum.SAMPLE_COLLECTION.getValue())) {
                 List<PatientTestResult> patientTestResults = PatientTestResultTransformService
                   .toPatientTestResultList(new ArrayList<PatientTestResult>(),
-                    patientTestService.searchPatientTestForTestResult(patientTestDetail.getPatientTestId(), patientTestDetail.getTestItemId()));
+                          this.concatenationTestReferenceValueForSameItemAttribute(patientTestService.searchPatientTestForTestResult(patientTestDetail.getPatientTestId(), patientTestDetail.getTestItemId())));
                 if (patientTestResults.size() > 0)
                     patientTestResultRepository.saveAll(patientTestResults);
 
@@ -138,6 +139,42 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
         }
         patientTestService.generatingUUIDForSameDepartmentReports(patientTestDetails.get(0).getPatientTestId());
         return StatusEnum.SAVE_SUCCESSFULLY.getValue();
+    }
+
+    public List<PatientTestDetailForResultProjection> concatenationTestReferenceValueForSameItemAttribute(List<PatientTestDetailForResultProjection> patientTestDetailForResultProjectionList) {
+
+        if(patientTestDetailForResultProjectionList!=null && patientTestDetailForResultProjectionList.size()==1) {
+            return patientTestDetailForResultProjectionList;
+        } else if (Objects.isNull(patientTestDetailForResultProjectionList)) {
+            return null;
+        }
+
+        PatientTestDetailForResultProjection patientTestDetailForResultProjection = null;
+        List<PatientTestDetailForResultProjection> patientTestDetailForResultProjectionList1 = new ArrayList<>();
+
+        for (int i = 0; i < patientTestDetailForResultProjectionList.size() - 1; i++) {
+            if(patientTestDetailForResultProjectionList.get(i).getTestItemAttributeId().equals(patientTestDetailForResultProjectionList.get(i + 1).getTestItemAttributeId())) {
+                if(Objects.isNull(patientTestDetailForResultProjection)) {
+                    patientTestDetailForResultProjection = patientTestDetailForResultProjectionList.get(i);
+                    patientTestDetailForResultProjection.setNormalRange(patientTestDetailForResultProjection.getGender() +": " +patientTestDetailForResultProjection.getNormalRange());
+                }
+                patientTestDetailForResultProjection.setNormalRange(
+                        patientTestDetailForResultProjection.getNormalRange() + ", " + patientTestDetailForResultProjectionList.get(i + 1).getGender() +": " + patientTestDetailForResultProjectionList.get(i + 1).getNormalRange());
+
+            } else {
+                patientTestDetailForResultProjectionList1.add(patientTestDetailForResultProjectionList.get(i));
+                if(Objects.nonNull(patientTestDetailForResultProjection)) {
+                    patientTestDetailForResultProjectionList1.add(patientTestDetailForResultProjection);
+                    patientTestDetailForResultProjection = null;
+                }
+            }
+
+            if(Objects.nonNull(patientTestDetailForResultProjection) && patientTestDetailForResultProjectionList.size()== i + 1) {
+                patientTestDetailForResultProjectionList1.add(patientTestDetailForResultProjection);
+                patientTestDetailForResultProjection = null;
+            }
+        }
+        return patientTestDetailForResultProjectionList1;
     }
 
     @Override
