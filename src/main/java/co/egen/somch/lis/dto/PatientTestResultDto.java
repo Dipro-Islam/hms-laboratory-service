@@ -28,7 +28,7 @@ public class PatientTestResultDto {
     private Integer attributeSerialNo;
     private String attributeName;
     private String machineAttribute;
-    private String analyzerDesc; // todo need to add reportText property
+    private String reportText;
     private String result;
     private String result1;
     private String result2;
@@ -43,7 +43,7 @@ public class PatientTestResultDto {
     private String referencevalueId;
     private String referencevalue;
     private String testMethod;
-    private Integer showInRep; // todo need to add showInd property
+    private Integer showInd;
     private Integer resultType;
     private Integer machineInt;
     private Integer machineValArrived;
@@ -57,5 +57,11 @@ public class PatientTestResultDto {
     private Integer repeatRequestInd;
     private Integer repeatDoneInd;
     private Double repeatQty;
-    // todo need to add 5 more properties to sync with Entity(patientTestDetailId,normalRange, testItemAttributeId, testItemId, testTemplateId )
+    private PatientTestDetailDto patientTestDetailDto;
+    private String patientTestDetailId;
+    private String normalRange;
+    private String testItemAttributeId;
+    private TestItemDto testItemDto;
+    private String testItemId;
+    private String testTemplateId;
 }

@@ -6,7 +6,7 @@ import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.PatientDetailsSearchDto;
 import co.egen.somch.lis.dto.PatientDetailsSearchRadiologyDto;
 import co.egen.somch.lis.dto.PatientTestDetailDto;
-import co.egen.somch.lis.dto.PatientTestDetailReportDto;
+import co.egen.somch.lis.dto.PatientTestDetailSearchDto;
 import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.projection.PatientTestDetailProjection;
 import co.egen.somch.lis.projection.ResultDataForRadiologyReportProjection;
@@ -14,6 +14,7 @@ import co.egen.somch.lis.projection.ResultEntryProjection;
 import co.egen.somch.lis.service.patientTestDetail.PatientTestDetailService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import net.sf.jasperreports.engine.JRException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
@@ -68,20 +69,16 @@ public class PatientTestDetailController extends BadRequestHandler {
 
     @PostMapping("/search-patient-test-detail")
     public ResponseEntity<ApiResponse<Page<PatientTestDetailProjection>>> searchPatientTest(
-            @RequestBody PatientTestDetailReportDto patientTestDetailReportDto) {
-        try {
-            if (CollectionUtils.isEmpty(patientTestDetailReportDto.getDepartmentList()))
-                return apiResponseEntityFactory.badRequest("Department list cannot be empty");
-            return apiResponseEntityFactory.getResponse(patientTestDetailService.searchPatientTestDetailPage(patientTestDetailReportDto));
-        } catch (Exception ex) {
-            ex.printStackTrace();
-            throw new RuntimeException();
-        }
+            @RequestBody PatientTestDetailSearchDto patientTestDetailSearchDto) {
+        if (CollectionUtils.isEmpty(patientTestDetailSearchDto.getDepartmentList()))
+            return apiResponseEntityFactory.badRequest("Department list cannot be empty");
+        return apiResponseEntityFactory.getResponse(patientTestDetailService.searchPatientTestDetailPage(patientTestDetailSearchDto));
     }
 
     @PostMapping("/list-search")
     public ResponseEntity<ApiResponse<Page<ResultEntryProjection>>> patientDetailsList(@RequestBody PatientDetailsSearchDto patientDetailsSearchDto) {
-        if (CollectionUtils.isEmpty(patientDetailsSearchDto.getDepartmentList())) return apiResponseEntityFactory.badRequest("Department list cannot be empty");
+        if (CollectionUtils.isEmpty(patientDetailsSearchDto.getDepartmentList()))
+            return apiResponseEntityFactory.badRequest("Department list cannot be empty");
         return apiResponseEntityFactory.getResponse(patientTestDetailService.patientDetailsList(patientDetailsSearchDto));
     }
 
@@ -91,17 +88,12 @@ public class PatientTestDetailController extends BadRequestHandler {
     }
 
     @PostMapping("/generate-test-sample-barcode")
-    public ResponseEntity<?> getSampleCollectionBarcode(@Valid @RequestBody List<PatientTestDetailProjection> patientTestDetailProjections) {
-        try {
-            String fileName = UUID.randomUUID().toString().concat(".pdf");
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            headers.setContentDispositionFormData("filename", fileName);
-            return ResponseEntity.status(HttpStatus.OK).headers(headers).body(patientTestDetailService.generateBarcodeLabel(patientTestDetailProjections));
-        } catch (Exception ex) {
-            log.error("Error in Sample Collection barcode slip {}", ex.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
+    public ResponseEntity<?> getSampleCollectionBarcode(@Valid @RequestBody List<PatientTestDetailProjection> patientTestDetailProjections) throws JRException {
+        String fileName = UUID.randomUUID().toString().concat(".pdf");
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_PDF);
+        headers.setContentDispositionFormData("filename", fileName);
+        return ResponseEntity.status(HttpStatus.OK).headers(headers).body(patientTestDetailService.generateBarcodeLabel(patientTestDetailProjections));
     }
 
     @PutMapping("/update-print")

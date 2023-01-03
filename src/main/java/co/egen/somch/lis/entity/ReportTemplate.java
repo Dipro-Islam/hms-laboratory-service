@@ -43,9 +43,6 @@ public class ReportTemplate extends Auditable {
     @Lob
     private String reportText;
 
-    @Column(name = "user_id")
-    private String userId; // todo remove because no use
-
     @Column(name = "is_default")
     private Boolean isDefault;
 
