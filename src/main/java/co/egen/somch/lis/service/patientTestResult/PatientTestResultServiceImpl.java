@@ -40,7 +40,6 @@ import co.egen.somch.lis.request_dto.PathologyReportRequestPatientTestDetailIdDt
 import co.egen.somch.lis.service.MicrobiologyResult.MicrobiologyResultService;
 import co.egen.somch.lis.service.patientTest.PatientTestService;
 import co.egen.somch.lis.service.patientTestDetail.PatientTestDetailService;
-import co.egen.somch.lis.service.patientTestResultLog.PatientTestResultLogService;
 import co.egen.somch.lis.service.predicate.PatientTestDetailPredicate;
 import co.egen.somch.lis.service.reportResourceService.ReportResourceService;
 import co.egen.somch.lis.service.testTemplateSetup.TestTemplateSetupService;
@@ -89,7 +88,6 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
     private final PatientTestDetailService patientTestDetailService;
     private final TestTemplateSetupService testTemplateSetupService;
     private final PatientTestDetailRepository patientTestDetailRepository;
-    private final PatientTestResultLogService patientTestResultLogService;
     private final RegistrationSupport registrationSupport;
     private final MicrobiologyResultService microbiologyResultService;
     private final TestItemRepository testItemRepository;
@@ -438,9 +436,6 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
     @Override
     public Boolean resultEntryAddendum(PatientTestResultEntrySaveDto patientTestResultEntrySaveDto) {
         Optional<List<PatientTestResult>> patientTestResults = patientTestResultRepository.findPatientTestResultByPatientTestDetailId(patientTestResultEntrySaveDto.getPatientTestDetailId());
-        patientTestResults.ifPresentOrElse(patientTestResultLogService::saveLog, () -> {
-            throw new NotFoundException("patientTestResults list is empty", "", patientTestResults);
-        });
         if (this.savePatientTestEntry(patientTestResultEntrySaveDto)) {
             Optional<PatientTestDetail> patientTestDetail = patientTestDetailRepository.findById(patientTestResultEntrySaveDto.getPatientTestDetailId());
             if (patientTestDetail.isPresent()) {

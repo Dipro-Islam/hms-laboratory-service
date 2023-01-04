@@ -55,6 +55,7 @@ public class InvoiceTransform {
           .autoApproved(invoiceDetailDto.isApprovedIndicator())
           .departmentTypeEnumKey(DepartmentTypeEnum.LABORATORY) //todo change
           .status(PathologyStatusEnum.PENDING)
+
           .build();
     }
 

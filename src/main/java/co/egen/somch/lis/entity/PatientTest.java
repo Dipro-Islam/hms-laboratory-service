@@ -94,4 +94,9 @@ public class PatientTest extends Auditable {
 
     @OneToMany(mappedBy = "patientTest", fetch = FetchType.LAZY)
     private List<PatientTestDetail> patientTestDetailList;
+
+    @OneToMany(mappedBy = "patientTest", fetch = FetchType.LAZY)
+    private List<SampleCollection> sampleCollectionList;
+
+
 }

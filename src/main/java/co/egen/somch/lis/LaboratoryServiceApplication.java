@@ -9,6 +9,7 @@ import org.springframework.cloud.openfeign.EnableFeignClients;
 @EnableFeignClients("co.egen.somch.lis")
 @EnableDiscoveryClient
 public class LaboratoryServiceApplication {
+
     public static void main(String[] args) {
         SpringApplication.run(LaboratoryServiceApplication.class, args);
     }

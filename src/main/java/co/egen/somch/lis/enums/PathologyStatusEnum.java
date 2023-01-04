@@ -2,6 +2,8 @@ package co.egen.somch.lis.enums;
 
 public enum PathologyStatusEnum {
 
+    //(0=pending, 1=sample_collection, 2=sample_received, 3=result entry, 4=report verified,
+    // 5= report finalized, 6= report addendum, 7=report_printed, 8=report_delivered)
     PENDING(0),
     SAMPLE_COLLECTION(1),
     SAMPLE_RECEIVED(2),

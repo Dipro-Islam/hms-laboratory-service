@@ -27,52 +27,18 @@ public class PatientTestDetail extends Auditable {
     @GenericGenerator(name = "uuid", strategy = "uuid2")
     private String id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "patient_test_id", nullable = false,
-            foreignKey = @ForeignKey(name = "fk_lis_patient_test_detail_patient_test_id"))
-    private PatientTest patientTest;
-
-    @Column(name = "patient_test_id", insertable = false, updatable = false)
-    private String patientTestId;
-
     @Column(name = "invoice_detail_id")
     private String invoiceDetailId;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "test_item_id", nullable = false,
-            foreignKey = @ForeignKey(name = "fk_lis_patient_test_detail_test_item_id"))
-    private TestItem testItem;
-
-    @Column(name = "test_item_id", insertable = false, updatable = false)
-    private String testItemId;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "sample_id", nullable = false,
-            foreignKey = @ForeignKey(name = "fk_lis_patient_test_detail_sample_id"))
-    private TestSample testSample;
-
-    @Column(name = "test_sample_id", insertable = false, updatable = false)
-    private String testSampleId;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "sample_container_id", nullable = false,
-            foreignKey = @ForeignKey(name = "fk_lis_patient_test_detail_sample_container_id"))
-    private TestSampleContainer testSampleContainer;
-
-    @Column(name = "test_sample_container_id", insertable = false, updatable = false)
-    private String testSampleContainerId;
-
     @Column(name = "auto_approved", nullable = false)
-    private Boolean autoApproved = true;
+    private Boolean autoApproved = false;
 
-    //(0=pending, 1=sample_collection, 2=sample_received, 3=result entry, 4=report verified,
-    // 5= report finalized, 6= report addendum, 7=report_printed, 8=report_delivered)
     @Enumerated(EnumType.STRING)
     @Column(name = "status")
     private PathologyStatusEnum status;
 
     @Column(name = "canceled")
-    private Boolean canceled;
+    private Boolean canceled  = Boolean.FALSE;
 
     @Column(name = "canceled_by")
     private String canceledBy;
@@ -84,14 +50,6 @@ public class PatientTestDetail extends Auditable {
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime canceledAt;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "sample_collection_id", nullable = true,
-            foreignKey = @ForeignKey(name = "fk_lis_patient_test_detail_sample_collection_id"))
-    private SampleCollection sampleCollection;
-
-    @Column(name = "sample_collection_id", insertable = false, updatable = false)
-    private String sampleCollectionId;
 
     @Column(name = "collected_count")
     private Integer collectedCount;
@@ -198,10 +156,7 @@ public class PatientTestDetail extends Auditable {
     private DepartmentTypeEnum departmentTypeEnumKey;
 
     @Column(name = "urgent_flag")
-    private Boolean urgentFlag;
-
-    @OneToMany(mappedBy = "patientTestDetail", fetch = FetchType.LAZY)
-    private List<PatientTestResult> patientTestResultList;
+    private Boolean urgentFlag = false;
 
     @Column(name = "interpretation")
     private String interpretation;
@@ -210,7 +165,7 @@ public class PatientTestDetail extends Auditable {
     private String comment;
 
     @Column(name = "addendum_status")
-    private Boolean addendumStatus;
+    private Boolean addendumStatus = Boolean.FALSE;
 
     @Column(name = "report_uid")
     private String reportNcId;
@@ -230,5 +185,56 @@ public class PatientTestDetail extends Auditable {
 
     @Column(name = "doctor_name")
     private String doctorName;
+
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "patient_test_id", nullable = false)
+    private PatientTest patientTest;
+
+    @Column(name = "patient_test_id", insertable = false, updatable = false)
+    private String patientTestId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "sample_collection_id")
+    private SampleCollection sampleCollection;
+
+    @Column(name = "sample_collection_id", insertable = false, updatable = false)
+    private String sampleCollectionId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "test_item_id", nullable = false)
+    private TestItem testItem;
+
+    @Column(name = "test_item_id", insertable = false, updatable = false)
+    private String testItemId;
+
+    @Column(name = "test_item_code", insertable = false, updatable = false)
+    private String testItemCode; //todo no data in db
+
+    @Column(name = "test_item_name", insertable = false, updatable = false)
+    private String testItemName; //todo no data in db
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "sample_id", nullable = false)
+    private TestSample testSample;
+
+    @Column(name = "test_sample_id", insertable = false, updatable = false)
+    private String testSampleId;
+
+    @Column(name = "test_sample_name")
+    private String testSampleName; //todo no data in db
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "sample_container_id", nullable = false)
+    private TestSampleContainer testSampleContainer;  // todo why here? it is on
+
+    @Column(name = "test_sample_container_id", insertable = false, updatable = false)
+    private String testSampleContainerId;
+
+    @Column(name = "test_sample_container_name")
+    private String testSampleContainerName; //todo no data in db
+
+    @OneToMany(mappedBy = "patientTestDetail", fetch = FetchType.LAZY)
+    private List<PatientTestResult> patientTestResultList;
 
 }
