@@ -9,6 +9,8 @@ import java.util.Optional;
 
 @Repository
 public interface PatientTestRepository extends JpaRepository<PatientTest, String>, QuerydslPredicateExecutor<PatientTest> {
-    Optional<PatientTest> findByInvoiceNcId(String invoiceNcId);
 
+  Optional<PatientTest> findByInvoiceNcId(String invoiceNcId);
+
+  Optional<PatientTest> findByInvoiceNcIdAndInvoiceId(String invoiceNcId, String id);
 }

@@ -1,5 +1,6 @@
 package co.egen.somch.lis.controller;
 
+import co.egen.somch.common.dto.billing_service.InvoiceDto;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.PatientTestDto;
@@ -24,6 +25,12 @@ public class PatientTestController {
     private final ApiResponseEntityFactory apiResponseEntityFactory;
 
     private final PatientTestService patientTestService;
+
+    @PostMapping("/with-detail-by-invoice")
+    public ResponseEntity<ApiResponse<PatientTestDto>> saveWithDetailByInvoice(@Valid @RequestBody InvoiceDto invoiceDto) {
+        log.info("Saving invoiceDto", invoiceDto);
+        return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), patientTestService.saveWithDetailByInvoice(invoiceDto));
+    }
 
     @PostMapping()
     public ResponseEntity<ApiResponse<PatientTestDto>> save(@Valid @RequestBody PatientTestDto patientTestDto) throws DuplicateMemberException {

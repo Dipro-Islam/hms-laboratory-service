@@ -1,5 +1,6 @@
 package co.egen.somch.lis.service.patientTest;
 
+import co.egen.somch.common.dto.billing_service.InvoiceDto;
 import co.egen.somch.lis.dto.PatientTestDto;
 import co.egen.somch.lis.projection.PatientTestDetailForResultProjection;
 import co.egen.somch.lis.projection.PatientTestResultProjectionTwo;
@@ -32,4 +33,6 @@ public interface PatientTestService {
     List<PatientTestResultProjectionTwo> getPatientTestByReportByUUIDForMicrobiology(PathologyReportRequestDto pathologyReportRequestDto);
 
     List<String> cancelBilling(List<String> invoiceDetailIdList);
+
+    PatientTestDto saveWithDetailByInvoice(InvoiceDto invoiceDto);
 }
