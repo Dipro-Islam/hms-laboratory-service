@@ -109,13 +109,13 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
                             && patientTestDetailProjections.get(i).getTestSampleId().equalsIgnoreCase(sampleCollectionList.get(j).getSampleId())
                             && patientTestDetailProjections.get(i).getContainerId().equalsIgnoreCase(sampleCollectionList.get(j).getSampleContainerId())) {
                         patientTestDetails.get(i).setSampleCollection(new SampleCollection().setId(sampleCollectionList.get(j).getId()));
-                        patientTestDetails.get(i).setStatus(PathologyStatusEnum.SAMPLE_COLLECTION.getValue());
+                        patientTestDetails.get(i).setStatus(PathologyStatusEnum.SAMPLE_COLLECTION);
                         patientTestDetails.get(i).setDepartmentId(patientTestDetailProjections.get(i).getDepartmentId());
                         patientTestDetails.get(i).setTestSample(new TestSample().setId(patientTestDetailProjections.get(i).getTestSampleId()));
                         patientTestDetails.get(i).setTestSampleContainer(new TestSampleContainer().setId(patientTestDetailProjections.get(i).getContainerId()));
                         patientTestDetails.get(i).setCollectedAt(LocalDateTime.now());
                         patientTestDetails.get(i).setCollectedBy(currentEmployeeProvider.getCurrentEmployee().getId());
-                        patientTestDetails.get(i).setCanceled(0);
+                        patientTestDetails.get(i).setCanceled(false);
                         if (Objects.nonNull(patientTestDetails.get(i).getCollectedCount())) {
                             patientTestDetails.get(i).setCollectedCount(patientTestDetails.get(i).getCollectedCount() + 1);
                         } else {
@@ -219,17 +219,17 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
 
             List<PatientTestDetail> patientTestDetailsWithoutCancel = patientTestDetails.stream()
                     .filter(patientTestDetail -> null !=  patientTestDetail.getCanceled()
-                      && patientTestDetail.getCanceled()!=1).collect(Collectors.toList());
+                      && !patientTestDetail.getCanceled()).collect(Collectors.toList());
 
             List<PatientTestDetail> patientTestDetailsCancelList = patientTestDetails.stream()
                     .filter(patientTestDetail -> null != patientTestDetail.getCanceled()
-                      && patientTestDetail.getCanceled()==1).collect(Collectors.toList());
+                      && patientTestDetail.getCanceled()).collect(Collectors.toList());
 
             if (patientTestDetailsWithoutCancel.size() > 0) {
                 patientTestDetailsWithoutCancel.forEach(patientTestDetail -> {
                     patientTestDetail.setReceivedBy(currentEmployeeProvider.getCurrentEmployee().getId());
                     patientTestDetail.setReceivedAt(LocalDateTime.now());
-                    patientTestDetail.setStatus(PathologyStatusEnum.SAMPLE_RECEIVED.getValue());
+                    patientTestDetail.setStatus(PathologyStatusEnum.SAMPLE_RECEIVED);
                 });
                 patientTestDetailRepository.saveAll(patientTestDetailsWithoutCancel);
                 return StatusEnum.SAMPLE_RECEIVED.getValue();
@@ -253,7 +253,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
         if (patientTestResultList.size() > 0) {
             patientTestResultRepository.deleteAll(patientTestResultList);
         }
-        patientTestDetail.setStatus(0);
+        patientTestDetail.setStatus(PathologyStatusEnum.PENDING);
         patientTestDetailRepository.save(patientTestDetail);
         return StatusEnum.SAMPLE_RECOLLECT.getValue();
     }

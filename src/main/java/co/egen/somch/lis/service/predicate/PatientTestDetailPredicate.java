@@ -45,7 +45,7 @@ public class PatientTestDetailPredicate {
             b.and(booleanBuilder);
         }
         if (Objects.nonNull(patientTestDetailSearchDto.getDepartmentInd())) {
-            b.and(Q_PATIENT_TEST_DETAIL.departmentInd.equalsIgnoreCase(patientTestDetailSearchDto.getDepartmentInd()));
+            b.and(Q_PATIENT_TEST_DETAIL.departmentTypeEnumKey.eq(patientTestDetailSearchDto.getDepartmentInd()));
         }
         if (Objects.nonNull(patientTestDetailSearchDto.getStatus())) {
             b.and(Q_PATIENT_TEST_DETAIL.status.eq(patientTestDetailSearchDto.getStatus()));
@@ -101,11 +101,11 @@ public class PatientTestDetailPredicate {
         if (!CollectionUtils.isEmpty(patientDetailsSearchDto.getDepartmentList()) && patientDetailsSearchDto.getDepartmentList().size() > 0) {
             booleanBuilder.and(Q_TEST_ITEM.departmentName.in(patientDetailsSearchDto.getDepartmentList()));
         }
-        if (!CollectionUtils.isEmpty(patientDetailsSearchDto.getDepartmentIndList())) {
-            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.departmentInd.in(patientDetailsSearchDto.getDepartmentIndList()));
+        if (!CollectionUtils.isEmpty(patientDetailsSearchDto.getDepartmentTypeEnumKeyList())) {
+            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.departmentTypeEnumKey.in(patientDetailsSearchDto.getDepartmentTypeEnumKeyList()));
         }
-        if (StringUtils.isNotBlank(patientDetailsSearchDto.getDepartmentInd())) {
-            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.departmentInd.eq(patientDetailsSearchDto.getDepartmentInd()));
+        if (Objects.nonNull(patientDetailsSearchDto.getDepartmentTypeEnumKey())) {
+            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.departmentTypeEnumKey.eq(patientDetailsSearchDto.getDepartmentTypeEnumKey()));
         }
         if (StringUtils.isNotBlank(patientDetailsSearchDto.getPatientId())) {
             booleanBuilder.and(Q_PATIENT_TEST_DETAIL.patientTest.patientNcId.containsIgnoreCase(patientDetailsSearchDto.getPatientId()));
@@ -123,11 +123,8 @@ public class PatientTestDetailPredicate {
             booleanBuilder.and(Q_PATIENT_TEST.invoiceNcId.containsIgnoreCase(patientDetailsSearchDto.getInvoiceNo()));
         }
         if (!CollectionUtils.isEmpty(patientDetailsSearchDto.getPathologyStatusEnumList()) && patientDetailsSearchDto.getPathologyStatusEnumList().size() > 0) {
-            List<Integer> ints = new ArrayList<>();
-            for (PathologyStatusEnum pathologyStatusEnum : patientDetailsSearchDto.getPathologyStatusEnumList()) {
-                ints.add(pathologyStatusEnum.getValue());
-            }
-            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.status.in(ints));
+
+            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.status.in(patientDetailsSearchDto.getPathologyStatusEnumList()));
         }
         if (null != patientDetailsSearchDto.getFromDate() && null == patientDetailsSearchDto.getToDate()) {
             booleanBuilder.and(Q_PATIENT_TEST_DETAIL.collectedAt.between(ConverterUtils.atStartOfDateTimeFromString(patientDetailsSearchDto.getToDate().split("T")[0], "yyyy-MM-dd"),
@@ -168,7 +165,7 @@ public class PatientTestDetailPredicate {
             booleanBuilder.and(Q_PATIENT_TEST_DETAIL.invoiceDetailId.eq(patientDetailsSearchRadiologyDto.getInvoiceNo()));
         }
         if (null != patientDetailsSearchRadiologyDto.getStatus()) {
-            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.status.eq(patientDetailsSearchRadiologyDto.getStatus().getValue()));
+            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.status.eq(patientDetailsSearchRadiologyDto.getStatus()));
         }
         if (StringUtils.isNotBlank(patientDetailsSearchRadiologyDto.getAdmissionNcId())) {
             booleanBuilder.and(Q_PATIENT_TEST_DETAIL.patientTest.admissionNcId.eq(patientDetailsSearchRadiologyDto.getAdmissionNcId()));
@@ -234,7 +231,7 @@ public class PatientTestDetailPredicate {
         BooleanBuilder booleanBuilder = new BooleanBuilder();
 
         if (StringUtils.isNotBlank(uuid)) {
-            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.reportUUID.eq(uuid));
+            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.reportNcId.eq(uuid));
         }
         return booleanBuilder;
     }

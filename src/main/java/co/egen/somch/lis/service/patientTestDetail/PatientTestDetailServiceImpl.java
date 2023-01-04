@@ -296,12 +296,11 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                         qTestItem.departmentName,
                         qPatientTest.prescriptionNcId,
                         qPatientTestDetail.status,
-                        qPatientTestDetail.generateType,
                         qTestItem.departmentId,
-                        qPatientTestDetail.reportUUID,
+                        qPatientTestDetail.reportNcId,
                         qTestItem.reportGroup,
                         qSampleCollection.barcodeUid,
-                        qPatientTestDetail.departmentInd,
+                        qPatientTestDetail.departmentTypeEnumKey,
                         qPatientTestDetail.canceled
                 )).fetch();
         return new PageImpl<>(resultEntryProjectionList, pageable, patientTestDetailJPAQuery.fetchCount());
@@ -346,7 +345,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                         qPatientTest.invoiceNcId,
                         qPatientTest.patientNcId,
                         qPatientTestDetail.printedAt,
-                        qPatientTestDetail.reportUUID,
+                        qPatientTestDetail.reportNcId,
                         qPatientTest.invoiceDate
                 )).fetch();
         resultEntryProjectionList.forEach(resultDataForRadiologyReportProjection -> {
@@ -404,7 +403,7 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
         patientTestDetail.setPrintedAt(LocalDateTime.now());
 //        patientTestDetail.setPrintedBy()
         patientTestDetail.setPrintedCount(null != patientTestDetail.getPrintedCount() ? patientTestDetail.getPrintedCount() + 1 : 1);
-        patientTestDetail.setStatus(PathologyStatusEnum.REPORT_PRINTED.getValue());
+        patientTestDetail.setStatus(PathologyStatusEnum.REPORT_PRINTED);
         patientTestDetailRepository.save(patientTestDetail);
 
         return true;

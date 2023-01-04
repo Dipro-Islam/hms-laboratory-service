@@ -1,5 +1,6 @@
 package co.egen.somch.lis.dto;
 
+import co.egen.somch.lis.enums.PathologyStatusEnum;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -28,7 +29,7 @@ public class ReportEntryDetailDto {
     private String admissionNcId;
     private String barcodeNcId;
     private String reportText;
-    private Integer status;
+    private PathologyStatusEnum status;
     private String preparedBy;
     private String preparedByName;
     private String verifiedBy;

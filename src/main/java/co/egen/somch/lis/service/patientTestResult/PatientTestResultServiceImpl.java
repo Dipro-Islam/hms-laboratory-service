@@ -135,7 +135,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         BooleanBuilder booleanBuilder = new BooleanBuilder();
         booleanBuilder.and(qTestItem.departmentId.eq(resultEntryFetchDto.getDepartmentId()));
         booleanBuilder.and(qTestItem.reportGroup.eq(resultEntryFetchDto.getReportGroup()));
-        booleanBuilder.and(qPatientTestResult.patientTestDetail.reportUUID.eq(resultEntryFetchDto.getReportUUID()));
+        booleanBuilder.and(qPatientTestResult.patientTestDetail.reportNcId.eq(resultEntryFetchDto.getReportUUID()));
 
         final JPAQuery<PatientTestResult> patientTestResultJPAQuery = new JPAQuery<>(entityManager);
 
@@ -249,7 +249,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
             patientTestDetail.setReportDeliveredBy(patientTestResultUpdateStatusDto.getReportDeliveredByEmployeeId());
         }
         log.info("Setting patient test detail status to " + patientTestResultUpdateStatusDto.getSampleCollectionStatus().getValue());
-        return patientTestDetail.setStatus(patientTestResultUpdateStatusDto.getSampleCollectionStatus().getValue());
+        return patientTestDetail.setStatus(patientTestResultUpdateStatusDto.getSampleCollectionStatus());
     }
 
     @Override
@@ -258,21 +258,21 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         Predicate predicate = PatientTestDetailPredicate.getPatientTestDetailByUUID(reportStatusUpdateDto.getReportUUID());
         Iterable<PatientTestDetail> patientTestDetailList = patientTestDetailRepository.findAll(predicate);
         if (patientTestDetailList.iterator().hasNext()) {
-            if (Objects.equals(patientTestDetailList.iterator().next().getStatus(), reportStatusUpdateDto.getSampleCollectionStatus().getValue())) {
-                if (Objects.equals(patientTestDetailList.iterator().next().getStatus(), PathologyStatusEnum.REPORT_RECEIVED.getValue()))
+            if (Objects.equals(patientTestDetailList.iterator().next().getStatus(), reportStatusUpdateDto.getSampleCollectionStatus())) {
+                if (Objects.equals(patientTestDetailList.iterator().next().getStatus(), PathologyStatusEnum.REPORT_RECEIVED))
                     return "Report Already Received";
 
-                else if (Objects.equals(patientTestDetailList.iterator().next().getStatus(), PathologyStatusEnum.REPORT_DELIVERED.getValue()))
+                else if (Objects.equals(patientTestDetailList.iterator().next().getStatus(), PathologyStatusEnum.REPORT_DELIVERED))
                     return "Report Already Delivered";
 
             }
             patientTestDetailList.forEach(patientTestDetail -> {
                 updatePatientTestDetailStatus(PatientTestResultUpdateStatusDto.builder().patientTestDetailId(patientTestDetail.getId()).sampleCollectionStatus(reportStatusUpdateDto.getSampleCollectionStatus()).build());
             });
-            if (Objects.equals(patientTestDetailList.iterator().next().getStatus(), PathologyStatusEnum.REPORT_RECEIVED.getValue()))
+            if (Objects.equals(patientTestDetailList.iterator().next().getStatus(), PathologyStatusEnum.REPORT_RECEIVED))
                 return "Report Successfully Received";
 
-            else if (Objects.equals(patientTestDetailList.iterator().next().getStatus(), PathologyStatusEnum.REPORT_DELIVERED.getValue()))
+            else if (Objects.equals(patientTestDetailList.iterator().next().getStatus(), PathologyStatusEnum.REPORT_DELIVERED))
                 return "Report Successfully Delivered";
         }
         return "No report found with id " + reportStatusUpdateDto.getReportUUID();
@@ -295,7 +295,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
                                         qTestItem.sampleId,
                                         qTestItem.testTemplateId,
                                         qTestItem.reportGroup,
-                                        qPatientTestDetail.reportUUID,
+                                        qPatientTestDetail.reportNcId,
                                         qTestItem.subTemplateId
                                 )
                         ).from(qPatientTestDetail)
@@ -364,7 +364,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
             patientTestReportDto.setReceivedAtStr(DateUtility.getStringFromDateTime(patientTestDetailDto.getReceivedAt(), "dd/MM/yy hh:mm a"));
             patientTestReportDto.setFinalizedAtStr(DateUtility.getStringFromDateTime(patientTestDetailDto.getFinalizedAt(), "dd/MM/yy hh:mm a"));
 
-            patientTestReportDto.setReportUUID(patientTestDetailDto.getReportUUID());
+            patientTestReportDto.setReportUUID(patientTestDetailDto.getReportNcId());
         }
 
         if (testTemplateDto.getTemplateName().equalsIgnoreCase(ReportTemplateEnum.HEMATOLOGY.getValue()) || testTemplateDto.getTemplateName().equalsIgnoreCase(ReportTemplateEnum.MICROBIOLOGY.getValue())) {
@@ -444,8 +444,8 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         if (this.savePatientTestEntry(patientTestResultEntrySaveDto)) {
             Optional<PatientTestDetail> patientTestDetail = patientTestDetailRepository.findById(patientTestResultEntrySaveDto.getPatientTestDetailId());
             if (patientTestDetail.isPresent()) {
-                patientTestDetail.get().setAddendumStatus(1);
-                patientTestDetail.get().setStatus(PathologyStatusEnum.REPORT_FINALIZED.getValue());
+                patientTestDetail.get().setAddendumStatus(true);
+                patientTestDetail.get().setStatus(PathologyStatusEnum.REPORT_FINALIZED);
                 patientTestDetailRepository.save(patientTestDetail.get());
             }
             return true;
@@ -508,7 +508,7 @@ public class PatientTestResultServiceImpl implements PatientTestResultService {
         patientTestDetail.setPreparedBy(patientTestResultEntrySaveDto.getPreparedBy());
         patientTestDetail.setInterpretation(patientTestResultEntrySaveDto.getInterpretation());
         patientTestDetail.setComment(patientTestResultEntrySaveDto.getComments());
-        patientTestDetail.setStatus(PathologyStatusEnum.RESULT_ENTRY.getValue());
+        patientTestDetail.setStatus(PathologyStatusEnum.RESULT_ENTRY);
         if (null != patientTestResultEntrySaveDto.getFinalizedBy())
             patientTestDetail.setFinalizedAt(LocalDateTime.now());
         if (null != patientTestResultEntrySaveDto.getPreparedBy())
