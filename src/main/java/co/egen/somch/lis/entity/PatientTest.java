@@ -1,8 +1,7 @@
 package co.egen.somch.lis.entity;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -22,8 +21,11 @@ import java.util.List;
 @Entity
 @Table(name = "lis_patient_test",  uniqueConstraints = {  @UniqueConstraint(name = "uk_lis_patient_test_invoice_ncid",
                         columnNames = {"invoice_ncid"})  })
-@Data
+@Setter
+@Getter
 @NoArgsConstructor
+@AllArgsConstructor
+@Builder
 @Accessors(chain = true)
 public class PatientTest extends Auditable {
 

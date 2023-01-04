@@ -19,7 +19,8 @@ public class BillingSupport {
     public PatientTest getPatientTestInfo(String invoiceId) {
         ApiResponse<InvoiceDto> apiResponse = billingApi.getInvoiceInfo(invoiceId).getBody();
         assert apiResponse != null;
-        return InvoiceTransform.toPatientTest(apiResponse.getData(), new PatientTest());
+        //return InvoiceTransform.toPatientTest(apiResponse.getData(), new PatientTest());
+        return null;
     }
 
     public Boolean approveDraftBillItems(List<String> invoiceDetailIdList) {
@@ -33,4 +34,5 @@ public class BillingSupport {
         assert response != null;
         return response.getMessage().contains("Success");
     }
+
 }

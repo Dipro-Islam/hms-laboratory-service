@@ -2,19 +2,65 @@ package co.egen.somch.lis.service.transform;
 
 
 import co.egen.somch.common.dto.billing_service.InvoiceDetailDto;
-import co.egen.somch.common.enums.billing_service.InvoiceReferenceType;
-import co.egen.somch.lis.dto.InvoiceDto;
+import co.egen.somch.common.dto.billing_service.InvoiceDto;
+import co.egen.somch.common.enums.registration_service.DepartmentTypeEnum;
 import co.egen.somch.lis.entity.PatientTest;
 import co.egen.somch.lis.entity.PatientTestDetail;
 import co.egen.somch.lis.entity.TestItem;
 import co.egen.somch.lis.enums.PathologyStatusEnum;
-import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
 
+import java.util.List;
 import java.util.stream.Collectors;
 
 public class InvoiceTransform {
 
+    public static PatientTest toPatientTest(InvoiceDto invoiceDto) {
+        return PatientTest.builder()
+          .patientId(invoiceDto.getPatientId())
+          .patientNcId(invoiceDto.getPatientRegId())
+          .patientName(invoiceDto.getPatientName())
+          .patientNcId(invoiceDto.getGenderId())
+          .patientNcId(invoiceDto.getGenderName())
+          .prescriptionId(invoiceDto.getPrescriptionId())
+          .prescriptionNcId(invoiceDto.getPrescriptionNcId())
+          .admissionId(invoiceDto.getAdmissionId())
+          .admissionNcId(null)
+          .invoiceId(invoiceDto.getId())
+          .invoiceNcId(invoiceDto.getInvoiceNcId())
+          .invoiceDate(invoiceDto.getInvoiceDate())
+          .contactNo(invoiceDto.getContactNumber())
+          .doctorId(null)
+          .doctorName(null)
+          .bloodGroupId(invoiceDto.getBloodGroupId())
+          .bloodGroupName(invoiceDto.getBloodGroupName())
+          .doctorId(StringUtils.isNotBlank(invoiceDto.getInvoiceDetailDtoList().get(0).getDoctorId())
+            ? invoiceDto.getInvoiceDetailDtoList().get(0).getDoctorId(): null)
+          .doctorName(StringUtils.isNotBlank(invoiceDto.getInvoiceDetailDtoList().get(0).getDoctorName())
+            ? invoiceDto.getInvoiceDetailDtoList().get(0).getDoctorName(): null)
+          .build();
+    }
+
+    public static List<PatientTestDetail> toPatientTestDetailList(
+      List<InvoiceDetailDto> invoiceDetailDtoList,PatientTest patientTest) {
+        return invoiceDetailDtoList.parallelStream().map(e-> toPatientTestDetail(e,patientTest)).collect(Collectors.toList());
+    }
+
+    public static PatientTestDetail toPatientTestDetail(InvoiceDetailDto invoiceDetailDto,PatientTest patientTest) {
+        return PatientTestDetail.builder()
+          .patientTest(patientTest)
+          .invoiceDetailId(invoiceDetailDto.getId())
+          .testItem(new TestItem().setId(invoiceDetailDto.getItemId()))
+          .departmentId(invoiceDetailDto.getDepartmentId())
+          .autoApproved(invoiceDetailDto.isApprovedIndicator())
+          .departmentTypeEnumKey(DepartmentTypeEnum.LABORATORY) //todo change
+          .status(PathologyStatusEnum.PENDING)
+          .build();
+    }
+
+
+
+/*
     public static PatientTest toPatientTest(InvoiceDto dto, PatientTest entity) {
         return entity.setInvoiceId(dto.getId())
                 .setInvoiceNcId(dto.getInvoiceNcId())
@@ -25,14 +71,14 @@ public class InvoiceTransform {
                 .setPrescriptionNcId(dto.getPrescriptionNcId())
                 .setDob(dto.getDob())
                 .setContactNo(dto.getContactNumber())
-                .setDoctorId(StringUtils.isNotBlank(dto.getInvoiceDetailList().get(0).getDoctorId())? dto.getInvoiceDetailList().get(0).getDoctorId(): null)
-                .setDoctorName(StringUtils.isNotBlank(dto.getInvoiceDetailList().get(0).getDoctorName())? dto.getInvoiceDetailList().get(0).getDoctorName(): null)
+                .setDoctorId(StringUtils.isNotBlank(dto.getInvoiceDetailDtoList().get(0).getDoctorId())? dto.getInvoiceDetailList().get(0).getDoctorId(): null)
+                .setDoctorName(StringUtils.isNotBlank(dto.getInvoiceDetailDtoList().get(0).getDoctorName())? dto.getInvoiceDetailList().get(0).getDoctorName(): null)
                 .setGenderId(dto.getGenderId())
                 .setGenderName(dto.getGenderName())
                 .setBloodGroupId(dto.getBloodGroupId())
                 .setBloodGroupName(dto.getBloodGroupName())
                 .setAdmissionId(ObjectUtils.isNotEmpty(dto.getReferenceType()) && dto.getReferenceType().equals(InvoiceReferenceType.RADIOLOGY_IPD_PRESCRIPTION.name()) ? dto.getReferenceNumber() : null)
-                .setPatientTestDetailList(dto.getInvoiceDetailList().stream().map(invoiceDetailDto -> toPatientTestDetail(invoiceDetailDto, new PatientTestDetail())).collect(Collectors.toList()));
+                .setPatientTestDetailList(dto.getInvoiceDetailDtoList().stream().map(invoiceDetailDto -> toPatientTestDetail(invoiceDetailDto, new PatientTestDetail())).collect(Collectors.toList()));
     }
 
     public static PatientTestDetail toPatientTestDetail(InvoiceDetailDto dto, PatientTestDetail entity) {
@@ -44,5 +90,5 @@ public class InvoiceTransform {
                 .setAutoApproved(dto.isApprovedIndicator())
                 //.setDepartmentInd(dto.getItemReferenceType())
                 .setStatus(PathologyStatusEnum.PENDING);
-    }
+    }*/
 }

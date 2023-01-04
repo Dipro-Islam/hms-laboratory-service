@@ -1,33 +1,20 @@
 package co.egen.somch.lis.service.patientTest;
 
+import co.egen.somch.common.dto.billing_service.InvoiceDto;
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.lis.dto.PatientTestDto;
-import co.egen.somch.lis.entity.PatientTest;
-import co.egen.somch.lis.entity.PatientTestDetail;
-import co.egen.somch.lis.entity.QAnalyzerAttribute;
-import co.egen.somch.lis.entity.QPatientTest;
-import co.egen.somch.lis.entity.QPatientTestDetail;
-import co.egen.somch.lis.entity.QPatientTestResult;
-import co.egen.somch.lis.entity.QTestItem;
-import co.egen.somch.lis.entity.QTestItemAttribute;
-import co.egen.somch.lis.entity.QTestItemAttributeGroup;
-import co.egen.somch.lis.entity.QTestReferenceValue;
-import co.egen.somch.lis.entity.QTestSample;
+import co.egen.somch.lis.entity.*;
 import co.egen.somch.lis.enums.PathologyStatusEnum;
-import co.egen.somch.lis.enums.StatusEnum;
-import co.egen.somch.lis.projection.PatientTestDetailForResultProjection;
-import co.egen.somch.lis.projection.PatientTestResultProjectionTwo;
-import co.egen.somch.lis.projection.QPatientTestDetailForResultProjection;
-import co.egen.somch.lis.projection.QPatientTestResultProjectionTwo;
-import co.egen.somch.lis.projection.QTestUUIDGenerateHelperProjection;
-import co.egen.somch.lis.projection.TestUUIDGenerateHelperProjection;
+import co.egen.somch.lis.projection.*;
 import co.egen.somch.lis.proxy.support.BillingSupport;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
 import co.egen.somch.lis.repository.PatientTestRepository;
 import co.egen.somch.lis.request_dto.PathologyReportRequestDto;
 import co.egen.somch.lis.service.predicate.PatientTestPredicate;
+import co.egen.somch.lis.service.transform.InvoiceTransform;
 import co.egen.somch.lis.service.transform.PatientTestTransformService;
 import co.egen.somch.lis.utils.Utils;
 import com.querydsl.core.BooleanBuilder;
@@ -60,6 +47,24 @@ public class PatientTestServiceImpl implements PatientTestService {
     private final PatientTestDetailRepository patientTestDetailRepository;
     private final BillingSupport billingSupport;
     private final CurrentEmployeeProvider currentEmployeeProvider;
+
+    @Transactional
+    @Override
+    public PatientTestDto saveWithDetailByInvoice(InvoiceDto invoiceDto) {
+        Optional<PatientTest> optionalPatientTest = patientTestRepository.findByInvoiceNcIdAndInvoiceId(
+          invoiceDto.getInvoiceNcId(),invoiceDto.getId());
+        if(optionalPatientTest.isPresent()) {
+            throw new UserInformException("This invoice is already Exist!");
+        }
+        var patientTest= InvoiceTransform.toPatientTest(invoiceDto);
+        var patientTestFromDb = patientTestRepository.save(patientTest);
+        List<PatientTestDetail> patientTestDetailList =
+          InvoiceTransform.toPatientTestDetailList(invoiceDto.getInvoiceDetailDtoList(), patientTestFromDb);
+        List<PatientTestDetail> patientTestDetailListFromDb = patientTestDetailRepository.saveAll(patientTestDetailList);
+        return null;
+    }
+
+
 
     @Transactional
     @Override
