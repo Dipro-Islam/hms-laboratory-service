@@ -74,7 +74,7 @@ public class PatientTestServiceImpl implements PatientTestService {
 
         patientTest.getPatientTestDetailList().forEach(patientTestDetail -> {
             patientTestDetail.setPatientTest(new PatientTest().setId(patientTestId));
-            patientTestDetail.setCanceled(Integer.parseInt(StatusEnum.NOT_CANCELED.getValue()));
+            patientTestDetail.setCanceled(false);
         });
 
         patientTestDetailRepository.saveAll(patientTest.getPatientTestDetailList());
@@ -261,7 +261,7 @@ public class PatientTestServiceImpl implements PatientTestService {
         final QTestSample qTestSample = QTestSample.testSample;
 
         BooleanBuilder booleanBuilder = new BooleanBuilder();
-        booleanBuilder.and(qPatientTestDetail.reportUUID.eq(pathologyReportRequestDto.getReportUUID()));
+        booleanBuilder.and(qPatientTestDetail.reportNcId.eq(pathologyReportRequestDto.getReportUUID()));
         booleanBuilder.and(qTestItem.reportGroup.eq(pathologyReportRequestDto.getReportGroup()));
         booleanBuilder.and(qPatientTestResult.showInd.eq(1));
         booleanBuilder.and(qPatientTestResult.result.isNotNull());
@@ -322,7 +322,7 @@ public class PatientTestServiceImpl implements PatientTestService {
         final QTestSample qTestSample = QTestSample.testSample;
 
         BooleanBuilder booleanBuilder = new BooleanBuilder();
-        booleanBuilder.and(qPatientTestDetail.reportUUID.eq(pathologyReportRequestDto.getReportUUID()));
+        booleanBuilder.and(qPatientTestDetail.reportNcId.eq(pathologyReportRequestDto.getReportUUID()));
         booleanBuilder.and(qTestItem.reportGroup.eq(pathologyReportRequestDto.getReportGroup()));
         booleanBuilder.and(qPatientTestResult.showInd.eq(1));
 
@@ -387,7 +387,7 @@ public class PatientTestServiceImpl implements PatientTestService {
                         qTestItem.sampleId,
                         qPatientTestDetail.patientTestId,
                         qTestItem.reportGroup,
-                        qPatientTestDetail.reportUUID,
+                        qPatientTestDetail.reportNcId,
                         qTestItem.subTemplateId
                 )).fetch();
 
@@ -424,7 +424,7 @@ public class PatientTestServiceImpl implements PatientTestService {
                 List<PatientTestDetail> patientTestDetails = listOfIdWisePatientTestDetail(ids);
                 String finalUuid = uuid;
                 patientTestDetails.forEach(patientTestDetail -> {
-                    patientTestDetail.setReportUUID(finalUuid);
+                    patientTestDetail.setReportNcId(finalUuid);
                 });
                 if (patientTestDetails.size() > 0)
                     patientTestDetailRepository.saveAll(patientTestDetails);
@@ -434,7 +434,7 @@ public class PatientTestServiceImpl implements PatientTestService {
             List<PatientTestDetail> patientTestDetailList = listOfIdWisePatientTestDetail(groupZeroPatientTestDetailsIds);
             if (patientTestDetailList.size() > 0) {
                 patientTestDetailList.forEach(patientTestDetail -> {
-                    patientTestDetail.setReportUUID(reportIdGenerator());
+                    patientTestDetail.setReportNcId(reportIdGenerator());
                 });
                 patientTestDetailRepository.saveAll(patientTestDetailList);
             }
@@ -458,7 +458,7 @@ public class PatientTestServiceImpl implements PatientTestService {
         var patientTestDetailDb = this.getFirstReportIdByReportUUID(reportUUIDValue);
         String reportUUIDAuto;
         if (null != patientTestDetailDb) {
-            reportUUIDAuto = reportUUIDValue + StringUtil.joinerStringLastPartIncrement(patientTestDetailDb.getReportUUID(), 6, 1);
+            reportUUIDAuto = reportUUIDValue + StringUtil.joinerStringLastPartIncrement(patientTestDetailDb.getReportNcId(), 6, 1);
         } else {
             reportUUIDAuto = reportUUIDValue + StringUtil.intToZeroAddedString(1, 6);
         }
@@ -472,9 +472,9 @@ public class PatientTestServiceImpl implements PatientTestService {
 
             return query.from(qPatientTestDetail)
                     .where(
-                            qPatientTestDetail.reportUUID.startsWith(barcodeValue)
+                            qPatientTestDetail.reportNcId.startsWith(barcodeValue)
                     )
-                    .orderBy(qPatientTestDetail.reportUUID.desc())
+                    .orderBy(qPatientTestDetail.reportNcId.desc())
                     .fetchFirst();
         }
     }
@@ -485,15 +485,15 @@ public class PatientTestServiceImpl implements PatientTestService {
         BooleanBuilder bb = new BooleanBuilder();
         bb.and(ptd.invoiceDetailId.in(invoiceDetailIdList));
         BooleanBuilder bb1 = new BooleanBuilder();
-        bb1.or(ptd.status.eq(PathologyStatusEnum.PENDING.getValue()));
-        bb1.or(ptd.status.eq(PathologyStatusEnum.SAMPLE_COLLECTION.getValue()));
-        bb1.or(ptd.status.eq(PathologyStatusEnum.SAMPLE_RECEIVED.getValue()));
+        bb1.or(ptd.status.eq(PathologyStatusEnum.PENDING));
+        bb1.or(ptd.status.eq(PathologyStatusEnum.SAMPLE_COLLECTION));
+        bb1.or(ptd.status.eq(PathologyStatusEnum.SAMPLE_RECEIVED));
         bb.and(bb1);
 
         var patientTestDetailIterable = patientTestDetailRepository.findAll(bb);
 
         patientTestDetailIterable.forEach(patientTestDetail -> patientTestDetail
-                .setCanceled(Integer.parseInt(StatusEnum.CANCELED.getValue()))
+                .setCanceled(true)
                 .setCanceledBy(currentEmployeeProvider.getCurrentEmployee().getId())
                 .setCanceledAt(LocalDateTime.now()));
 

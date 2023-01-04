@@ -1,6 +1,8 @@
 package co.egen.somch.lis.projection;
 
 
+import co.egen.somch.common.enums.registration_service.DepartmentTypeEnum;
+import co.egen.somch.lis.enums.PathologyStatusEnum;
 import com.querydsl.core.annotations.QueryProjection;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -23,23 +25,22 @@ public class ResultEntryProjection {
     private String testName;
     private String departmentName;
     private String prescriptionId;
-    private Integer status;
-    private Integer generateType;
+    private PathologyStatusEnum status;
     private String reportUUID;
     private Integer reportGroup;
     private String departmentId;
     private String barcode;
-    private String departmentInd;
+    private DepartmentTypeEnum departmentInd;
 
-    private Integer canceled;
+    private Boolean canceled;
 
     @QueryProjection
     public ResultEntryProjection(
             String patientTestDetailId, String patientId, String patientName,
             String admissionId, String invoiceNo, String testName,
             String departmentName, String prescriptionId,
-            Integer status, Integer generateType, String departmentId,
-            String reportUUID, Integer reportGroup, String barcode, String departmentInd, Integer canceled) {
+            PathologyStatusEnum status, String departmentId,
+            String reportUUID, Integer reportGroup, String barcode, DepartmentTypeEnum departmentInd, Boolean canceled) {
         this.patientTestDetailId = patientTestDetailId;
         this.patientId = patientId;
         this.patientName = patientName;
@@ -49,7 +50,6 @@ public class ResultEntryProjection {
         this.departmentName = departmentName;
         this.prescriptionId = prescriptionId;
         this.status = status;
-        this.generateType = generateType;
         this.departmentId = departmentId;
         this.reportUUID = reportUUID;
         this.reportGroup = reportGroup;

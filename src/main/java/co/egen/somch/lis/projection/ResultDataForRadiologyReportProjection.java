@@ -1,6 +1,7 @@
 package co.egen.somch.lis.projection;
 
 
+import co.egen.somch.lis.enums.PathologyStatusEnum;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.querydsl.core.annotations.QueryProjection;
 import lombok.EqualsAndHashCode;
@@ -26,7 +27,7 @@ public class ResultDataForRadiologyReportProjection {
     private String departmentName;
     private String analyzerName;
     private String prescriptionId;
-    private Integer status;
+    private PathologyStatusEnum status;
     private String admissionNcId;
     private String contactNo;
     private String departmentType;
@@ -39,7 +40,7 @@ public class ResultDataForRadiologyReportProjection {
     private String reportNcId;
 
     @QueryProjection
-    public ResultDataForRadiologyReportProjection(String patientTestDetailId, String patientId, String patientName, String admissionId, String invoiceNo, String testName, String departmentName, String analyzerName, String prescriptionId, Integer status, String admissionNcId, String contactNo, String invoiceNcId, String patientNcId, LocalDateTime printedAt, String reportNcId, LocalDateTime invoiceDate) {
+    public ResultDataForRadiologyReportProjection(String patientTestDetailId, String patientId, String patientName, String admissionId, String invoiceNo, String testName, String departmentName, String analyzerName, String prescriptionId, PathologyStatusEnum status, String admissionNcId, String contactNo, String invoiceNcId, String patientNcId, LocalDateTime printedAt, String reportNcId, LocalDateTime invoiceDate) {
         this.patientTestDetailId = patientTestDetailId;
         this.patientId = patientId;
         this.patientName = patientName;
@@ -61,7 +62,7 @@ public class ResultDataForRadiologyReportProjection {
 
     @QueryProjection
     public ResultDataForRadiologyReportProjection(String patientTestDetailId, String patientId, String patientName, String admissionId, String invoiceNo, String testName, String departmentName, String analyzerName,
-                                                  String prescriptionId, Integer status, String admissionNcId, String contactNo, String invoiceNcId, String patientNcId,
+                                                  String prescriptionId, PathologyStatusEnum status, String admissionNcId, String contactNo, String invoiceNcId, String patientNcId,
                                                   LocalDateTime printedAt) {
         this.patientTestDetailId = patientTestDetailId;
         this.patientId = patientId;
@@ -82,7 +83,7 @@ public class ResultDataForRadiologyReportProjection {
 
     @QueryProjection
     public ResultDataForRadiologyReportProjection(String patientId, String patientName, String admissionId, String invoiceNo, String testName, String departmentName, String analyzerName, String prescriptionId,
-                                                  Integer status, String admissionNcId, String contactNo, String departmentType, LocalDateTime invoiceDate, String invoiceNcId, String patientNcId, LocalDateTime printedAt, String reportNcId) {
+                                                  PathologyStatusEnum status, String admissionNcId, String contactNo, String departmentType, LocalDateTime invoiceDate, String invoiceNcId, String patientNcId, LocalDateTime printedAt, String reportNcId) {
         this.patientId = patientId;
         this.patientName = patientName;
         this.admissionId = admissionId;

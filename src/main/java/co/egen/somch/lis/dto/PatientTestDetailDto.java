@@ -1,6 +1,8 @@
 package co.egen.somch.lis.dto;
 
+import co.egen.somch.common.enums.registration_service.DepartmentTypeEnum;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
+import co.egen.somch.lis.enums.PathologyStatusEnum;
 import co.egen.somch.lis.request_dto.SearchDto;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
@@ -34,20 +36,22 @@ public class PatientTestDetailDto extends SearchDto {
 
     private TestSampleDto testSampleDto;
 
-    private String sampleId;
+    private String testSampleId;
 
     private TestSampleContainerDto testSampleContainerDto;
 
-    private String sampleContainerId;
+    private String testSampleContainerId;
 
     private Boolean autoApproved = true;
 
     //(0=pending, 1=sample_collection, 2=sample_received, 3=result entry, 4=report verified, 5= report finalized, 6= report addendum, 7=report_printed, 8=report_delivered)
-    private Integer status;
+    private PathologyStatusEnum status;
 
-    private Integer canceled;
+    private Boolean canceled;
 
     private String canceledBy;
+
+    private String canceledByName;
 
     private LocalDateTime canceledAt;
 
@@ -59,21 +63,31 @@ public class PatientTestDetailDto extends SearchDto {
 
     private String collectedBy;
 
+    private String collectedByName;
+
     private LocalDateTime collectedAt;
 
     private String receivedBy;
+
+    private String receivedByName;
 
     private LocalDateTime receivedAt;
 
     private String preparedBy;
 
+    private String preparedByName;
+
     private LocalDateTime preparedAt;
 
     private String verifiedBy;
 
+    private String verifiedByName;
+
     private LocalDateTime verifiedAt;
 
     private String finalizedBy;
+
+    private String finalizedByName;
 
     private LocalDateTime finalizedAt;
 
@@ -81,19 +95,27 @@ public class PatientTestDetailDto extends SearchDto {
 
     private String printedBy;
 
+    private String printedByName;
+
     private LocalDateTime printedAt;
 
     private String reportReceivedBy;
+
+    private String reportReceivedByName;
 
     private LocalDateTime reportReceivedAt;
 
     private String reportDeliveredBy;
 
+    private String reportDeliveredByName;
+
     private LocalDateTime reportDeliveredAt;
 
     private String departmentId;
 
-    private Integer urgentFlag;
+    private String departmentName;
+
+    private Boolean urgentFlag;
 
     private List<PatientTestResultDto> patientTestResultDtoList;
 
@@ -101,16 +123,16 @@ public class PatientTestDetailDto extends SearchDto {
 
     private String comment;
 
-    private Integer addendumStatus;
+    private Boolean addendumStatus;
 
-    private String reportUUID;
+    private String reportNcId;
     private Integer generateType;
     private String reportText;
     private String prescriptionId;
     private String prescriptionNcId;
 
     private String doctorId;
-    private String departmentInd;
+    private DepartmentTypeEnum departmentInd;
     private String doctorName;
     List<ResourceWiseAccessEnum> resourceWiseAccessEnumList;
 }
