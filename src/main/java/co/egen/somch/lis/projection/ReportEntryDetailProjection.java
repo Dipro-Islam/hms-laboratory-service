@@ -1,6 +1,7 @@
 package co.egen.somch.lis.projection;
 
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
+import co.egen.somch.lis.enums.PathologyStatusEnum;
 import com.querydsl.core.annotations.QueryProjection;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -30,7 +31,7 @@ public class ReportEntryDetailProjection {
     String admissionNcId;
     String barcodeNcId;
     String reportText;
-    Integer status;
+    PathologyStatusEnum status;
     String preparedBy;
     String preparedByName;
     String verifiedBy;
@@ -42,7 +43,7 @@ public class ReportEntryDetailProjection {
     List<co.egen.somch.common.dto.registration_service.EmployeeDto> finalizedByList;
 
     @QueryProjection
-    public ReportEntryDetailProjection(String id, String departmentName, String testItemId, String itemName, String patientNcId, String patientName, String genderName, LocalDate dob, String invoiceNcId, String prescriptionNcId, String admissionNcId, String barcodeNcId, String reportText, Integer status, String preparedBy, String verifiedBy, String finalizedBy) {
+    public ReportEntryDetailProjection(String id, String departmentName, String testItemId, String itemName, String patientNcId, String patientName, String genderName, LocalDate dob, String invoiceNcId, String prescriptionNcId, String admissionNcId, String barcodeNcId, String reportText, PathologyStatusEnum status, String preparedBy, String verifiedBy, String finalizedBy) {
         this.id = id;
         this.departmentName = departmentName;
         this.testItemId = testItemId;

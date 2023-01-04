@@ -82,7 +82,7 @@ public class ReportEntryService {
                 .setFinalizedBy(StringUtils.isNotBlank(reportEntryDto.getFinalizedBy()) ? reportEntryDto.getFinalizedBy() : patientTestDetail.getFinalizedBy())
                 .setFinalizedAt(StringUtils.isNotBlank(reportEntryDto.getFinalizedBy()) ? LocalDateTime.now() : patientTestDetail.getFinalizedAt())
 
-                .setStatus(StringUtils.isNotBlank(reportEntryDto.getFinalizedBy()) ? PathologyStatusEnum.REPORT_FINALIZED.getValue() : (StringUtils.isNotBlank(reportEntryDto.getVerifiedBy()) ? PathologyStatusEnum.REPORT_VERIFIED.getValue() : PathologyStatusEnum.RESULT_ENTRY.getValue()));
+                .setStatus(StringUtils.isNotBlank(reportEntryDto.getFinalizedBy()) ? PathologyStatusEnum.REPORT_FINALIZED : (StringUtils.isNotBlank(reportEntryDto.getVerifiedBy()) ? PathologyStatusEnum.REPORT_VERIFIED : PathologyStatusEnum.RESULT_ENTRY));
         PatientTestDetail patientTestDetail1 = patientTestDetailRepository.save(patientTestDetail);
 
         final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
@@ -98,6 +98,7 @@ public class ReportEntryService {
                 .leftJoin(qPatientTestDetail.patientTest, qPatientTest)
                 .leftJoin(qPatientTestDetail.sampleCollection, qSampleCollection)
                 .where(PatientTestDetailPredicate.getPatientTestDetail(patientTestDetail1.getId()));
+
         ReportEntryDetailProjection reportEntryDetailProjection = query.select(new QReportEntryDetailProjection(
                 qPatientTestDetail.id,
                 qTestItem.departmentName,

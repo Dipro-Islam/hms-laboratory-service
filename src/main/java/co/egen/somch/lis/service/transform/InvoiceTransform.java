@@ -7,6 +7,7 @@ import co.egen.somch.lis.dto.InvoiceDto;
 import co.egen.somch.lis.entity.PatientTest;
 import co.egen.somch.lis.entity.PatientTestDetail;
 import co.egen.somch.lis.entity.TestItem;
+import co.egen.somch.lis.enums.PathologyStatusEnum;
 import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
 
@@ -41,7 +42,7 @@ public class InvoiceTransform {
                 .setReportDeliveredAt(dto.getReportDeliveryDate())
                 .setInvoiceDetailId(dto.getId())
                 .setAutoApproved(dto.isApprovedIndicator())
-                .setDepartmentInd(dto.getItemReferenceType().getValue())
-                .setStatus(0);
+                //.setDepartmentInd(dto.getItemReferenceType())
+                .setStatus(PathologyStatusEnum.PENDING);
     }
 }

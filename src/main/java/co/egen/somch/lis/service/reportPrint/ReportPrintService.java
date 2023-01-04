@@ -60,7 +60,7 @@ public class ReportPrintService {
         qPatientTestDetail.prescriptionNcId,
         qPatientTest.admissionNcId,
         qPatientTest.invoiceNcId,
-        qPatientTestDetail.reportUUID,
+        qPatientTestDetail.reportNcId,
         qPatientTest.patientNcId,
         qPatientTest.patientName,
         qPatientTest.genderName,

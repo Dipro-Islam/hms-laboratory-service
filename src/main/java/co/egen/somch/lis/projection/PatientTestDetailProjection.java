@@ -1,6 +1,7 @@
 package co.egen.somch.lis.projection;
 
 
+import co.egen.somch.lis.enums.PathologyStatusEnum;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.querydsl.core.annotations.QueryProjection;
 import lombok.EqualsAndHashCode;
@@ -36,8 +37,8 @@ public class PatientTestDetailProjection {
     private String testSampleId;
     private String containerName;
     private String containerId;
-    private Integer status;
-    private Integer canceled;
+    private PathologyStatusEnum status;
+    private Boolean canceled;
     private String patientId;
     private String gender;
     private String patientName;
@@ -65,7 +66,7 @@ public class PatientTestDetailProjection {
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime preparedDate;
     private String collectedBy;
-    private Integer urgentFlag;
+    private Boolean urgentFlag;
     private Integer urgentReportTime;
     private Integer normalReportTime;
     private String barcode;
@@ -79,9 +80,9 @@ public class PatientTestDetailProjection {
     private String preparedBy;
 
     @QueryProjection
-    public PatientTestDetailProjection(String id, String patientTestId, String invoiceNo, String invoiceId, String prescriptionId, String admissionId, LocalDate dob, String testName, String testItemId, String departmentName, String departmentId, String specimen, String testSampleId, String containerName, String containerId, Integer status, String patientId, String gender, String patientName, LocalDateTime invoiceDate, LocalDateTime deliveryDate, LocalDateTime finalizationDate, Integer urgentFlag, Integer urgentReportTime, Integer normalReportTime, String barcode, String sampleCollectionId, String testItemCode, LocalDateTime collectedDate, String collectedBy,
+    public PatientTestDetailProjection(String id, String patientTestId, String invoiceNo, String invoiceId, String prescriptionId, String admissionId, LocalDate dob, String testName, String testItemId, String departmentName, String departmentId, String specimen, String testSampleId, String containerName, String containerId, PathologyStatusEnum status, String patientId, String gender, String patientName, LocalDateTime invoiceDate, LocalDateTime deliveryDate, LocalDateTime finalizationDate, Boolean urgentFlag, Integer urgentReportTime, Integer normalReportTime, String barcode, String sampleCollectionId, String testItemCode, LocalDateTime collectedDate, String collectedBy,
                                        String interpretation, String comments,
-                                       String finalizedBy, String verifiedBy, String preparedBy, LocalDateTime preparedDate, LocalDateTime verifiedDate, Integer canceled) {
+                                       String finalizedBy, String verifiedBy, String preparedBy, LocalDateTime preparedDate, LocalDateTime verifiedDate, Boolean canceled) {
         this.id = id;
         this.patientTestId = patientTestId;
         this.invoiceNo = invoiceNo;
@@ -127,7 +128,7 @@ public class PatientTestDetailProjection {
 
     @QueryProjection
 
-    public PatientTestDetailProjection(String patientTestId, String invoiceNo, String invoiceId, String prescriptionId, String admissionId, LocalDate dob, String testName, String testItemId, String departmentName, String departmentId, String specimen, String testSampleId, String containerName, String containerId, Integer status, String patientId, String gender, String patientName, LocalDateTime invoiceDate, LocalDateTime deliveryDate, LocalDateTime finalizationDate, Integer urgentFlag, Integer urgentReportTime, Integer normalReportTime, String barcode, String sampleCollectionId, String testItemCode, Integer canceled) {
+    public PatientTestDetailProjection(String patientTestId, String invoiceNo, String invoiceId, String prescriptionId, String admissionId, LocalDate dob, String testName, String testItemId, String departmentName, String departmentId, String specimen, String testSampleId, String containerName, String containerId, PathologyStatusEnum status, String patientId, String gender, String patientName, LocalDateTime invoiceDate, LocalDateTime deliveryDate, LocalDateTime finalizationDate, Boolean urgentFlag, Integer urgentReportTime, Integer normalReportTime, String barcode, String sampleCollectionId, String testItemCode, Boolean canceled) {
         this.patientTestId = patientTestId;
         this.invoiceNo = invoiceNo;
         this.invoiceId = invoiceId;
