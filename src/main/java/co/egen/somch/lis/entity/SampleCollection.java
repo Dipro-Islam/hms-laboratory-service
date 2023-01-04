@@ -30,7 +30,7 @@ public class SampleCollection extends Auditable {
     private String id;
 
     @Column(name = "barcode_uid", unique = true)
-    private String barcodeUid;
+    private String barcodeUid;  //lab id
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "sample_id", nullable = false,
@@ -52,10 +52,10 @@ public class SampleCollection extends Auditable {
     private List<PatientTestDetail> patientTestDetailList;
 
     @Column(name = "department_id")
-    private String departmentId;
+    private String departmentId;  //todo add department name
 
     @Column(name = "invoice_id")
-    private String invoiceId;
+    private String invoiceId;  //todo add invoice nc id
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "patient_test_id", nullable = false,

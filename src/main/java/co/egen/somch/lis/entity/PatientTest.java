@@ -33,10 +33,10 @@ public class PatientTest extends Auditable {
     private String id;
 
     @Column(name = "patient_id")
-    private String patientId;
+    private String patientId;   // patient pk uuid
 
     @Column(name = "patient_ncid")
-    private String patientNcId;
+    private String patientNcId;   // patientRegId
 
     @Column(name = "patient_name")
     private String patientName;

@@ -6,12 +6,7 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
-import javax.persistence.Table;
+import javax.persistence.*;
 
 @Entity
 @Table(name = "lis_microbiology_result")
@@ -25,26 +20,32 @@ public class MicrobiologyResult extends Auditable {
     @GenericGenerator(name = "uuid", strategy = "uuid2")
     private String id;
 
+    //todo check relation
     @ManyToOne
     @JoinColumn(name = "growth_no_growth_method")
     private MicrobiologyMiscSetup growthNoGrowthMethod;
 
+    //todo check relation
     @ManyToOne
     @JoinColumn(name = "incubation")
     private MicrobiologyMiscSetup incubation;
 
+    //todo check relation
     @ManyToOne
     @JoinColumn(name = "growth_no_growth_text")
     private MicrobiologyMiscSetup growthNoGrowthText;
 
+    //todo check relation
     @ManyToOne
     @JoinColumn(name = "growth_show_a")
     private MicrobiologyMiscSetup organismA;
 
+    //todo check relation
     @ManyToOne
     @JoinColumn(name = "growth_unit_a")
     private MicrobiologyMiscSetup organismUnitA;
 
+    //todo check relation
     @ManyToOne
     @JoinColumn(name = "growth_show_b")
     private MicrobiologyMiscSetup organismB;
@@ -64,5 +65,9 @@ public class MicrobiologyResult extends Auditable {
     @ManyToOne
     @JoinColumn(name = "patient_test_detail_id", nullable = false)
     private PatientTestDetail patientTestDetail;
+
+    @Column(name = "patient_test_detail_id", insertable = false, updatable = false)
+    private String patientTestDetailId;
+
 
 }

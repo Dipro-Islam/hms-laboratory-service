@@ -43,7 +43,6 @@ public class PatientTestDetail extends Auditable {
     @Column(name = "patient_test_id", insertable = false, updatable = false)
     private String patientTestId;
 
-
     @Column(name = "invoice_detail_id")
     private String invoiceDetailId;
 
@@ -61,7 +60,7 @@ public class PatientTestDetail extends Auditable {
     private TestSample testSample;
 
     @Column(name = "sample_id", insertable = false, updatable = false)
-    private String sampleId;
+    private String sampleId;  //todo testSampleId
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "sample_container_id", nullable = false,
@@ -69,7 +68,7 @@ public class PatientTestDetail extends Auditable {
     private TestSampleContainer testSampleContainer;
 
     @Column(name = "sample_container_id", insertable = false, updatable = false)
-    private String sampleContainerId;
+    private String sampleContainerId;   //todo testSampleContainerId
 
     @Column(name = "auto_approved", nullable = false)
     private Boolean autoApproved = true;
@@ -78,13 +77,13 @@ public class PatientTestDetail extends Auditable {
     //(0=pending, 1=sample_collection, 2=sample_received, 3=result entry, 4=report verified,
     // 5= report finalized, 6= report addendum, 7=report_printed, 8=report_delivered)
     @Column(name = "status")
-    private Integer status;
+    private Integer status;  //todo PathologyStatusEnum
 
     @Column(name = "canceled")
-    private Integer canceled;
+    private Integer canceled;   //todo boolean
 
     @Column(name = "canceled_by")
-    private String canceledBy;
+    private String canceledBy;   //todo keep id and name  canceledById canceledByName
 
     @Column(name = "canceled_at")
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
@@ -103,7 +102,7 @@ public class PatientTestDetail extends Auditable {
     private Integer collectedCount;
 
     @Column(name = "collected_by")
-    private String collectedBy;
+    private String collectedBy; //todo keep id and name
 
     @Column(name = "collected_at")
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
@@ -111,7 +110,7 @@ public class PatientTestDetail extends Auditable {
     private LocalDateTime collectedAt;
 
     @Column(name = "received_by")
-    private String receivedBy;
+    private String receivedBy; //todo keep id and name
 
     @Column(name = "received_at")
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
@@ -119,7 +118,7 @@ public class PatientTestDetail extends Auditable {
     private LocalDateTime receivedAt;
 
     @Column(name = "prepared_by")
-    private String preparedBy;
+    private String preparedBy; //todo keep id and name
 
     @Column(name = "prepared_at")
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
@@ -127,7 +126,7 @@ public class PatientTestDetail extends Auditable {
     private LocalDateTime preparedAt;
 
     @Column(name = "verified_by")
-    private String verifiedBy;
+    private String verifiedBy; //todo keep id and name
 
     @Column(name = "verified_at")
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
@@ -135,7 +134,7 @@ public class PatientTestDetail extends Auditable {
     private LocalDateTime verifiedAt;
 
     @Column(name = "finalized_by")
-    private String finalizedBy;
+    private String finalizedBy; //todo keep id and name
 
     @Column(name = "finalized_at")
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
@@ -146,7 +145,7 @@ public class PatientTestDetail extends Auditable {
     private Integer printedCount;
 
     @Column(name = "printed_by")
-    private String printedBy;
+    private String printedBy; //todo keep id and name
 
     @Column(name = "printed_at")
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
@@ -154,7 +153,7 @@ public class PatientTestDetail extends Auditable {
     private LocalDateTime printedAt;
 
     @Column(name = "report_received_by")
-    private String reportReceivedBy;
+    private String reportReceivedBy; //todo keep id and name
 
     @Column(name = "report_received_at")
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
@@ -162,7 +161,7 @@ public class PatientTestDetail extends Auditable {
     private LocalDateTime reportReceivedAt;
 
     @Column(name = "report_delivered_by")
-    private String reportDeliveredBy;
+    private String reportDeliveredBy; //todo keep id and name
 
     @Column(name = "report_delivered_at")
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
@@ -170,10 +169,13 @@ public class PatientTestDetail extends Auditable {
     private LocalDateTime reportDeliveredAt;
 
     @Column(name = "department_id")
-    private String departmentId;
+    private String departmentId; //todo keep id and name
+
+    @Column(name = "department_ind")
+    private String departmentInd;   //todo make it enum  DepartmentTypeEnum
 
     @Column(name = "urgent_flag")
-    private Integer urgentFlag;
+    private Integer urgentFlag; //todo make boolean
 
     @OneToMany(mappedBy = "patientTestDetail", fetch = FetchType.LAZY)
     private List<PatientTestResult> patientTestResultList;
@@ -185,13 +187,13 @@ public class PatientTestDetail extends Auditable {
     private String comment;
 
     @Column(name = "addendum_status")
-    private Integer addendumStatus;
+    private Integer addendumStatus; //todo make boolean
 
     @Column(name = "report_uid")
-    private String reportUUID;
+    private String reportUUID;  //todo reportNcId
 
     @Column(name = "generate_type")
-    private Integer generateType;
+    private Integer generateType;  //todo remove
 
     @Column(name = "report_text")
     @Lob
@@ -208,8 +210,5 @@ public class PatientTestDetail extends Auditable {
 
     @Column(name = "doctor_name")
     private String doctorName;
-
-    @Column(name = "department_ind")
-    private String departmentInd;
 
 }
