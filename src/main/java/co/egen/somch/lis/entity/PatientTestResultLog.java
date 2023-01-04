@@ -25,7 +25,6 @@ import java.time.LocalDateTime;
 @Data
 @NoArgsConstructor
 @Accessors(chain = true)
-//todo what is the use
 public class PatientTestResultLog extends Auditable {
     @Id
     @GeneratedValue(generator = "uuid")
@@ -73,8 +72,8 @@ public class PatientTestResultLog extends Auditable {
     @Column(name = "machine_attribute")
     private String machineAttribute;
 
-    @Column(name = "analyzer_desc")
-    private String analyzerDesc;
+    @Column(name = "report_text")
+    private String reportText;
 
     @Column(name = "result")
     private String result;

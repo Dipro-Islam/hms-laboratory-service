@@ -1,5 +1,6 @@
 package co.egen.somch.lis.controller.responseDto;
 
+import co.egen.somch.lis.dto.TestItemDto;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -14,8 +15,9 @@ public class ReportTemplateDto {
     private String id;
     private String reportTemplateName;
     private Boolean enabled;
+    private TestItemDto testItemDto;
+    private String testItemId;
+    private String reportText;
     private Boolean isDefault;
     private Boolean isSharable;
-
-    // todo need to add testItemId, reportText, userId properties
 }

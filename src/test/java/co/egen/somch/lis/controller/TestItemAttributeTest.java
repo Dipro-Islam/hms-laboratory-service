@@ -91,7 +91,6 @@ public class TestItemAttributeTest {
         testItemAttributeDto.setAttributeSerialNo(1001);
         testItemAttributeDto.setResultUnit("ml");
         testItemAttributeDto.setShowInd(1);
-        testItemAttributeDto.setHidePermanent(1);
         testItemAttributeDto.setEnabled(false);
         testItemAttributeDto.setGraphInd(1);
         testItemAttributeDto.setAttributeGroupId(testItemAttributeGroupDto.getId());
@@ -124,7 +123,6 @@ public class TestItemAttributeTest {
         testItemAttributeDto.setAttributeSerialNo(1001);
         testItemAttributeDto.setResultUnit("ml");
         testItemAttributeDto.setShowInd(1);
-        testItemAttributeDto.setHidePermanent(1);
         testItemAttributeDto.setEnabled(false);
         testItemAttributeDto.setGraphInd(1);
         testItemAttributeDto.setAttributeGroupId(testItemAttributeGroupDto.getId());

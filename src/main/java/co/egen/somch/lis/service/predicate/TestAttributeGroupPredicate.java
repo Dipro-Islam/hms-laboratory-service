@@ -13,12 +13,12 @@ public class TestAttributeGroupPredicate {
         BooleanBuilder b = new BooleanBuilder();
         if (null != globalTextSearchDto.getGlobalText() && StringUtils.isNotBlank(globalTextSearchDto.getGlobalText())) {
             BooleanBuilder storeBB = new BooleanBuilder();
-            storeBB.and(qTestItemAttributeGroup.attributeGroupName.like("%" + globalTextSearchDto.getGlobalText() + "%"));
+            storeBB.and(qTestItemAttributeGroup.attributeGroupName.containsIgnoreCase(globalTextSearchDto.getGlobalText()));
             b.and(storeBB);
         }
         if (null != globalTextSearchDto.getGlobalSearchText() && StringUtils.isNotBlank(globalTextSearchDto.getGlobalSearchText())) {
             BooleanBuilder storeBB = new BooleanBuilder();
-            storeBB.and(qTestItemAttributeGroup.attributeGroupName.like("%" + globalTextSearchDto.getGlobalSearchText() + "%"));
+            storeBB.and(qTestItemAttributeGroup.attributeGroupName.containsIgnoreCase(globalTextSearchDto.getGlobalSearchText()));
             b.and(storeBB);
         }
         return b;

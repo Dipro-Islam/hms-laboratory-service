@@ -6,7 +6,7 @@ import co.egen.somch.lis.dto.EmployeeDepartmentDto;
 import co.egen.somch.lis.dto.PatientDetailsSearchDto;
 import co.egen.somch.lis.dto.PatientDetailsSearchRadiologyDto;
 import co.egen.somch.lis.dto.PatientTestDetailDto;
-import co.egen.somch.lis.dto.PatientTestDetailReportDto;
+import co.egen.somch.lis.dto.PatientTestDetailSearchDto;
 import co.egen.somch.lis.dto.SampleCollectionBarcodeDto;
 import co.egen.somch.lis.entity.PatientTestDetail;
 import co.egen.somch.lis.entity.QAnalyzer;
@@ -150,7 +150,6 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                 qPatientTestDetail.collectedBy,
                 qPatientTestDetail.interpretation,
                 qPatientTestDetail.comment,
-                qPatientTestDetail.comment,
                 qPatientTestDetail.finalizedBy,
                 qPatientTestDetail.verifiedBy,
                 qPatientTestDetail.preparedBy,
@@ -181,16 +180,16 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
     }
 
     @Override
-    public Page<PatientTestDetailProjection> searchPatientTestDetailPage(PatientTestDetailReportDto patientTestDetailReportDto) {
-        if (patientTestDetailReportDto == null) {
+    public Page<PatientTestDetailProjection> searchPatientTestDetailPage(PatientTestDetailSearchDto patientTestDetailSearchDto) {
+        if (patientTestDetailSearchDto == null) {
             throw new NotFoundException("patientTestDetailReportDto cannot be empty!");
         }
-        if (isUserHasDepartmentAccess(patientTestDetailReportDto.getResourceWiseAccessEnumList(), patientTestDetailReportDto.getDepartmentList())) {
+        if (isUserHasDepartmentAccess(patientTestDetailSearchDto.getResourceWiseAccessEnumList(), patientTestDetailSearchDto.getDepartmentList())) {
             throw new IllegalArgumentException("Current user has no right access!");
         }
 
-        Pageable pageable = PageRequest.of(patientTestDetailReportDto.getPage(), patientTestDetailReportDto.getSize(), Sort.by("id").descending());
-        Predicate predicate = PatientTestDetailPredicate.searchPatientTestDetail(patientTestDetailReportDto);
+        Pageable pageable = PageRequest.of(patientTestDetailSearchDto.getPage(), patientTestDetailSearchDto.getSize(), Sort.by("id").descending());
+        Predicate predicate = PatientTestDetailPredicate.searchPatientTestDetail(patientTestDetailSearchDto);
 
         final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
         final QTestSample qTestSample = QTestSample.testSample;
@@ -209,6 +208,8 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                 .orderBy(qPatientTestDetail.createdDate.desc())
                 .limit(pageable.getPageSize())
                 .offset(pageable.getOffset());
+
+        /*List<PatientTestDetail> patientTestDetailList = query.select().fetch();*/
 
         //todo map it to TestDetailDto
         List<PatientTestDetailProjection> patientTestDetailProjections =
@@ -245,7 +246,6 @@ public class PatientTestDetailServiceImpl implements PatientTestDetailService {
                         qPatientTestDetail.collectedBy,
                         qPatientTestDetail.interpretation,
                         qPatientTestDetail.comment,
-                        qPatientTestDetail.comment,//todo make it to testMethod
                         qPatientTestDetail.finalizedBy,
                         qPatientTestDetail.verifiedBy,
                         qPatientTestDetail.preparedBy,

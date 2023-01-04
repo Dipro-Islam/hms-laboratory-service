@@ -61,9 +61,6 @@ public class PatientTestResult extends Auditable {
     @Column(name = "machine_attribute")
     private String machineAttribute;
 
-    @Column(name = "analyzer_desc")
-    private String analyzerDesc;
-
     @Column(name = "report_text")
     @Lob
     private String reportText;

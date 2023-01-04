@@ -13,17 +13,16 @@ public class TestItemAttributePredicate {
         BooleanBuilder b = new BooleanBuilder();
         if (null != globalTextSearchDto.getGlobalText() && StringUtils.isNotBlank(globalTextSearchDto.getGlobalText())) {
             BooleanBuilder booleanBuilder = new BooleanBuilder();
-            booleanBuilder.or(qTestItemAttribute.testItem.name.like("%" + globalTextSearchDto.getGlobalText() + "%"))
-                    .or(qTestItemAttribute.attributeSerialNo.like("%" + globalTextSearchDto.getGlobalText() + "%"))
-                    .or(qTestItemAttribute.attributeName.like("%" + globalTextSearchDto.getGlobalText() + "%"))
-                    .or(qTestItemAttribute.attributeGroupSerialNo.like("%" + globalTextSearchDto.getGlobalText() + "%"))
-                    .or(qTestItemAttribute.testItemAttributeGroup.attributeGroupName.like("%" + globalTextSearchDto.getGlobalText() + "%"))
-                    .or(qTestItemAttribute.attributeGroupId.like("%" + globalTextSearchDto.getGlobalText() + "%"))
-                    .or(qTestItemAttribute.defaultValue.like("%" + globalTextSearchDto.getGlobalText() + "%"))
-                    .or(qTestItemAttribute.resultUnit.like("%" + globalTextSearchDto.getGlobalText() + "%"))
-                    .or(qTestItemAttribute.normalRange.like("%" + globalTextSearchDto.getGlobalText() + "%"))
-                    .or(qTestItemAttribute.showInd.like("%" + globalTextSearchDto.getGlobalText() + "%"))
-                    .or(qTestItemAttribute.hidePermanent.like("%" + globalTextSearchDto.getGlobalText() + "%"));
+            booleanBuilder.or(qTestItemAttribute.testItem.name.containsIgnoreCase(globalTextSearchDto.getGlobalText()))
+                    .or(qTestItemAttribute.attributeSerialNo.eq(Integer.parseInt(globalTextSearchDto.getGlobalText())))
+                    .or(qTestItemAttribute.attributeName.containsIgnoreCase(globalTextSearchDto.getGlobalText()))
+                    .or(qTestItemAttribute.attributeGroupSerialNo.eq(Integer.parseInt(globalTextSearchDto.getGlobalText())))
+                    .or(qTestItemAttribute.testItemAttributeGroup.attributeGroupName.like(globalTextSearchDto.getGlobalText()))
+                    .or(qTestItemAttribute.attributeGroupId.containsIgnoreCase(globalTextSearchDto.getGlobalText()))
+                    .or(qTestItemAttribute.defaultValue.containsIgnoreCase(globalTextSearchDto.getGlobalText()))
+                    .or(qTestItemAttribute.resultUnit.containsIgnoreCase(globalTextSearchDto.getGlobalText()))
+                    .or(qTestItemAttribute.normalRange.containsIgnoreCase(globalTextSearchDto.getGlobalText()))
+                    .or(qTestItemAttribute.showInd.eq(Integer.parseInt(globalTextSearchDto.getGlobalText())));
             b.and(booleanBuilder);
         }
         return b;

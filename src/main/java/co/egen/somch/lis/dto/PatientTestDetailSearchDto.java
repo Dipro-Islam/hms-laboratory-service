@@ -14,8 +14,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Accessors(chain = true)
-//todo PatientTestDetailSearchDto
-public class PatientTestDetailReportDto extends PatientTestDetailDto {
+public class PatientTestDetailSearchDto extends PatientTestDetailDto {
 
     private String barcode;
 

@@ -29,7 +29,7 @@ public class TestReferenceValue extends Auditable {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "lis_test_item_attribute_id", nullable = true,
-      foreignKey = @ForeignKey(name = "fk_lis_test_item_attribute_id"))
+            foreignKey = @ForeignKey(name = "fk_lis_test_item_attribute_id"))
     private TestItemAttribute testItemAttribute;
 
     @Column(name = "lis_test_item_attribute_id", insertable = false, updatable = false)
@@ -42,7 +42,7 @@ public class TestReferenceValue extends Auditable {
     private String ageGroup;
 
     @Column(name = "ref_group_pk_no")
-    private Long refGroupPkNo;
+    private Long refGroupPkNo; //todo need to remove
 
     @Column(name = "normal_result")
     private String normalResult;
@@ -61,23 +61,5 @@ public class TestReferenceValue extends Auditable {
 
     @Column(name = "high_critical_result")
     private Double highCriticalResult; // critical range
-
-    @Column(name = "low_age_yy")
-    private Integer lowAgeYy; //yy
-
-    @Column(name = "low_age_mm")
-    private Integer lowAgeMm; //mm
-
-    @Column(name = "low_age_dd")
-    private Integer lowAgeDd; //dd
-
-    @Column(name = "high_age_yy")
-    private Integer highAgeYy;
-
-    @Column(name = "high_age_mm")
-    private Integer highAgeMm;
-
-    @Column(name = "high_age_dd")
-    private Integer highAgeDd;
 
 }

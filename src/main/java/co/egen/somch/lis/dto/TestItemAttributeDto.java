@@ -1,6 +1,9 @@
 package co.egen.somch.lis.dto;
 
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import lombok.experimental.Accessors;
 
 @Getter
@@ -23,7 +26,6 @@ public class TestItemAttributeDto {
     private String normalRange;
     private Integer showInd;
     private Integer graphInd;
-    private Integer hidePermanent;
     private Boolean enabled;
     private String measurementUnit;
     private Integer groupSequence;

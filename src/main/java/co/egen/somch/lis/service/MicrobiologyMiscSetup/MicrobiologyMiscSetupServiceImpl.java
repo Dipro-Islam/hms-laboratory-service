@@ -14,6 +14,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -91,9 +92,13 @@ public class MicrobiologyMiscSetupServiceImpl implements MicrobiologyMiscSetupSe
     @Override
     public Page<MicrobiologyMiscSetupDto> searchMiscSetup(MicrobiologyMiscSetupDto microbiologyMiscSetupDto) {
         if (microbiologyMiscSetupDto == null) {
-            throw new IllegalArgumentException("analyzerDto cannot be empty!");
+            throw new IllegalArgumentException("microbiologyMiscSetupDto cannot be empty!");
         }
-        Pageable pageable = PageRequest.of(microbiologyMiscSetupDto.getPage(), microbiologyMiscSetupDto.getSize());
+        List<String> keys = new ArrayList<>();
+        for (MBMiscKey value : MBMiscKey.values()) {
+            keys.add(value.name());
+        }
+        Pageable pageable = PageRequest.of(microbiologyMiscSetupDto.getPage(), microbiologyMiscSetupDto.getSize(), Sort.by("key").ascending());
         Predicate searchMicrobiologyMiscSetup = MicrobiologyMiscSetupPredicate.searchMicrobiologyMiscSetup(microbiologyMiscSetupDto);
         return MicrobiologyMiscSetupTransformService.toMicrobiologyMiscSetupDtoPage(microbiologyMiscSetupRepository.findAll(searchMicrobiologyMiscSetup, pageable), pageable);
     }
