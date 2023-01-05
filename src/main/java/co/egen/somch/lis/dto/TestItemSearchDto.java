@@ -18,5 +18,6 @@ public class TestItemSearchDto extends SearchDto {
     private String departmentId;
     private String templateId;
     private String testItemName;
+    private String code;
     private Boolean enabled;
 }

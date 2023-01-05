@@ -55,6 +55,9 @@ public class TestItemPredicateService {
         if (StringUtils.isNotBlank(testItemSearchDto.getTemplateId())) {
             b.and(Q_TEST_ITEM.testTemplateId.eq(testItemSearchDto.getTemplateId()));
         }
+        if (StringUtils.isNotBlank(testItemSearchDto.getCode())) {
+            b.and(Q_TEST_ITEM.code.containsIgnoreCase(testItemSearchDto.getCode()));
+        }
         if (null != testItemSearchDto.getEnabled() && testItemSearchDto.getEnabled().equals(true)) {
             b.and(Q_TEST_ITEM.enabled.eq(true));
         } else if (null != testItemSearchDto.getEnabled() && testItemSearchDto.getEnabled().equals(false)) {
