@@ -152,7 +152,7 @@ public class PatientTestDetail extends Auditable {
     private String departmentName;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "department_ind")
+    @Column(name = "department_type_enum_key")
     private DepartmentTypeEnum departmentTypeEnumKey;
 
     @Column(name = "urgent_flag")
