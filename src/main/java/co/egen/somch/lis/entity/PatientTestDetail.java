@@ -226,7 +226,7 @@ public class PatientTestDetail extends Auditable {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "sample_container_id", nullable = false)
-    private TestSampleContainer testSampleContainer;  // todo why here? it is on
+    private TestSampleContainer testSampleContainer;
 
     @Column(name = "test_sample_container_id", insertable = false, updatable = false)
     private String testSampleContainerId;
