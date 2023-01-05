@@ -42,19 +42,7 @@ import java.util.UUID;
 public class PatientTestDetailController extends BadRequestHandler {
 
     private final ApiResponseEntityFactory apiResponseEntityFactory;
-    private final ApiResponseEntityFactory responseFactory;
     private final PatientTestDetailService patientTestDetailService;
-
-    @PostMapping()
-    public ResponseEntity<ApiResponse<PatientTestDetailDto>> save(@Valid @RequestBody PatientTestDetailDto patientTestDetailDto) {
-        log.info("Saving patientTest", patientTestDetailDto);
-        return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), patientTestDetailService.save(patientTestDetailDto));
-    }
-
-    @PutMapping()
-    public ResponseEntity<ApiResponse<PatientTestDetailDto>> update(@Valid @RequestBody PatientTestDetailDto patientTestDetailDto) {
-        return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(), patientTestDetailService.update(patientTestDetailDto));
-    }
 
     @DeleteMapping()
     public ResponseEntity<ApiResponse<Object>> delete(@RequestParam("id") String id) {

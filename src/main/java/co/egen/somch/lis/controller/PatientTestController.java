@@ -29,13 +29,15 @@ public class PatientTestController {
     @PostMapping("/with-detail-by-invoice")
     public ResponseEntity<ApiResponse<PatientTestDto>> saveWithDetailByInvoice(@Valid @RequestBody InvoiceDto invoiceDto) {
         log.info("Saving invoiceDto", invoiceDto);
-        return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), patientTestService.saveWithDetailByInvoice(invoiceDto));
+        return apiResponseEntityFactory.saveResponse(
+          StatusEnum.SAVE_SUCCESSFULLY.getValue(), patientTestService.saveWithDetailByInvoice(invoiceDto));
     }
 
     @PostMapping()
     public ResponseEntity<ApiResponse<PatientTestDto>> save(@Valid @RequestBody PatientTestDto patientTestDto) throws DuplicateMemberException {
         log.info("Saving patientTest", patientTestDto);
-        return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), patientTestService.save(patientTestDto));
+        return apiResponseEntityFactory.saveResponse(
+          StatusEnum.SAVE_SUCCESSFULLY.getValue(), patientTestService.save(patientTestDto));
     }
 
     @PutMapping()
@@ -72,7 +74,8 @@ public class PatientTestController {
         }
         var cancelledInvoiceDetailList = patientTestService.cancelBilling(invoiceDetailIdList);
         if (cancelledInvoiceDetailList.size() > 0) {
-            return apiResponseEntityFactory.updateResponse("Listed item(s) has been cancelled", cancelledInvoiceDetailList);
+            return apiResponseEntityFactory.updateResponse(
+              "Listed item(s) has been cancelled", cancelledInvoiceDetailList);
         } else {
             return apiResponseEntityFactory.updateResponse("There is no invoice item to be cancelled");
         }
