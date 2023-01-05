@@ -59,7 +59,7 @@ public class PatientTestService {
         var patientTest= InvoiceTransform.toPatientTest(invoiceDto);
         var patientTestFromDb = patientTestRepository.save(patientTest);
         List<PatientTestDetail> patientTestDetailList =
-          InvoiceTransform.toPatientTestDetailList(invoiceDto.getInvoiceDetailDtoList(), patientTestFromDb);
+          InvoiceTransform.toPatientTestDetailList(invoiceDto,invoiceDto.getInvoiceDetailDtoList(), patientTestFromDb);
         List<PatientTestDetail> patientTestDetailListFromDb = patientTestDetailRepository.saveAll(patientTestDetailList);
         return null;
     }
