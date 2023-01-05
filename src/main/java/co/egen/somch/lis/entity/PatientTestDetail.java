@@ -186,7 +186,6 @@ public class PatientTestDetail extends Auditable {
     @Column(name = "doctor_name")
     private String doctorName;
 
-
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "patient_test_id", nullable = false)
     private PatientTest patientTest;
@@ -203,16 +202,16 @@ public class PatientTestDetail extends Auditable {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "test_item_id", nullable = false)
-    private TestItem testItem;
+    private TestItem testItem; //todo check data in db
 
     @Column(name = "test_item_id", insertable = false, updatable = false)
     private String testItemId;
 
     @Column(name = "test_item_code", insertable = false, updatable = false)
-    private String testItemCode;
+    private String testItemCode; //todo check data in db
 
     @Column(name = "test_item_name", insertable = false, updatable = false)
-    private String testItemName;
+    private String testItemName; //todo check data in db
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "sample_id", nullable = false)
@@ -222,7 +221,7 @@ public class PatientTestDetail extends Auditable {
     private String testSampleId;
 
     @Column(name = "test_sample_name")
-    private String testSampleName;
+    private String testSampleName; //todo check data in db
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "sample_container_id", nullable = false)
@@ -232,7 +231,7 @@ public class PatientTestDetail extends Auditable {
     private String testSampleContainerId;
 
     @Column(name = "test_sample_container_name")
-    private String testSampleContainerName;
+    private String testSampleContainerName; //todo check data in db
 
     @OneToMany(mappedBy = "patientTestDetail", fetch = FetchType.LAZY)
     private List<PatientTestResult> patientTestResultList;
