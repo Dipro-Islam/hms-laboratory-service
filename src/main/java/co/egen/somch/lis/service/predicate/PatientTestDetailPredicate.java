@@ -40,11 +40,8 @@ public class PatientTestDetailPredicate {
               .or(Q_PATIENT_TEST_DETAIL.testItem.name.containsIgnoreCase(patientTestDetailSearchDto.getSearchTerm()));
             b.and(booleanBuilder);
         }
-        if (Objects.nonNull(patientTestDetailSearchDto.getDepartmentInd())) {
-            b.and(Q_PATIENT_TEST_DETAIL.departmentTypeEnumKey.eq(patientTestDetailSearchDto.getDepartmentInd()));
-        }
-        if (Objects.nonNull(patientTestDetailSearchDto.getStatus())) {
-            b.and(Q_PATIENT_TEST_DETAIL.status.eq(patientTestDetailSearchDto.getStatus()));
+        if (Objects.nonNull(patientTestDetailSearchDto.getDepartmentTypeEnumKey())) {
+            b.and(Q_PATIENT_TEST_DETAIL.departmentTypeEnumKey.eq(patientTestDetailSearchDto.getDepartmentTypeEnumKey()));
         }
         if (Objects.nonNull(patientTestDetailSearchDto.getTestItemName())) {
             b.and(Q_PATIENT_TEST_DETAIL.testItem.name.containsIgnoreCase(patientTestDetailSearchDto.getTestItemName()));
@@ -70,20 +67,11 @@ public class PatientTestDetailPredicate {
         if (StringUtils.isNotBlank(patientTestDetailSearchDto.getBarcode())) {
             b.and(Q_PATIENT_TEST_DETAIL.sampleCollection.barcodeUid.containsIgnoreCase(patientTestDetailSearchDto.getBarcode()));
         }
-        if (Objects.nonNull(patientTestDetailSearchDto.getStartDate()) && Objects.nonNull(patientTestDetailSearchDto.getEndDate())) {
-            b.and(Q_PATIENT_TEST_DETAIL.createdDate.between(patientTestDetailSearchDto.getStartDate(), patientTestDetailSearchDto.getEndDate()));
+        if (Objects.nonNull(patientTestDetailSearchDto.getFromDate()) && Objects.nonNull(patientTestDetailSearchDto.getToDate())) {
+            b.and(Q_PATIENT_TEST_DETAIL.createdDate.between(patientTestDetailSearchDto.getFromDate(), patientTestDetailSearchDto.getToDate()));
         }
-       /* if (Objects.nonNull(patientTestDetailSearchDto.getStatus())) {
-            b.and(Q_PATIENT_TEST_DETAIL.createdDate.between(ConverterUtils.atStartOfDateTimeFromString(
-                patientTestDetailSearchDto.getFromDate().split("T")[0], "yyyy-MM-dd"),
-              ConverterUtils.atEndOfDateTimeFromString(patientTestDetailSearchDto.getToDate().split("T")[0], "yyyy-MM-dd")
-            ));
-        }*/
-        if ((null != patientTestDetailSearchDto.getToDate() && null != patientTestDetailSearchDto.getFromDate())) {
-            b.and(Q_PATIENT_TEST_DETAIL.collectedAt.between(
-              ConverterUtils.atStartOfDateTimeFromString(patientTestDetailSearchDto.getFromDate().split("T")[0], "yyyy-MM-dd"),
-              ConverterUtils.atEndOfDateTimeFromString(patientTestDetailSearchDto.getToDate().split("T")[0], "yyyy-MM-dd")
-            ));
+        if (Objects.nonNull(patientTestDetailSearchDto.getFromDateCollectedAt()) && Objects.nonNull(patientTestDetailSearchDto.getToDateCollectedAt())) {
+            b.and(Q_PATIENT_TEST_DETAIL.collectedAt.between(patientTestDetailSearchDto.getFromDateCollectedAt(), patientTestDetailSearchDto.getToDateCollectedAt()));
         }
         if (!CollectionUtils.isEmpty(patientTestDetailSearchDto.getDepartmentIdList())) {
             b.and(Q_PATIENT_TEST_DETAIL.testItem.departmentId.in(patientTestDetailSearchDto.getDepartmentIdList()));
