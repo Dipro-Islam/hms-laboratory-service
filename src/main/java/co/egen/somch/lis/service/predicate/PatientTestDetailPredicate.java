@@ -52,11 +52,12 @@ public class PatientTestDetailPredicate {
         if (StringUtils.isNotBlank(patientTestDetailSearchDto.getAdmissionNcId())) {
             b.and(Q_PATIENT_TEST_DETAIL.patientTest.admissionNcId.containsIgnoreCase(patientTestDetailSearchDto.getAdmissionNcId()));
         }
+        if (!CollectionUtils.isEmpty(patientTestDetailSearchDto.getPathologyStatusEnumList()) && patientTestDetailSearchDto.getPathologyStatusEnumList().size() > 0) {
+
+            b.and(Q_PATIENT_TEST_DETAIL.status.in(patientTestDetailSearchDto.getPathologyStatusEnumList()));
+        }
         if (StringUtils.isNotBlank(patientTestDetailSearchDto.getPatientNcId())) {
             b.and(Q_PATIENT_TEST_DETAIL.patientTest.patientNcId.containsIgnoreCase(patientTestDetailSearchDto.getPatientNcId()));
-        }
-        if (StringUtils.isNotBlank(patientTestDetailSearchDto.getDepartmentId())) {
-            b.and(Q_PATIENT_TEST_DETAIL.testItem.departmentId.eq(patientTestDetailSearchDto.getDepartmentId()));
         }
         if (StringUtils.isNotBlank(patientTestDetailSearchDto.getPrescriptionNcId())) {
             b.and(Q_PATIENT_TEST_DETAIL.patientTest.prescriptionNcId.containsIgnoreCase(patientTestDetailSearchDto.getPrescriptionNcId()));
@@ -74,7 +75,7 @@ public class PatientTestDetailPredicate {
             b.and(Q_PATIENT_TEST_DETAIL.collectedAt.between(patientTestDetailSearchDto.getFromDateCollectedAt(), patientTestDetailSearchDto.getToDateCollectedAt()));
         }
         if (!CollectionUtils.isEmpty(patientTestDetailSearchDto.getDepartmentIdList())) {
-            b.and(Q_PATIENT_TEST_DETAIL.testItem.departmentId.in(patientTestDetailSearchDto.getDepartmentIdList()));
+            b.and(Q_PATIENT_TEST_DETAIL.departmentId.in(patientTestDetailSearchDto.getDepartmentIdList()));
         }
         return b;
     }
