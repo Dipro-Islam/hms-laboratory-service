@@ -72,6 +72,12 @@ public class TestItem extends Auditable {
     @Column(name = "test_template_id", insertable = false, updatable = false)
     private String testTemplateId;
 
+    @Column(name = "test_template_name")
+    private String testTemplateName;
+
+    @Column(name = "report_template_enum_key")
+    private String reportTemplateEnumKey;
+
     @Column(name = "normal_report_time")
     private Integer normalReportTime;
 

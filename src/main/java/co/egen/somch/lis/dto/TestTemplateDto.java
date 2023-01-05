@@ -24,7 +24,7 @@ public class TestTemplateDto {
     private String testMethod;
     private String interpretation;
     private String reportComment;
-    private String parentId;
+    private String reportTemplateEnumKey;
     private String parentName;
     private List<TestItemDto> testItemList;
     private List<PatientTestResultDto> patientTestResultList;
