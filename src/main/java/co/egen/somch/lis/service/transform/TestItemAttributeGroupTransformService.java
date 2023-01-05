@@ -28,8 +28,4 @@ public class TestItemAttributeGroupTransformService {
         return testItemAttributeGroupDtoList;
     }
 
-    public static Page<TestItemAttributeGroupDto> toTestSampleDtoPage(Page<TestItemAttributeGroup> testItemAttributeGroupPage, Pageable pageable) {
-        List<TestItemAttributeGroupDto> testItemAttributeGroupDtoList = new ArrayList<>();
-        return new PageImpl<>(toTestAttributeGroupDtoList(testItemAttributeGroupPage.getContent(), testItemAttributeGroupDtoList), pageable, testItemAttributeGroupPage.getTotalElements());
-    }
 }

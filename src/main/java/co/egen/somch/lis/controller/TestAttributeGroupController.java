@@ -57,10 +57,10 @@ public class TestAttributeGroupController {
 
     @PostMapping("/search")
     ResponseEntity<ApiResponse<Page<TestItemAttributeGroupDto>>> getAllTestItemAttributeGroup(
-      @RequestBody GlobalTextSearchDto globalTextSearchDto, Pageable pageable) {
+      @RequestBody GlobalTextSearchDto globalTextSearchDto) {
         log.info("req to get all TestItemAttributeGroupDto by pageable data");
         return apiResponseEntityFactory.getResponse(
-          testItemAttributeGroupService.getTestItemAttributeGroupPage(globalTextSearchDto, pageable));
+          testItemAttributeGroupService.getTestItemAttributeGroupPage(globalTextSearchDto));
     }
 
     @GetMapping("/get-all")
