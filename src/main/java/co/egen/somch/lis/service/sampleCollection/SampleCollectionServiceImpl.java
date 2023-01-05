@@ -103,7 +103,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
                 .fetch();
 
         for (int i = 0; i < patientTestDetails.size(); i++) {
-            if (Objects.equals(patientTestDetails.get(i).getStatus(), PathologyStatusEnum.PENDING.getValue())) {
+            if (Objects.equals(patientTestDetails.get(i).getStatus(), PathologyStatusEnum.PENDING)) {
                 for (int j = 0; j < sampleCollectionList.size(); j++) {
                     if (patientTestDetailProjections.get(i).getDepartmentId().equalsIgnoreCase(sampleCollectionList.get(j).getDepartmentId())
                             && patientTestDetailProjections.get(i).getTestSampleId().equalsIgnoreCase(sampleCollectionList.get(j).getTestSampleId())

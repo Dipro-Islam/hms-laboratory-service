@@ -3,6 +3,7 @@ package co.egen.somch.lis.dto;
 import co.egen.somch.common.dto.SearchDto;
 import co.egen.somch.common.enums.registration_service.DepartmentTypeEnum;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
+import co.egen.somch.lis.enums.PathologyStatusEnum;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;
 import lombok.experimental.Accessors;
@@ -52,5 +53,6 @@ public class PatientTestDetailSearchDto extends SearchDto {
     private DepartmentTypeEnum departmentTypeEnumKey;
 
     private String patientTestId;
+    private List<PathologyStatusEnum> pathologyStatusEnumList;
 
 }
