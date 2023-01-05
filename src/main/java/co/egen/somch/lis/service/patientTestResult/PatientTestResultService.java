@@ -92,7 +92,6 @@ public class PatientTestResultService  {
           patientTestResultRepository.findAll(), patientTestResultRepositoryArrayList);
     }
 
-
     public List<PatientTestResultEntryProjection> getAllPatientTestResultDetail(ResultEntryFetchDto resultEntryFetchDto) {
         final QPatientTestResult qPatientTestResult = QPatientTestResult.patientTestResult;
         final QTestItemAttributeGroup qTestItemAttributeGroup = QTestItemAttributeGroup.testItemAttributeGroup;

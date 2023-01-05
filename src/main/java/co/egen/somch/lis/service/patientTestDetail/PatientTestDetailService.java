@@ -167,7 +167,6 @@ public class PatientTestDetailService {
         if (isUserHasDepartmentAccess(patientTestDetailSearchDto.getResourceWiseAccessEnumList(), patientTestDetailSearchDto.getDepartmentList())) {
             throw new IllegalArgumentException("Current user has no right access!");
         }
-
         Pageable pageable = PageRequest.of(patientTestDetailSearchDto.getPage(), patientTestDetailSearchDto.getSize(), Sort.by("id").descending());
         Predicate predicate = PatientTestDetailPredicate.searchPatientTestDetail(patientTestDetailSearchDto);
 
