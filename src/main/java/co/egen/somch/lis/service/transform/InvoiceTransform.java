@@ -1,6 +1,5 @@
 package co.egen.somch.lis.service.transform;
 
-
 import co.egen.somch.common.dto.billing_service.InvoiceDetailDto;
 import co.egen.somch.common.dto.billing_service.InvoiceDto;
 import co.egen.somch.common.enums.billing_service.InvoiceCreationSource;
@@ -10,7 +9,6 @@ import co.egen.somch.lis.entity.PatientTestDetail;
 import co.egen.somch.lis.entity.TestItem;
 import co.egen.somch.lis.enums.PathologyStatusEnum;
 import org.apache.commons.lang3.StringUtils;
-
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -48,7 +46,7 @@ public class InvoiceTransform {
             PatientTest patientTest,
             PathologyStatusEnum pathologyStatusEnum) {
         return invoiceDetailDtoList.parallelStream()
-          .map(e -> toPatientTestDetail(invoiceDto, e, patientTest,pathologyStatusEnum))
+          .map(e -> toPatientTestDetail(invoiceDto, e, patientTest, pathologyStatusEnum))
           .collect(Collectors.toList());
     }
 
