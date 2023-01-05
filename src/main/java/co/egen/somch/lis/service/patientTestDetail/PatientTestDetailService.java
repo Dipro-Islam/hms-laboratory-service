@@ -148,23 +148,17 @@ public class PatientTestDetailService {
         return PatientTestDetailTransformService.toPatientTestDetailDto(patientTestDetail, new PatientTestDetailDto());
     }
 
-    public boolean isUserHasDepartmentAccess(List<ResourceWiseAccessEnum> resourceWiseAccessEnumList, List<String> departmentList) {
-        List<String> departments = registrationSupport.getEmployeeDepartmentList(resourceWiseAccessEnumList)
-          .stream().map(EmployeeDepartmentDto::getDepartmentName).collect(Collectors.toList());
-        List<String> differences = departmentList.stream()
-          .filter(element -> !departments.contains(element))
-          .collect(Collectors.toList());
-        if (differences.size() > 0)
-            return true;
-        return false;
+    public boolean isUserHasDepartmentAccess(List<ResourceWiseAccessEnum> resourceWiseAccessEnumList, List<String> departmentIdList) {
+        return registrationSupport.getEmployeeDepartmentList(resourceWiseAccessEnumList)
+          .stream().map(EmployeeDepartmentDto::getDepartmentId).anyMatch(e -> !departmentIdList.contains(e));
     }
-
 
     public Page<PatientTestDetailProjection> searchPatientTestDetailPage(PatientTestDetailSearchDto patientTestDetailSearchDto) {
         if (patientTestDetailSearchDto == null) {
             throw new NotFoundException("patientTestDetailReportDto cannot be empty!");
         }
-        if (isUserHasDepartmentAccess(patientTestDetailSearchDto.getResourceWiseAccessEnumList(), patientTestDetailSearchDto.getDepartmentList())) {
+        if (isUserHasDepartmentAccess(patientTestDetailSearchDto.getResourceWiseAccessEnumList(),
+          patientTestDetailSearchDto.getDepartmentIdList())) {
             throw new IllegalArgumentException("Current user has no right access!");
         }
         Pageable pageable = PageRequest.of(patientTestDetailSearchDto.getPage(), patientTestDetailSearchDto.getSize(), Sort.by("id").descending());

@@ -31,5 +31,6 @@ public class PatientTestDetailSearchDto extends PatientTestDetailDto {
     private String fromDate;
     private String toDate;
 
-    private List<String> departmentList;
+    //private List<String> departmentList;
+    private List<String> departmentIdList;
 }
