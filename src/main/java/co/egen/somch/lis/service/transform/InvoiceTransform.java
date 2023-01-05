@@ -43,11 +43,17 @@ public class InvoiceTransform {
     }
 
     public static List<PatientTestDetail> toPatientTestDetailList(
-            InvoiceDto invoiceDto, List<InvoiceDetailDto> invoiceDetailDtoList, PatientTest patientTest) {
-        return invoiceDetailDtoList.parallelStream().map(e -> toPatientTestDetail(invoiceDto, e, patientTest)).collect(Collectors.toList());
+            InvoiceDto invoiceDto,
+            List<InvoiceDetailDto> invoiceDetailDtoList,
+            PatientTest patientTest,
+            PathologyStatusEnum pathologyStatusEnum) {
+        return invoiceDetailDtoList.parallelStream()
+          .map(e -> toPatientTestDetail(invoiceDto, e, patientTest,pathologyStatusEnum))
+          .collect(Collectors.toList());
     }
 
-    public static PatientTestDetail toPatientTestDetail(InvoiceDto invoiceDto, InvoiceDetailDto invoiceDetailDto, PatientTest patientTest) {
+    public static PatientTestDetail toPatientTestDetail(
+      InvoiceDto invoiceDto, InvoiceDetailDto invoiceDetailDto, PatientTest patientTest,PathologyStatusEnum pathologyStatusEnum) {
         return PatientTestDetail.builder()
                 .patientTest(patientTest)
                 .invoiceDetailId(invoiceDetailDto.getId())
@@ -58,11 +64,10 @@ public class InvoiceTransform {
                 .departmentName(invoiceDetailDto.getDepartmentName())
                 .autoApproved(invoiceDetailDto.isApprovedIndicator())
                 .canceled(false)
-                .departmentTypeEnumKey(getDepartmentTypeEnum(invoiceDto.getInvoiceCreationSource())) //todo change
-                .status(PathologyStatusEnum.PENDING)
+                .departmentTypeEnumKey(getDepartmentTypeEnum(invoiceDto.getInvoiceCreationSource()))
+                .status(pathologyStatusEnum)
                 .build();
     }
-
 
     public static DepartmentTypeEnum getDepartmentTypeEnum(InvoiceCreationSource invoiceCreationSource) {
         if (
