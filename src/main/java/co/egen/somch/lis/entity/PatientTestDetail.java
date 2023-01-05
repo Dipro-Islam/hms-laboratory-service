@@ -209,10 +209,10 @@ public class PatientTestDetail extends Auditable {
     private String testItemId;
 
     @Column(name = "test_item_code", insertable = false, updatable = false)
-    private String testItemCode; //todo no data in db
+    private String testItemCode;
 
     @Column(name = "test_item_name", insertable = false, updatable = false)
-    private String testItemName; //todo no data in db
+    private String testItemName;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "sample_id", nullable = false)
@@ -222,17 +222,17 @@ public class PatientTestDetail extends Auditable {
     private String testSampleId;
 
     @Column(name = "test_sample_name")
-    private String testSampleName; //todo no data in db
+    private String testSampleName;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "sample_container_id", nullable = false)
-    private TestSampleContainer testSampleContainer;  // todo why here? it is on
+    private TestSampleContainer testSampleContainer;
 
     @Column(name = "test_sample_container_id", insertable = false, updatable = false)
     private String testSampleContainerId;
 
     @Column(name = "test_sample_container_name")
-    private String testSampleContainerName; //todo no data in db
+    private String testSampleContainerName;
 
     @OneToMany(mappedBy = "patientTestDetail", fetch = FetchType.LAZY)
     private List<PatientTestResult> patientTestResultList;

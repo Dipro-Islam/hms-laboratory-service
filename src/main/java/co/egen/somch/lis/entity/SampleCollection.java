@@ -34,18 +34,17 @@ public class SampleCollection extends Auditable {
 
 
     @Column(name = "department_id")
-    private String departmentId;  //todo add department name
+    private String departmentId;
 
-    @Column(name = "invoice_id")
-    private String invoiceId;  //todo add invoice nc id
-
+    @Column(name = "department_name")
+    private String departmentName;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "sample_container_id", nullable = false)
     private TestSampleContainer testSampleContainer;
 
-    @Column(name = "sample_container_id", insertable = false, updatable = false)
-    private String sampleContainerId; //todo testSampleContainerId
+    @Column(name = "test_sample_container_id", insertable = false, updatable = false)
+    private String testSampleContainerId;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "patient_test_id", nullable = false)
@@ -59,7 +58,7 @@ public class SampleCollection extends Auditable {
     private TestSample testSample;
 
     @Column(name = "test_sample_id", insertable = false, updatable = false)
-    private String sampleId; //todo testSampleId
+    private String testSampleId;
 
     @OneToMany(mappedBy = "sampleCollection", fetch = FetchType.LAZY)
     private List<PatientTestDetail> patientTestDetailList;

@@ -75,8 +75,8 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
         List<SampleCollection> sampleCollection = SampleCollectionTransformService.toSampleCollectionList(
           new ArrayList<>(), patientTestDetailProjections);
         var sampleCollections = sampleCollection.stream().filter(
-                Utils.distinctByKeys(SampleCollection::getDepartmentId, SampleCollection::getSampleId,
-                  SampleCollection::getSampleContainerId)).collect(Collectors.toList());
+                Utils.distinctByKeys(SampleCollection::getDepartmentId, SampleCollection::getTestSampleId,
+                  SampleCollection::getTestSampleContainerId)).collect(Collectors.toList());
         List<SampleCollection> sampleCollectionList = new ArrayList<>();
         for (SampleCollection sampleCollection1 : sampleCollections) {
             Predicate sampleCollectionPredicate = SampleCollectionPredicate
@@ -106,8 +106,8 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
             if (Objects.equals(patientTestDetails.get(i).getStatus(), PathologyStatusEnum.PENDING.getValue())) {
                 for (int j = 0; j < sampleCollectionList.size(); j++) {
                     if (patientTestDetailProjections.get(i).getDepartmentId().equalsIgnoreCase(sampleCollectionList.get(j).getDepartmentId())
-                            && patientTestDetailProjections.get(i).getTestSampleId().equalsIgnoreCase(sampleCollectionList.get(j).getSampleId())
-                            && patientTestDetailProjections.get(i).getContainerId().equalsIgnoreCase(sampleCollectionList.get(j).getSampleContainerId())) {
+                            && patientTestDetailProjections.get(i).getTestSampleId().equalsIgnoreCase(sampleCollectionList.get(j).getTestSampleId())
+                            && patientTestDetailProjections.get(i).getContainerId().equalsIgnoreCase(sampleCollectionList.get(j).getTestSampleContainerId())) {
                         patientTestDetails.get(i).setSampleCollection(new SampleCollection().setId(sampleCollectionList.get(j).getId()));
                         patientTestDetails.get(i).setStatus(PathologyStatusEnum.SAMPLE_COLLECTION);
                         patientTestDetails.get(i).setDepartmentId(patientTestDetailProjections.get(i).getDepartmentId());

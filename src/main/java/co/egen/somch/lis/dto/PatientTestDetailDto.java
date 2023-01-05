@@ -33,10 +33,12 @@ public class PatientTestDetailDto extends SearchDto {
     private String testItemId;
 
     private String testItemName;
+    private String testItemCode;
 
     private TestSampleDto testSampleDto;
 
     private String testSampleId;
+    private String testSampleName;
 
     private TestSampleContainerDto testSampleContainerDto;
 

@@ -7,10 +7,12 @@ import co.egen.somch.lis.exception.NotFoundException;
 import co.egen.somch.lis.repository.TestItemAttributeGroupRepository;
 import co.egen.somch.lis.service.predicate.TestAttributeGroupPredicate;
 import co.egen.somch.lis.service.transform.TestItemAttributeGroupTransformService;
+import com.google.common.collect.Lists;
 import com.querydsl.core.types.Predicate;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -18,11 +20,13 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 @Slf4j
 @Service
 @AllArgsConstructor
 public class TestItemAttributeGroupServiceImpl implements TestItemAttributeGroupService {
+
     private final TestItemAttributeGroupRepository testItemAttributeGroupRepository;
 
     @Override
@@ -69,11 +73,28 @@ public class TestItemAttributeGroupServiceImpl implements TestItemAttributeGroup
     }
 
     @Override
-    public Page<TestItemAttributeGroupDto> getTestItemAttributeGroupPage(GlobalTextSearchDto globalTextSearchDto, Pageable pageable) {
-        log.info("getTestItemAttributeGroupPage");
+    public Page<TestItemAttributeGroupDto> getTestItemAttributeGroupPage(GlobalTextSearchDto globalTextSearchDto) {
+
         Predicate predicate = TestAttributeGroupPredicate.searchTestItemAttributeGroup(globalTextSearchDto);
-        Pageable pageable1 = PageRequest.of(null != globalTextSearchDto.getPage() ? globalTextSearchDto.getPage() : 0, null != globalTextSearchDto.getSize() ? globalTextSearchDto.getSize() : 10, Sort.by("id").descending());
-        return TestItemAttributeGroupTransformService.toTestSampleDtoPage(testItemAttributeGroupRepository.findAll(predicate, pageable1), pageable);
+
+        if (Objects.nonNull(globalTextSearchDto.getPage())) {
+            Pageable pageable = PageRequest.of(globalTextSearchDto.getPage(), globalTextSearchDto.getSize(), Sort.by("id").descending());
+
+            Page<TestItemAttributeGroup> testItemAttributeGroupPage = testItemAttributeGroupRepository.findAll(predicate, pageable);
+
+            List<TestItemAttributeGroupDto> testItemAttributeGroupDtoList = TestItemAttributeGroupTransformService
+                    .toTestAttributeGroupDtoList(testItemAttributeGroupPage.getContent(), new ArrayList<>());
+
+            return new PageImpl<>(testItemAttributeGroupDtoList, pageable, testItemAttributeGroupRepository.count(predicate));
+
+        } else {
+            List<TestItemAttributeGroup> testItemAttributeGroupList = Lists.newArrayList(testItemAttributeGroupRepository.findAll(predicate));
+
+            List<TestItemAttributeGroupDto> testItemAttributeGroupDtoList = TestItemAttributeGroupTransformService
+                    .toTestAttributeGroupDtoList(testItemAttributeGroupList, new ArrayList<>());
+
+            return new PageImpl<>(testItemAttributeGroupDtoList);
+        }
 
     }
 
