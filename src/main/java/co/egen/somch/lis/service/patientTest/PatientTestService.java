@@ -116,9 +116,13 @@ public class PatientTestService {
     public PatientTestDto searchPatientTest(PatientTestDto patientTestDto) {
         Predicate predicate = PatientTestPredicate.searchPatientTest(patientTestDto);
         var patientTestDto1 = new PatientTestDto();
-        PatientTest patientTest = patientTestRepository.findOne(predicate).orElseThrow();
-        BeanUtils.copyProperties(patientTest, patientTestDto1);
-        return patientTestDto1.setAge(Utils.getAge(patientTest.getDob()));
+        PatientTest patientTestFromDb = patientTestRepository.findOne(predicate)
+          .orElseThrow(() -> new UserInformException("No patient test found"));
+        BeanUtils.copyProperties(patientTestFromDb, patientTestDto1);
+        if(Objects.nonNull(patientTestFromDb.getDob())){
+            patientTestDto1.setAge(Utils.getAge(patientTestFromDb.getDob()));
+        }
+        return patientTestDto1;
     }
 
     public List<PatientTestDetailForResultProjection> searchPatientTestForTestResult(String patientTestId, String testItemId) {
