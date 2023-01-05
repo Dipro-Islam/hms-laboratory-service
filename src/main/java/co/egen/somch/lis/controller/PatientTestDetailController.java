@@ -60,28 +60,34 @@ public class PatientTestDetailController extends BadRequestHandler {
             @RequestBody PatientTestDetailSearchDto patientTestDetailSearchDto) {
         if (CollectionUtils.isEmpty(patientTestDetailSearchDto.getDepartmentList()))
             return apiResponseEntityFactory.badRequest("Department list cannot be empty");
-        return apiResponseEntityFactory.getResponse(patientTestDetailService.searchPatientTestDetailPage(patientTestDetailSearchDto));
+        return apiResponseEntityFactory.getResponse(
+          patientTestDetailService.searchPatientTestDetailPage(patientTestDetailSearchDto));
     }
 
     @PostMapping("/list-search")
-    public ResponseEntity<ApiResponse<Page<ResultEntryProjection>>> patientDetailsList(@RequestBody PatientDetailsSearchDto patientDetailsSearchDto) {
+    public ResponseEntity<ApiResponse<Page<ResultEntryProjection>>> patientDetailsList(
+      @RequestBody PatientDetailsSearchDto patientDetailsSearchDto) {
         if (CollectionUtils.isEmpty(patientDetailsSearchDto.getDepartmentList()))
             return apiResponseEntityFactory.badRequest("Department list cannot be empty");
         return apiResponseEntityFactory.getResponse(patientTestDetailService.patientDetailsList(patientDetailsSearchDto));
     }
 
     @PostMapping("/list-search-radiology")
-    public ResponseEntity<ApiResponse<Page<ResultDataForRadiologyReportProjection>>> patientDetailsListRadiology(@RequestBody PatientDetailsSearchRadiologyDto patientDetailsSearchRadiologyDto, Pageable pageable) {
-        return apiResponseEntityFactory.getResponse(patientTestDetailService.patientDetailsListForRadiology(patientDetailsSearchRadiologyDto, pageable));
+    public ResponseEntity<ApiResponse<Page<ResultDataForRadiologyReportProjection>>> patientDetailsListRadiology(
+      @RequestBody PatientDetailsSearchRadiologyDto patientDetailsSearchRadiologyDto, Pageable pageable) {
+        return apiResponseEntityFactory.getResponse(
+          patientTestDetailService.patientDetailsListForRadiology(patientDetailsSearchRadiologyDto, pageable));
     }
 
     @PostMapping("/generate-test-sample-barcode")
-    public ResponseEntity<?> getSampleCollectionBarcode(@Valid @RequestBody List<PatientTestDetailProjection> patientTestDetailProjections) throws JRException {
+    public ResponseEntity<?> getSampleCollectionBarcode(
+      @Valid @RequestBody List<PatientTestDetailProjection> patientTestDetailProjections) throws JRException {
         String fileName = UUID.randomUUID().toString().concat(".pdf");
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_PDF);
         headers.setContentDispositionFormData("filename", fileName);
-        return ResponseEntity.status(HttpStatus.OK).headers(headers).body(patientTestDetailService.generateBarcodeLabel(patientTestDetailProjections));
+        return ResponseEntity.status(HttpStatus.OK).headers(headers)
+          .body(patientTestDetailService.generateBarcodeLabel(patientTestDetailProjections));
     }
 
     @PutMapping("/update-print")
