@@ -47,14 +47,12 @@ public class SampleCollectionPredicate {
     public static Predicate searchSampleCollectionByDepartmentIdAndSampleIdAndSampleContainerIdAndInvoiceId(SampleCollection sampleCollection) {
         BooleanBuilder b = new BooleanBuilder();
         if(StringUtils.isNotBlank(sampleCollection.getDepartmentId())
-                && StringUtils.isNotBlank(sampleCollection.getSampleId())
-                && StringUtils.isNotBlank(sampleCollection.getSampleContainerId())
-                && StringUtils.isNotBlank(sampleCollection.getInvoiceId())) {
+                && StringUtils.isNotBlank(sampleCollection.getTestSampleId())
+                && StringUtils.isNotBlank(sampleCollection.getTestSampleContainerId())) {
 
             b.and(Q_SAMPLE_COLLECTION.departmentId.containsIgnoreCase(sampleCollection.getDepartmentId()))
-                    .and(Q_SAMPLE_COLLECTION.sampleId.containsIgnoreCase(sampleCollection.getSampleId()))
-                    .and(Q_SAMPLE_COLLECTION.sampleContainerId.containsIgnoreCase(sampleCollection.getSampleContainerId()))
-                    .and(Q_SAMPLE_COLLECTION.invoiceId.containsIgnoreCase(sampleCollection.getInvoiceId()));
+                    .and(Q_SAMPLE_COLLECTION.testSampleId.containsIgnoreCase(sampleCollection.getTestSampleId()))
+                    .and(Q_SAMPLE_COLLECTION.testSampleContainerId.containsIgnoreCase(sampleCollection.getTestSampleContainerId()));
         }
         return b;
     }
