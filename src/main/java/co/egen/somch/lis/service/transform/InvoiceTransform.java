@@ -17,46 +17,48 @@ public class InvoiceTransform {
 
     public static PatientTest toPatientTest(InvoiceDto invoiceDto) {
         return PatientTest.builder()
-          .patientId(invoiceDto.getPatientId())
-          .patientNcId(invoiceDto.getPatientRegId())
-          .patientName(invoiceDto.getPatientName())
-          .patientNcId(invoiceDto.getGenderId())
-          .patientNcId(invoiceDto.getGenderName())
-          .prescriptionId(invoiceDto.getPrescriptionId())
-          .prescriptionNcId(invoiceDto.getPrescriptionNcId())
-          .admissionId(invoiceDto.getAdmissionId())
-          .admissionNcId(null)
-          .invoiceId(invoiceDto.getId())
-          .invoiceNcId(invoiceDto.getInvoiceNcId())
-          .invoiceDate(invoiceDto.getInvoiceDate())
-          .contactNo(invoiceDto.getContactNumber())
-          .doctorId(null)
-          .doctorName(null)
-          .bloodGroupId(invoiceDto.getBloodGroupId())
-          .bloodGroupName(invoiceDto.getBloodGroupName())
-          .doctorId(StringUtils.isNotBlank(invoiceDto.getInvoiceDetailDtoList().get(0).getDoctorId())
-            ? invoiceDto.getInvoiceDetailDtoList().get(0).getDoctorId(): null)
-          .doctorName(StringUtils.isNotBlank(invoiceDto.getInvoiceDetailDtoList().get(0).getDoctorName())
-            ? invoiceDto.getInvoiceDetailDtoList().get(0).getDoctorName(): null)
-          .build();
+                .patientId(invoiceDto.getPatientId())
+                .patientNcId(invoiceDto.getPatientRegId())
+                .patientName(invoiceDto.getPatientName())
+                .patientNcId(invoiceDto.getGenderId())
+                .patientNcId(invoiceDto.getGenderName())
+                .prescriptionId(invoiceDto.getPrescriptionId())
+                .prescriptionNcId(invoiceDto.getPrescriptionNcId())
+                .admissionId(invoiceDto.getAdmissionId())
+                .admissionNcId(null)
+                .invoiceId(invoiceDto.getId())
+                .invoiceNcId(invoiceDto.getInvoiceNcId())
+                .invoiceDate(invoiceDto.getInvoiceDate())
+                .contactNo(invoiceDto.getContactNumber())
+                .doctorId(null)
+                .doctorName(null)
+                .bloodGroupId(invoiceDto.getBloodGroupId())
+                .bloodGroupName(invoiceDto.getBloodGroupName())
+                .doctorId(StringUtils.isNotBlank(invoiceDto.getInvoiceDetailDtoList().get(0).getDoctorId())
+                        ? invoiceDto.getInvoiceDetailDtoList().get(0).getDoctorId() : null)
+                .doctorName(StringUtils.isNotBlank(invoiceDto.getInvoiceDetailDtoList().get(0).getDoctorName())
+                        ? invoiceDto.getInvoiceDetailDtoList().get(0).getDoctorName() : null)
+                .build();
     }
 
     public static List<PatientTestDetail> toPatientTestDetailList(
-      List<InvoiceDetailDto> invoiceDetailDtoList,PatientTest patientTest) {
-        return invoiceDetailDtoList.parallelStream().map(e-> toPatientTestDetail(e,patientTest)).collect(Collectors.toList());
+            List<InvoiceDetailDto> invoiceDetailDtoList, PatientTest patientTest) {
+        return invoiceDetailDtoList.parallelStream().map(e -> toPatientTestDetail(e, patientTest)).collect(Collectors.toList());
     }
 
-    public static PatientTestDetail toPatientTestDetail(InvoiceDetailDto invoiceDetailDto,PatientTest patientTest) {
+    public static PatientTestDetail toPatientTestDetail(InvoiceDetailDto invoiceDetailDto, PatientTest patientTest) {
         return PatientTestDetail.builder()
-          .patientTest(patientTest)
-          .invoiceDetailId(invoiceDetailDto.getId())
-          .testItem(new TestItem().setId(invoiceDetailDto.getItemId()))
-          .departmentId(invoiceDetailDto.getDepartmentId())
-          .autoApproved(invoiceDetailDto.isApprovedIndicator())
-          .departmentTypeEnumKey(DepartmentTypeEnum.LABORATORY) //todo change
-          .status(PathologyStatusEnum.PENDING)
-
-          .build();
+                .patientTest(patientTest)
+                .invoiceDetailId(invoiceDetailDto.getId())
+                .testItem(new TestItem().setId(invoiceDetailDto.getItemId()))
+                .testItemName(invoiceDetailDto.getItemName())
+                .testItemCode(invoiceDetailDto.getItemCode())
+                .departmentId(invoiceDetailDto.getDepartmentId())
+                .departmentName(invoiceDetailDto.getDepartmentName())
+                .autoApproved(invoiceDetailDto.isApprovedIndicator())
+                .departmentTypeEnumKey(DepartmentTypeEnum.LABORATORY) //todo change
+                .status(PathologyStatusEnum.PENDING)
+                .build();
     }
 
 

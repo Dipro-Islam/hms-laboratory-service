@@ -15,16 +15,16 @@ import java.util.List;
 
 public class SampleCollectionTransformService {
     public static SampleCollectionDto toSampleCollectionDto(SampleCollectionDto sampleCollectionDto, SampleCollection sampleCollection) {
-        return sampleCollectionDto.setSampleId(sampleCollection.getSampleId())
+        return sampleCollectionDto.setSampleId(sampleCollection.getTestSampleId())
                 .setBarcodeUid(sampleCollection.getBarcodeUid())
-                .setSampleContainerId(sampleCollection.getSampleContainerId())
+                .setSampleContainerId(sampleCollection.getTestSampleContainerId())
                 .setId(sampleCollection.getId());
     }
 
     public static SampleCollection toSampleCollection(SampleCollection sampleCollection, SampleCollectionDto sampleCollectionDto) {
-        return sampleCollection.setSampleId(sampleCollectionDto.getTestSampleDto().getId())
+        return sampleCollection.setTestSampleId(sampleCollectionDto.getTestSampleDto().getId())
                 .setBarcodeUid(sampleCollectionDto.getBarcodeUid())
-                .setSampleContainerId(sampleCollectionDto.getTestSampleContainerDto().getId())
+                .setTestSampleContainerId(sampleCollectionDto.getTestSampleContainerDto().getId())
                 .setId(sampleCollectionDto.getId());
     }
 
@@ -32,12 +32,11 @@ public class SampleCollectionTransformService {
         return sampleCollection.setTestSample(new TestSample().setId(patientTestDetailProjection.getTestSampleId()))
                 .setTestSampleContainer(new TestSampleContainer().setId(patientTestDetailProjection.getContainerId()))
                 .setDepartmentId(patientTestDetailProjection.getDepartmentId())
-                .setSampleContainerId(patientTestDetailProjection.getContainerId())
-                .setSampleId(patientTestDetailProjection.getTestSampleId())
+                .setTestSampleContainerId(patientTestDetailProjection.getContainerId())
+                .setTestSampleId(patientTestDetailProjection.getTestSampleId())
                 .setBarcodeUid(patientTestDetailProjection.getBarcode())
                 .setId(patientTestDetailProjection.getSampleCollectionId())
-                .setPatientTest(new PatientTest().setId(patientTestDetailProjection.getPatientTestId()))
-                .setInvoiceId(patientTestDetailProjection.getInvoiceId());
+                .setPatientTest(new PatientTest().setId(patientTestDetailProjection.getPatientTestId()));
     }
 
     public static List<SampleCollectionDto> toSampleCollectionDtoList(List<SampleCollection> sampleCollections, List<SampleCollectionDto> sampleCollectionDtos) {
