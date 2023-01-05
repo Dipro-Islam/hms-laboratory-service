@@ -46,7 +46,8 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
     @Override
     public TestItemDto saveTestItemSetup(TestItemDto testItemDto) {
         TestItem testItem = TestItemTransformSetupService.toTestItem(new TestItem(), testItemDto);
-        TestTemplate testTemplate = testTemplateRepository.findByTemplateName(testItemDto.getTemplateName().getValue()).orElseThrow(() -> new NotFoundException("Template", "Template Name", testItemDto.getTemplateName()));
+        TestTemplate testTemplate = testTemplateRepository.findById(testItemDto.getSubTemplateId())
+                .orElseThrow(() -> new NotFoundException("Template", "Template Name", testItemDto.getTemplateName()));
         testItem.setTestTemplate(testTemplate);
         testItem.setTestTemplateId(testTemplate.getId());
         return TestItemTransformSetupService.toTestItemDto(testItemRepository.save(testItem), new TestItemDto());
