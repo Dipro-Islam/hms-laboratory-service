@@ -2,29 +2,12 @@ package co.egen.somch.lis.service.patientTestDetail;
 
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.exception.NotFoundException;
-import co.egen.somch.lis.dto.EmployeeDepartmentDto;
-import co.egen.somch.lis.dto.PatientDetailsSearchDto;
-import co.egen.somch.lis.dto.PatientDetailsSearchRadiologyDto;
-import co.egen.somch.lis.dto.PatientTestDetailDto;
-import co.egen.somch.lis.dto.PatientTestDetailSearchDto;
-import co.egen.somch.lis.dto.SampleCollectionBarcodeDto;
-import co.egen.somch.lis.entity.PatientTestDetail;
-import co.egen.somch.lis.entity.QAnalyzer;
-import co.egen.somch.lis.entity.QAnalyzerAttributeAligning;
-import co.egen.somch.lis.entity.QPatientTest;
-import co.egen.somch.lis.entity.QPatientTestDetail;
-import co.egen.somch.lis.entity.QSampleCollection;
-import co.egen.somch.lis.entity.QTestItem;
-import co.egen.somch.lis.entity.QTestSample;
-import co.egen.somch.lis.entity.QTestSampleContainer;
+import co.egen.somch.common.exception.UserInformException;
+import co.egen.somch.lis.dto.*;
+import co.egen.somch.lis.entity.*;
 import co.egen.somch.lis.enums.DepartmentCategoryEnum;
 import co.egen.somch.lis.enums.PathologyStatusEnum;
-import co.egen.somch.lis.projection.PatientTestDetailProjection;
-import co.egen.somch.lis.projection.QPatientTestDetailProjection;
-import co.egen.somch.lis.projection.QResultDataForRadiologyReportProjection;
-import co.egen.somch.lis.projection.QResultEntryProjection;
-import co.egen.somch.lis.projection.ResultDataForRadiologyReportProjection;
-import co.egen.somch.lis.projection.ResultEntryProjection;
+import co.egen.somch.lis.projection.*;
 import co.egen.somch.lis.proxy.support.RegistrationSupport;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
 import co.egen.somch.lis.service.predicate.PatientTestDetailPredicate;
@@ -35,30 +18,15 @@ import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import net.sf.jasperreports.engine.JRException;
-import net.sf.jasperreports.engine.JasperCompileManager;
-import net.sf.jasperreports.engine.JasperExportManager;
-import net.sf.jasperreports.engine.JasperFillManager;
-import net.sf.jasperreports.engine.JasperPrint;
-import net.sf.jasperreports.engine.JasperReport;
+import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
+import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
-
 import javax.persistence.EntityManager;
 import java.io.InputStream;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @AllArgsConstructor
@@ -68,13 +36,29 @@ public class PatientTestDetailService {
 
     private final PatientTestDetailRepository patientTestDetailRepository;
     private final EntityManager entityManager;
-
     private final RegistrationSupport registrationSupport;
 
     public void delete(String id) {
         patientTestDetailRepository.deleteById(id);
     }
 
+    public PatientTestDetailDto getByTestItemIdAndPatientTestId(String testItemId, String patientTestId) {
+        if (StringUtils.isBlank(testItemId)) {
+            throw new NotFoundException(String.format("testItemId cannot be empty [%s]", testItemId));
+        }
+        PatientTestDetail patientTestDetail = patientTestDetailRepository
+          .findByTestItemIdAndPatientTestId(testItemId, patientTestId)
+          .orElseThrow();
+        return PatientTestDetailTransformService.toPatientTestDetailDto(patientTestDetail, new PatientTestDetailDto());
+    }
+
+    public boolean isUserHasDepartmentAccess(List<ResourceWiseAccessEnum> resourceWiseAccessEnumList,
+                                             List<String> departmentIdList) {
+        return registrationSupport.getEmployeeDepartmentList(resourceWiseAccessEnumList)
+                .stream().map(EmployeeDepartmentDto::getDepartmentId).anyMatch(e -> !departmentIdList.contains(e));
+    }
+
+    //todo no need , use searchPatientTestDetailPage
     public PatientTestDetailProjection getById(String id) {
         if (StringUtils.isBlank(id)) {
             throw new NotFoundException(String.format("patientId cannot be empty [%s]", id));
@@ -89,66 +73,52 @@ public class PatientTestDetailService {
         final QPatientTest qPatientTest = QPatientTest.patientTest;
         final JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);
         query.from(qPatientTestDetail)
-                .leftJoin(qPatientTestDetail.testSample, qTestSample)
-                .leftJoin(qPatientTestDetail.testItem, qTestItem)
-                .leftJoin(qPatientTestDetail.sampleCollection, qSampleCollection)
-                .leftJoin(qPatientTestDetail.testSampleContainer, qTestSampleContainer)
-                .leftJoin(qPatientTestDetail.patientTest, qPatientTest)
-                .where(booleanBuilder);
+          .leftJoin(qPatientTestDetail.testSample, qTestSample)
+          .leftJoin(qPatientTestDetail.testItem, qTestItem)
+          .leftJoin(qPatientTestDetail.sampleCollection, qSampleCollection)
+          .leftJoin(qPatientTestDetail.testSampleContainer, qTestSampleContainer)
+          .leftJoin(qPatientTestDetail.patientTest, qPatientTest)
+          .where(booleanBuilder);
         return query.select(new QPatientTestDetailProjection(
-                qPatientTestDetail.id,
-                qPatientTest.id,
-                qPatientTest.invoiceNcId,
-                qPatientTest.invoiceId,
-                qPatientTest.prescriptionNcId,
-                qPatientTest.admissionNcId,
-                qPatientTest.dob,
-                qTestItem.name,
-                qTestItem.id,
-                qTestItem.departmentName,
-                qTestItem.departmentId,
-                qTestItem.testSample.sampleName,
-                qTestItem.testSample.id,
-                qTestItem.testSampleContainer.sampleContainerName,
-                qTestItem.testSampleContainer.id,
-                qPatientTestDetail.status,
-                qPatientTest.genderName,
-                qPatientTest.patientNcId,
-                qPatientTest.patientName,
-                qPatientTest.invoiceDate,
-                qPatientTestDetail.receivedAt,
-                qPatientTestDetail.finalizedAt,
-                qPatientTestDetail.urgentFlag,
-                qTestItem.urgentReportTime,
-                qTestItem.normalReportTime,
-                qSampleCollection.barcodeUid,
-                qSampleCollection.id,
-                qTestItem.code,
-                qPatientTestDetail.collectedAt,
-                qPatientTestDetail.collectedBy,
-                qPatientTestDetail.interpretation,
-                qPatientTestDetail.comment,
-                qPatientTestDetail.finalizedBy,
-                qPatientTestDetail.verifiedBy,
-                qPatientTestDetail.preparedBy,
-                qPatientTestDetail.preparedAt,
-                qPatientTestDetail.verifiedAt,
-                qPatientTestDetail.canceled
+          qPatientTestDetail.id,
+          qPatientTest.id,
+          qPatientTest.invoiceNcId,
+          qPatientTest.invoiceId,
+          qPatientTest.prescriptionNcId,
+          qPatientTest.admissionNcId,
+          qPatientTest.dob,
+          qTestItem.name,
+          qTestItem.id,
+          qTestItem.departmentName,
+          qTestItem.departmentId,
+          qTestItem.testSample.sampleName,
+          qTestItem.testSample.id,
+          qTestItem.testSampleContainer.sampleContainerName,
+          qTestItem.testSampleContainer.id,
+          qPatientTestDetail.status,
+          qPatientTest.genderName,
+          qPatientTest.patientNcId,
+          qPatientTest.patientName,
+          qPatientTest.invoiceDate,
+          qPatientTestDetail.receivedAt,
+          qPatientTestDetail.finalizedAt,
+          qPatientTestDetail.urgentFlag,
+          qTestItem.urgentReportTime,
+          qTestItem.normalReportTime,
+          qSampleCollection.barcodeUid,
+          qSampleCollection.id,
+          qTestItem.code,
+          qPatientTestDetail.collectedAt,
+          qPatientTestDetail.collectedBy,
+          qPatientTestDetail.interpretation,
+          qPatientTestDetail.comment,
+          qPatientTestDetail.finalizedBy,
+          qPatientTestDetail.verifiedBy,
+          qPatientTestDetail.preparedBy,
+          qPatientTestDetail.preparedAt,
+          qPatientTestDetail.verifiedAt,
+          qPatientTestDetail.canceled
         )).fetchFirst();
-    }
-
-
-    public PatientTestDetailDto getByTestItemIdAndPatientTestId(String testItemId, String patientTestId) {
-        if (StringUtils.isBlank(testItemId)) {
-            throw new NotFoundException(String.format("testItemId cannot be empty [%s]", testItemId));
-        }
-        PatientTestDetail patientTestDetail = patientTestDetailRepository.findByTestItemIdAndPatientTestId(testItemId, patientTestId).orElseThrow();
-        return PatientTestDetailTransformService.toPatientTestDetailDto(patientTestDetail, new PatientTestDetailDto());
-    }
-
-    public boolean isUserHasDepartmentAccess(List<ResourceWiseAccessEnum> resourceWiseAccessEnumList, List<String> departmentIdList) {
-        return registrationSupport.getEmployeeDepartmentList(resourceWiseAccessEnumList)
-                .stream().map(EmployeeDepartmentDto::getDepartmentId).anyMatch(e -> !departmentIdList.contains(e));
     }
 
     public Page<PatientTestDetailProjection> searchPatientTestDetailPage(PatientTestDetailSearchDto patientTestDetailSearchDto) {
@@ -159,7 +129,8 @@ public class PatientTestDetailService {
                 patientTestDetailSearchDto.getDepartmentIdList())) {
             throw new IllegalArgumentException("Current user has no right access!");
         }
-        Pageable pageable = PageRequest.of(patientTestDetailSearchDto.getPage(), patientTestDetailSearchDto.getSize(), Sort.by("id").descending());
+        Pageable pageable = PageRequest.of(patientTestDetailSearchDto.getPage(),
+          patientTestDetailSearchDto.getSize(), Sort.by("id").descending());
         Predicate predicate = PatientTestDetailPredicate.searchPatientTestDetail(patientTestDetailSearchDto);
 
         final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
@@ -228,23 +199,24 @@ public class PatientTestDetailService {
     }
 
 
-    public Page<ResultEntryProjection> patientDetailsList(PatientDetailsSearchDto patientDetailsSearchDto) {
+    //todo no need , use searchPatientTestDetailPage
+    public Page<ResultEntryProjection> patientDetailsList(PatientTestDetailSearchDto patientTestDetailSearchDto) {
 
-        if (null == patientDetailsSearchDto) {
-            throw new NotFoundException("patientTestDetailDto cannot be empty!");
+        if (null == patientTestDetailSearchDto) {
+            throw new UserInformException("patientTestDetailSearchDto cannot be empty!");
         }
-        if (isUserHasDepartmentAccess(patientDetailsSearchDto.getResourceWiseAccessEnumList(), patientDetailsSearchDto.getDepartmentList())) {
-            throw new IllegalArgumentException("Current user has no right access!");
+        if (isUserHasDepartmentAccess(patientTestDetailSearchDto.getResourceWiseAccessEnumList(),
+          patientTestDetailSearchDto.getDepartmentIdList())) {
+            throw new IllegalArgumentException("Current user does not have access on those resources");
         }
         //todo : this turned off due to backdated logic
         // Predicate predicate = PatientTestDetailPredicate.searchPatientTestDetail(patientDetailsSearchDto);
-        Pageable pageable = PageRequest.of(patientDetailsSearchDto.getPage(), patientDetailsSearchDto.getSize(),
+        Pageable pageable = PageRequest.of(patientTestDetailSearchDto.getPage(), patientTestDetailSearchDto.getSize(),
                 Sort.by("createdDate").descending());
         final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
         final QPatientTest qPatientTest = QPatientTest.patientTest;
         final QTestItem qTestItem = QTestItem.testItem;
         final QSampleCollection qSampleCollection = QSampleCollection.sampleCollection;
-
 
         final JPAQuery<PatientTestDetail> patientTestDetailJPAQuery = new JPAQuery<>(entityManager);
         patientTestDetailJPAQuery.from(qPatientTestDetail)
@@ -278,7 +250,9 @@ public class PatientTestDetailService {
     }
 
 
-    public Page<ResultDataForRadiologyReportProjection> patientDetailsListForRadiology(PatientDetailsSearchRadiologyDto patientDetailsSearchRadiologyDto, Pageable pageable) {
+    //todo no need , use searchPatientTestDetailPage
+    public Page<ResultDataForRadiologyReportProjection> patientDetailsListForRadiology(
+      PatientDetailsSearchRadiologyDto patientDetailsSearchRadiologyDto, Pageable pageable) {
         Predicate predicate = PatientTestDetailPredicate.searchPatientTestDetailRadiology(patientDetailsSearchRadiologyDto);
 
         final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
@@ -348,11 +322,13 @@ public class PatientTestDetailService {
                 if (patientTestDetailProjection.getDepartmentId().equals(patientTestDetailProjection1.getDepartmentId()) &&
                         patientTestDetailProjection.getTestSampleId().equals(patientTestDetailProjection1.getTestSampleId()) &&
                         patientTestDetailProjection.getContainerId().equals(patientTestDetailProjection1.getContainerId())) {
-                    testNames += StringUtils.isNotBlank(patientTestDetailProjection1.getTestItemCode()) ? patientTestDetailProjection1.getTestItemCode() + ", " : patientTestDetailProjection1.getTestName() + ", ";
+                    testNames += StringUtils.isNotBlank(patientTestDetailProjection1.getTestItemCode())
+                      ? patientTestDetailProjection1.getTestItemCode() + ", " : patientTestDetailProjection1.getTestName() + ", ";
 
                 }
             }
-            if ((StringUtils.isNotBlank(testNames) && testNames.length() > 2) && testNames.substring(testNames.length() - 2).equals(", ")) {
+            if ((StringUtils.isNotBlank(testNames) && testNames.length() > 2)
+              && testNames.substring(testNames.length() - 2).equals(", ")) {
                 testNames = testNames.substring(0, testNames.length() - 2);
             }
             sampleCollectionBarcodeDto.setTestShortNameList(testNames);
@@ -360,16 +336,16 @@ public class PatientTestDetailService {
         }
         Map<String, Object> params = new HashMap<>();
         params.put("barcodeList", barcodeList);
-
         JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
-        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(barcodeList)));
-
+        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params,
+          new JRBeanCollectionDataSource(Collections.singleton(barcodeList)));
         return JasperExportManager.exportReportToPdf(jasperPrint);
     }
 
 
     public boolean updatePrint(String patientTestDetailId) {
-        PatientTestDetail patientTestDetail = patientTestDetailRepository.findById(patientTestDetailId).orElseThrow(() -> new NotFoundException("Patient test detail couldn't found " + patientTestDetailId));
+        PatientTestDetail patientTestDetail = patientTestDetailRepository.findById(patientTestDetailId)
+          .orElseThrow(() -> new NotFoundException("Patient test detail couldn't found " + patientTestDetailId));
         patientTestDetail.setPrintedAt(LocalDateTime.now());
 //        patientTestDetail.setPrintedBy()
         patientTestDetail.setPrintedCount(null != patientTestDetail.getPrintedCount() ? patientTestDetail.getPrintedCount() + 1 : 1);

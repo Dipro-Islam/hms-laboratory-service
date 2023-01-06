@@ -3,7 +3,6 @@ package co.egen.somch.lis.controller;
 import co.egen.somch.common.exception.BadRequestHandler;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
-import co.egen.somch.lis.dto.PatientDetailsSearchDto;
 import co.egen.somch.lis.dto.PatientDetailsSearchRadiologyDto;
 import co.egen.somch.lis.dto.PatientTestDetailSearchDto;
 import co.egen.somch.lis.projection.PatientTestDetailProjection;
@@ -20,14 +19,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.CollectionUtils;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
 import java.util.List;
@@ -48,6 +40,7 @@ public class PatientTestDetailController extends BadRequestHandler {
         return apiResponseEntityFactory.deleteResponse();
     }
 
+    //todo no need , use searchPatientTest
     @GetMapping()
     public ResponseEntity<ApiResponse<PatientTestDetailProjection>> getById(@RequestParam("id") String id) {
         return apiResponseEntityFactory.getResponse(patientTestDetailService.getById(id));
@@ -57,19 +50,22 @@ public class PatientTestDetailController extends BadRequestHandler {
     public ResponseEntity<ApiResponse<Page<PatientTestDetailProjection>>> searchPatientTest(
             @RequestBody PatientTestDetailSearchDto patientTestDetailSearchDto) {
         if (CollectionUtils.isEmpty(patientTestDetailSearchDto.getDepartmentIdList()))
-            return apiResponseEntityFactory.badRequest("Department list cannot be empty");
+            return apiResponseEntityFactory.badRequest("Department id list cannot be empty");
         return apiResponseEntityFactory.getResponse(
           patientTestDetailService.searchPatientTestDetailPage(patientTestDetailSearchDto));
     }
 
+    //todo no need , use searchPatientTest
     @PostMapping("/list-search")
     public ResponseEntity<ApiResponse<Page<ResultEntryProjection>>> patientDetailsList(
-      @RequestBody PatientDetailsSearchDto patientDetailsSearchDto) {
-        if (CollectionUtils.isEmpty(patientDetailsSearchDto.getDepartmentList()))
-            return apiResponseEntityFactory.badRequest("Department list cannot be empty");
-        return apiResponseEntityFactory.getResponse(patientTestDetailService.patientDetailsList(patientDetailsSearchDto));
+      @RequestBody PatientTestDetailSearchDto patientTestDetailSearchDto) {
+        if (CollectionUtils.isEmpty(patientTestDetailSearchDto.getDepartmentIdList()))
+            return apiResponseEntityFactory.badRequest("Department id list cannot be empty");
+        return apiResponseEntityFactory.getResponse(
+          patientTestDetailService.patientDetailsList(patientTestDetailSearchDto));
     }
 
+    //todo no need , use searchPatientTest
     @PostMapping("/list-search-radiology")
     public ResponseEntity<ApiResponse<Page<ResultDataForRadiologyReportProjection>>> patientDetailsListRadiology(
       @RequestBody PatientDetailsSearchRadiologyDto patientDetailsSearchRadiologyDto, Pageable pageable) {
