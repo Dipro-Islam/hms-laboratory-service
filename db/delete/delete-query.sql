@@ -4,6 +4,7 @@ DELETE FROM lis_patient_test_detail;
 DELETE FROM lis_sample_collection;
 DELETE FROM lis_patient_test;
 DELETE FROM lis_test_reference_value;
+
 DELETE FROM lis_analyzer_attribute_aligning;
 DELETE FROM lis_analyzer_attribute_new;
 DELETE FROM lis_test_item_attribute;
