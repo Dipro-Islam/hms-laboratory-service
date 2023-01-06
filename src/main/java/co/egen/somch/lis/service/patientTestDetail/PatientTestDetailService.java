@@ -229,21 +229,23 @@ public class PatientTestDetailService {
 
         List<ResultEntryProjection> resultEntryProjectionList =
           patientTestDetailJPAQuery.select(new QResultEntryProjection(
-            qPatientTestDetail.id,
+            qPatientTest.id,
             qPatientTest.patientNcId,
             qPatientTest.patientName,
             qPatientTest.admissionNcId,
             qPatientTest.invoiceNcId,
+            qPatientTest.prescriptionNcId,
+            qPatientTestDetail.id,
+            qPatientTestDetail.status,
+            qPatientTestDetail.reportNcId,
+            qPatientTestDetail.departmentTypeEnumKey,
+            qPatientTestDetail.canceled,
+            qTestItem.id,
             qTestItem.name,
             qTestItem.departmentName,
-            qPatientTest.prescriptionNcId,
-            qPatientTestDetail.status,
             qTestItem.departmentId,
-            qPatientTestDetail.reportNcId,
-            qTestItem.reportGroup,
-            qSampleCollection.barcodeUid,
-            qPatientTestDetail.departmentTypeEnumKey,
-            qPatientTestDetail.canceled
+            qSampleCollection.id,
+            qSampleCollection.barcodeUid
           )).fetch();
         return new PageImpl<>(resultEntryProjectionList, pageable, patientTestDetailJPAQuery.fetchCount());
 

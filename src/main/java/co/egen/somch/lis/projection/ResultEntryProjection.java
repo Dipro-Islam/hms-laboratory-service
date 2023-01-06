@@ -15,46 +15,64 @@ import lombok.experimental.Accessors;
 @Accessors(chain = true)
 @EqualsAndHashCode(of = {"id"})
 @NoArgsConstructor
+//todo change
 public class ResultEntryProjection {
 
-    private String patientTestDetailId;
-    private String patientId;
-    private String patientName;
-    private String admissionId;
-    private String invoiceNo;
-    private String testName;
-    private String departmentName;
-    private String prescriptionId;
-    private PathologyStatusEnum status;
-    private String reportUUID;
-    private Integer reportGroup;
-    private String departmentId;
-    private String barcode;
-    private DepartmentTypeEnum departmentInd;
+  private String patientTestId;
+  private String patientTestPatientNcId;
+  private String patientTestPatientName;
+  private String patientTestAdmissionNcId;
+  private String patientTestInvoiceNcId;
+  private String patientTestPrescriptionNcId;
+  private String patientTestDetailId;
+  private PathologyStatusEnum patientTestDetailStatus;
+  private String patientTestDetailReportNcId;
+  private DepartmentTypeEnum patientTestDetailDepartmentTypeEnumKey;
+  private Boolean patientTestDetailCanceled;
+  private String testItemId;
+  private String testItemName;
+  private String testItemDepartmentName;
+  private String testItemDepartmentId;
 
-    private Boolean canceled;
+  private String sampleCollectionId;
+  private String sampleCollectionBarcodeUid;
 
-    @QueryProjection
-    public ResultEntryProjection(
-            String patientTestDetailId, String patientId, String patientName,
-            String admissionId, String invoiceNo, String testName,
-            String departmentName, String prescriptionId,
-            PathologyStatusEnum status, String departmentId,
-            String reportUUID, Integer reportGroup, String barcode, DepartmentTypeEnum departmentInd, Boolean canceled) {
-        this.patientTestDetailId = patientTestDetailId;
-        this.patientId = patientId;
-        this.patientName = patientName;
-        this.admissionId = admissionId;
-        this.invoiceNo = invoiceNo;
-        this.testName = testName;
-        this.departmentName = departmentName;
-        this.prescriptionId = prescriptionId;
-        this.status = status;
-        this.departmentId = departmentId;
-        this.reportUUID = reportUUID;
-        this.reportGroup = reportGroup;
-        this.barcode = barcode;
-        this.departmentInd = departmentInd;
-        this.canceled = canceled;
-    }
+
+  @QueryProjection
+
+  public ResultEntryProjection(String patientTestId,
+                               String patientTestPatientNcId,
+                               String patientTestPatientName,
+                               String patientTestAdmissionNcId,
+                               String patientTestInvoiceNcId,
+                               String patientTestPrescriptionNcId,
+                               String patientTestDetailId,
+                               PathologyStatusEnum patientTestDetailStatus,
+                               String patientTestDetailReportNcId,
+                               DepartmentTypeEnum patientTestDetailDepartmentTypeEnumKey,
+                               Boolean patientTestDetailCanceled,
+                               String testItemId,
+                               String testItemName,
+                               String testItemDepartmentName,
+                               String testItemDepartmentId,
+                               String sampleCollectionId,
+                               String sampleCollectionBarcodeUid) {
+    this.patientTestId = patientTestId;
+    this.patientTestPatientNcId = patientTestPatientNcId;
+    this.patientTestPatientName = patientTestPatientName;
+    this.patientTestAdmissionNcId = patientTestAdmissionNcId;
+    this.patientTestInvoiceNcId = patientTestInvoiceNcId;
+    this.patientTestPrescriptionNcId = patientTestPrescriptionNcId;
+    this.patientTestDetailId = patientTestDetailId;
+    this.patientTestDetailStatus = patientTestDetailStatus;
+    this.patientTestDetailReportNcId = patientTestDetailReportNcId;
+    this.patientTestDetailDepartmentTypeEnumKey = patientTestDetailDepartmentTypeEnumKey;
+    this.patientTestDetailCanceled = patientTestDetailCanceled;
+    this.testItemId = testItemId;
+    this.testItemName = testItemName;
+    this.testItemDepartmentName = testItemDepartmentName;
+    this.testItemDepartmentId = testItemDepartmentId;
+    this.sampleCollectionId = sampleCollectionId;
+    this.sampleCollectionBarcodeUid = sampleCollectionBarcodeUid;
+  }
 }

@@ -65,7 +65,7 @@ public class PatientTestDetailController extends BadRequestHandler {
           patientTestDetailService.patientDetailsList(patientTestDetailSearchDto));
     }
 
-    //todo no need , use searchPatientTest
+    //todo no use
     @PostMapping("/list-search-radiology")
     public ResponseEntity<ApiResponse<Page<ResultDataForRadiologyReportProjection>>> patientDetailsListRadiology(
       @RequestBody PatientDetailsSearchRadiologyDto patientDetailsSearchRadiologyDto, Pageable pageable) {
