@@ -30,7 +30,6 @@ public class PatientTestController {
 
     @PostMapping("/with-detail-by-invoice")
     public ResponseEntity<ApiResponse<PatientTestDto>> saveWithDetailByInvoice(@Valid @RequestBody InvoiceDto invoiceDto) {
-        invoiceDto.setPrescriptionId("duct_tape"); // todo remove
         if(Objects.isNull(invoiceDto.getPatientId())) throw new UserInformException("Patient id can not be null");
         if(Objects.isNull(invoiceDto.getPrescriptionId())) throw new UserInformException("Prescription id can not be null");
         if(Objects.isNull(invoiceDto.getId())) throw new UserInformException("Invoice id can not be null");
