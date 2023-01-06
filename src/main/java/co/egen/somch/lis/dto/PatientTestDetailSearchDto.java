@@ -27,9 +27,12 @@ public class PatientTestDetailSearchDto extends SearchDto {
     private String barcode;
     private String reportUUID;
     private String reportGroup;
-    private String patientTestDetailsId;
+    private String patientTestDetailIdList;
     private String departmentId;
     private List<String> departmentIdList;
+    private String departmentName;
+    @Enumerated(EnumType.STRING)
+    private DepartmentTypeEnum departmentTypeEnumKey;
 
     private String searchTerm;
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
@@ -45,21 +48,25 @@ public class PatientTestDetailSearchDto extends SearchDto {
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime toDateCollectedAt;
 
+    private String patientId;
     private String patientNcId;
+    private String prescriptionId;
     private String prescriptionNcId;
+    private String admissionId;
     private String admissionNcId;
+    private String invoiceId;
     private String invoiceNcId;
+
+    private String testItemId;
     private String testItemName;
-    @Enumerated(EnumType.STRING)
-    private DepartmentTypeEnum departmentTypeEnumKey;
 
     private String patientTestId;
     private List<PathologyStatusEnum> pathologyStatusEnumList;
 
-    private String patientId;
-    private String prescriptionId;
-    private String admissionId;
-    private String departmentName;
+
+
+
+
     private List<DepartmentTypeEnum> departmentTypeEnumKeyList;
 
 }
