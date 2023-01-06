@@ -1,6 +1,7 @@
 package co.egen.somch.lis.controller;
 
 import co.egen.somch.common.dto.billing_service.InvoiceDto;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.PatientTestDto;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
 import java.util.List;
+import java.util.Objects;
 
 @RestController
 @RequestMapping(path = "/patient-test")
@@ -28,6 +30,12 @@ public class PatientTestController {
 
     @PostMapping("/with-detail-by-invoice")
     public ResponseEntity<ApiResponse<PatientTestDto>> saveWithDetailByInvoice(@Valid @RequestBody InvoiceDto invoiceDto) {
+
+        if(Objects.isNull(invoiceDto.getPatientId())) throw new UserInformException("Patient id can not be null");
+        if(Objects.isNull(invoiceDto.getPrescriptionId())) throw new UserInformException("Prescription id can not be null");
+        if(Objects.isNull(invoiceDto.getId())) throw new UserInformException("Invoice id can not be null");
+        if(Objects.isNull(invoiceDto.getInvoiceNcId())) throw new UserInformException("Invoice Nc id can not be null");
+
         log.info("Saving invoiceDto", invoiceDto);
         return apiResponseEntityFactory.saveResponse(
           StatusEnum.SAVE_SUCCESSFULLY.getValue(), patientTestService.saveWithDetailByInvoice(invoiceDto));

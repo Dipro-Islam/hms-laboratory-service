@@ -51,6 +51,7 @@ public class PatientTestService {
 
     @Transactional
     public PatientTestDto saveWithDetailByInvoice(InvoiceDto invoiceDto) {
+
         Optional<PatientTest> optionalPatientTest = patientTestRepository.findByInvoiceNcIdAndInvoiceId(
           invoiceDto.getInvoiceNcId(),invoiceDto.getId());
         if(optionalPatientTest.isPresent()) {
