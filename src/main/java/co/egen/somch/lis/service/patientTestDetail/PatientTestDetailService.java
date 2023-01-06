@@ -209,7 +209,6 @@ public class PatientTestDetailService {
           patientTestDetailSearchDto.getDepartmentIdList())) {
             throw new IllegalArgumentException("Current user does not have access on those resources");
         }
-        //todo : this turned off due to backdated logic
         Predicate predicate = PatientTestDetailPredicate.searchPatientTestDetail(patientTestDetailSearchDto);
         Pageable pageable = PageRequest.of(patientTestDetailSearchDto.getPage(), patientTestDetailSearchDto.getSize(),
           Sort.by("createdDate").descending());
