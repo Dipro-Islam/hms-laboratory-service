@@ -205,7 +205,7 @@ public class PatientTestResultService {
       patientTestDetail.setReportReceivedAt(LocalDateTime.now());
       patientTestDetail.setReportDeliveredBy(patientTestResultUpdateStatusDto.getReportDeliveredByEmployeeId());
     }
-    log.info("Setting patient test detail status to " + patientTestResultUpdateStatusDto.getSampleCollectionStatus().getValue());
+    log.info("Setting patient test detail status to " + patientTestResultUpdateStatusDto.getSampleCollectionStatus());
     return patientTestDetail.setStatus(patientTestResultUpdateStatusDto.getSampleCollectionStatus());
   }
 

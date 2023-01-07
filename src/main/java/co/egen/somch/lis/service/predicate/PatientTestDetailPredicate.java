@@ -5,6 +5,7 @@ import co.egen.somch.lis.dto.PatientTestDetailSearchDto;
 import co.egen.somch.lis.entity.QPatientTest;
 import co.egen.somch.lis.entity.QPatientTestDetail;
 import co.egen.somch.lis.entity.QTestItem;
+import co.egen.somch.lis.enums.PathologyStatusEnum;
 import co.egen.somch.lis.utils.ConverterUtils;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
@@ -49,8 +50,8 @@ public class PatientTestDetailPredicate {
         if (StringUtils.isNotBlank(patientTestDetailSearchDto.getAdmissionNcId())) {
             b.and(Q_PATIENT_TEST_DETAIL.patientTest.admissionNcId.containsIgnoreCase(patientTestDetailSearchDto.getAdmissionNcId()));
         }
-        if (!CollectionUtils.isEmpty(patientTestDetailSearchDto.getPathologyStatusEnumList()) && patientTestDetailSearchDto.getPathologyStatusEnumList().size() > 0) {
-
+        if (!CollectionUtils.isEmpty(patientTestDetailSearchDto.getPathologyStatusEnumList())
+          && patientTestDetailSearchDto.getPathologyStatusEnumList().size() > 0) {
             b.and(Q_PATIENT_TEST_DETAIL.status.in(patientTestDetailSearchDto.getPathologyStatusEnumList()));
         }
         if (StringUtils.isNotBlank(patientTestDetailSearchDto.getPatientNcId())) {
@@ -113,11 +114,12 @@ public class PatientTestDetailPredicate {
 //            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.departmentId.eq(patientDetailsSearchRadiologyDto.getDepartmentId()));
 //        }
         if (null != patientDetailsSearchRadiologyDto.getDateFrom() && null == patientDetailsSearchRadiologyDto.getDateTo()) {
-            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.collectedAt.between(ConverterUtils.atStartOfDateTimeFromString(patientDetailsSearchRadiologyDto.getDateTo().split("T")[0], "yyyy-MM-dd"),
+            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.collectedAt.between(ConverterUtils.atStartOfDateTimeFromString(
+              patientDetailsSearchRadiologyDto.getDateTo().split("T")[0], "yyyy-MM-dd"),
               LocalDateTime.now()));
         }
         if (null != patientDetailsSearchRadiologyDto.getDateTo() && null == patientDetailsSearchRadiologyDto.getDateFrom()) {
-            if (patientDetailsSearchRadiologyDto.getStatus().getValue() == 0) {
+            if (patientDetailsSearchRadiologyDto.getStatus().equals(PathologyStatusEnum.PENDING)) {
                 booleanBuilder.and(Q_PATIENT_TEST_DETAIL.createdDate.between(ConverterUtils.localDateTimeFromStartOfCounting(),
                   ConverterUtils.atEndOfDateTimeFromString(patientDetailsSearchRadiologyDto.getDateTo().split("T")[0], "yyyy-MM-dd")
                 ));
@@ -128,24 +130,24 @@ public class PatientTestDetailPredicate {
             }
         }
         if (null != patientDetailsSearchRadiologyDto.getDateTo() && null != patientDetailsSearchRadiologyDto.getDateFrom()) {
-            if (patientDetailsSearchRadiologyDto.getStatus().getValue() == 0) {
-                booleanBuilder.and(Q_PATIENT_TEST_DETAIL.createdDate.between(ConverterUtils.atStartOfDateTimeFromString(patientDetailsSearchRadiologyDto.getDateFrom().split("T")[0], "yyyy-MM-dd"),
+            if (patientDetailsSearchRadiologyDto.getStatus().equals(PathologyStatusEnum.PENDING)) {
+                booleanBuilder.and(Q_PATIENT_TEST_DETAIL.createdDate
+                  .between(ConverterUtils.atStartOfDateTimeFromString(patientDetailsSearchRadiologyDto.getDateFrom().split("T")[0], "yyyy-MM-dd"),
                   ConverterUtils.atEndOfDateTimeFromString(patientDetailsSearchRadiologyDto.getDateTo().split("T")[0], "yyyy-MM-dd")
                 ));
             } else {
-                booleanBuilder.and(Q_PATIENT_TEST_DETAIL.collectedAt.between(ConverterUtils.atStartOfDateTimeFromString(patientDetailsSearchRadiologyDto.getDateFrom().split("T")[0], "yyyy-MM-dd"),
+                booleanBuilder.and(Q_PATIENT_TEST_DETAIL.collectedAt
+                  .between(ConverterUtils.atStartOfDateTimeFromString(patientDetailsSearchRadiologyDto.getDateFrom().split("T")[0], "yyyy-MM-dd"),
                   ConverterUtils.atEndOfDateTimeFromString(patientDetailsSearchRadiologyDto.getDateTo().split("T")[0], "yyyy-MM-dd")
                 ));
             }
         }
-
         return booleanBuilder;
     }
 
 
     public static Predicate getPatientTestDetail(List<String> ids) {
         BooleanBuilder b = new BooleanBuilder();
-
         if (ids.size() > 0) {
             b.and(Q_PATIENT_TEST_DETAIL.id.in(ids));
         }
@@ -162,7 +164,6 @@ public class PatientTestDetailPredicate {
 
     public static Predicate getPatientTestDetailByUUID(String uuid) {
         BooleanBuilder booleanBuilder = new BooleanBuilder();
-
         if (StringUtils.isNotBlank(uuid)) {
             booleanBuilder.and(Q_PATIENT_TEST_DETAIL.reportNcId.eq(uuid));
         }
