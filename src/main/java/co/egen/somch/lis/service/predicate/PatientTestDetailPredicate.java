@@ -38,6 +38,9 @@ public class PatientTestDetailPredicate {
               .or(Q_PATIENT_TEST_DETAIL.testItem.name.containsIgnoreCase(patientTestDetailSearchDto.getSearchTerm()));
             b.and(booleanBuilder);
         }
+        if (Objects.nonNull(patientTestDetailSearchDto.getPatientTestDetailId())) {
+            b.and(Q_PATIENT_TEST_DETAIL.id.eq(patientTestDetailSearchDto.getPatientTestDetailId()));
+        }
         if (Objects.nonNull(patientTestDetailSearchDto.getDepartmentTypeEnumKey())) {
             b.and(Q_PATIENT_TEST_DETAIL.departmentTypeEnumKey.eq(patientTestDetailSearchDto.getDepartmentTypeEnumKey()));
         }

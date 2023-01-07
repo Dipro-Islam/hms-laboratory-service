@@ -59,8 +59,8 @@ public class PatientTestDetailController extends BadRequestHandler {
     @PostMapping("/list-search")
     public ResponseEntity<ApiResponse<Page<ResultEntryProjection>>> patientDetailsList(
       @RequestBody PatientTestDetailSearchDto patientTestDetailSearchDto) {
-        if (CollectionUtils.isEmpty(patientTestDetailSearchDto.getDepartmentIdList()))
-            return apiResponseEntityFactory.badRequest("Department id list cannot be empty");
+//        if (CollectionUtils.isEmpty(patientTestDetailSearchDto.getDepartmentIdList()))
+//            return apiResponseEntityFactory.badRequest("Department id list cannot be empty");
         return apiResponseEntityFactory.getResponse(
           patientTestDetailService.patientDetailsList(patientTestDetailSearchDto));
     }

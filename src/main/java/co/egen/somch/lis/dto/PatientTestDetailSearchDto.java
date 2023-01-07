@@ -27,7 +27,7 @@ public class PatientTestDetailSearchDto extends SearchDto {
     private String barcode;
     private String reportUUID;
     private String reportGroup;
-    private String patientTestDetailIdList;
+    private String patientTestDetailId;
     private String departmentId;
     private List<String> departmentIdList;
     private String departmentName;
