@@ -76,10 +76,6 @@ public class PatientTestResultService {
       .save(testItemAttributeGroup), new PatientTestResultDto());
   }
 
-  public void deletePatientTestResult(String id) {
-    patientTestResultRepository.deleteById(id);
-  }
-
   public PatientTestResultDto getPatientTestResult(String id) {
     return PatientTestResultTransformService.toPatientTestResultDto(
       patientTestResultRepository.findById(id).orElseThrow(() -> new NotFoundException("Test Sample", "id", id)),

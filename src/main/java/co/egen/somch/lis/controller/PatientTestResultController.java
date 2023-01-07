@@ -52,11 +52,6 @@ public class PatientTestResultController {
                 patientTestResultService.updatePatientTestResult(patientTestResultDto));
     }
 
-    @DeleteMapping()
-    public ResponseEntity<ApiResponse<PatientTestResultDto>> delete(@RequestParam("id") String id) {
-        patientTestResultService.deletePatientTestResult(id);
-        return apiResponseEntityFactory.deleteResponse();
-    }
 
     @GetMapping()
     public ResponseEntity<ApiResponse<PatientTestResultDto>> getById(@RequestParam("id") String id) {

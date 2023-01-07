@@ -13,9 +13,7 @@ import lombok.experimental.Accessors;
 @Getter
 @Setter
 @Accessors(chain = true)
-@EqualsAndHashCode(of = {"id"})
 @NoArgsConstructor
-//todo change
 public class ResultEntryProjection {
 
   private String patientTestId;
@@ -39,7 +37,6 @@ public class ResultEntryProjection {
 
 
   @QueryProjection
-
   public ResultEntryProjection(String patientTestId,
                                String patientTestPatientNcId,
                                String patientTestPatientName,
