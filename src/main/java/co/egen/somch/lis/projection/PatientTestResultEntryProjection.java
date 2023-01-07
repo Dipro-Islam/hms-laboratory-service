@@ -13,19 +13,20 @@ import lombok.experimental.Accessors;
 @EqualsAndHashCode(of = {"id"})
 @NoArgsConstructor
 public class PatientTestResultEntryProjection {
-    String patientTestResultEntryId;
-    String attributeGroupName;
-    String attributeName;
-    String unit;
-    String normalRange;
-    String result;
-    String result1;
-    String result2;
-    String result3;
-    Integer showInd;
-    String testName;
-    String itemId;
-    String patientTestDetailId;
+
+    private String patientTestResultEntryId;
+    private String attributeGroupName;
+    private String attributeName;
+    private String unit;
+    private String normalRange;
+    private String result;
+    private String result1;
+    private String result2;
+    private String result3;
+    private Integer showInd;
+    private String testName;
+    private String itemId;
+    private String patientTestDetailId;
 
     @QueryProjection
     public PatientTestResultEntryProjection(String patientTestResultEntryId, String attributeGroupName, String attributeName, String unit, String normalRange, String result, String result1,

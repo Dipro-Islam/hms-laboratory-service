@@ -250,7 +250,7 @@ public class PatientTestService {
         final QTestSample qTestSample = QTestSample.testSample;
 
         BooleanBuilder booleanBuilder = new BooleanBuilder();
-        booleanBuilder.and(qPatientTestDetail.reportNcId.eq(pathologyReportRequestDto.getReportUUID()));
+        booleanBuilder.and(qPatientTestDetail.reportNcId.eq(pathologyReportRequestDto.getReportNcId()));
         booleanBuilder.and(qTestItem.reportGroup.eq(pathologyReportRequestDto.getReportGroup()));
         booleanBuilder.and(qPatientTestResult.showInd.eq(1));
         booleanBuilder.and(qPatientTestResult.result.isNotNull());
@@ -301,7 +301,7 @@ public class PatientTestService {
         final QTestSample qTestSample = QTestSample.testSample;
 
         BooleanBuilder booleanBuilder = new BooleanBuilder();
-        booleanBuilder.and(qPatientTestDetail.reportNcId.eq(pathologyReportRequestDto.getReportUUID()));
+        booleanBuilder.and(qPatientTestDetail.reportNcId.eq(pathologyReportRequestDto.getReportNcId()));
         booleanBuilder.and(qTestItem.reportGroup.eq(pathologyReportRequestDto.getReportGroup()));
         booleanBuilder.and(qPatientTestResult.showInd.eq(1));
         final JPAQuery<PatientTest> patientTestJPAQuery = new JPAQuery<>(entityManager);
@@ -430,18 +430,18 @@ public class PatientTestService {
         String month = localDate.format(DateTimeFormatter.ofPattern("MM"));
         //String date = localDate.format(DateTimeFormatter.ofPattern("dd"));
         //String millis = String.valueOf((System.currentTimeMillis() % 1000));
-        String reportUUIDValue = "P" + "01" + year + month;
-        var patientTestDetailDb = this.getFirstReportIdByReportUUID(reportUUIDValue);
-        String reportUUIDAuto;
+        String reportNcId = "P" + "01" + year + month;
+        var patientTestDetailDb = this.getFirstReportIdByReportNcId(reportNcId);
+        String reportNcIdAuto;
         if (null != patientTestDetailDb) {
-            reportUUIDAuto = reportUUIDValue + StringUtil.joinerStringLastPartIncrement(patientTestDetailDb.getReportNcId(), 6, 1);
+            reportNcIdAuto = reportNcId + StringUtil.joinerStringLastPartIncrement(patientTestDetailDb.getReportNcId(), 6, 1);
         } else {
-            reportUUIDAuto = reportUUIDValue + StringUtil.intToZeroAddedString(1, 6);
+            reportNcIdAuto = reportNcId + StringUtil.intToZeroAddedString(1, 6);
         }
-        return reportUUIDAuto;
+        return reportNcIdAuto;
     }
 
-    private PatientTestDetail getFirstReportIdByReportUUID(String barcodeValue) {
+    private PatientTestDetail getFirstReportIdByReportNcId(String barcodeValue) {
         synchronized (this) {
             final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
             final JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);

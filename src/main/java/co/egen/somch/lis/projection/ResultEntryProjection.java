@@ -33,7 +33,7 @@ public class ResultEntryProjection {
   private String testItemName;
   private String testItemDepartmentName;
   private String testItemDepartmentId;
-
+  private Integer testItemReportGroup;
   private String sampleCollectionId;
   private String sampleCollectionBarcodeUid;
 
@@ -55,6 +55,7 @@ public class ResultEntryProjection {
                                String testItemName,
                                String testItemDepartmentName,
                                String testItemDepartmentId,
+                               Integer testItemReportGroup,
                                String sampleCollectionId,
                                String sampleCollectionBarcodeUid) {
     this.patientTestId = patientTestId;
@@ -72,6 +73,7 @@ public class ResultEntryProjection {
     this.testItemName = testItemName;
     this.testItemDepartmentName = testItemDepartmentName;
     this.testItemDepartmentId = testItemDepartmentId;
+    this.testItemReportGroup = testItemReportGroup;
     this.sampleCollectionId = sampleCollectionId;
     this.sampleCollectionBarcodeUid = sampleCollectionBarcodeUid;
   }

@@ -85,7 +85,7 @@ public class TestItem extends Auditable {
     private Integer urgentReportTime;
 
     @Column(name = "report_group")
-    private Integer reportGroup;
+    private Integer reportGroup;    //0 => no group; 1 => in group
 
     @Column(name = "pathology_ind")
     private Integer pathologyInd;

@@ -224,7 +224,8 @@ public class PatientTestDetailService {
         final QSampleCollection qSampleCollection = QSampleCollection.sampleCollection;
 
         final JPAQuery<PatientTestDetail> patientTestDetailJPAQuery = new JPAQuery<>(entityManager);
-        patientTestDetailJPAQuery.from(qPatientTestDetail)
+        patientTestDetailJPAQuery
+          .from(qPatientTestDetail)
           .leftJoin(qPatientTest).on(qPatientTestDetail.patientTest.id.eq(qPatientTest.id))
           .leftJoin(qTestItem).on(qPatientTestDetail.testItemId.eq(qTestItem.id))
           .leftJoin(qSampleCollection).on(qPatientTestDetail.sampleCollectionId.eq(qSampleCollection.id))
@@ -250,6 +251,7 @@ public class PatientTestDetailService {
             qTestItem.name,
             qTestItem.departmentName,
             qTestItem.departmentId,
+            qTestItem.reportGroup,
             qSampleCollection.id,
             qSampleCollection.barcodeUid
           )).fetch();
@@ -268,8 +270,8 @@ public class PatientTestDetailService {
         final QTestItem qTestItem = QTestItem.testItem;
         final QAnalyzerAttributeAligning qAnalyzerAttributeAligning = QAnalyzerAttributeAligning.analyzerAttributeAligning;
         final QAnalyzer qAnalyzer = QAnalyzer.analyzer;
-
         final JPAQuery<PatientTestDetail> patientTestDetailJPAQuery = new JPAQuery<>(entityManager);
+        //todo why left join by on
         patientTestDetailJPAQuery.from(qPatientTestDetail)
           .leftJoin(qPatientTest).on(qPatientTestDetail.patientTest.id.eq(qPatientTest.id))
           .leftJoin(qTestItem).on(qPatientTestDetail.testItemId.eq(qTestItem.id))

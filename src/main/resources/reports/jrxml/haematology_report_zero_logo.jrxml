@@ -40,7 +40,7 @@
 	<field name="finalizedAt" class="java.util.Date"/>
 	<field name="signatory" class="java.lang.String"/>
 	<field name="testItemName" class="java.lang.String"/>
-	<field name="reportUUID" class="java.lang.String"/>
+	<field name="reportNcId" class="java.lang.String"/>
 	<field name="receivedAtStr" class="java.lang.String"/>
 	<field name="collectedAtStr" class="java.lang.String"/>
 	<field name="finalizedAtStr" class="java.lang.String"/>
@@ -104,7 +104,7 @@
 			<componentElement>
 				<reportElement positionType="Float" x="1" y="0" width="139" height="30" uuid="857be1bb-97d5-4367-bb0d-806aa83059a3"/>
 				<jr:Code128 xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" moduleWidth="1.0" textPosition="none" quietZone="1.0" verticalQuietZone="1.0">
-					<jr:codeExpression><![CDATA[$F{reportUUID}]]></jr:codeExpression>
+					<jr:codeExpression><![CDATA[$F{reportNcId}]]></jr:codeExpression>
 				</jr:Code128>
 			</componentElement>
 			<componentElement>
@@ -527,7 +527,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="SansSerif" size="8" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{reportUUID}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{reportNcId}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="404" y="28" width="96" height="14" uuid="2c19c133-a3cf-49ef-98ab-5a360443b479"/>

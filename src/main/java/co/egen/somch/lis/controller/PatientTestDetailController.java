@@ -34,12 +34,6 @@ public class PatientTestDetailController extends BadRequestHandler {
     private final ApiResponseEntityFactory apiResponseEntityFactory;
     private final PatientTestDetailService patientTestDetailService;
 
-    @DeleteMapping()
-    public ResponseEntity<ApiResponse<Object>> delete(@RequestParam("id") String id) {
-        patientTestDetailService.delete(id);
-        return apiResponseEntityFactory.deleteResponse();
-    }
-
     //todo no need , use searchPatientTest
     @GetMapping()
     public ResponseEntity<ApiResponse<PatientTestDetailProjection>> getById(@RequestParam("id") String id) {

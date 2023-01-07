@@ -51,7 +51,7 @@ public class PatientTestResultDetailController {
     @PostMapping("/update-report-status")
     public ResponseEntity<?> patientTestDetailStatusUpdate(
             @RequestBody ReportStatusUpdateDto reportStatusUpdateDto) {
-        return apiResponseEntityFactory.updateResponse(patientTestResultService.reportStatusUpdateByReportUUID(reportStatusUpdateDto));
+        return apiResponseEntityFactory.updateResponse(patientTestResultService.reportStatusUpdateByReportNcId(reportStatusUpdateDto));
     }
 
     @PostMapping("/save-entry")

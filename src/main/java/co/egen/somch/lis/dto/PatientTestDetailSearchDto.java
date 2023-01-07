@@ -25,7 +25,7 @@ public class PatientTestDetailSearchDto extends SearchDto {
     private List<ResourceWiseAccessEnum> resourceWiseAccessEnumList;
 
     private String barcode;
-    private String reportUUID;
+    private String reportNcId;
     private String reportGroup;
     private String patientTestDetailId;
     private String departmentId;

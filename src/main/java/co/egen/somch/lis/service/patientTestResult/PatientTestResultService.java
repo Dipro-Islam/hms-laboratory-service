@@ -99,7 +99,7 @@ public class PatientTestResultService {
     BooleanBuilder booleanBuilder = new BooleanBuilder();
     booleanBuilder.and(qTestItem.departmentId.eq(resultEntryFetchDto.getDepartmentId()));
     booleanBuilder.and(qTestItem.reportGroup.eq(resultEntryFetchDto.getReportGroup()));
-    booleanBuilder.and(qPatientTestResult.patientTestDetail.reportNcId.eq(resultEntryFetchDto.getReportUUID()));
+    booleanBuilder.and(qPatientTestResult.patientTestDetail.reportNcId.eq(resultEntryFetchDto.getReportNcId()));
     final JPAQuery<PatientTestResult> patientTestResultJPAQuery = new JPAQuery<>(entityManager);
     patientTestResultJPAQuery.from(qPatientTestResult)
       .leftJoin(qTestItemAttributeGroup).on(qPatientTestResult.testItemAttributeGroupId.eq(qTestItemAttributeGroup.id))
@@ -158,7 +158,7 @@ public class PatientTestResultService {
     ResultEntryFetchDto dto = new ResultEntryFetchDto();
     dto.setDepartmentId(patientTestResultUpdateStatusDto.getDepartmentId());
     dto.setReportGroup(Integer.parseInt(patientTestResultUpdateStatusDto.getReportGroup()));
-    dto.setReportUUID(patientTestResultUpdateStatusDto.getReportUUID());
+    dto.setReportNcId(patientTestResultUpdateStatusDto.getReportNcId());
 
     List<PatientTestResultEntryProjection> patientTestResultEntryProjectionList = getAllPatientTestResultDetail(dto)
       .stream().filter(
@@ -210,8 +210,8 @@ public class PatientTestResultService {
   }
 
   @Transactional
-  public String reportStatusUpdateByReportUUID(ReportStatusUpdateDto reportStatusUpdateDto) {
-    Predicate predicate = PatientTestDetailPredicate.getPatientTestDetailByUUID(reportStatusUpdateDto.getReportUUID());
+  public String reportStatusUpdateByReportNcId(ReportStatusUpdateDto reportStatusUpdateDto) {
+    Predicate predicate = PatientTestDetailPredicate.getPatientTestDetailByUUID(reportStatusUpdateDto.getReportNcId());
     Iterable<PatientTestDetail> patientTestDetailList = patientTestDetailRepository.findAll(predicate);
     if (patientTestDetailList.iterator().hasNext()) {
       if (Objects.equals(patientTestDetailList.iterator().next().getStatus(), reportStatusUpdateDto.getSampleCollectionStatus())) {
@@ -232,7 +232,7 @@ public class PatientTestResultService {
       else if (Objects.equals(patientTestDetailList.iterator().next().getStatus(), PathologyStatusEnum.REPORT_DELIVERED))
         return "Report Successfully Delivered";
     }
-    return "No report found with id " + reportStatusUpdateDto.getReportUUID();
+    return "No report found with id " + reportStatusUpdateDto.getReportNcId();
   }
 
   public PathologyReportRequestDto getPathologyReportRequestByPatientTestDetailId(
@@ -255,7 +255,7 @@ public class PatientTestResultService {
         .leftJoin(qTestItem).on(qPatientTestDetail.testItemId.eq(qTestItem.id))
         .where(qPatientTestDetail.id.eq(pathologyReportRequestPatientTestDetailIdDto.getPatientTestDetailId())).fetchOne();
 
-    pathologyReportRequestDto.setReportUUID(pathologyReportRequestProjection.getReportUUID());
+    pathologyReportRequestDto.setReportNcId(pathologyReportRequestProjection.getReportNcId());
     pathologyReportRequestDto.setPatientTestId(pathologyReportRequestProjection.getPatientTestId());
     pathologyReportRequestDto.setDepartmentId(pathologyReportRequestProjection.getDepartmentId());
     pathologyReportRequestDto.setSampleId(pathologyReportRequestProjection.getSampleId());
@@ -314,7 +314,7 @@ public class PatientTestResultService {
       patientTestReportDto.setCollectedAtStr(DateUtility.getStringFromDateTime(patientTestDetailDto.getCollectedAt(), "dd/MM/yy hh:mm a"));
       patientTestReportDto.setReceivedAtStr(DateUtility.getStringFromDateTime(patientTestDetailDto.getReceivedAt(), "dd/MM/yy hh:mm a"));
       patientTestReportDto.setFinalizedAtStr(DateUtility.getStringFromDateTime(patientTestDetailDto.getFinalizedAt(), "dd/MM/yy hh:mm a"));
-      patientTestReportDto.setReportUUID(patientTestDetailDto.getReportNcId());
+      patientTestReportDto.setReportNcId(patientTestDetailDto.getReportNcId());
     }
     if (testTemplateDto.getTemplateName().equalsIgnoreCase(ReportTemplateEnum.HEMATOLOGY.getValue())
       || testTemplateDto.getTemplateName().equalsIgnoreCase(ReportTemplateEnum.MICROBIOLOGY.getValue())) {

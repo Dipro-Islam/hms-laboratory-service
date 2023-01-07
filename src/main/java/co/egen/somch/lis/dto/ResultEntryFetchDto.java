@@ -11,7 +11,7 @@ import lombok.experimental.Accessors;
 @Accessors(chain = true)
 public class ResultEntryFetchDto {
     private String departmentId;
-    private String reportUUID;
+    private String reportNcId;
     private Integer reportGroup;
     private String patientTestDetailsId;
 

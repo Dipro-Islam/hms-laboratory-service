@@ -37,7 +37,7 @@ public class PatientTestReportDto extends PatientTestDto {
 
     private String testItemName;
 
-    private String reportUUID;
+    private String reportNcId;
 
     private String comments;
 

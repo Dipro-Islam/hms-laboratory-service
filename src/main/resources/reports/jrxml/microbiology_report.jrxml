@@ -42,7 +42,7 @@
 	<field name="finalizedAt" class="java.util.Date"/>
 	<field name="finalizedByName" class="java.lang.String"/>
 	<field name="signatory" class="java.lang.String"/>
-	<field name="reportUUID" class="java.lang.String"/>
+	<field name="reportNcId" class="java.lang.String"/>
 	<field name="testItemName" class="java.lang.String"/>
 	<field name="microbiologyResult.incubation" class="java.lang.String"/>
 	<field name="microbiologyResult.growthNoGrowthText" class="java.lang.String"/>
@@ -500,7 +500,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="SansSerif" size="8" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{reportUUID}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{reportNcId}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="17" y="153" width="33" height="18" uuid="f3b0f968-bfa3-4fa1-b1a6-f9a728df0b6f">
