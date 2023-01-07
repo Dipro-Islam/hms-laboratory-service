@@ -33,9 +33,9 @@ public class SampleCollectionController {
 
     @PostMapping("/save")
     public ResponseEntity<ApiResponse<SampleCollectionDto>> save(
-      @Valid @RequestBody List<PatientTestDetailProjection> patientTestDetailProjection) {
-        log.info("Saving sample collection", patientTestDetailProjection);
-        return apiResponseEntityFactory.saveResponse(sampleCollectionService.save(patientTestDetailProjection));
+      @Valid @RequestBody List<PatientTestDetailProjection> patientTestDetailProjectionList) {
+        log.info("Saving sample collection", patientTestDetailProjectionList);
+        return apiResponseEntityFactory.saveResponse(sampleCollectionService.save(patientTestDetailProjectionList));
     }
 
     @PutMapping()
