@@ -49,7 +49,7 @@ public class TestSampleService {
 
     public Page<TestSampleSetupDto> testSampleSetupDtoSearch(TestSampleSearchDto testSampleSearchDto, Pageable pageable) {
         Predicate predicate = TestSamplePredicate.searchTestSampleSetup(testSampleSearchDto);
-        Pageable pageable1 = PageRequest.of(testSampleSearchDto.getPage(), testSampleSearchDto.getSize(), Sort.by("id").descending());
+        Pageable pageable1 = PageRequest.of(testSampleSearchDto.getPage(), testSampleSearchDto.getSize(), Sort.by("createdDate").descending());
         return TestSampleTransformSetupService.toTestSampleDtoPage(testSampleRepository.findAll(predicate, pageable1), pageable1);
     }
 

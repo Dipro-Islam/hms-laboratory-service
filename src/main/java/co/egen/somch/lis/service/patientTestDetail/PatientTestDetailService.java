@@ -23,6 +23,7 @@ import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
+
 import javax.persistence.EntityManager;
 import java.io.InputStream;
 import java.time.LocalDateTime;
@@ -54,8 +55,11 @@ public class PatientTestDetailService {
 
     public boolean isUserHasDepartmentAccess(List<ResourceWiseAccessEnum> resourceWiseAccessEnumList,
                                              List<String> departmentIdList) {
-        return registrationSupport.getEmployeeDepartmentList(resourceWiseAccessEnumList)
-          .stream().map(EmployeeDepartmentDto::getDepartmentId).anyMatch(e -> !departmentIdList.contains(e));
+        var t = registrationSupport.getEmployeeDepartmentList(resourceWiseAccessEnumList);
+        t.forEach(e -> System.out.println(e.getDepartmentId()));
+        departmentIdList.forEach(e -> System.out.println(e));
+        return
+          t.stream().map(EmployeeDepartmentDto::getDepartmentId).anyMatch(e -> !departmentIdList.contains(e));
     }
 
     //todo no need , use searchPatientTestDetailPage
@@ -125,12 +129,13 @@ public class PatientTestDetailService {
         if (patientTestDetailSearchDto == null) {
             throw new NotFoundException("patientTestDetailReportDto cannot be empty!");
         }
-        if (isUserHasDepartmentAccess(patientTestDetailSearchDto.getResourceWiseAccessEnumList(),
+        //todo duct_tape
+        /*if (isUserHasDepartmentAccess(patientTestDetailSearchDto.getResourceWiseAccessEnumList(),
           patientTestDetailSearchDto.getDepartmentIdList())) {
             throw new IllegalArgumentException("Current user has no right access!");
-        }
+        }*/
         Pageable pageable = PageRequest.of(patientTestDetailSearchDto.getPage(),
-          patientTestDetailSearchDto.getSize(), Sort.by("id").descending());
+          patientTestDetailSearchDto.getSize(), Sort.by("createdDate").descending());
         Predicate predicate = PatientTestDetailPredicate.searchPatientTestDetail(patientTestDetailSearchDto);
 
         final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
@@ -205,10 +210,11 @@ public class PatientTestDetailService {
         if (null == patientTestDetailSearchDto) {
             throw new UserInformException("patientTestDetailSearchDto cannot be empty!");
         }
-        if (isUserHasDepartmentAccess(patientTestDetailSearchDto.getResourceWiseAccessEnumList(),
+        //todo duct_tape
+        /*if (isUserHasDepartmentAccess(patientTestDetailSearchDto.getResourceWiseAccessEnumList(),
           patientTestDetailSearchDto.getDepartmentIdList())) {
             throw new IllegalArgumentException("Current user does not have access on those resources");
-        }
+        }*/
         Predicate predicate = PatientTestDetailPredicate.searchPatientTestDetail(patientTestDetailSearchDto);
         Pageable pageable = PageRequest.of(patientTestDetailSearchDto.getPage(), patientTestDetailSearchDto.getSize(),
           Sort.by("createdDate").descending());

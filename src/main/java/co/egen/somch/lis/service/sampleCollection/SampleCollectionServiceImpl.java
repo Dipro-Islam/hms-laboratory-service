@@ -3,15 +3,7 @@ package co.egen.somch.lis.service.sampleCollection;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.lis.dto.SampleCollectionDto;
-import co.egen.somch.lis.entity.PatientTestDetail;
-import co.egen.somch.lis.entity.PatientTestResult;
-import co.egen.somch.lis.entity.QPatientTestDetail;
-import co.egen.somch.lis.entity.QSampleCollection;
-import co.egen.somch.lis.entity.QTestSample;
-import co.egen.somch.lis.entity.QTestSampleContainer;
-import co.egen.somch.lis.entity.SampleCollection;
-import co.egen.somch.lis.entity.TestSample;
-import co.egen.somch.lis.entity.TestSampleContainer;
+import co.egen.somch.lis.entity.*;
 import co.egen.somch.lis.enums.PathologyStatusEnum;
 import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.projection.PatientTestDetailForResultProjection;
@@ -264,7 +256,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
             throw new NotFoundException("sampleCollectionDto cannot be empty!");
         }
         Pageable pageable = PageRequest.of(sampleCollectionDto.getOffset(),
-          sampleCollectionDto.getSize(), Sort.by("id").descending());
+          sampleCollectionDto.getSize(), Sort.by("createdDate").descending());
         Predicate predicate = SampleCollectionPredicate.searchSampleCollection(sampleCollectionDto);
 
         final QTestSample qTestSample = QTestSample.testSample;

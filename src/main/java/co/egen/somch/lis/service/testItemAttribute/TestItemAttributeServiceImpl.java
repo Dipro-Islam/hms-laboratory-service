@@ -55,7 +55,7 @@ public class TestItemAttributeServiceImpl implements TestItemAttributeService {
   @Override
   public Page<TestItemAttributeProjection> getAllTestTestItemAttribute(GlobalTextSearchDto globalTextSearchDto, Pageable pageable) {
     Predicate predicate = TestItemAttributePredicate.searchItemAttribute(globalTextSearchDto);
-    Pageable pageable1 = PageRequest.of(globalTextSearchDto.getPage(), globalTextSearchDto.getSize(), Sort.by("id").descending());
+    Pageable pageable1 = PageRequest.of(globalTextSearchDto.getPage(), globalTextSearchDto.getSize(), Sort.by("createdDate").descending());
     final QTestItemAttribute qTestItemAttribute = QTestItemAttribute.testItemAttribute;
     final QTestItem qTestItem = QTestItem.testItem;
     final QTestItemAttributeGroup qTestItemAttributeGroup = QTestItemAttributeGroup.testItemAttributeGroup;

@@ -114,7 +114,7 @@ public class AnalyzerAttributeServiceImpl implements AnalyzerAttributeService {
         if (analyzerAttributeDto == null) {
             throw new IllegalArgumentException("analyzerAttributeDto cannot be empty!");
         }
-        Pageable pageable = PageRequest.of(analyzerAttributeDto.getPage(), analyzerAttributeDto.getSize(), Sort.by("id").descending());
+        Pageable pageable = PageRequest.of(analyzerAttributeDto.getPage(), analyzerAttributeDto.getSize(), Sort.by("createdDate").descending());
         Predicate analyzerAttributePredicate = AnalyzerAttributePredicate.searchAnalyzerAttribute(analyzerAttributeDto);
         return AnalyzerAttributeTransformService.toAnalyzerAttributeDtoPage(analyzerAttributeRepository.findAll(analyzerAttributePredicate, pageable), pageable);
     }

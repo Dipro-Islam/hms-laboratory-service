@@ -76,7 +76,7 @@ public class AnalyzerAttributeAligningServiceImpl implements AnalyzerAttributeAl
         if (analyzerAttributeAligningDto == null) {
             throw new IllegalArgumentException("analyzerAttributeAligningDto cannot be empty!");
         }
-        Pageable pageable = PageRequest.of(analyzerAttributeAligningDto.getOffset(), analyzerAttributeAligningDto.getSize(), Sort.by("id").descending());
+        Pageable pageable = PageRequest.of(analyzerAttributeAligningDto.getOffset(), analyzerAttributeAligningDto.getSize(), Sort.by("createdDate").descending());
         Predicate analyzerAttributeAligningPredicate = AnalyzerAttributeAligningPredicate.searchAnalyzerAttributeAligning(analyzerAttributeAligningDto);
 
         final QAnalyzerAttributeAligning qAnalyzerAttributeAligning = QAnalyzerAttributeAligning.analyzerAttributeAligning;

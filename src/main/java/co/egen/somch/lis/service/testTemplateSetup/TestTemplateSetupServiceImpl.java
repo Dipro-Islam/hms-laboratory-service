@@ -57,7 +57,7 @@ public class TestTemplateSetupServiceImpl implements TestTemplateSetupService {
         log.info("searchAllTestTemplateSetup");
         Predicate predicate = TestTemplatePredicate.searchTestTemplate(testTemplateSearchDto);
         log.info("get all test template search criteria : " + predicate.toString());
-        Pageable pageable1 = PageRequest.of(testTemplateSearchDto.getPage(), testTemplateSearchDto.getSize(), Sort.by("id").descending());
+        Pageable pageable1 = PageRequest.of(testTemplateSearchDto.getPage(), testTemplateSearchDto.getSize(), Sort.by("createdDate").descending());
         Page<TestTemplateDto> testTemplateDtoPage = TestTemplateSetupTransformService
                 .toTestSampleDtoPage(testTemplateRepository.findAll(predicate, pageable1), pageable);
         List<TestTemplateDto> testTemplateDtoList = testTemplateDtoPage.getContent();

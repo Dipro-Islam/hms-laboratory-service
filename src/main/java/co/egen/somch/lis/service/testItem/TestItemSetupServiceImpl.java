@@ -154,7 +154,7 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
     @Override
     public Page<TestItemDto> getAllTestItemByEnabled(TestItemSearchDto testItemSearchDto, Pageable pageable) {
         Predicate predicate = TestItemPredicateService.searchEnabledTestItem(testItemSearchDto);
-        Pageable pageable1 = PageRequest.of(testItemSearchDto.getPage(), testItemSearchDto.getSize(), Sort.by("name").ascending());
+        Pageable pageable1 = PageRequest.of(testItemSearchDto.getPage(), testItemSearchDto.getSize(), Sort.by("createdDate").descending());
         return TestItemTransformSetupService.toTestItemDtoPage(testItemRepository.findAll(predicate, pageable1), pageable1);
     }
 

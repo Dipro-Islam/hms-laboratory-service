@@ -54,7 +54,8 @@ public class TestSampleContainerSetupServiceImpl implements TestSampleContainerS
     public Page<TestSampleContainerDto> searchTestContainerSetup(TestSampleContainerSearchDto testSampleContainerSearchDto, Pageable pageable) {
       log.info("getAllTestSampleContainerSetup");
       Predicate predicate = TestSampleContainerPredicate.searchTestSampleContainerSetup(testSampleContainerSearchDto);
-      Pageable pageable1 = PageRequest.of(testSampleContainerSearchDto.getPage(), testSampleContainerSearchDto.getSize(), Sort.by("id").descending());
+      Pageable pageable1 = PageRequest.of(testSampleContainerSearchDto.getPage(), testSampleContainerSearchDto.getSize(),
+        Sort.by("createdDate").descending());
       return TestSampleContainerSetupTransformService.toTestSampleContainerPage(testSampleContainerSetupRepository.findAll(predicate, pageable1), pageable1);
     }
 

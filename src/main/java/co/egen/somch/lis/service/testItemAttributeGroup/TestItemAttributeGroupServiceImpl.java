@@ -78,7 +78,7 @@ public class TestItemAttributeGroupServiceImpl implements TestItemAttributeGroup
         Predicate predicate = TestAttributeGroupPredicate.searchTestItemAttributeGroup(globalTextSearchDto);
 
         if (Objects.nonNull(globalTextSearchDto.getPage())) {
-            Pageable pageable = PageRequest.of(globalTextSearchDto.getPage(), globalTextSearchDto.getSize(), Sort.by("id").descending());
+            Pageable pageable = PageRequest.of(globalTextSearchDto.getPage(), globalTextSearchDto.getSize(), Sort.by("createdDate").descending());
 
             Page<TestItemAttributeGroup> testItemAttributeGroupPage = testItemAttributeGroupRepository.findAll(predicate, pageable);
 
