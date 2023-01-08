@@ -1,10 +1,14 @@
 package co.egen.somch.lis.dto;
 
+import co.egen.somch.common.enums.billing_service.InvoiceCreationSource;
 import co.egen.somch.lis.request_dto.SearchDto;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
 
+import javax.persistence.Column;
+import javax.persistence.EnumType;
+import javax.persistence.Enumerated;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Date;
@@ -40,6 +44,9 @@ public class PatientTestDto extends SearchDto {
     private String invoiceId;
 
     private String invoiceNcId;
+
+    @Enumerated(EnumType.STRING)
+    private InvoiceCreationSource invoiceCreationSourceKey;
 
     private LocalDateTime invoiceDate;
     private String contactNo;

@@ -27,6 +27,7 @@ public class InvoiceTransform {
                 .admissionNcId(null)
                 .invoiceId(invoiceDto.getId())
                 .invoiceNcId(invoiceDto.getInvoiceNcId())
+                .invoiceCreationSourceKey(invoiceDto.getInvoiceCreationSource())
                 .invoiceDate(invoiceDto.getInvoiceDate())
                 .contactNo(invoiceDto.getContactNumber())
                 .doctorId(null)
