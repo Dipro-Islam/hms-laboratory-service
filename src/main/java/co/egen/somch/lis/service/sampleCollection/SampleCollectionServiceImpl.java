@@ -119,7 +119,8 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
     }
 
     patientTestDetails = patientTestDetailRepository.saveAll(patientTestDetails);
-    for (PatientTestDetail patientTestDetail : patientTestDetails) {
+    //Todo this implementation will add in result entry Page
+    /*for (PatientTestDetail patientTestDetail : patientTestDetails) {
       if (Objects.equals(patientTestDetail.getStatus(), PathologyStatusEnum.SAMPLE_COLLECTION)) {
         List<PatientTestResult> patientTestResults = PatientTestResultTransformService
           .toPatientTestResultList(new ArrayList<PatientTestResult>(),
@@ -129,7 +130,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
           patientTestResultRepository.saveAll(patientTestResults);
 
       }
-    }
+    }*/
     patientTestService.generatingUUIDForSameDepartmentReports(patientTestDetails.get(0).getPatientTestId());
     return StatusEnum.SAVE_SUCCESSFULLY.getValue();
   }
