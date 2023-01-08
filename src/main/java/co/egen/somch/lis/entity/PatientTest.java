@@ -68,7 +68,7 @@ public class PatientTest extends Auditable {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "invoice_creation_source_key")
-    private InvoiceCreationSource InvoiceCreationSourceKey;
+    private InvoiceCreationSource invoiceCreationSourceKey;
 
     @Column(name = "invoice_date")
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)

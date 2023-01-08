@@ -46,7 +46,7 @@ public class PatientTestDto extends SearchDto {
     private String invoiceNcId;
 
     @Enumerated(EnumType.STRING)
-    private InvoiceCreationSource InvoiceCreationSourceKey;
+    private InvoiceCreationSource invoiceCreationSourceKey;
 
     private LocalDateTime invoiceDate;
     private String contactNo;
