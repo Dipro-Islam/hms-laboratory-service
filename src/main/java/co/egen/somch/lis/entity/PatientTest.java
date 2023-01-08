@@ -1,19 +1,13 @@
 package co.egen.somch.lis.entity;
 
+import co.egen.somch.common.enums.billing_service.InvoiceCreationSource;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 import org.springframework.format.annotation.DateTimeFormat;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.OneToMany;
-import javax.persistence.Table;
-import javax.persistence.UniqueConstraint;
+import javax.persistence.*;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -71,6 +65,10 @@ public class PatientTest extends Auditable {
 
     @Column(name = "invoice_ncid")
     private String invoiceNcId;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "invoice_creation_source_key")
+    private InvoiceCreationSource InvoiceCreationSourceKey;
 
     @Column(name = "invoice_date")
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
