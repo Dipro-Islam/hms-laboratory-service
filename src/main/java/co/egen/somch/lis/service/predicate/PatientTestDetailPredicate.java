@@ -69,9 +69,10 @@ public class PatientTestDetailPredicate {
         if (StringUtils.isNotBlank(patientTestDetailSearchDto.getBarcode())) {
             b.and(Q_PATIENT_TEST_DETAIL.sampleCollection.barcodeUid.containsIgnoreCase(patientTestDetailSearchDto.getBarcode()));
         }
-        if (Objects.nonNull(patientTestDetailSearchDto.getFromDate()) && Objects.nonNull(patientTestDetailSearchDto.getToDate())) {
-            b.and(Q_PATIENT_TEST_DETAIL.createdDate.between(patientTestDetailSearchDto.getFromDate(), patientTestDetailSearchDto.getToDate()));
-        }
+        //todo: date from and to sending from front end is not valid 2008-01-20 23:59:5 --sending by this formate
+//        if (Objects.nonNull(patientTestDetailSearchDto.getFromDate()) && Objects.nonNull(patientTestDetailSearchDto.getToDate())) {
+//            b.and(Q_PATIENT_TEST_DETAIL.createdDate.between(patientTestDetailSearchDto.getFromDate(), patientTestDetailSearchDto.getToDate()));
+//        }
         if (Objects.nonNull(patientTestDetailSearchDto.getFromDateCollectedAt()) && Objects.nonNull(patientTestDetailSearchDto.getToDateCollectedAt())) {
             b.and(Q_PATIENT_TEST_DETAIL.collectedAt.between(patientTestDetailSearchDto.getFromDateCollectedAt(), patientTestDetailSearchDto.getToDateCollectedAt()));
         }
