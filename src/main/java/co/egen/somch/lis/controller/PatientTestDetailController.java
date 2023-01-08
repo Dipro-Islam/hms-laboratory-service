@@ -84,7 +84,6 @@ public class PatientTestDetailController extends BadRequestHandler {
                 .body(patientTestDetailService.generateBarcodeLabel(patientTestDetailProjections));
     }
 
-    //todo: not working -- causing 400 error
     @PutMapping("/update-print")
     public ResponseEntity<ApiResponse<Boolean>> updatePrintStatus(@RequestParam("patientTestDetailId") String patientTestDetailId) {
         return apiResponseEntityFactory.getResponse(patientTestDetailService.updatePrint(patientTestDetailId));
