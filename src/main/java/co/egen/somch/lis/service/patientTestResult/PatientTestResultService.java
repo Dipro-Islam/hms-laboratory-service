@@ -3,12 +3,33 @@ package co.egen.somch.lis.service.patientTestResult;
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.enums.registration_service.ReportResourceEnum;
 import co.egen.somch.common.utill.DateUtility;
-import co.egen.somch.lis.dto.*;
-import co.egen.somch.lis.entity.*;
+import co.egen.somch.lis.dto.MicrobiologyReportObjDto;
+import co.egen.somch.lis.dto.PatientTestDetailDto;
+import co.egen.somch.lis.dto.PatientTestDto;
+import co.egen.somch.lis.dto.PatientTestReportDto;
+import co.egen.somch.lis.dto.PatientTestResultDto;
+import co.egen.somch.lis.dto.PatientTestResultEntryItemDto;
+import co.egen.somch.lis.dto.PatientTestResultEntrySaveDto;
+import co.egen.somch.lis.dto.PatientTestResultPreviewReportDto;
+import co.egen.somch.lis.dto.PatientTestResultUpdateStatusDto;
+import co.egen.somch.lis.dto.ReportStatusUpdateDto;
+import co.egen.somch.lis.dto.ResultEntryFetchDto;
+import co.egen.somch.lis.dto.TestTemplateDto;
+import co.egen.somch.lis.entity.PatientTestDetail;
+import co.egen.somch.lis.entity.PatientTestResult;
+import co.egen.somch.lis.entity.QPatientTestDetail;
+import co.egen.somch.lis.entity.QPatientTestResult;
+import co.egen.somch.lis.entity.QTestItem;
+import co.egen.somch.lis.entity.QTestItemAttributeGroup;
+import co.egen.somch.lis.entity.TestItem;
 import co.egen.somch.lis.enums.PathologyStatusEnum;
 import co.egen.somch.lis.enums.ReportTemplateEnum;
 import co.egen.somch.lis.exception.NotFoundException;
-import co.egen.somch.lis.projection.*;
+import co.egen.somch.lis.projection.PathologyReportRequestProjection;
+import co.egen.somch.lis.projection.PatientTestResultEntryProjection;
+import co.egen.somch.lis.projection.PatientTestResultProjectionTwo;
+import co.egen.somch.lis.projection.QPathologyReportRequestProjection;
+import co.egen.somch.lis.projection.QPatientTestResultEntryProjection;
 import co.egen.somch.lis.proxy.support.BillingSupport;
 import co.egen.somch.lis.proxy.support.RegistrationSupport;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
@@ -28,10 +49,14 @@ import co.egen.somch.lis.utils.Utils;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
-import lombok.Builder;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import net.sf.jasperreports.engine.*;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JasperCompileManager;
+import net.sf.jasperreports.engine.JasperExportManager;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.JasperReport;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
@@ -42,7 +67,14 @@ import javax.persistence.EntityManager;
 import java.io.InputStream;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Slf4j
@@ -231,6 +263,7 @@ public class PatientTestResultService {
     return "No report found with id " + reportStatusUpdateDto.getReportNcId();
   }
 
+
   public PathologyReportRequestDto getPathologyReportRequestByPatientTestDetailId(
     PathologyReportRequestPatientTestDetailIdDto pathologyReportRequestPatientTestDetailIdDto) {
     final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
@@ -410,18 +443,14 @@ public class PatientTestResultService {
       : patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList()) {
       if (null != patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().get(0).getPatientTestDetailId())
         patientTestDetailFromDB = patientTestDetailRepository.findById(patientTestResultEntryItemDto.getPatientTestDetailId())
-          .orElseThrow(() -> new NotFoundException("Patient Test Result", "",
+          .orElseThrow(() -> new NotFoundException("Patient Test Detail ", "",
             patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().get(0).getPatientTestDetailId()));
 
       if (patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().size() > 0
         && null != patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().get(0).getItemId()) {
         testItem = testItemRepository.findById(patientTestResultEntryItemDto.getItemId()).orElse(null);
       }
-      PatientTestResult patientTestResult =
-        null != patientTestResultEntryItemDto.getId() ?
-          patientTestResultRepository.findById(patientTestResultEntryItemDto.getId()).orElseThrow(()
-            -> new NotFoundException("Patient Test Result", "", patientTestResultEntryItemDto.getId()))
-          : new PatientTestResult();
+      PatientTestResult patientTestResult = StringUtils.isNotBlank(patientTestResultEntryItemDto.getId()) ? patientTestResultRepository.findById(patientTestResultEntryItemDto.getId()).orElseThrow(() -> new NotFoundException("Patient Test Result", "", patientTestResultEntryItemDto.getId())) : new PatientTestResult();
       if (null != patientTestResultEntryItemDto.getItemId()) {
         patientTestResult.setTestItem(testItem);
         if (null != testItem.getItemId())
@@ -435,6 +464,7 @@ public class PatientTestResultService {
       patientTestResult.setAttributeName(patientTestResultEntryItemDto.getAttributeName());
       patientTestResult.setNormalRange(patientTestResultEntryItemDto.getNormalRange());
       patientTestResult.setShowInd(patientTestResultEntryItemDto.getShowInd());
+      patientTestResult.setPatientTestDetail(patientTestDetailFromDB);
       if (null == patientTestResultEntryItemDto.getId() && null != patientTestResultEntryItemDto.getPatientTestDetailId()) {
         patientTestResult.setPatientTestDetail(patientTestDetailFromDB);
       }
