@@ -21,6 +21,7 @@ public class InvoiceTransform {
                 .patientName(invoiceDto.getPatientName())
                 .genderId(invoiceDto.getGenderId())
                 .genderName(invoiceDto.getGenderName())
+                .dob(invoiceDto.getDob())
                 .prescriptionId(invoiceDto.getPrescriptionId())
                 .prescriptionNcId(invoiceDto.getPrescriptionNcId())
                 .admissionId(invoiceDto.getAdmissionId())
