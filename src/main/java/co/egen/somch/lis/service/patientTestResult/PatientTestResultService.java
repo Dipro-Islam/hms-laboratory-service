@@ -34,6 +34,7 @@ import co.egen.somch.lis.proxy.support.BillingSupport;
 import co.egen.somch.lis.proxy.support.RegistrationSupport;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
 import co.egen.somch.lis.repository.PatientTestResultRepository;
+import co.egen.somch.lis.repository.TestItemAttributeGroupRepository;
 import co.egen.somch.lis.repository.TestItemRepository;
 import co.egen.somch.lis.request_dto.PathologyReportRequestDto;
 import co.egen.somch.lis.request_dto.PathologyReportRequestPatientTestDetailIdDto;
@@ -93,6 +94,8 @@ public class PatientTestResultService {
   private final TestItemRepository testItemRepository;
   private final ReportResourceService reportResourceService;
   private final BillingSupport billingSupport;
+
+  private final TestItemAttributeGroupRepository testItemAttributeGroupRepository;
 
   public PatientTestResultDto savePatientTestResult(PatientTestResultDto patientTestResultDto) {
     PatientTestResult testItemAttributeGroup = PatientTestResultTransformService
@@ -463,6 +466,9 @@ public class PatientTestResultService {
       patientTestResult.setNormalRange(patientTestResultEntryItemDto.getNormalRange());
       patientTestResult.setShowInd(patientTestResultEntryItemDto.getShowInd());
       patientTestResult.setPatientTestDetail(patientTestDetailFromDB);
+      if (StringUtils.isBlank(patientTestResult.getTestItemAttributeGroupId()) && StringUtils.isNotBlank(patientTestResultEntryItemDto.getAttributeGroupId()))
+        patientTestResult.setTestItemAttributeGroup(testItemAttributeGroupRepository.findById(patientTestResultEntryItemDto.getAttributeGroupId()).orElse(null));
+
       if (null == patientTestResultEntryItemDto.getId() && null != patientTestResultEntryItemDto.getPatientTestDetailId()) {
         patientTestResult.setPatientTestDetail(patientTestDetailFromDB);
       }

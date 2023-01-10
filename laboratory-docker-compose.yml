@@ -9,7 +9,8 @@ services:
     ports :
       - '9021:9021'
     environment:
-      - JAVA_TOOL_OPTIONS= "-Dspring.profiles.active=dev"
+      JAVA_TOOL_OPTIONS: "-Dspring.profiles.active=dev"
+      TZ: "Asia/Dhaka"
 
   laboratory-service-qa-1:
     image: shaiful365/laboratory-service-0.0.1
@@ -19,7 +20,8 @@ services:
     ports:
       - '9021:9021'
     environment:
-      - JAVA_TOOL_OPTIONS= "-Dspring.profiles.active=qa"
+      JAVA_TOOL_OPTIONS: "-Dspring.profiles.active=qa"
+      TZ: "Asia/Dhaka"
 
   laboratory-service-stage-1:
     image: shaiful365/laboratory-service-0.0.1
