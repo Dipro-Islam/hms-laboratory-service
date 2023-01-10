@@ -14,7 +14,7 @@ public interface TestTemplateSetupService {
 
     void deleteTestTemplateSetup(String id);
 
-    Page<TestTemplateDto> searchAllTestTemplateSetup(TestTemplateSearchDto TestTemplateSearchDto, Pageable pageable);
+    Page<TestTemplateDto> searchAllTestTemplateSetup(TestTemplateSearchDto TestTemplateSearchDto);
 
     TestTemplateDto getTestTemplateSetup(String id);
 

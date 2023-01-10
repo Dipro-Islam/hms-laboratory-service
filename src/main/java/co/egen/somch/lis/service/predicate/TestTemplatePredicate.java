@@ -15,9 +15,6 @@ public class TestTemplatePredicate {
             BooleanBuilder storeBB = new BooleanBuilder();
             storeBB.or(qTestTemplate.templateName.containsIgnoreCase(testTemplateSearchDto.getGlobalSearchText()))
                     .or(qTestTemplate.reportTitle.containsIgnoreCase(testTemplateSearchDto.getGlobalSearchText()));
-//                    .or(qTestTemplate.resultEntryForm.containsIgnoreCase(testTemplateSearchDto.getGlobalSearchText()))
-//                    .or(qTestTemplate.reportPrintFile.like( testTemplateSearchDto.getGlobalSearchText()));
-
             b.and(storeBB);
         } else {
             if (null != testTemplateSearchDto.getTemplateName() && StringUtils.isNotBlank(testTemplateSearchDto.getTemplateName())) {
@@ -28,16 +25,6 @@ public class TestTemplatePredicate {
             if (null != testTemplateSearchDto.getReportTitle() && StringUtils.isNotBlank(testTemplateSearchDto.getReportTitle())) {
                 BooleanBuilder storeBB = new BooleanBuilder();
                 storeBB.and(qTestTemplate.reportTitle.containsIgnoreCase(testTemplateSearchDto.getReportTitle()));
-                b.and(storeBB);
-            }
-            if (null != testTemplateSearchDto.getResultEntryForm() && StringUtils.isNotBlank(testTemplateSearchDto.getResultEntryForm())) {
-                BooleanBuilder storeBB = new BooleanBuilder();
-//                storeBB.and(qTestTemplate.resultEntryForm.like( testTemplateSearchDto.getResultEntryForm()));
-                b.and(storeBB);
-            }
-            if (null != testTemplateSearchDto.getReportPrintFile() && StringUtils.isNotBlank(testTemplateSearchDto.getReportPrintFile())) {
-                BooleanBuilder storeBB = new BooleanBuilder();
-//                storeBB.and(qTestTemplate.reportPrintFile.like( testTemplateSearchDto.getReportPrintFile()));
                 b.and(storeBB);
             }
         }

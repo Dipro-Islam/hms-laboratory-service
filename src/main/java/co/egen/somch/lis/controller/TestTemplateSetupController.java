@@ -53,10 +53,10 @@ public class TestTemplateSetupController {
 
     @PostMapping("/search")
     ResponseEntity<ApiResponse<Page<TestTemplateDto>>> searchTestTemplateSetup(
-      @RequestBody TestTemplateSearchDto testTemplateSearchDto, Pageable pageable) {
+      @RequestBody TestTemplateSearchDto testTemplateSearchDto) {
         log.info("req to get all TestTemplate by pageable data");
         return apiResponseEntityFactory.getResponse(
-          testTemplateSetupService.searchAllTestTemplateSetup(testTemplateSearchDto, pageable));
+          testTemplateSetupService.searchAllTestTemplateSetup(testTemplateSearchDto));
     }
 
     @GetMapping("/get-all")

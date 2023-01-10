@@ -44,8 +44,4 @@ public class TestTemplateSetupTransformService {
         return testTemplateDtoList;
     }
 
-    public static Page<TestTemplateDto> toTestSampleDtoPage(Page<TestTemplate> testTemplatePage, Pageable pageable) {
-        List<TestTemplateDto> testTemplateDtoList = new ArrayList<>();
-        return new PageImpl<>(toTestTemplateDtoList(testTemplatePage.getContent(), testTemplateDtoList), pageable, testTemplatePage.getTotalElements());
-    }
 }

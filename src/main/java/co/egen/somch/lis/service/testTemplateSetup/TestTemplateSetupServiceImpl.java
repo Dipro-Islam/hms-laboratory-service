@@ -53,20 +53,17 @@ public class TestTemplateSetupServiceImpl implements TestTemplateSetupService {
     }
 
     @Override
-    public Page<TestTemplateDto> searchAllTestTemplateSetup(TestTemplateSearchDto testTemplateSearchDto, Pageable pageable) {
+    public Page<TestTemplateDto> searchAllTestTemplateSetup(TestTemplateSearchDto testTemplateSearchDto) {
         log.info("searchAllTestTemplateSetup");
         Predicate predicate = TestTemplatePredicate.searchTestTemplate(testTemplateSearchDto);
         log.info("get all test template search criteria : " + predicate.toString());
         Pageable pageable1 = PageRequest.of(testTemplateSearchDto.getPage(), testTemplateSearchDto.getSize(), Sort.by("createdDate").descending());
-        Page<TestTemplateDto> testTemplateDtoPage = TestTemplateSetupTransformService
-                .toTestSampleDtoPage(testTemplateRepository.findAll(predicate, pageable1), pageable);
-        List<TestTemplateDto> testTemplateDtoList = testTemplateDtoPage.getContent();
-        for (TestTemplateDto testTemplateDto : testTemplateDtoList) {
-            if (null != testTemplateDto.getReportTemplateEnumKey())
-                testTemplateDto.setParentName(testTemplateRepository.findById(testTemplateDto.getReportTemplateEnumKey())
-                        .orElse(new TestTemplate()).getTemplateName());
-        }
-        return new PageImpl<>(testTemplateDtoList, pageable, testTemplateDtoPage.getTotalElements());
+
+        Page<TestTemplate> testTemplatePage =testTemplateRepository.findAll(predicate, pageable1);
+
+        return new PageImpl<>(TestTemplateSetupTransformService.toTestTemplateDtoList(testTemplatePage.getContent(),new ArrayList<>()),
+          pageable1, testTemplatePage.getTotalElements());
+
     }
 
     @Override
