@@ -76,7 +76,9 @@ public class PatientTestDetailPredicate {
         if (Objects.nonNull(patientTestDetailSearchDto.getFromDateCollectedAt()) && Objects.nonNull(patientTestDetailSearchDto.getToDateCollectedAt())) {
             b.and(Q_PATIENT_TEST_DETAIL.collectedAt.between(patientTestDetailSearchDto.getFromDateCollectedAt(), patientTestDetailSearchDto.getToDateCollectedAt()));
         }
-        if (!CollectionUtils.isEmpty(patientTestDetailSearchDto.getDepartmentIdList())) {
+        if(StringUtils.isNotBlank(patientTestDetailSearchDto.getDepartmentId())) {
+            b.and(Q_PATIENT_TEST_DETAIL.departmentId.eq(patientTestDetailSearchDto.getDepartmentId()));
+        } else if(!CollectionUtils.isEmpty(patientTestDetailSearchDto.getDepartmentIdList())) {
             b.and(Q_PATIENT_TEST_DETAIL.departmentId.in(patientTestDetailSearchDto.getDepartmentIdList()));
         }
         return b;
