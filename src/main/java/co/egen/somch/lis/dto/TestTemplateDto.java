@@ -2,11 +2,14 @@ package co.egen.somch.lis.dto;
 
 import co.egen.somch.lis.entity.PatientTestResult;
 import co.egen.somch.lis.entity.TestItem;
+import co.egen.somch.lis.enums.ReportTemplateEnum;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 
+import javax.persistence.EnumType;
+import javax.persistence.Enumerated;
 import java.util.List;
 
 @Data
@@ -24,7 +27,8 @@ public class TestTemplateDto {
     private String testMethod;
     private String interpretation;
     private String reportComment;
-    private String reportTemplateEnumKey;
+    @Enumerated(EnumType.STRING)
+    private ReportTemplateEnum reportTemplateEnumKey;
     private String parentName;
     private List<TestItemDto> testItemList;
     private List<PatientTestResultDto> patientTestResultList;
