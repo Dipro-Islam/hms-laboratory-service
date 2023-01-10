@@ -7,7 +7,8 @@ public enum ReportTemplateEnum {
     BIOCHEMISTRY("Biochemistry"),
     IMMUNOLOGY("Immunology"),
     MICROBIOLOGY("Microbiology"),
-    BLOOD_BANK("Blood Bank");
+    BLOOD_BANK("Blood Bank"),
+    HISTOPATHOLOGY("Histopathology");
 
     private final String value;
 

@@ -1,5 +1,6 @@
 package co.egen.somch.lis.entity;
 
+import co.egen.somch.lis.enums.ReportTemplateEnum;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
@@ -7,6 +8,8 @@ import org.hibernate.annotations.GenericGenerator;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.EnumType;
+import javax.persistence.Enumerated;
 import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
@@ -37,8 +40,9 @@ public class TestTemplate extends Auditable  {
     @Column(name = "report_title")
     private String reportTitle;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "report_template_enum_key", nullable = false)
-    private String reportTemplateEnumKey; // this is ReportTemplateEnum=>key
+    private ReportTemplateEnum reportTemplateEnumKey; // this is ReportTemplateEnum=>key
 
     @OneToMany(mappedBy = "testTemplate", fetch = FetchType.LAZY)
     private List<TestItem> testItemList;
