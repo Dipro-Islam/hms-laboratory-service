@@ -15,6 +15,7 @@ public class PatientTestResultEntryItemDto {
     private String id;
     private String itemId;
     private String attributeGroupName;
+    private String attributeGroupId;
     private String attributeName;
     private String unit;
     private String normalRange;
