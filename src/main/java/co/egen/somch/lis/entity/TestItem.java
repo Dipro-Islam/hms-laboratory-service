@@ -1,5 +1,6 @@
 package co.egen.somch.lis.entity;
 
+import co.egen.somch.lis.enums.ReportTemplateEnum;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
@@ -7,6 +8,8 @@ import org.hibernate.annotations.GenericGenerator;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.EnumType;
+import javax.persistence.Enumerated;
 import javax.persistence.FetchType;
 import javax.persistence.ForeignKey;
 import javax.persistence.GeneratedValue;
@@ -75,8 +78,9 @@ public class TestItem extends Auditable {
     @Column(name = "test_template_name")
     private String testTemplateName;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "report_template_enum_key")
-    private String reportTemplateEnumKey;
+    private ReportTemplateEnum reportTemplateEnumKey;
 
     @Column(name = "normal_report_time")
     private Integer normalReportTime;
@@ -96,9 +100,6 @@ public class TestItem extends Auditable {
     @Column(name = "blood_bank_ind")
     private Integer bloodBankInd;
 
-    @Column(name = "sub_template_id")
-    private String subTemplateId;
-
     @OneToMany(mappedBy = "testItem", fetch = FetchType.LAZY)
     private List<TestItemAttribute> testItemAttributeList;
 
@@ -108,6 +109,7 @@ public class TestItem extends Auditable {
     @OneToMany(mappedBy = "testItem", fetch = FetchType.LAZY)
     private List<PatientTestResult> patientTestResultList;
 
+    //todo remove use from radiology
     @OneToMany(mappedBy = "testItem", fetch = FetchType.LAZY)
     private List<ReportTemplate> reportTemplateList;
 

@@ -28,17 +28,16 @@ public class TestUUIDGenerateHelperProjection {
 
     private String uniqueId;
 
-    private String subTemplateId;
+    private String templateId;
 
     @QueryProjection
-    public TestUUIDGenerateHelperProjection(String patientTestDetailId, String departmentId, String testTemplateId, String sampleId, String patientTestId, Integer reportGroup, String uniqueId, String subTemplateId) {
+    public TestUUIDGenerateHelperProjection(String patientTestDetailId, String departmentId, String sampleId, String patientTestId, Integer reportGroup, String uniqueId, String templateId) {
         this.patientTestDetailId = patientTestDetailId;
         this.departmentId = departmentId;
-        this.testTemplateId = testTemplateId;
         this.sampleId = sampleId;
         this.patientTestId = patientTestId;
         this.reportGroup = reportGroup;
         this.uniqueId = uniqueId;
-        this.subTemplateId = subTemplateId;
+        this.templateId = templateId;
     }
 }

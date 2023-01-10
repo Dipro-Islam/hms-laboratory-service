@@ -55,8 +55,7 @@ public class TestItemTransformSetupService {
       .setLaboratoryInd(testItemDto.getLaboratoryInd())
       .setPathologyInd(testItemDto.getPathologyInd())
       .setBloodBankInd(testItemDto.getBloodBankInd())
-      .setUrgentReportTime(testItemDto.getUrgentReportTime())
-      .setSubTemplateId(testItemDto.getSubTemplateId());
+      .setUrgentReportTime(testItemDto.getUrgentReportTime());
   }
 
   public static TestItemDtoForPrescription toTestDetailForPrescriptionDto(TestItem testItem, TestItemDtoForPrescription testItemDtoForPrescription) {

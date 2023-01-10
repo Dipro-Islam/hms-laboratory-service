@@ -10,21 +10,19 @@ public class PathologyReportRequestProjection {
     private String patientTestId;
     private String departmentId;
     private String sampleId;
-    private String testTemplateId;
+    private String templateId;
     private Integer reportGroup;
     private String reportNcId;
 
-    private String subTemplateId;
 
     @QueryProjection
-    public PathologyReportRequestProjection(String patientTestId, String departmentId, String sampleId, String testTemplateId, Integer reportGroup, String reportNcId, String subTemplateId) {
+    public PathologyReportRequestProjection(String patientTestId, String departmentId, String sampleId, String templateId, Integer reportGroup, String reportNcId) {
         this.patientTestId = patientTestId;
         this.departmentId = departmentId;
         this.sampleId = sampleId;
-        this.testTemplateId = testTemplateId;
+        this.templateId = templateId;
         this.reportGroup = reportGroup;
         this.reportNcId = reportNcId;
-        this.subTemplateId = subTemplateId;
     }
 
 }
