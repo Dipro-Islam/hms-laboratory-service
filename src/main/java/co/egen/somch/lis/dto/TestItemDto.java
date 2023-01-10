@@ -25,10 +25,13 @@ public class TestItemDto {
     private String departmentName;
     private TestSampleDto testSampleDto;
     private String sampleId;
+    private String sampleName;
     private TestSampleContainerDto testSampleContainerDto;
     private String sampleContainerId;
+    private String sampleContainerName;
     private TestTemplateDto testTemplateDto;
     private String testTemplateId;
+    private String testTemplateName;
     private Integer normalReportTime;
     private Integer urgentReportTime;
     private Boolean enabled;

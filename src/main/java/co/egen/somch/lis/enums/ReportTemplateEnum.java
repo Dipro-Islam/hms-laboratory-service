@@ -2,6 +2,11 @@ package co.egen.somch.lis.enums;
 
 public enum ReportTemplateEnum {
 
+    // HEMATOLOGY
+    // BIOCHEMISTRY   SEROLOGY
+    // MICROBIOLOGY
+    // BLOOD_BANK
+    // IMMUNOLOGY ?
     HEMATOLOGY("Hematology"),
     SEROLOGY("Serology"),
     BIOCHEMISTRY("Biochemistry"),

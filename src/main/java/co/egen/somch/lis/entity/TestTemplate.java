@@ -24,6 +24,7 @@ import java.util.List;
 @Data
 @NoArgsConstructor
 @Accessors(chain = true)
+// Similar TestItem is one TestTemplate to print together in one report
 public class TestTemplate extends Auditable  {
 
     @Id
