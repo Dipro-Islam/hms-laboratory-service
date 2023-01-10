@@ -12,5 +12,6 @@ public interface TestTemplateRepository extends JpaRepository<TestTemplate, Stri
         QuerydslPredicateExecutor<TestTemplate> {
 
     Optional<TestTemplate> findByTemplateName(String name);
+    Optional<TestTemplate> findByReportTemplateEnumKey(String name);
 
 }

@@ -1,5 +1,6 @@
 package co.egen.somch.lis.dto;
 
+import co.egen.somch.lis.enums.ReportTemplateEnum;
 import co.egen.somch.lis.request_dto.SearchDto;
 import lombok.AllArgsConstructor;
 import lombok.Data;

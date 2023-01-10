@@ -280,8 +280,7 @@ public class PatientTestResultService {
             qTestItem.sampleId,
             qTestItem.testTemplateId,
             qTestItem.reportGroup,
-            qPatientTestDetail.reportNcId,
-            qTestItem.subTemplateId
+            qPatientTestDetail.reportNcId
           )
         ).from(qPatientTestDetail)
         .leftJoin(qTestItem).on(qPatientTestDetail.testItemId.eq(qTestItem.id))
@@ -292,8 +291,7 @@ public class PatientTestResultService {
     pathologyReportRequestDto.setDepartmentId(pathologyReportRequestProjection.getDepartmentId());
     pathologyReportRequestDto.setSampleId(pathologyReportRequestProjection.getSampleId());
     pathologyReportRequestDto.setReportGroup(pathologyReportRequestProjection.getReportGroup());
-    pathologyReportRequestDto.setTestTemplateId(pathologyReportRequestProjection.getTestTemplateId());
-    pathologyReportRequestDto.setSubTemplateId(pathologyReportRequestProjection.getSubTemplateId());
+    pathologyReportRequestDto.setTestTemplateId(pathologyReportRequestProjection.getTemplateId());
     pathologyReportRequestDto.setIslogo(pathologyReportRequestPatientTestDetailIdDto.isIslogo());
     return pathologyReportRequestDto;
   }

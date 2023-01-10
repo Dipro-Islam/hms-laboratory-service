@@ -6,6 +6,8 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 
+import javax.persistence.EnumType;
+import javax.persistence.Enumerated;
 import java.util.List;
 
 @Data
@@ -35,7 +37,8 @@ public class TestItemDto {
     private Integer pathologyInd;
     private Integer bloodBankInd;
     private String subTemplateId;
-    private ReportTemplateEnum templateName;
+    @Enumerated(EnumType.STRING)
+    private ReportTemplateEnum reportTemplateEnumKey;
     private List<TestItemAttributeDto> testItemAttributeDtoList;
     private List<AnalyzerAttributeAligningDto> analyzerAttributeAligningDtoList;
     private List<PatientTestDetailDto> patientTestDetailDtoList;

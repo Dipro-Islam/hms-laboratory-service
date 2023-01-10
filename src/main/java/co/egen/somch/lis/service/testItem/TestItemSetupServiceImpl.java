@@ -47,18 +47,22 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
     public TestItemDto saveTestItemSetup(TestItemDto testItemDto) {
         TestItem testItem = TestItemTransformSetupService.toTestItem(new TestItem(), testItemDto);
         TestTemplate testTemplate = testTemplateRepository.findById(testItemDto.getSubTemplateId())
-                .orElseThrow(() -> new NotFoundException("Template", "Template Name", testItemDto.getTemplateName()));
+                .orElseThrow(() -> new NotFoundException("Template", "Template Name", testItemDto.getReportTemplateEnumKey()));
         testItem.setTestTemplate(testTemplate);
         testItem.setTestTemplateId(testTemplate.getId());
+        testItem.setTestTemplateName(testItemDto.getSubTemplateId());
+        testItem.setReportTemplateEnumKey(testItemDto.getReportTemplateEnumKey());
         return TestItemTransformSetupService.toTestItemDto(testItemRepository.save(testItem), new TestItemDto());
     }
 
     @Override
     public TestItemDto updateTestItemSetup(TestItemDto testItemDto) {
         TestItem testItem = testItemRepository.save(TestItemTransformSetupService.toTestItem(new TestItem(), testItemDto));
-        TestTemplate testTemplate = testTemplateRepository.findByTemplateName(testItemDto.getTemplateName().getValue()).orElseThrow(() -> new NotFoundException("Template", "Template Name", testItemDto.getTemplateName()));
+        TestTemplate testTemplate = testTemplateRepository.findByTemplateName(testItemDto.getSubTemplateId())
+                .orElseThrow(() -> new NotFoundException("Template", "Template Id", testItemDto.getTestTemplateId()));
         testItem.setTestTemplate(testTemplate);
         testItem.setTestTemplateId(testTemplate.getId());
+        testItem.setReportTemplateEnumKey(testItemDto.getReportTemplateEnumKey());
         return TestItemTransformSetupService.toTestItemDto(testItemRepository.save(testItem), new TestItemDto());
     }
 
@@ -100,7 +104,7 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
                 qTestItem.pathologyInd,
                 qTestItem.laboratoryInd,
                 qTestItem.bloodBankInd,
-                qTestItem.subTemplateId,
+                qTestItem.testTemplateId,
                 qTestSample.sampleName,
                 qTestTemplate.templateName,
                 qTestSampleContainer.sampleContainerName
@@ -142,7 +146,7 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
                 qTestItem.pathologyInd,
                 qTestItem.laboratoryInd,
                 qTestItem.bloodBankInd,
-                qTestItem.subTemplateId,
+                qTestItem.testTemplateId,
                 qTestSample.sampleName,
                 qTestTemplate.templateName,
                 qTestSampleContainer.sampleContainerName
@@ -187,7 +191,7 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
                 qTestItem.pathologyInd,
                 qTestItem.laboratoryInd,
                 qTestItem.bloodBankInd,
-                qTestItem.subTemplateId,
+                qTestItem.testTemplateId,
                 qTestSample.sampleName,
                 qTestTemplate.templateName,
                 qTestSampleContainer.sampleContainerName
@@ -222,7 +226,7 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
                         qTestItem.pathologyInd,
                         qTestItem.laboratoryInd,
                         qTestItem.bloodBankInd,
-                        qTestItem.subTemplateId,
+                        qTestItem.reportTemplateEnumKey.stringValue(),
                         qTestSample.sampleName,
                         qTestTemplate.templateName,
                         qTestSampleContainer.sampleContainerName
