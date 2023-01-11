@@ -1,9 +1,14 @@
 package co.egen.somch.lis.service.testItem;
 
 import co.egen.somch.common.enums.billing_service.LisDepartmentEnum;
-import co.egen.somch.lis.dto.*;
+import co.egen.somch.lis.dto.TestDetailBillingRequestDto;
+import co.egen.somch.lis.dto.TestDetailForBillingDto;
+import co.egen.somch.lis.dto.TestDetailSearchDto;
+import co.egen.somch.lis.dto.TestItemDto;
 import co.egen.somch.lis.dto.TestItemDtoForPrescription;
-import co.egen.somch.lis.entity.*;
+import co.egen.somch.lis.dto.TestItemSearchDto;
+import co.egen.somch.lis.entity.QTestItem;
+import co.egen.somch.lis.entity.TestItem;
 import co.egen.somch.lis.repository.TestItemRepository;
 import co.egen.somch.lis.repository.TestTemplateRepository;
 import co.egen.somch.lis.service.predicate.TestItemPredicateService;
@@ -174,25 +179,16 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
 
     @Override
     public boolean isAlreadyItemExistByItemName(String itemName) {
-        if (testItemRepository.findByNameEqualsIgnoreCase(itemName).isPresent()) {
-            return true;
-        }
-        return false;
+        return testItemRepository.findByNameEqualsIgnoreCase(itemName).isPresent();
     }
 
     @Override
     public boolean isAlreadyItemExistByItemCode(String itemCode) {
-        if (testItemRepository.findByCodeEqualsIgnoreCase(itemCode).isPresent()) {
-            return true;
-        }
-        return false;
+        return testItemRepository.findByCodeEqualsIgnoreCase(itemCode).isPresent();
     }
 
     @Override
     public boolean isAlreadyItemExistByItemNameAndItemCode(String itemName, String itemCode) {
-        if (testItemRepository.findByNameAndCodeEqualsIgnoreCase(itemName, itemCode).isPresent()) {
-            return true;
-        }
-        return false;
+        return testItemRepository.findByNameAndCodeEqualsIgnoreCase(itemName, itemCode).isPresent();
     }
 }
