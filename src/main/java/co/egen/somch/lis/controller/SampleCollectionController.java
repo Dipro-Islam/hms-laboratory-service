@@ -46,12 +46,6 @@ public class SampleCollectionController {
                 sampleCollectionService.update(sampleCollectionDto));
     }
 
-    @DeleteMapping()
-    public ResponseEntity<ApiResponse<Object>> delete(@RequestParam("id") String id) {
-        sampleCollectionService.delete(id);
-        return apiResponseEntityFactory.deleteResponse();
-    }
-
     @GetMapping()
     public ResponseEntity<ApiResponse<SampleCollectionDto>> getById(@RequestParam("id") String id) {
         return apiResponseEntityFactory.getResponse(sampleCollectionService.getById(id));

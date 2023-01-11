@@ -18,8 +18,7 @@ public class PatientTestResultTransformService {
     public static PatientTestResult toPatientTestResult(PatientTestResult patientTestResult, PatientTestResultDto patientTestResultDto) {
         return patientTestResult.setId(patientTestResultDto.getId())
                 .setTestResult(patientTestResultDto.getTestResult())
-                .setPathinvoicedtlId(patientTestResultDto.getPathinvoicedtlId())
-                .setInvoicedtlId(patientTestResultDto.getInvoicedtlId())
+                   .setInvoicedtlId(patientTestResultDto.getInvoicedtlId())
                 .setLabId(patientTestResultDto.getLabId())
                 .setItemId(patientTestResultDto.getItemId())
                 .setAnalyzerId(patientTestResultDto.getAnalyzerId())
@@ -47,8 +46,6 @@ public class PatientTestResultTransformService {
                 .setResultType(patientTestResultDto.getResultType())
                 .setMachineInt(patientTestResultDto.getMachineInt())
                 .setMachineValArrived(patientTestResultDto.getMachineValArrived())
-                .setMacResArrOn(patientTestResultDto.getMacResArrOn())
-                .setMacResDone(patientTestResultDto.getMacResDone())
                 .setOriginalResult(patientTestResultDto.getOriginalResult())
                 .setRepeatQty(patientTestResultDto.getRepeatQty());
     }
@@ -56,7 +53,7 @@ public class PatientTestResultTransformService {
     public static PatientTestResultDto toPatientTestResultDto(PatientTestResult patientTestResult, PatientTestResultDto patientTestResultDto) {
         return patientTestResultDto.setId(patientTestResult.getId())
                 .setTestResult(patientTestResult.getTestResult())
-                .setPathinvoicedtlId(patientTestResult.getPathinvoicedtlId())
+
                 .setInvoicedtlId(patientTestResult.getInvoicedtlId())
                 .setLabId(patientTestResult.getLabId())
                 .setItemId(patientTestResult.getItemId())
@@ -84,8 +81,6 @@ public class PatientTestResultTransformService {
                 .setResultType(patientTestResult.getResultType())
                 .setMachineInt(patientTestResult.getMachineInt())
                 .setMachineValArrived(patientTestResult.getMachineValArrived())
-                .setMacResArrOn(patientTestResult.getMacResArrOn())
-                .setMacResDone(patientTestResult.getMacResDone())
                 .setOriginalResult(patientTestResult.getOriginalResult())
                 .setRepeatQty(patientTestResult.getRepeatQty());
     }

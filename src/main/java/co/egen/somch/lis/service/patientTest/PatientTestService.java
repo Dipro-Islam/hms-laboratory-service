@@ -372,40 +372,41 @@ public class PatientTestService {
       patientTestJPAQuery.select(new QTestUUIDGenerateHelperProjection(
         qPatientTestDetail.id,
         qPatientTestDetail.departmentId,
-        qTestItem.sampleId,
         qPatientTestDetail.patientTestId,
-        qTestItem.reportGroup,
         qPatientTestDetail.reportNcId,
+        qTestItem.id,
+        qTestItem.sampleId,
+        qTestItem.reportGroup,
         qTestItem.testTemplateId
       )).fetch();
     var groupOnePatientTestDetails = testUUIDGenerateHelperProjections.stream()
-      .filter(testUUIDGenerateHelperProjection -> null != testUUIDGenerateHelperProjection.getReportGroup()
-        && testUUIDGenerateHelperProjection.getReportGroup().equals(true))
+      .filter(testUUIDGenerateHelperProjection -> null != testUUIDGenerateHelperProjection.getTestItemReportGroup()
+        && testUUIDGenerateHelperProjection.getTestItemReportGroup().equals(true))
       .collect(Collectors.toList());
     var groupZeroPatientTestDetailsIds = testUUIDGenerateHelperProjections.stream()
-      .filter(testUUIDGenerateHelperProjection -> testUUIDGenerateHelperProjection.getReportGroup() == null
-        || testUUIDGenerateHelperProjection.getReportGroup().equals(false))
+      .filter(testUUIDGenerateHelperProjection -> testUUIDGenerateHelperProjection.getTestItemReportGroup() == null
+        || testUUIDGenerateHelperProjection.getTestItemReportGroup().equals(false))
       .map(TestUUIDGenerateHelperProjection::getPatientTestDetailId)
       .collect(Collectors.toList());
 
     var uniquePatientTestResult = groupOnePatientTestDetails.stream()
-      .filter(Utils.distinctByKeys(TestUUIDGenerateHelperProjection::getDepartmentId, TestUUIDGenerateHelperProjection::getTestTemplateId,
-        TestUUIDGenerateHelperProjection::getReportGroup, TestUUIDGenerateHelperProjection::getSampleId,
-        TestUUIDGenerateHelperProjection::getPatientTestId, TestUUIDGenerateHelperProjection::getTestTemplateId))
+      .filter(Utils.distinctByKeys(TestUUIDGenerateHelperProjection::getPatientTestDetailDepartmentId, TestUUIDGenerateHelperProjection::getTestItemTestTemplateId,
+        TestUUIDGenerateHelperProjection::getTestItemReportGroup, TestUUIDGenerateHelperProjection::getTestItemSampleId,
+        TestUUIDGenerateHelperProjection::getPatientTestDetailId, TestUUIDGenerateHelperProjection::getTestItemTestTemplateId))
       .collect(Collectors.toList());
 
     for (var testUUIDGenerateHelperProjection : uniquePatientTestResult) {
       List<String> ids = new ArrayList<>();
       String uuid = StringUtils.EMPTY;
       for (TestUUIDGenerateHelperProjection testUUIDGenerateHelperProjection1 : groupOnePatientTestDetails) {
-        if (testUUIDGenerateHelperProjection.getDepartmentId().equalsIgnoreCase(testUUIDGenerateHelperProjection1.getDepartmentId()) &&
-          testUUIDGenerateHelperProjection.getTestTemplateId().equalsIgnoreCase(testUUIDGenerateHelperProjection1.getTestTemplateId()) &&
-          testUUIDGenerateHelperProjection.getSampleId().equalsIgnoreCase(testUUIDGenerateHelperProjection1.getSampleId()) &&
-          testUUIDGenerateHelperProjection.getPatientTestId().equalsIgnoreCase(testUUIDGenerateHelperProjection1.getPatientTestId()) &&
-          testUUIDGenerateHelperProjection.getReportGroup().equals(testUUIDGenerateHelperProjection1.getReportGroup()) &&
-          testUUIDGenerateHelperProjection.getTestTemplateId().equals(testUUIDGenerateHelperProjection1.getTestTemplateId())) {
-          if (StringUtils.isNotBlank(uuid) && StringUtils.isNotBlank(testUUIDGenerateHelperProjection1.getUniqueId())) {
-            uuid = testUUIDGenerateHelperProjection1.getUniqueId();
+        if (testUUIDGenerateHelperProjection.getPatientTestDetailDepartmentId().equalsIgnoreCase(testUUIDGenerateHelperProjection1.getPatientTestDetailDepartmentId()) &&
+          testUUIDGenerateHelperProjection.getTestItemTestTemplateId().equalsIgnoreCase(testUUIDGenerateHelperProjection1.getTestItemTestTemplateId()) &&
+          testUUIDGenerateHelperProjection.getTestItemSampleId().equalsIgnoreCase(testUUIDGenerateHelperProjection1.getTestItemSampleId()) &&
+          testUUIDGenerateHelperProjection.getPatientTestDetailId().equalsIgnoreCase(testUUIDGenerateHelperProjection1.getPatientTestDetailId()) &&
+          testUUIDGenerateHelperProjection.getTestItemReportGroup().equals(testUUIDGenerateHelperProjection1.getTestItemReportGroup()) &&
+          testUUIDGenerateHelperProjection.getTestItemTestTemplateId().equals(testUUIDGenerateHelperProjection1.getTestItemTestTemplateId())) {
+          if (StringUtils.isNotBlank(uuid) && StringUtils.isNotBlank(testUUIDGenerateHelperProjection1.getPatientTestDetailReportNcId())) {
+            uuid = testUUIDGenerateHelperProjection1.getPatientTestDetailReportNcId();
           } else if (StringUtils.isBlank(uuid)) {
             uuid = reportIdGenerator();
           }

@@ -17,29 +17,25 @@ import lombok.experimental.Accessors;
 public class TestUUIDGenerateHelperProjection {
 
     private String patientTestDetailId;
-    private String departmentId;
-
-    private String testTemplateId;
-
-    private String sampleId;
-
-    private String patientTestId;
-
-    private Boolean reportGroup;
-
-    private String uniqueId;
-
-    private String templateId;
+    private String patientTestDetailDepartmentId;
+    private String patientTestDetailPatientTestId;
+    private String patientTestDetailReportNcId;
+    private String testItemId;
+    private String testItemSampleId;
+    private Boolean testItemReportGroup;
+    private String testItemTestTemplateId;
 
     @QueryProjection
-    public TestUUIDGenerateHelperProjection(String patientTestDetailId, String departmentId, String sampleId,
-                                            String patientTestId, Boolean reportGroup, String uniqueId, String templateId) {
+    public TestUUIDGenerateHelperProjection(String patientTestDetailId, String patientTestDetailDepartmentId,
+                                            String patientTestDetailPatientTestId, String patientTestDetailReportNcId,
+                                            String testItemId, String testItemSampleId, Boolean testItemReportGroup, String testItemTestTemplateId) {
         this.patientTestDetailId = patientTestDetailId;
-        this.departmentId = departmentId;
-        this.sampleId = sampleId;
-        this.patientTestId = patientTestId;
-        this.reportGroup = reportGroup;
-        this.uniqueId = uniqueId;
-        this.templateId = templateId;
+        this.patientTestDetailDepartmentId = patientTestDetailDepartmentId;
+        this.patientTestDetailPatientTestId = patientTestDetailPatientTestId;
+        this.patientTestDetailReportNcId = patientTestDetailReportNcId;
+        this.testItemId = testItemId;
+        this.testItemSampleId = testItemSampleId;
+        this.testItemReportGroup = testItemReportGroup;
+        this.testItemTestTemplateId = testItemTestTemplateId;
     }
 }
