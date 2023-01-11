@@ -190,10 +190,6 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
     return SampleCollectionTransformService.toSampleCollectionDto(new SampleCollectionDto(), sampleCollectionAtomicReference.get());
   }
 
-  @Override
-  public void delete(String id) {
-    sampleCollectionRepository.deleteById(id);
-  }
 
   @Override
   public SampleCollectionDto getById(String id) {

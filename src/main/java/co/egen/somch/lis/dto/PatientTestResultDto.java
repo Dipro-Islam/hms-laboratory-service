@@ -45,13 +45,9 @@ public class PatientTestResultDto {
     private Integer resultType;
     private Integer machineInt;
     private Integer machineValArrived;
-    private Instant macResArrOn;
-    private String macResDone;
     private String originalResult;
     private String factorValue;
     private Integer groupSerialNo;
-    private String stampId;
-    private String analyzerdtlId;
     private Integer repeatRequestInd;
     private Integer repeatDoneInd;
     private Double repeatQty;

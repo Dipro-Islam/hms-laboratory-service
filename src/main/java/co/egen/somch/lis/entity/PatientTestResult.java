@@ -23,8 +23,6 @@ public class PatientTestResult extends Auditable {
     @Column(name = "test_result")
     private String testResult;
 
-    @Column(name = "pathinvoicedtl_id")
-    private String pathinvoicedtlId;
 
     @Column(name = "invoice_id")
     private String invoiceId;
@@ -122,12 +120,6 @@ public class PatientTestResult extends Auditable {
     @Column(name = "machine_val_arrived")
     private Integer machineValArrived;
 
-    @Column(name = "mac_res_arr_on")
-    private Instant macResArrOn;
-
-    @Column(name = "mac_res_done")
-    private String macResDone;
-
     @Column(name = "original_result")
     private String originalResult;
 
@@ -137,8 +129,6 @@ public class PatientTestResult extends Auditable {
     @Column(name = "attribute_group_serial_no")
     private Integer attributeGroupSerialNo;
 
-    @Column(name = "stamp_id")
-    private String stampId;
 
     @Column(name = "repeat_request_ind")
     private Integer repeatRequestInd;
