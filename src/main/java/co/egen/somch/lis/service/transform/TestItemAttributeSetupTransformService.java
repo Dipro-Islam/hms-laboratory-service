@@ -40,7 +40,8 @@ public class TestItemAttributeSetupTransformService {
                 .setAttributeSerialNo(testItemAttributeDto.getAttributeSerialNo())
                 .setAttributeName(testItemAttributeDto.getAttributeName())
                 .setAttributeGroupSerialNo(testItemAttributeDto.getAttributeGroupSerialNo())
-                .setTestItemAttributeGroup(StringUtils.isNotBlank(testItemAttributeDto.getAttributeGroupId()) ? new TestItemAttributeGroup().setId(testItemAttributeDto.getAttributeGroupId()) : null)
+                .setTestItemAttributeGroup(StringUtils.isNotBlank(testItemAttributeDto.getTestItemAttributeGroupId()) ?
+                        new TestItemAttributeGroup().setId(testItemAttributeDto.getTestItemAttributeGroupId()) : null)
                 .setDefaultValue(testItemAttributeDto.getDefaultValue())
                 .setResultUnit(testItemAttributeDto.getResultUnit())
                 .setMeasurementUnit(testItemAttributeDto.getMeasurementUnit())
