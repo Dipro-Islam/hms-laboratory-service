@@ -168,7 +168,7 @@ public class PatientTestService {
         qPatientTestDetail.invoiceDetailId,
         qPatientTestDetail.testItemId,
         qTestItemAttribute.attributeGroupSerialNo,
-        qTestItemAttribute.attributeGroupId,
+        qTestItemAttribute.testItemAttributeGroupId,
         qTestItemAttribute.attributeName,
         qTestItemAttribute.resultUnit,
         qTestItemAttributeGroup.id,
@@ -204,7 +204,7 @@ public class PatientTestService {
     booleanBuilder.and(qTestItem.sampleId.eq(pathologyReportRequestDto.getSampleId()));
     booleanBuilder.and(qTestItem.testTemplateId.eq(pathologyReportRequestDto.getTestTemplateId()));
     booleanBuilder.and(qTestItem.reportGroup.eq(pathologyReportRequestDto.getReportGroup()));
-    booleanBuilder.and(qPatientTestResult.showInd.eq(1));
+    booleanBuilder.and(qPatientTestResult.showInd.eq(true));
     booleanBuilder.and(qPatientTestResult.result.isNotNull());
 
     final JPAQuery<PatientTest> patientTestJPAQuery = new JPAQuery<>(entityManager);
@@ -268,7 +268,7 @@ public class PatientTestService {
     BooleanBuilder booleanBuilder = new BooleanBuilder();
     booleanBuilder.and(qPatientTestDetail.reportNcId.eq(pathologyReportRequestDto.getReportNcId()));
     booleanBuilder.and(qTestItem.reportGroup.eq(pathologyReportRequestDto.getReportGroup()));
-    booleanBuilder.and(qPatientTestResult.showInd.eq(1));
+    booleanBuilder.and(qPatientTestResult.showInd.eq(true));
     booleanBuilder.and(qPatientTestResult.result.isNotNull());
     final JPAQuery<PatientTest> patientTestJPAQuery = new JPAQuery<>(entityManager);
     patientTestJPAQuery.from(qPatientTest)
@@ -319,7 +319,7 @@ public class PatientTestService {
     BooleanBuilder booleanBuilder = new BooleanBuilder();
     booleanBuilder.and(qPatientTestDetail.reportNcId.eq(pathologyReportRequestDto.getReportNcId()));
     booleanBuilder.and(qTestItem.reportGroup.eq(pathologyReportRequestDto.getReportGroup()));
-    booleanBuilder.and(qPatientTestResult.showInd.eq(1));
+    booleanBuilder.and(qPatientTestResult.showInd.eq(true));
     final JPAQuery<PatientTest> patientTestJPAQuery = new JPAQuery<>(entityManager);
     patientTestJPAQuery.from(qPatientTest)
       .join(qPatientTest.patientTestDetailList, qPatientTestDetail)
@@ -380,11 +380,11 @@ public class PatientTestService {
       )).fetch();
     var groupOnePatientTestDetails = testUUIDGenerateHelperProjections.stream()
       .filter(testUUIDGenerateHelperProjection -> null != testUUIDGenerateHelperProjection.getReportGroup()
-        && testUUIDGenerateHelperProjection.getReportGroup() == 1)
+        && testUUIDGenerateHelperProjection.getReportGroup().equals(true))
       .collect(Collectors.toList());
     var groupZeroPatientTestDetailsIds = testUUIDGenerateHelperProjections.stream()
       .filter(testUUIDGenerateHelperProjection -> testUUIDGenerateHelperProjection.getReportGroup() == null
-        || testUUIDGenerateHelperProjection.getReportGroup() == 0)
+        || testUUIDGenerateHelperProjection.getReportGroup().equals(false))
       .map(TestUUIDGenerateHelperProjection::getPatientTestDetailId)
       .collect(Collectors.toList());
 

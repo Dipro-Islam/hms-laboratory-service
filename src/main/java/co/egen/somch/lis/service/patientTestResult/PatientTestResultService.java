@@ -136,6 +136,7 @@ public class PatientTestResultService {
       .leftJoin(qTestItemAttributeGroup).on(qPatientTestResult.testItemAttributeGroupId.eq(qTestItemAttributeGroup.id))
       .leftJoin(qTestItem).on(qPatientTestResult.testItemId.eq(qTestItem.id))
       .where(booleanBuilder);
+
     return patientTestResultJPAQuery.select(new QPatientTestResultEntryProjection(
       qPatientTestResult.id,
       qTestItemAttributeGroup.attributeGroupName,
@@ -188,7 +189,7 @@ public class PatientTestResultService {
     log.info("Request to update patientTestDetailStatusUpdate");
     ResultEntryFetchDto dto = new ResultEntryFetchDto();
     dto.setDepartmentId(patientTestResultUpdateStatusDto.getDepartmentId());
-    dto.setReportGroup(Integer.parseInt(patientTestResultUpdateStatusDto.getReportGroup()));
+    dto.setReportGroup(patientTestResultUpdateStatusDto.getReportGroup());
     dto.setReportNcId(patientTestResultUpdateStatusDto.getReportNcId());
 
     List<PatientTestResultEntryProjection> patientTestResultEntryProjectionList = getAllPatientTestResultDetail(dto)

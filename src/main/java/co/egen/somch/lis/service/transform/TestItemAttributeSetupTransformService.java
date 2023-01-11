@@ -22,12 +22,12 @@ public class TestItemAttributeSetupTransformService {
                 .setAttributeSerialNo(testItemAttribute.getAttributeSerialNo())
                 .setAttributeName(testItemAttribute.getAttributeName())
                 .setAttributeGroupSerialNo(testItemAttribute.getAttributeGroupSerialNo())
-                .setTestItemAttributeGroupDto(new TestItemAttributeGroupDto().setId(testItemAttribute.getAttributeGroupId()))
+                .setTestItemAttributeGroupDto(new TestItemAttributeGroupDto().setId(testItemAttribute.getTestItemAttributeGroupId()))
                 .setDefaultValue(testItemAttribute.getDefaultValue())
                 .setResultUnit(testItemAttribute.getResultUnit())
                 .setNormalRange(testItemAttribute.getNormalRange())
                 .setShowInd(testItemAttribute.getShowInd())
-                .setGraphInd(testItemAttribute.getGraphInd())
+                .setGroupInd(testItemAttribute.getGroupInd())
                 .setEnabled(testItemAttribute.getEnabled())
                 .setMeasurementUnit(testItemAttribute.getMeasurementUnit())
                 ;
@@ -46,7 +46,7 @@ public class TestItemAttributeSetupTransformService {
                 .setMeasurementUnit(testItemAttributeDto.getMeasurementUnit())
                 .setNormalRange(testItemAttributeDto.getNormalRange())
                 .setShowInd(testItemAttributeDto.getShowInd())
-                .setGraphInd(testItemAttributeDto.getGraphInd());
+                .setGroupInd(testItemAttributeDto.getGroupInd());
 
     }
 
@@ -57,8 +57,4 @@ public class TestItemAttributeSetupTransformService {
         return testItemAttributeDtoList;
     }
 
-    public static Page<TestItemAttributeDto> toTestItemDtoPage(Page<TestItemAttribute> testItemAttributePage, Pageable pageable) {
-        List<TestItemAttributeDto> attributeDtoArrayList = new ArrayList<>();
-        return new PageImpl<>(toTestItemDtoList(testItemAttributePage.getContent(), attributeDtoArrayList), pageable, testItemAttributePage.getTotalElements());
-    }
 }

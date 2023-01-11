@@ -259,7 +259,6 @@ public class PatientTestDetailService {
 
     }
 
-
     //todo no need , use searchPatientTestDetailPage
     public Page<ResultDataForRadiologyReportProjection> patientDetailsListForRadiology(
       PatientDetailsSearchRadiologyDto patientDetailsSearchRadiologyDto, Pageable pageable) {

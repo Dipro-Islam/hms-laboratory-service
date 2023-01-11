@@ -18,8 +18,10 @@ public class TestSampleContainerDto {
 
     private String id;
     private String sampleContainerName;
+
     private List<TestItemDto> testItemList;
     private List<PatientTestDetailDto> patientTestDetailList;
     private List<SampleCollectionDto> sampleCollectionList;
+
     private Boolean enabled;
 }

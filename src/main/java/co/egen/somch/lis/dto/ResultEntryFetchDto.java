@@ -12,7 +12,7 @@ import lombok.experimental.Accessors;
 public class ResultEntryFetchDto {
     private String departmentId;
     private String reportNcId;
-    private Integer reportGroup;
+    private Boolean reportGroup;
     private String patientTestDetailsId;
 
 }

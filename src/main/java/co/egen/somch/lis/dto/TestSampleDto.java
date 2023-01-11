@@ -10,13 +10,14 @@ import java.util.List;
 @Setter
 @Accessors(chain = true)
 public class TestSampleDto {
+
     private String id;
 
     private String sampleName;
 
-    private List<TestItemDto> testItemDtos;
+    private List<TestItemDto> testItemDtoList;
 
     private List<PatientTestDetailDto> patientTestDetailDtoList;
 
-    private List<SampleCollectionDto> sampleCollectionDtos;
+    private List<SampleCollectionDto> sampleCollectionDtoList;
 }

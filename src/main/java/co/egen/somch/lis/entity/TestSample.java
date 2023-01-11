@@ -41,4 +41,7 @@ public class TestSample extends Auditable {
     @OneToMany(mappedBy = "testSample", fetch = FetchType.LAZY)
     private List<SampleCollection> sampleCollectionList;
 
+    public TestSample(String id) {
+        this.id = id;
+    }
 }

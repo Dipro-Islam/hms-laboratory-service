@@ -21,14 +21,17 @@ public class TestTemplateDto {
     private String id;
     private String templateName;
     private String templateDescription;
+
     private String resultEntryForm;
     private String reportPrintFile;
     private String reportTitle;
     private String testMethod;
     private String interpretation;
     private String reportComment;
+
     @Enumerated(EnumType.STRING)
     private ReportTemplateEnum reportTemplateEnumKey;
+
     private String parentName;
     private List<TestItemDto> testItemList;
     private List<PatientTestResultDto> patientTestResultList;

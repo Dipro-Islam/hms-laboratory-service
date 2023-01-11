@@ -40,11 +40,11 @@ public class TestItem extends Auditable {
     @Column(name = "code")
     private String code;
 
-    @Column(name = "rate")
-    private Double rate;
-
     @Column(name = "name")
     private String name;
+
+    @Column(name = "rate")
+    private Double rate;
 
     @Column(name = "department_id")
     private String departmentId;
@@ -95,16 +95,16 @@ public class TestItem extends Auditable {
     private Integer urgentReportTime;
 
     @Column(name = "report_group")
-    private Integer reportGroup;    //0 => no group; 1 => in group
-
-    @Column(name = "pathology_ind")
-    private Integer pathologyInd;
+    private Boolean reportGroup;
 
     @Column(name = "laboratory_ind")
-    private Integer laboratoryInd;
+    private Boolean laboratoryInd;
+
+    @Column(name = "pathology_ind")
+    private Boolean pathologyInd;
 
     @Column(name = "blood_bank_ind")
-    private Integer bloodBankInd;
+    private Boolean bloodBankInd;
 
     @OneToMany(mappedBy = "testItem", fetch = FetchType.LAZY)
     private List<TestItemAttribute> testItemAttributeList;
@@ -115,7 +115,6 @@ public class TestItem extends Auditable {
     @OneToMany(mappedBy = "testItem", fetch = FetchType.LAZY)
     private List<PatientTestResult> patientTestResultList;
 
-    //todo remove use from radiology
     @OneToMany(mappedBy = "testItem", fetch = FetchType.LAZY)
     private List<ReportTemplate> reportTemplateList;
 

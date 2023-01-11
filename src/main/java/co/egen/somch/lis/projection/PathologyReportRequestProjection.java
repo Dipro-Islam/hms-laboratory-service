@@ -7,16 +7,16 @@ import lombok.Setter;
 @Getter
 @Setter
 public class PathologyReportRequestProjection {
+
     private String patientTestId;
     private String departmentId;
     private String sampleId;
     private String templateId;
-    private Integer reportGroup;
+    private Boolean reportGroup;
     private String reportNcId;
 
-
     @QueryProjection
-    public PathologyReportRequestProjection(String patientTestId, String departmentId, String sampleId, String templateId, Integer reportGroup, String reportNcId) {
+    public PathologyReportRequestProjection(String patientTestId, String departmentId, String sampleId, String templateId, Boolean reportGroup, String reportNcId) {
         this.patientTestId = patientTestId;
         this.departmentId = departmentId;
         this.sampleId = sampleId;

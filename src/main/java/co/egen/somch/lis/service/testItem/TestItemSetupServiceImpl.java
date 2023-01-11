@@ -3,20 +3,14 @@ package co.egen.somch.lis.service.testItem;
 import co.egen.somch.common.enums.billing_service.LisDepartmentEnum;
 import co.egen.somch.lis.dto.*;
 import co.egen.somch.lis.dto.TestItemDtoForPrescription;
-import co.egen.somch.lis.entity.QTestItem;
-import co.egen.somch.lis.entity.QTestSample;
-import co.egen.somch.lis.entity.QTestSampleContainer;
-import co.egen.somch.lis.entity.QTestTemplate;
-import co.egen.somch.lis.entity.TestItem;
-import co.egen.somch.lis.entity.TestTemplate;
-import co.egen.somch.lis.exception.NotFoundException;
-import co.egen.somch.lis.projection.QTestItemProjection;
-import co.egen.somch.lis.projection.TestItemProjection;
+import co.egen.somch.lis.entity.*;
 import co.egen.somch.lis.repository.TestItemRepository;
 import co.egen.somch.lis.repository.TestTemplateRepository;
 import co.egen.somch.lis.service.predicate.TestItemPredicateService;
+import co.egen.somch.lis.service.transform.TestItemTransformService;
 import co.egen.somch.lis.service.transform.TestItemTransformSetupService;
 import co.egen.somch.lis.utils.Constants;
+import com.google.common.collect.Lists;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -31,13 +25,16 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 @Slf4j
 @Service
 @AllArgsConstructor
 public class TestItemSetupServiceImpl implements TestItemSetupService {
+
     private final TestItemRepository testItemRepository;
     private final EntityManager entityManager;
 
@@ -45,197 +42,40 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
 
     @Override
     public TestItemDto saveTestItemSetup(TestItemDto testItemDto) {
-        TestItem testItem = TestItemTransformSetupService.toTestItem(new TestItem(), testItemDto);
-        TestTemplate testTemplate = testTemplateRepository.findById(testItemDto.getSubTemplateId())
-                .orElseThrow(() -> new NotFoundException("Template", "Template Name", testItemDto.getReportTemplateEnumKey()));
-        testItem.setTestTemplate(testTemplate);
-        testItem.setTestTemplateId(testTemplate.getId());
-        testItem.setTestTemplateName(testItemDto.getSubTemplateId());
-        testItem.setReportTemplateEnumKey(testItemDto.getReportTemplateEnumKey());
+        var testItem = TestItemTransformSetupService.toTestItem(new TestItem(), testItemDto);
         return TestItemTransformSetupService.toTestItemDto(testItemRepository.save(testItem), new TestItemDto());
     }
 
+    //todo need good implementation
     @Override
     public TestItemDto updateTestItemSetup(TestItemDto testItemDto) {
-        TestItem testItem = testItemRepository.save(TestItemTransformSetupService.toTestItem(new TestItem(), testItemDto));
+        /*TestItem testItem = testItemRepository.save(TestItemTransformSetupService.toTestItem(new TestItem(), testItemDto));
         TestTemplate testTemplate = testTemplateRepository.findByTemplateName(testItemDto.getSubTemplateId())
-                .orElseThrow(() -> new NotFoundException("Template", "Template Id", testItemDto.getTestTemplateId()));
+          .orElseThrow(() -> new NotFoundException("Template", "Template Id", testItemDto.getTestTemplateId()));
         testItem.setTestTemplate(testTemplate);
         testItem.setTestTemplateId(testTemplate.getId());
-        testItem.setReportTemplateEnumKey(testItemDto.getReportTemplateEnumKey());
-        return TestItemTransformSetupService.toTestItemDto(testItemRepository.save(testItem), new TestItemDto());
+        testItem.setReportTemplateEnumKey(testItemDto.getReportTemplateEnumKey());*/
+        return TestItemTransformSetupService.toTestItemDto(testItemRepository.save(null), new TestItemDto());
     }
 
     @Override
-    public void deleteTestItemSetup(String id) {
-        testItemRepository.deleteById(id);
-    }
+    public Page<TestItemDto> searchTestItem(TestItemSearchDto testItemSearchDto) {
 
-    @Override
-    public Page<TestItemProjection> getAllTestItemSetup(TestItemSearchDto testItemSearchDto, Pageable pageable) {
         Predicate predicate = TestItemPredicateService.searchTestItemSetup(testItemSearchDto);
-        final QTestItem qTestItem = QTestItem.testItem;
-        final QTestSample qTestSample = QTestSample.testSample;
-        final QTestTemplate qTestTemplate = QTestTemplate.testTemplate;
-        final QTestSampleContainer qTestSampleContainer = QTestSampleContainer.testSampleContainer;
-        final JPAQuery<TestItem> qTestItemJPAQuery = new JPAQuery<>(entityManager);
-        qTestItemJPAQuery.from(qTestItem)
-                .leftJoin(qTestSample).on(qTestItem.testSample.id.eq(qTestSample.id))
-                .leftJoin(qTestTemplate).on(qTestItem.testTemplate.id.eq(qTestTemplate.id))
-                .leftJoin(qTestSampleContainer).on(qTestItem.testSampleContainer.id.eq(qTestSampleContainer.id))
-                .where(predicate).orderBy(qTestTemplate.createdDate.desc())
-                .limit(pageable.getPageSize())
-                .offset(pageable.getOffset());
+        if (Objects.nonNull(testItemSearchDto.getPage())) {
+            Pageable pageable = PageRequest.of(testItemSearchDto.getPage(), testItemSearchDto.getSize(), Sort.by("createdDate").descending());
+            Page<TestItem> testItemPage = testItemRepository.findAll(predicate, pageable);
+            List<TestItemDto> testItemDtoList = TestItemTransformService.toTestItemDtoList(testItemPage.getContent(), new ArrayList<>());
 
-        List<TestItemProjection> testItemProjectionList = qTestItemJPAQuery.select(new QTestItemProjection(
-                qTestItem.id,
-                qTestItem.itemId,
-                qTestItem.code,
-                qTestItem.name,
-                qTestItem.departmentId,
-                qTestItem.departmentName,
-                qTestItem.rate,
-                qTestItem.sampleId,
-                qTestItem.sampleContainerId,
-                qTestItem.testTemplateId,
-                qTestItem.normalReportTime,
-                qTestItem.urgentReportTime,
-                qTestItem.enabled,
-                qTestItem.pathologyInd,
-                qTestItem.laboratoryInd,
-                qTestItem.bloodBankInd,
-                qTestItem.testTemplateId,
-                qTestSample.sampleName,
-                qTestTemplate.templateName,
-                qTestSampleContainer.sampleContainerName
-        )).fetch();
-        return new PageImpl<>(testItemProjectionList, pageable, qTestItemJPAQuery.stream().count());
-//        return TestItemTransformSetupService.toTestItemDtoPage(testItemRepository.findAll(predicate, pageable), pageable);
+            return new PageImpl<>(testItemDtoList, pageable, testItemPage.getTotalElements());
+
+        } else {
+            List<TestItem> testItemList = Lists.newArrayList(testItemRepository.findAll(predicate));
+            List<TestItemDto> testItemDtoList = TestItemTransformService.toTestItemDtoList(testItemList, new ArrayList<>());
+            return new PageImpl<>(testItemDtoList);
+        }
     }
 
-    @Override
-    public Page<TestItemProjection> getAllTestItemSetupByName(TestItemSearchDto testItemSearchDto, Pageable pageable) {
-        Predicate predicate = TestItemPredicateService.searchTestItemSetupByName(testItemSearchDto);
-        final QTestItem qTestItem = QTestItem.testItem;
-        final QTestSample qTestSample = QTestSample.testSample;
-        final QTestTemplate qTestTemplate = QTestTemplate.testTemplate;
-        final QTestSampleContainer qTestSampleContainer = QTestSampleContainer.testSampleContainer;
-        final JPAQuery<TestItem> qTestItemJPAQuery = new JPAQuery<>(entityManager);
-        qTestItemJPAQuery.from(qTestItem)
-                .leftJoin(qTestSample).on(qTestItem.testSample.id.eq(qTestSample.id))
-                .leftJoin(qTestTemplate).on(qTestItem.testTemplate.id.eq(qTestTemplate.id))
-                .leftJoin(qTestSampleContainer).on(qTestItem.testSampleContainer.id.eq(qTestSampleContainer.id))
-                .where(predicate).orderBy(qTestTemplate.createdDate.desc())
-                .limit(pageable.getPageSize())
-                .offset(pageable.getOffset());
-
-        List<TestItemProjection> testItemProjectionList = qTestItemJPAQuery.select(new QTestItemProjection(
-                qTestItem.id,
-                qTestItem.itemId,
-                qTestItem.code,
-                qTestItem.name,
-                qTestItem.departmentId,
-                qTestItem.departmentName,
-                qTestItem.rate,
-                qTestItem.sampleId,
-                qTestItem.sampleContainerId,
-                qTestItem.testTemplateId,
-                qTestItem.normalReportTime,
-                qTestItem.urgentReportTime,
-                qTestItem.enabled,
-                qTestItem.pathologyInd,
-                qTestItem.laboratoryInd,
-                qTestItem.bloodBankInd,
-                qTestItem.testTemplateId,
-                qTestSample.sampleName,
-                qTestTemplate.templateName,
-                qTestSampleContainer.sampleContainerName
-        )).fetch();
-        return new PageImpl<>(testItemProjectionList, pageable, testItemProjectionList.size());
-//        return TestItemTransformSetupService.toTestItemDtoPage(testItemRepository.findAll(predicate, pageable), pageable);
-    }
-
-    @Override
-    public Page<TestItemDto> getAllTestItemByEnabled(TestItemSearchDto testItemSearchDto, Pageable pageable) {
-        Predicate predicate = TestItemPredicateService.searchEnabledTestItem(testItemSearchDto);
-        Pageable pageable1 = PageRequest.of(testItemSearchDto.getPage(), testItemSearchDto.getSize(), Sort.by("createdDate").descending());
-        return TestItemTransformSetupService.toTestItemDtoPage(testItemRepository.findAll(predicate, pageable1), pageable1);
-    }
-
-    @Override
-    public List<TestItemProjection> getAllTestItemSetup() {
-        final QTestItem qTestItem = QTestItem.testItem;
-        final QTestSample qTestSample = QTestSample.testSample;
-        final QTestTemplate qTestTemplate = QTestTemplate.testTemplate;
-        final QTestSampleContainer qTestSampleContainer = QTestSampleContainer.testSampleContainer;
-        final JPAQuery<TestItem> qTestItemJPAQuery = new JPAQuery<>(entityManager);
-        qTestItemJPAQuery.from(qTestItem)
-                .leftJoin(qTestSample).on(qTestItem.testSample.id.eq(qTestSample.id))
-                .leftJoin(qTestTemplate).on(qTestItem.testTemplate.id.eq(qTestTemplate.id))
-                .leftJoin(qTestSampleContainer).on(qTestItem.testSampleContainer.id.eq(qTestSampleContainer.id));
-
-        List<TestItemProjection> testItemProjectionList = qTestItemJPAQuery.select(new QTestItemProjection(
-                qTestItem.id,
-                qTestItem.itemId,
-                qTestItem.code,
-                qTestItem.name,
-                qTestItem.departmentId,
-                qTestItem.departmentName,
-                qTestItem.rate,
-                qTestItem.sampleId,
-                qTestItem.sampleContainerId,
-                qTestItem.testTemplateId,
-                qTestItem.normalReportTime,
-                qTestItem.urgentReportTime,
-                qTestItem.enabled,
-                qTestItem.pathologyInd,
-                qTestItem.laboratoryInd,
-                qTestItem.bloodBankInd,
-                qTestItem.testTemplateId,
-                qTestSample.sampleName,
-                qTestTemplate.templateName,
-                qTestSampleContainer.sampleContainerName
-        )).fetch();
-        return testItemProjectionList;
-    }
-
-    @Override
-    public TestItemProjection getTestItemSetup(String id) {
-        final QTestItem qTestItem = QTestItem.testItem;
-        final QTestSample qTestSample = QTestSample.testSample;
-        final QTestTemplate qTestTemplate = QTestTemplate.testTemplate;
-        final QTestSampleContainer qTestSampleContainer = QTestSampleContainer.testSampleContainer;
-        final JPAQuery<TestItem> qTestItemJPAQuery = new JPAQuery<>(entityManager);
-        return qTestItemJPAQuery.from(qTestItem)
-                .leftJoin(qTestSample).on(qTestItem.testSample.id.eq(qTestSample.id))
-                .leftJoin(qTestTemplate).on(qTestItem.testTemplate.id.eq(qTestTemplate.id))
-                .leftJoin(qTestSampleContainer).on(qTestItem.testSampleContainer.id.eq(qTestSampleContainer.id))
-                .where(qTestItem.id.eq(id)).select(new QTestItemProjection(qTestItem.id,
-                        qTestItem.itemId,
-                        qTestItem.code,
-                        qTestItem.name,
-                        qTestItem.departmentId,
-                        qTestItem.departmentName,
-                        qTestItem.rate,
-                        qTestItem.sampleId,
-                        qTestItem.sampleContainerId,
-                        qTestItem.testTemplateId,
-                        qTestItem.normalReportTime,
-                        qTestItem.urgentReportTime,
-                        qTestItem.enabled,
-                        qTestItem.pathologyInd,
-                        qTestItem.laboratoryInd,
-                        qTestItem.bloodBankInd,
-                        qTestItem.reportTemplateEnumKey.stringValue(),
-                        qTestSample.sampleName,
-                        qTestTemplate.templateName,
-                        qTestSampleContainer.sampleContainerName
-                )).fetchFirst();
-    }
-
-    public TestItem getTestItemSetupEntity(String id) {
-        return testItemRepository.findById(id).orElseThrow(() -> new NotFoundException("Test id", "id", id));
-    }
 
     public List<TestItemDtoForPrescription> testDetailForPrescription(TestDetailSearchDto search) {
         JPAQuery<TestItem> query = new JPAQuery<>(entityManager);
@@ -243,15 +83,15 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
         BooleanBuilder bb = new BooleanBuilder();
         bb.and(qTestItem.enabled.eq(true))
           .and(qTestItem.name.containsIgnoreCase(search.getSearch()).
-          or(qTestItem.code.containsIgnoreCase(search.getSearch())).
-          or(qTestItem.departmentName.containsIgnoreCase(search.getSearch())));
+            or(qTestItem.code.containsIgnoreCase(search.getSearch())).
+            or(qTestItem.departmentName.containsIgnoreCase(search.getSearch())));
 
         return query.from(qTestItem)
-                .where(bb)
-                .fetch()
-                .stream()
-                .map(testItem -> TestItemTransformSetupService.toTestDetailForPrescriptionDto(testItem, new TestItemDtoForPrescription()))
-                .collect(Collectors.toList());
+          .where(bb)
+          .fetch()
+          .stream()
+          .map(testItem -> TestItemTransformSetupService.toTestDetailForPrescriptionDto(testItem, new TestItemDtoForPrescription()))
+          .collect(Collectors.toList());
     }
 
     public List<TestDetailForBillingDto> testDetailListForBilling(TestDetailSearchDto search) {
@@ -265,11 +105,11 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
         if (null != search.getLisDepartmentEnums() && !search.getLisDepartmentEnums().isEmpty()) {
             for (LisDepartmentEnum lisDepartmentEnum : search.getLisDepartmentEnums()) {
                 if (lisDepartmentEnum.getValue().equals(Constants.LABORATORY)) {
-                    booleanBuilder.or(ti.laboratoryInd.eq(1));
+                    booleanBuilder.or(ti.laboratoryInd.eq(true));
                 } else if (lisDepartmentEnum.getValue().equals(Constants.PATHOLOGY)) {
-                    booleanBuilder.or(ti.pathologyInd.eq(1));
+                    booleanBuilder.or(ti.pathologyInd.eq(true));
                 } else if (lisDepartmentEnum.getValue().equals(Constants.BLOOD_BANK)) {
-                    booleanBuilder.or(ti.bloodBankInd.eq(1));
+                    booleanBuilder.or(ti.bloodBankInd.eq(true));
                 }
             }
         }
@@ -284,37 +124,14 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
         booleanBuilder.and(booleanBuilder1).and(booleanBuilder2).and(booleanBuilder3);
 
         return query
-                .from(ti)
-                .where(booleanBuilder)
-                .fetch()
-                .stream()
-                .map(testItem -> TestItemTransformSetupService.toTestDetailForBillingDto(testItem, new TestDetailForBillingDto()))
-                .collect(Collectors.toList());
+          .from(ti)
+          .where(booleanBuilder)
+          .fetch()
+          .stream()
+          .map(testItem -> TestItemTransformSetupService.toTestDetailForBillingDto(testItem, new TestDetailForBillingDto()))
+          .collect(Collectors.toList());
     }
 
-    /*public List<TestItemDtoForPrescription> testDetailByPrescription(TestDetailSearchDto search) {
-        JPAQuery<TestItem> query = new JPAQuery<>(entityManager);
-        QPatientTest qPatientTest = QPatientTest.patientTest;
-        QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
-        QTestItem qTestItem = QTestItem.testItem;
-
-        BooleanBuilder booleanBuilder = new BooleanBuilder();
-        BooleanBuilder booleanBuilder1 = new BooleanBuilder();
-        BooleanBuilder booleanBuilder2 = new BooleanBuilder();
-        booleanBuilder1.or(qPatientTest.prescriptionNcId.eq(search.getPrescriptionNcId()));
-        booleanBuilder2.and(qTestItem.enabled.eq(true));
-        booleanBuilder.and(booleanBuilder1).and(booleanBuilder2);
-
-        return query
-                .from(qTestItem)
-                .join(qPatientTestDetail).on(qPatientTestDetail.testItemId.eq(qTestItem.id))
-                .join(qPatientTest).on(qPatientTestDetail.patientTestId.eq(qPatientTest.id))
-                .where(booleanBuilder)
-                .fetch()
-                .stream()
-                .map(testItem -> TestItemTransformSetupService.toTestDetailForPrescriptionDto(testItem, new TestItemDtoForPrescription()))
-                .collect(Collectors.toList());
-    }*/
 
     public List<TestDetailForBillingDto> testDetailListForBilling(TestDetailBillingRequestDto testDetailBillingRequestDto) {
         JPAQuery<TestItem> query = new JPAQuery<>(entityManager);
@@ -326,11 +143,11 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
         if (null != testDetailBillingRequestDto.getLisDepartmentEnums() && !testDetailBillingRequestDto.getLisDepartmentEnums().isEmpty()) {
             for (LisDepartmentEnum lisDepartmentEnum : testDetailBillingRequestDto.getLisDepartmentEnums()) {
                 if (lisDepartmentEnum.getValue().equals(Constants.LABORATORY)) {
-                    booleanBuilder.or(qTestItem.laboratoryInd.eq(1));
+                    booleanBuilder.or(qTestItem.laboratoryInd.eq(true));
                 } else if (lisDepartmentEnum.getValue().equals(Constants.PATHOLOGY)) {
-                    booleanBuilder.or(qTestItem.pathologyInd.eq(1));
+                    booleanBuilder.or(qTestItem.pathologyInd.eq(true));
                 } else if (lisDepartmentEnum.getValue().equals(Constants.BLOOD_BANK)) {
-                    booleanBuilder.or(qTestItem.bloodBankInd.eq(1));
+                    booleanBuilder.or(qTestItem.bloodBankInd.eq(true));
                 }
             }
         }
@@ -346,12 +163,12 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
         booleanBuilder.and(booleanBuilder1).and(booleanBuilder2).and(booleanBuilder3);
 
         return query
-                .from(qTestItem)
-                .where(booleanBuilder)
-                .fetch()
-                .stream()
-                .map(testItem -> TestItemTransformSetupService.toTestDetailForBillingDto(testItem, new TestDetailForBillingDto()))
-                .collect(Collectors.toList());
+          .from(qTestItem)
+          .where(booleanBuilder)
+          .fetch()
+          .stream()
+          .map(testItem -> TestItemTransformSetupService.toTestDetailForBillingDto(testItem, new TestDetailForBillingDto()))
+          .collect(Collectors.toList());
 
     }
 

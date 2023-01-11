@@ -1,0 +1,109 @@
+package co.egen.somch.lis.service.transform;
+
+import co.egen.somch.lis.dto.TestDetailForBillingDto;
+import co.egen.somch.lis.dto.TestItemDto;
+import co.egen.somch.lis.dto.TestItemDtoForPrescription;
+import co.egen.somch.lis.dto.TestSampleDto;
+import co.egen.somch.lis.entity.TestItem;
+import co.egen.somch.lis.entity.TestSample;
+import co.egen.somch.lis.entity.TestSampleContainer;
+import co.egen.somch.lis.entity.TestTemplate;
+import co.egen.somch.lis.enums.DepartmentCategoryEnum;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class TestItemTransformService {
+
+  public static TestItemDto toTestItemDto(TestItem testItem, TestItemDto testItemDto) {
+    return testItemDto.setId(testItem.getId())
+      .setItemId(testItem.getItemId())
+      .setName(testItem.getName())
+      .setCode(testItem.getCode())
+      .setDepartmentId(testItem.getDepartmentId())
+      .setDepartmentName(testItem.getDepartmentName())
+      .setRate(testItemDto.getRate())
+      .setTestSampleDto(null != testItem.getTestSample() ? new TestSampleDto().setId(testItem.getTestSample().getId()) : null)
+      .setSampleId(testItem.getSampleId())
+      .setTestSampleContainerDto(testItemDto.getTestSampleContainerDto())
+      .setTestTemplateDto(testItemDto.getTestTemplateDto())
+      .setTestTemplateId(testItem.getTestTemplateId())
+      .setNormalReportTime(testItem.getNormalReportTime())
+      .setName(testItem.getName())
+      .setUrgentReportTime(testItem.getUrgentReportTime())
+      .setEnabled(testItem.getEnabled());
+  }
+
+  public static TestItem toTestItem(TestItem testItem, TestItemDto testItemDto) {
+    var testItem1=  testItem.setId(testItemDto.getId())
+      .setItemId(testItemDto.getItemId())
+      .setCode(testItemDto.getCode())
+      .setName(testItemDto.getName())
+      .setRate(testItemDto.getRate())
+      .setDepartmentId(testItemDto.getDepartmentId())
+      .setDepartmentName(testItemDto.getDepartmentName())
+      .setTestSample(null != testItemDto.getTestSampleDto() ? new TestSample().setId(testItemDto.getTestSampleDto().getId())
+        : (null != testItemDto.getSampleId() ? new TestSample().setId(testItemDto.getSampleId()) : null))
+      .setSampleId(testItemDto.getSampleId())
+      .setSampleName(testItemDto.getSampleName())
+      .setTestSampleContainer(null != testItemDto.getTestSampleContainerDto() ? new TestSampleContainer().setId(testItemDto.getTestSampleContainerDto().getId()) : (null != testItemDto.getSampleContainerId() ? new TestSampleContainer().setId(testItemDto.getSampleContainerId()) : null))
+      .setSampleContainerName(testItemDto.getSampleContainerName())
+      .setTestTemplate(null != testItemDto.getTestTemplateDto() ? new TestTemplate().setId(testItemDto.getTestTemplateDto().getId()) : (null != testItemDto.getTestTemplateId() ? new TestTemplate().setId(testItemDto.getTestTemplateId()) : null))
+      .setTestTemplateId(testItemDto.getTestTemplateId())
+      .setTestTemplateName(testItemDto.getTestTemplateName())
+      .setReportTemplateEnumKey(testItemDto.getReportTemplateEnumKey())
+      .setNormalReportTime(testItemDto.getNormalReportTime())
+      .setUrgentReportTime(testItemDto.getUrgentReportTime())
+      .setReportGroup(testItemDto.getReportGroup())
+      .setLaboratoryInd(testItemDto.getLaboratoryInd())
+      .setPathologyInd(testItemDto.getPathologyInd())
+      .setBloodBankInd(testItemDto.getBloodBankInd())
+      ;
+    testItem1.setEnabled(testItemDto.getEnabled());
+    return testItem1;
+  }
+
+  public static TestItemDtoForPrescription toTestDetailForPrescriptionDto(TestItem testItem, TestItemDtoForPrescription testItemDtoForPrescription) {
+    return testItemDtoForPrescription
+      .setId(testItem.getId())
+      .setInvestigationId(testItem.getId())
+      .setInvestigationName(testItem.getName())
+      .setInvestigationCode(testItem.getCode())
+      .setDepartmentType("Pathology")
+      .setDepartmentId(testItem.getDepartmentId())
+      .setDepartmentName(testItem.getDepartmentName())
+      .setPathologyInd(testItem.getPathologyInd())
+      .setLaboratoryInd(testItem.getLaboratoryInd())
+      .setBloodBankInd(testItem.getBloodBankInd())
+      .setBranchId("1");
+  }
+
+  public static List<TestItemDto> toTestItemDtoList(List<TestItem> TestItemSetups, List<TestItemDto> testItemDtoList) {
+    TestItemSetups.forEach(TestItem -> {
+      testItemDtoList.add(toTestItemDto(TestItem, new TestItemDto()));
+    });
+    return testItemDtoList;
+  }
+
+  public static Page<TestItemDto> toTestItemDtoPage(Page<TestItem> testItemPage, Pageable pageable) {
+    List<TestItemDto> testItemDtoList = new ArrayList<>();
+    return new PageImpl<>(toTestItemDtoList(testItemPage.getContent(), testItemDtoList), pageable, testItemPage.getTotalElements());
+  }
+
+  public static TestDetailForBillingDto toTestDetailForBillingDto(TestItem testItem, TestDetailForBillingDto dto) {
+    return dto.setTestId(testItem.getId())
+      .setId(testItem.getId())
+      .setItemId(testItem.getItemId())
+      .setName(testItem.getName())
+      .setCode(testItem.getCode())
+      .setDepartmentType(DepartmentCategoryEnum.PATHOLOGY.getValue())
+      .setDepartmentId(testItem.getDepartmentId())
+      .setDepartmentName(testItem.getDepartmentName())
+      .setTestRate(testItem.getRate())
+      .setNormalReportHour(testItem.getNormalReportTime())
+      .setAutoApproved(true);
+  }
+}

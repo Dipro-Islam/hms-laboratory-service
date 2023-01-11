@@ -24,5 +24,5 @@ public class PatientTestResultEntryItemDto {
     private String result2;
     private String result3;
     private String patientTestDetailId;
-    private Integer showInd;
+    private Boolean showInd;
 }

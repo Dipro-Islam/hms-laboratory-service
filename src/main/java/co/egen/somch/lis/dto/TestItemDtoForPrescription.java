@@ -20,8 +20,8 @@ public class TestItemDtoForPrescription {
     private String departmentName;
     private String branchId;
 
-    private Integer pathologyInd;
-    private Integer laboratoryInd;
-    private Integer bloodBankInd;
+    private Boolean pathologyInd;
+    private Boolean laboratoryInd;
+    private Boolean bloodBankInd;
 
 }

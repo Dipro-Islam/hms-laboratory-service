@@ -2,11 +2,7 @@ package co.egen.somch.lis.service.testItemAttribute;
 
 import co.egen.somch.lis.dto.GlobalTextSearchDto;
 import co.egen.somch.lis.dto.TestItemAttributeDto;
-import co.egen.somch.lis.entity.QTestItem;
-import co.egen.somch.lis.entity.QTestItemAttribute;
-import co.egen.somch.lis.entity.QTestItemAttributeGroup;
-import co.egen.somch.lis.entity.TestItem;
-import co.egen.somch.lis.entity.TestItemAttribute;
+import co.egen.somch.lis.entity.*;
 import co.egen.somch.lis.projection.QTestItemAttributeProjection;
 import co.egen.somch.lis.projection.TestItemAttributeProjection;
 import co.egen.somch.lis.repository.TestItemAttributeRepository;
@@ -17,11 +13,7 @@ import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.IterableUtils;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
+import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
@@ -31,20 +23,22 @@ import java.util.List;
 @Service
 @AllArgsConstructor
 public class TestItemAttributeServiceImpl implements TestItemAttributeService {
+
   private final TestItemAttributeRepository testItemAttributeRepository;
   private final EntityManager entityManager;
 
   @Override
   public TestItemAttributeDto saveTestTestItemAttribute(TestItemAttributeDto testItemAttributeDto) {
     return TestItemAttributeSetupTransformService
-            .toTestItemAttributeDto(testItemAttributeRepository.save(TestItemAttributeSetupTransformService
-                    .toTestItemAttribute(new TestItemAttribute(), testItemAttributeDto)), new TestItemAttributeDto());
+      .toTestItemAttributeDto(testItemAttributeRepository.save(TestItemAttributeSetupTransformService
+        .toTestItemAttribute(new TestItemAttribute(), testItemAttributeDto)), new TestItemAttributeDto());
   }
 
   @Override
   public TestItemAttributeDto updateTestTestItemAttribute(TestItemAttributeDto testItemAttributeDto) {
     return TestItemAttributeSetupTransformService
-            .toTestItemAttributeDto(testItemAttributeRepository.save(TestItemAttributeSetupTransformService.toTestItemAttribute(new TestItemAttribute(), testItemAttributeDto)), new TestItemAttributeDto());
+      .toTestItemAttributeDto(testItemAttributeRepository.save(TestItemAttributeSetupTransformService.toTestItemAttribute(
+        new TestItemAttribute(), testItemAttributeDto)), new TestItemAttributeDto());
   }
 
   @Override
@@ -60,25 +54,27 @@ public class TestItemAttributeServiceImpl implements TestItemAttributeService {
     final QTestItem qTestItem = QTestItem.testItem;
     final QTestItemAttributeGroup qTestItemAttributeGroup = QTestItemAttributeGroup.testItemAttributeGroup;
     final JPAQuery<TestItemAttribute> testItemAttributeJPAQuery = new JPAQuery<>(entityManager);
-    testItemAttributeJPAQuery.from(qTestItemAttribute)
-            .leftJoin(qTestItem).on(qTestItemAttribute.testItem.id.eq(qTestItem.id))
-            .leftJoin(qTestItemAttributeGroup).on(qTestItemAttribute.testItemAttributeGroup.id.eq(qTestItemAttributeGroup.id))
-            .where(predicate).orderBy(qTestItemAttribute.createdDate.desc())
-            .limit(pageable1.getPageSize())
-            .offset(pageable1.getOffset());
+    testItemAttributeJPAQuery
+      .from(qTestItemAttribute)
+      .leftJoin(qTestItem).on(qTestItemAttribute.testItem.id.eq(qTestItem.id))
+      .leftJoin(qTestItemAttributeGroup).on(qTestItemAttribute.testItemAttributeGroup.id.eq(qTestItemAttributeGroup.id))
+      .where(predicate).orderBy(qTestItemAttribute.createdDate.desc())
+      .limit(pageable1.getPageSize())
+      .offset(pageable1.getOffset());
+
     List<TestItemAttributeProjection> testItemAttributeProjectionList = testItemAttributeJPAQuery.select(new QTestItemAttributeProjection(
-            qTestItemAttribute.id,
-            qTestItem.id,
-            qTestItemAttribute.attributeSerialNo,
-            qTestItemAttribute.attributeName,
-            qTestItemAttribute.attributeGroupSerialNo,
-            qTestItemAttributeGroup.id,
-            qTestItemAttribute.defaultValue,
-            qTestItemAttribute.resultUnit,
-            qTestItemAttribute.normalRange,
-            qTestItemAttribute.showInd,
-            qTestItemAttribute.enabled,
-            qTestItemAttribute.measurementUnit
+      qTestItemAttribute.id,
+      qTestItem.id,
+      qTestItemAttribute.attributeSerialNo,
+      qTestItemAttribute.attributeName,
+      qTestItemAttribute.attributeGroupSerialNo,
+      qTestItemAttributeGroup.id,
+      qTestItemAttribute.defaultValue,
+      qTestItemAttribute.resultUnit,
+      qTestItemAttribute.normalRange,
+      qTestItemAttribute.showInd,
+      qTestItemAttribute.enabled,
+      qTestItemAttribute.measurementUnit
     )).fetch();
     return new PageImpl<>(testItemAttributeProjectionList, pageable, IterableUtils.size(testItemAttributeRepository.findAll(predicate)));
   }
@@ -90,21 +86,21 @@ public class TestItemAttributeServiceImpl implements TestItemAttributeService {
     final QTestItemAttributeGroup qTestItemAttributeGroup = QTestItemAttributeGroup.testItemAttributeGroup;
     final JPAQuery<TestItem> testItemAttributeJPAQuery = new JPAQuery<>(entityManager);
     testItemAttributeJPAQuery.from(qTestItemAttribute)
-            .leftJoin(qTestItem).on(qTestItemAttribute.testItem.id.eq(qTestItem.id))
-            .leftJoin(qTestItemAttributeGroup).on(qTestItemAttribute.testItemAttributeGroup.id.eq(qTestItemAttributeGroup.id));
+      .leftJoin(qTestItem).on(qTestItemAttribute.testItem.id.eq(qTestItem.id))
+      .leftJoin(qTestItemAttributeGroup).on(qTestItemAttribute.testItemAttributeGroup.id.eq(qTestItemAttributeGroup.id));
     List<TestItemAttributeProjection> testItemAttributeProjectionList = testItemAttributeJPAQuery.select(new QTestItemAttributeProjection(
-            qTestItemAttribute.id,
-            qTestItem.id,
-            qTestItemAttribute.attributeSerialNo,
-            qTestItemAttribute.attributeName,
-            qTestItemAttribute.attributeGroupSerialNo,
-            qTestItemAttributeGroup.id,
-            qTestItemAttribute.defaultValue,
-            qTestItemAttribute.resultUnit,
-            qTestItemAttribute.normalRange,
-            qTestItemAttribute.showInd,
-            qTestItemAttribute.enabled,
-            qTestItemAttribute.measurementUnit
+      qTestItemAttribute.id,
+      qTestItem.id,
+      qTestItemAttribute.attributeSerialNo,
+      qTestItemAttribute.attributeName,
+      qTestItemAttribute.attributeGroupSerialNo,
+      qTestItemAttributeGroup.id,
+      qTestItemAttribute.defaultValue,
+      qTestItemAttribute.resultUnit,
+      qTestItemAttribute.normalRange,
+      qTestItemAttribute.showInd,
+      qTestItemAttribute.enabled,
+      qTestItemAttribute.measurementUnit
     )).fetch();
 
     return testItemAttributeProjectionList;
@@ -117,23 +113,22 @@ public class TestItemAttributeServiceImpl implements TestItemAttributeService {
     final QTestItemAttributeGroup qTestItemAttributeGroup = QTestItemAttributeGroup.testItemAttributeGroup;
     final JPAQuery<TestItem> qTestItemJPAQuery = new JPAQuery<>(entityManager);
     return qTestItemJPAQuery.from(qTestItemAttribute)
-            .leftJoin(qTestItem).on(qTestItemAttribute.testItem.id.eq(qTestItem.id))
-            .leftJoin(qTestItemAttributeGroup).on(qTestItemAttribute.testItemAttributeGroup.id.eq(qTestItemAttributeGroup.id))
-            .where(qTestItemAttribute.id.eq(id)).select(new QTestItemAttributeProjection(
-                    qTestItemAttribute.id,
-                    qTestItem.id,
-                    qTestItemAttribute.attributeSerialNo,
-                    qTestItemAttribute.attributeName,
-                    qTestItemAttribute.attributeGroupSerialNo,
-                    qTestItemAttributeGroup.id,
-                    qTestItemAttribute.defaultValue,
-                    qTestItemAttribute.resultUnit,
-                    qTestItemAttribute.normalRange,
-                    qTestItemAttribute.showInd,
-                    qTestItemAttribute.enabled,
-                    qTestItemAttribute.measurementUnit
-            )).fetchFirst();
-
+      .leftJoin(qTestItem).on(qTestItemAttribute.testItem.id.eq(qTestItem.id))
+      .leftJoin(qTestItemAttributeGroup).on(qTestItemAttribute.testItemAttributeGroup.id.eq(qTestItemAttributeGroup.id))
+      .where(qTestItemAttribute.id.eq(id)).select(new QTestItemAttributeProjection(
+        qTestItemAttribute.id,
+        qTestItem.id,
+        qTestItemAttribute.attributeSerialNo,
+        qTestItemAttribute.attributeName,
+        qTestItemAttribute.attributeGroupSerialNo,
+        qTestItemAttributeGroup.id,
+        qTestItemAttribute.defaultValue,
+        qTestItemAttribute.resultUnit,
+        qTestItemAttribute.normalRange,
+        qTestItemAttribute.showInd,
+        qTestItemAttribute.enabled,
+        qTestItemAttribute.measurementUnit
+      )).fetchFirst();
 
   }
 
@@ -144,25 +139,25 @@ public class TestItemAttributeServiceImpl implements TestItemAttributeService {
     final QTestItemAttributeGroup qTestItemAttributeGroup = QTestItemAttributeGroup.testItemAttributeGroup;
     final JPAQuery<TestItem> qTestItemJPAQuery = new JPAQuery<>(entityManager);
     return qTestItemJPAQuery.from(qTestItemAttribute)
-            .leftJoin(qTestItem).on(qTestItemAttribute.testItem.id.eq(qTestItem.id))
-            .leftJoin(qTestItemAttributeGroup).on(qTestItemAttribute.testItemAttributeGroup.id.eq(qTestItemAttributeGroup.id))
-            .where(qTestItemAttribute.testItemId.eq(id)).select(new QTestItemAttributeProjection(
-                    qTestItemAttribute.id,
-                    qTestItem.id,
-                    qTestItemAttribute.attributeSerialNo,
-                    qTestItemAttribute.attributeName,
-                    qTestItemAttribute.attributeGroupSerialNo,
-                    qTestItemAttributeGroup.id,
-                    qTestItemAttribute.defaultValue,
-                    qTestItemAttribute.resultUnit,
-                    qTestItemAttribute.normalRange,
-                    qTestItemAttribute.showInd,
-                    qTestItemAttribute.enabled,
-                    qTestItemAttributeGroup.attributeGroupName,
-                    qTestItemAttribute.groupSequence,
-                    qTestItemAttribute.graphInd,
-                    qTestItemAttribute.measurementUnit
-            )).fetch();
+      .leftJoin(qTestItem).on(qTestItemAttribute.testItem.id.eq(qTestItem.id))
+      .leftJoin(qTestItemAttributeGroup).on(qTestItemAttribute.testItemAttributeGroup.id.eq(qTestItemAttributeGroup.id))
+      .where(qTestItemAttribute.testItemId.eq(id)).select(new QTestItemAttributeProjection(
+        qTestItemAttribute.id,
+        qTestItem.id,
+        qTestItemAttribute.attributeSerialNo,
+        qTestItemAttribute.attributeName,
+        qTestItemAttribute.attributeGroupSerialNo,
+        qTestItemAttributeGroup.id,
+        qTestItemAttribute.defaultValue,
+        qTestItemAttribute.resultUnit,
+        qTestItemAttribute.normalRange,
+        qTestItemAttribute.showInd,
+        qTestItemAttribute.enabled,
+        qTestItemAttributeGroup.attributeGroupName,
+        qTestItemAttribute.groupSequence,
+        qTestItemAttribute.groupInd,
+        qTestItemAttribute.measurementUnit
+      )).fetch();
 
 
   }

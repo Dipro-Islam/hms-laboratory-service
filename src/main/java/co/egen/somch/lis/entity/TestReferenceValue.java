@@ -41,9 +41,6 @@ public class TestReferenceValue extends Auditable {
     @Column(name = "age_group")
     private String ageGroup;
 
-    @Column(name = "ref_group_pk_no")
-    private Long refGroupPkNo; //todo need to remove
-
     @Column(name = "normal_result")
     private String normalResult;
 

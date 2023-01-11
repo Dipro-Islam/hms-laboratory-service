@@ -17,8 +17,6 @@ public class TestReferenceValueDto extends SearchDto {
 
     private String gender;
 
-    private Long refGroupPkNo;
-
     private String normalResult;
 
     private String ageGroup;

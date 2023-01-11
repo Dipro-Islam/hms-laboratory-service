@@ -15,6 +15,7 @@ import lombok.experimental.Accessors;
 @AllArgsConstructor
 @NoArgsConstructor
 public class PatientTestResultUpdateStatusDto {
+
     private String patientTestDetailId;
     private PathologyStatusEnum sampleCollectionStatus;
     private String verifiedByEmployeeId;
@@ -23,7 +24,8 @@ public class PatientTestResultUpdateStatusDto {
     private String receivedByEmployeeId;
     private String reportDeliveredByEmployeeId;
     private String reportPrintByEmployeeId;
-    private String reportGroup;
+    private Boolean reportGroup;
     private String departmentId;
     private String reportNcId;
+
 }

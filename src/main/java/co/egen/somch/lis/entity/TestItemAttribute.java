@@ -55,11 +55,11 @@ public class TestItemAttribute extends Auditable{
     private Integer attributeGroupSerialNo; // todo remove if not used
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "attribute_group_id", foreignKey = @ForeignKey(name = "fk_lis_test_item_attribute_group_id"))
+    @JoinColumn(name = "test_item_attribute_group_id", foreignKey = @ForeignKey(name = "fk_lis_test_item_attribute_group_id"))
     private TestItemAttributeGroup testItemAttributeGroup;
 
-    @Column(name = "attribute_group_id", insertable = false, updatable = false)
-    private String attributeGroupId;
+    @Column(name = "test_item_attribute_group_id", insertable = false, updatable = false)
+    private String testItemAttributeGroupId;
 
     @Column(name = "default_value")
     private String defaultValue; // todo remove if not used
@@ -71,16 +71,13 @@ public class TestItemAttribute extends Auditable{
     private String normalRange; //todo need to remove
 
     @Column(name = "show_ind")
-    private Integer showInd;
+    private Boolean showInd;
 
-    @Column(name = "hide_permanent")
-    private Integer hidePermanent;
-
-    @Column(name = "graph_ind")
-    private Integer graphInd; //todo need to remove
+    @Column(name = "group_ind")
+    private Boolean groupInd;
 
     @Column(name = "group_sequence")
-    private Integer groupSequence;  // todo remove if not used
+    private Integer groupSequence;
 
     @OneToMany(mappedBy = "testItemAttribute", fetch = FetchType.LAZY)
     private List<TestReferenceValue> testReferenceValueList;

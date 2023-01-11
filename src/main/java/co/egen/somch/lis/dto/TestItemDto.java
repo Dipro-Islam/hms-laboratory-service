@@ -21,29 +21,38 @@ public class TestItemDto {
     private String code;
     private String name;
     private Double rate;
+
     private String departmentId;
     private String departmentName;
+
     private TestSampleDto testSampleDto;
     private String sampleId;
     private String sampleName;
+
     private TestSampleContainerDto testSampleContainerDto;
     private String sampleContainerId;
     private String sampleContainerName;
+
     private TestTemplateDto testTemplateDto;
     private String testTemplateId;
     private String testTemplateName;
-    private Integer normalReportTime;
-    private Integer urgentReportTime;
-    private Boolean enabled;
-    private Integer reportGroup;
-    private Integer laboratoryInd;
-    private Integer pathologyInd;
-    private Integer bloodBankInd;
-    private String subTemplateId;
+
     @Enumerated(EnumType.STRING)
     private ReportTemplateEnum reportTemplateEnumKey;
+
+    private Integer normalReportTime;
+    private Integer urgentReportTime;
+
+    private Boolean reportGroup;
+    private Boolean laboratoryInd;
+    private Boolean pathologyInd;
+    private Boolean bloodBankInd;
+
+
     private List<TestItemAttributeDto> testItemAttributeDtoList;
     private List<AnalyzerAttributeAligningDto> analyzerAttributeAligningDtoList;
     private List<PatientTestDetailDto> patientTestDetailDtoList;
     private List<PatientTestResultDto> patientTestResultDtoList;
+
+    private Boolean enabled;
 }

@@ -13,6 +13,7 @@ import lombok.experimental.Accessors;
 @EqualsAndHashCode(of = {"id"})
 @NoArgsConstructor
 
+//todo use PathologyReportRequestProjection
 public class TestUUIDGenerateHelperProjection {
 
     private String patientTestDetailId;
@@ -24,14 +25,15 @@ public class TestUUIDGenerateHelperProjection {
 
     private String patientTestId;
 
-    private Integer reportGroup;
+    private Boolean reportGroup;
 
     private String uniqueId;
 
     private String templateId;
 
     @QueryProjection
-    public TestUUIDGenerateHelperProjection(String patientTestDetailId, String departmentId, String sampleId, String patientTestId, Integer reportGroup, String uniqueId, String templateId) {
+    public TestUUIDGenerateHelperProjection(String patientTestDetailId, String departmentId, String sampleId,
+                                            String patientTestId, Boolean reportGroup, String uniqueId, String templateId) {
         this.patientTestDetailId = patientTestDetailId;
         this.departmentId = departmentId;
         this.sampleId = sampleId;

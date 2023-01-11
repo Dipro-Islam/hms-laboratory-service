@@ -37,25 +37,32 @@ public class TestItemTransformSetupService {
   }
 
   public static TestItem toTestItem(TestItem testItem, TestItemDto testItemDto) {
-    return testItem.setId(testItemDto.getId())
+    var testItem1=  testItem.setId(testItemDto.getId())
       .setItemId(testItemDto.getItemId())
-      .setName(testItemDto.getName())
       .setCode(testItemDto.getCode())
+      .setName(testItemDto.getName())
+      .setRate(testItemDto.getRate())
       .setDepartmentId(testItemDto.getDepartmentId())
       .setDepartmentName(testItemDto.getDepartmentName())
-      .setTestSample(null != testItemDto.getTestSampleDto() ? new TestSample().setId(testItemDto.getTestSampleDto().getId()) : (null != testItemDto.getSampleId() ? new TestSample().setId(testItemDto.getSampleId()) : null))
-      .setRate(testItemDto.getRate())
+      .setTestSample(null != testItemDto.getTestSampleDto() ? new TestSample().setId(testItemDto.getTestSampleDto().getId())
+        : (null != testItemDto.getSampleId() ? new TestSample().setId(testItemDto.getSampleId()) : null))
       .setSampleId(testItemDto.getSampleId())
+      .setSampleName(testItemDto.getSampleName())
       .setTestSampleContainer(null != testItemDto.getTestSampleContainerDto() ? new TestSampleContainer().setId(testItemDto.getTestSampleContainerDto().getId()) : (null != testItemDto.getSampleContainerId() ? new TestSampleContainer().setId(testItemDto.getSampleContainerId()) : null))
+      .setSampleContainerName(testItemDto.getSampleContainerName())
       .setTestTemplate(null != testItemDto.getTestTemplateDto() ? new TestTemplate().setId(testItemDto.getTestTemplateDto().getId()) : (null != testItemDto.getTestTemplateId() ? new TestTemplate().setId(testItemDto.getTestTemplateId()) : null))
       .setTestTemplateId(testItemDto.getTestTemplateId())
+      .setTestTemplateName(testItemDto.getTestTemplateName())
+      .setReportTemplateEnumKey(testItemDto.getReportTemplateEnumKey())
       .setNormalReportTime(testItemDto.getNormalReportTime())
-      .setName(testItemDto.getName())
+      .setUrgentReportTime(testItemDto.getUrgentReportTime())
       .setReportGroup(testItemDto.getReportGroup())
       .setLaboratoryInd(testItemDto.getLaboratoryInd())
       .setPathologyInd(testItemDto.getPathologyInd())
       .setBloodBankInd(testItemDto.getBloodBankInd())
-      .setUrgentReportTime(testItemDto.getUrgentReportTime());
+      ;
+    testItem1.setEnabled(testItemDto.getEnabled());
+    return testItem1;
   }
 
   public static TestItemDtoForPrescription toTestDetailForPrescriptionDto(TestItem testItem, TestItemDtoForPrescription testItemDtoForPrescription) {

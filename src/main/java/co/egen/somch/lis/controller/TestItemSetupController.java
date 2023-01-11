@@ -6,12 +6,10 @@ import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.*;
 import co.egen.somch.lis.dto.TestItemDtoForPrescription;
 import co.egen.somch.lis.enums.StatusEnum;
-import co.egen.somch.lis.projection.TestItemProjection;
 import co.egen.somch.lis.service.testItem.TestItemSetupService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -72,46 +70,10 @@ public class TestItemSetupController extends BadRequestHandler {
         /*}*/
     }
 
-    @GetMapping()
-    ResponseEntity<ApiResponse<TestItemProjection>> getTestItemSetup(@RequestParam("id") String id) {
-        log.info("req get item by id  {} : ", id);
-        return apiResponseEntityFactory.getResponse(testItemSetupService.getTestItemSetup(id));
-    }
-
     @PostMapping("/search")
-    ResponseEntity<ApiResponse<Page<TestItemProjection>>> getAllTestItemSetup(
-      @RequestBody TestItemSearchDto testItemSearchDto, Pageable pageable) {
+    ResponseEntity<ApiResponse<Page<TestItemDto>>> searchTestItem(@RequestBody TestItemSearchDto testItemSearchDto) {
         log.info("req to get all item by pageable data");
-        return apiResponseEntityFactory.getResponse(testItemSetupService.getAllTestItemSetup(testItemSearchDto, pageable));
-    }
-
-    @PostMapping("/search/by-name")
-    ResponseEntity<ApiResponse<Page<TestItemProjection>>> getAllTestItemSetupByName(
-      @RequestBody TestItemSearchDto testItemSearchDto, Pageable pageable) {
-        log.info("req to get all item by name and pageable data");
-        return apiResponseEntityFactory.getResponse(
-          testItemSetupService.getAllTestItemSetupByName(testItemSearchDto, pageable));
-    }
-
-    @GetMapping("/get-all")
-    ResponseEntity<ApiResponse<List<TestItemProjection>>> getAllTestItemSetup() {
-        log.info("req to get all item by pageable data");
-        return apiResponseEntityFactory.getResponse(testItemSetupService.getAllTestItemSetup());
-    }
-
-    @PostMapping("/search/all-enabled")
-    ResponseEntity<ApiResponse<Page<TestItemDto>>> searchAllEnabledTestItem(
-      @RequestBody TestItemSearchDto testItemSearchDto, Pageable pageable) {
-        log.info("req to search all enabled item by pageable data");
-        return apiResponseEntityFactory.getResponse(
-          testItemSetupService.getAllTestItemByEnabled(testItemSearchDto, pageable));
-    }
-
-    @DeleteMapping()
-    ResponseEntity<ApiResponse<Object>> deleteTestItemSetup(@RequestParam("id") String id) {
-        log.info("req to delete item id : {} : ", id);
-        testItemSetupService.deleteTestItemSetup(id);
-        return apiResponseEntityFactory.deleteResponse();
+        return apiResponseEntityFactory.getResponse(testItemSetupService.searchTestItem(testItemSearchDto));
     }
 
     @PostMapping("/search-test-item-for-prescription")
@@ -119,12 +81,5 @@ public class TestItemSetupController extends BadRequestHandler {
       @Valid @RequestBody TestDetailSearchDto search) {
         return responseFactory.getResponse(testItemSetupService.testDetailForPrescription(search));
     }
-
-    /*@PostMapping("/search-by-prescription")
-    ResponseEntity<ApiResponse<List<TestItemDtoForPrescription>>> testDetailByPrescription(
-      @RequestBody TestDetailSearchDto testDetailSearchDto) {
-        log.info("req for testDetailByPrescription {}", testDetailSearchDto.toString());
-        return apiResponseEntityFactory.getResponse(testItemSetupService.testDetailByPrescription(testDetailSearchDto));
-    }*/
 
 }

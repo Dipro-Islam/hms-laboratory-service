@@ -31,7 +31,7 @@ public class ResultEntryProjection {
   private String testItemName;
   private String testItemDepartmentName;
   private String testItemDepartmentId;
-  private Integer testItemReportGroup;
+  private Boolean testItemReportGroup;
   private String sampleCollectionId;
   private String sampleCollectionBarcodeUid;
 
@@ -52,7 +52,7 @@ public class ResultEntryProjection {
                                String testItemName,
                                String testItemDepartmentName,
                                String testItemDepartmentId,
-                               Integer testItemReportGroup,
+                               Boolean testItemReportGroup,
                                String sampleCollectionId,
                                String sampleCollectionBarcodeUid) {
     this.patientTestId = patientTestId;

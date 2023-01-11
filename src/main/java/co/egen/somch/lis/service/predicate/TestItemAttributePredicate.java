@@ -7,6 +7,7 @@ import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
 
 public class TestItemAttributePredicate {
+
     private final static QTestItemAttribute qTestItemAttribute = QTestItemAttribute.testItemAttribute;
 
     public static Predicate searchItemAttribute(GlobalTextSearchDto globalTextSearchDto) {
@@ -18,11 +19,10 @@ public class TestItemAttributePredicate {
                     .or(qTestItemAttribute.attributeName.containsIgnoreCase(globalTextSearchDto.getGlobalText()))
                     .or(qTestItemAttribute.attributeGroupSerialNo.eq(Integer.parseInt(globalTextSearchDto.getGlobalText())))
                     .or(qTestItemAttribute.testItemAttributeGroup.attributeGroupName.like(globalTextSearchDto.getGlobalText()))
-                    .or(qTestItemAttribute.attributeGroupId.containsIgnoreCase(globalTextSearchDto.getGlobalText()))
+                    .or(qTestItemAttribute.testItemAttributeGroupId.containsIgnoreCase(globalTextSearchDto.getGlobalText()))
                     .or(qTestItemAttribute.defaultValue.containsIgnoreCase(globalTextSearchDto.getGlobalText()))
                     .or(qTestItemAttribute.resultUnit.containsIgnoreCase(globalTextSearchDto.getGlobalText()))
-                    .or(qTestItemAttribute.normalRange.containsIgnoreCase(globalTextSearchDto.getGlobalText()))
-                    .or(qTestItemAttribute.showInd.eq(Integer.parseInt(globalTextSearchDto.getGlobalText())));
+                    .or(qTestItemAttribute.normalRange.containsIgnoreCase(globalTextSearchDto.getGlobalText()));
             b.and(booleanBuilder);
         }
         return b;

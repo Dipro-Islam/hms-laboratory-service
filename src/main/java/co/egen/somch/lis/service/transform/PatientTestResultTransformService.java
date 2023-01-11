@@ -104,7 +104,7 @@ public class PatientTestResultTransformService {
 
     public static PatientTestResult toPatientTestResult(PatientTestResult patientTestResult, PatientTestDetailForResultProjection patientTestDetailForResultProjection) {
         return patientTestResult.setInvoiceId(patientTestResult.getInvoiceId())
-                .setInvoicedtlId(patientTestDetailForResultProjection.getInvoiceDtlId())
+                .setInvoicedtlId(patientTestDetailForResultProjection.getPatientTestDetailInvoiceDetailId())
                 .setAttributeName(patientTestDetailForResultProjection.getTestItemAttributeName())
                 .setAttributeSerialNo(patientTestDetailForResultProjection.getTestItemAttributeSerialNo())
                 .setTestItemAttributeGroup(new TestItemAttributeGroup().setId(patientTestDetailForResultProjection.getAttributeGroupId()))

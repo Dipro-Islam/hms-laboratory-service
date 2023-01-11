@@ -85,7 +85,7 @@ public class TestItemAttributeGroupServiceImpl implements TestItemAttributeGroup
             List<TestItemAttributeGroupDto> testItemAttributeGroupDtoList = TestItemAttributeGroupTransformService
                     .toTestAttributeGroupDtoList(testItemAttributeGroupPage.getContent(), new ArrayList<>());
 
-            return new PageImpl<>(testItemAttributeGroupDtoList, pageable, testItemAttributeGroupRepository.count(predicate));
+            return new PageImpl<>(testItemAttributeGroupDtoList, pageable, testItemAttributeGroupPage.getTotalElements());
 
         } else {
             List<TestItemAttributeGroup> testItemAttributeGroupList = Lists.newArrayList(testItemAttributeGroupRepository.findAll(predicate));

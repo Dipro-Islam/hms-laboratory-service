@@ -13,9 +13,7 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @Accessors(chain = true)
 public class PatientTestResultDto {
-    private LocalDateTime createdDate;
-    private String lastModifiedBy;
-    private LocalDateTime lastModifiedDate;
+
     private String id;
     private String testResult;
     private String pathinvoicedtlId;
@@ -43,7 +41,7 @@ public class PatientTestResultDto {
     private String referencevalueId;
     private String referencevalue;
     private String testMethod;
-    private Integer showInd;
+    private Boolean showInd;
     private Integer resultType;
     private Integer machineInt;
     private Integer machineValArrived;
@@ -64,4 +62,9 @@ public class PatientTestResultDto {
     private TestItemDto testItemDto;
     private String testItemId;
     private String testTemplateId;
+
+
+    private LocalDateTime createdDate;
+    private String lastModifiedBy;
+    private LocalDateTime lastModifiedDate;
 }

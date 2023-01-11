@@ -24,8 +24,8 @@ public class TestItemAttributeDto {
     private String defaultValue;
     private String resultUnit;
     private String normalRange;
-    private Integer showInd;
-    private Integer graphInd;
+    private Boolean showInd;
+    private Boolean groupInd;
     private Boolean enabled;
     private String measurementUnit;
     private Integer groupSequence;

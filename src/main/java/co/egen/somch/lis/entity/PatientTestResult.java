@@ -111,7 +111,7 @@ public class PatientTestResult extends Auditable {
     private Integer showInRep;
 
     @Column(name = "show_ind")
-    private Integer showInd;
+    private Boolean showInd;
 
     @Column(name = "result_type")
     private Integer resultType;

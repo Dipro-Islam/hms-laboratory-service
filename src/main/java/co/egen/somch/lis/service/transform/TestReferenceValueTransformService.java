@@ -21,7 +21,6 @@ public class TestReferenceValueTransformService {
                 .setTestItemAttribute(new TestItemAttribute().setId(testReferenceValueDto.getTestItemAttributeId()))
                 .setLowResult(testReferenceValueDto.getLowResult())
                 .setNormalResult(testReferenceValueDto.getNormalResult())
-                .setRefGroupPkNo(testReferenceValueDto.getRefGroupPkNo())
                 .setLowCriticalResult(testReferenceValueDto.getLowCriticalResult())
                 .setHighCriticalResult(testReferenceValueDto.getHighCriticalResult());
     }
@@ -35,7 +34,6 @@ public class TestReferenceValueTransformService {
                 .setTestItemAttributeDto(new TestItemAttributeDto().setId(testReferenceValue.getTestItemAttributeId()))
                 .setLowResult(testReferenceValue.getLowResult())
                 .setNormalResult(testReferenceValue.getNormalResult())
-                .setRefGroupPkNo(testReferenceValue.getRefGroupPkNo())
                 .setLowCriticalResult(testReferenceValue.getLowCriticalResult())
                 .setHighCriticalResult(testReferenceValue.getHighCriticalResult());
     }

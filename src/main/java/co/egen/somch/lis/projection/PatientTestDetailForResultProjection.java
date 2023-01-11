@@ -14,7 +14,7 @@ public class PatientTestDetailForResultProjection {
     private String patientTestId;
     private String testItemAttributeId;
     private String invoiceId;
-    private String invoiceDtlId;
+    private String patientTestDetailInvoiceDetailId;
     private String testItemId;
     private Integer testItemAttributeSerialNo;
     private String attributeGroupId;
@@ -31,23 +31,24 @@ public class PatientTestDetailForResultProjection {
     private String patientTestDetailId;
     private String normalRange;
     private String testTemplateId;
-    private Integer showInd;
+    private Boolean showInd;
     private String gender;
 
     private String attributeGroupName;
 
     @QueryProjection
+
     public PatientTestDetailForResultProjection(String patientTestId, String testItemAttributeId, String invoiceId,
-                                                String invoiceDtlId, String testItemId, Integer testItemAttributeSerialNo,
-                                                String attributeGroupId, String testItemAttributeName, String testItemAttributeUnit, String testGroupId,
-                                                String referenceID, String referenceValue, Integer attributeGroupSerialNo,
-                                                String measurementUnit, String departmentId, String departmentName,
-                                                Integer urgentReportTime, String patientTestDetailId, String normalRange,
-                                                String testTemplateId, Integer showInd, String gender, String attributeGroupName) {
+                                                String patientTestDetailInvoiceDetailId, String testItemId, Integer testItemAttributeSerialNo,
+                                                String attributeGroupId, String testItemAttributeName, String testItemAttributeUnit,
+                                                String testGroupId, String referenceID, String referenceValue, Integer attributeGroupSerialNo,
+                                                String measurementUnit, String departmentId, String departmentName, Integer urgentReportTime,
+                                                String patientTestDetailId, String normalRange, String testTemplateId,
+                                                Boolean showInd, String gender, String attributeGroupName) {
         this.patientTestId = patientTestId;
         this.testItemAttributeId = testItemAttributeId;
         this.invoiceId = invoiceId;
-        this.invoiceDtlId = invoiceDtlId;
+        this.patientTestDetailInvoiceDetailId = patientTestDetailInvoiceDetailId;
         this.testItemId = testItemId;
         this.testItemAttributeSerialNo = testItemAttributeSerialNo;
         this.attributeGroupId = attributeGroupId;
