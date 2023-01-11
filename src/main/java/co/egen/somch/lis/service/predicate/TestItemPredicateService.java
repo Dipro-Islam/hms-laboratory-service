@@ -58,10 +58,8 @@ public class TestItemPredicateService {
         if (StringUtils.isNotBlank(testItemSearchDto.getCode())) {
             b.and(Q_TEST_ITEM.code.containsIgnoreCase(testItemSearchDto.getCode()));
         }
-        if (null != testItemSearchDto.getEnabled() && testItemSearchDto.getEnabled().equals(true)) {
-            b.and(Q_TEST_ITEM.enabled.eq(true));
-        } else if (null != testItemSearchDto.getEnabled() && testItemSearchDto.getEnabled().equals(false)) {
-            b.and(Q_TEST_ITEM.enabled.eq(false));
+        if (null != testItemSearchDto.getEnabled()) {
+            b.and(Q_TEST_ITEM.enabled.eq(testItemSearchDto.getEnabled()));
         }
         return b;
     }

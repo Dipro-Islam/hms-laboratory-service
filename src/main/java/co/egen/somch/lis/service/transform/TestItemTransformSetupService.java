@@ -47,7 +47,7 @@ public class TestItemTransformSetupService {
       .setTestSample(null != testItemDto.getTestSampleDto() ? new TestSample().setId(testItemDto.getTestSampleDto().getId())
         : (null != testItemDto.getSampleId() ? new TestSample().setId(testItemDto.getSampleId()) : null))
       .setSampleId(testItemDto.getSampleId())
-      .setSampleName(testItemDto.getSampleName())
+      .setSampleName(testItemDto.getTestSampleDto().getSampleName())
       .setTestSampleContainer(null != testItemDto.getTestSampleContainerDto() ? new TestSampleContainer().setId(testItemDto.getTestSampleContainerDto().getId()) : (null != testItemDto.getSampleContainerId() ? new TestSampleContainer().setId(testItemDto.getSampleContainerId()) : null))
       .setSampleContainerName(testItemDto.getSampleContainerName())
       .setTestTemplate(null != testItemDto.getTestTemplateDto() ? new TestTemplate().setId(testItemDto.getTestTemplateDto().getId()) : (null != testItemDto.getTestTemplateId() ? new TestTemplate().setId(testItemDto.getTestTemplateId()) : null))

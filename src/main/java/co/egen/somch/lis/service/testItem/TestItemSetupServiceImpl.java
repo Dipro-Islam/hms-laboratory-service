@@ -1,6 +1,8 @@
 package co.egen.somch.lis.service.testItem;
 
 import co.egen.somch.common.enums.billing_service.LisDepartmentEnum;
+import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.lis.dto.*;
 import co.egen.somch.lis.dto.TestDetailBillingRequestDto;
 import co.egen.somch.lis.dto.TestDetailForBillingDto;
 import co.egen.somch.lis.dto.TestDetailSearchDto;
@@ -11,6 +13,7 @@ import co.egen.somch.lis.entity.QTestItem;
 import co.egen.somch.lis.entity.TestItem;
 import co.egen.somch.lis.repository.TestItemRepository;
 import co.egen.somch.lis.repository.TestTemplateRepository;
+import co.egen.somch.lis.service.common.EntityValidationService;
 import co.egen.somch.lis.service.predicate.TestItemPredicateService;
 import co.egen.somch.lis.service.transform.TestItemTransformService;
 import co.egen.somch.lis.service.transform.TestItemTransformSetupService;
@@ -30,9 +33,11 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
+import javax.persistence.EntityNotFoundException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Slf4j
@@ -42,6 +47,7 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
 
     private final TestItemRepository testItemRepository;
     private final EntityManager entityManager;
+    private final EntityValidationService entityValidationService;
 
     private final TestTemplateRepository testTemplateRepository;
 
@@ -54,19 +60,17 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
     //todo need good implementation
     @Override
     public TestItemDto updateTestItemSetup(TestItemDto testItemDto) {
-        /*TestItem testItem = testItemRepository.save(TestItemTransformSetupService.toTestItem(new TestItem(), testItemDto));
-        TestTemplate testTemplate = testTemplateRepository.findByTemplateName(testItemDto.getSubTemplateId())
-          .orElseThrow(() -> new NotFoundException("Template", "Template Id", testItemDto.getTestTemplateId()));
-        testItem.setTestTemplate(testTemplate);
-        testItem.setTestTemplateId(testTemplate.getId());
-        testItem.setReportTemplateEnumKey(testItemDto.getReportTemplateEnumKey());*/
-        return TestItemTransformSetupService.toTestItemDto(testItemRepository.save(null), new TestItemDto());
+        TestItem testItem = testItemRepository.findById(testItemDto.getId()).orElseThrow(
+                () ->  new NotFoundException(String.format("Department not found with id: [%s]", testItemDto.getId())));
+
+        var transformedTestItem = TestItemTransformSetupService.toTestItem(testItem, testItemDto);
+        return TestItemTransformSetupService.toTestItemDto(testItemRepository.save(transformedTestItem), new TestItemDto());
     }
 
     @Override
     public Page<TestItemDto> searchTestItem(TestItemSearchDto testItemSearchDto) {
 
-        Predicate predicate = TestItemPredicateService.searchTestItemSetup(testItemSearchDto);
+        Predicate predicate = TestItemPredicateService.searchEnabledTestItem(testItemSearchDto);
         if (Objects.nonNull(testItemSearchDto.getPage())) {
             Pageable pageable = PageRequest.of(testItemSearchDto.getPage(), testItemSearchDto.getSize(), Sort.by("createdDate").descending());
             Page<TestItem> testItemPage = testItemRepository.findAll(predicate, pageable);
