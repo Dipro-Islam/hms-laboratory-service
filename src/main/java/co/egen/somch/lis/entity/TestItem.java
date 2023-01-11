@@ -59,7 +59,7 @@ public class TestItem extends Auditable {
     @Column(name = "sample_id", insertable = false, updatable = false)
     private String sampleId;
 
-    @Column(name = "sample_name", insertable = false, updatable = false)
+    @Column(name = "sample_name")
     private String sampleName;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -70,7 +70,7 @@ public class TestItem extends Auditable {
     @Column(name = "sample_container_id", insertable = false, updatable = false)
     private String sampleContainerId;
 
-    @Column(name = "sample_container_name", insertable = false, updatable = false)
+    @Column(name = "sample_container_name")
     private String sampleContainerName;
 
     @ManyToOne(fetch = FetchType.LAZY)
