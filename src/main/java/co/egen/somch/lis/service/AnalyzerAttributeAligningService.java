@@ -1,12 +1,12 @@
 package co.egen.somch.lis.service;
 
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.lis.controller.requestDto.AnalyzerAttributeAligningSearchDto;
 import co.egen.somch.lis.dto.AnalyzerAttributeAligningDto;
 import co.egen.somch.lis.entity.AnalyzerAttributeAligning;
 import co.egen.somch.lis.entity.QAnalyzerAttribute;
 import co.egen.somch.lis.entity.QAnalyzerAttributeAligning;
 import co.egen.somch.lis.entity.QTestItemAttribute;
-import co.egen.somch.lis.projection.QAnalyzerAttributeAligningProjection;
 import co.egen.somch.lis.repository.AnalyzerAttributeAligningRepository;
 import co.egen.somch.lis.service.predicate.AnalyzerAttributeAligningPredicate;
 import co.egen.somch.lis.service.transform.AnalyzerAttributeAligningTransformService;
@@ -18,6 +18,7 @@ import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -67,13 +68,13 @@ public class AnalyzerAttributeAligningService  {
     }
 
 
-    public Page<AnalyzerAttributeAligningDto> searchAnalyzerAttributeAligning(AnalyzerAttributeAligningDto analyzerAttributeAligningDto) {
-        if (analyzerAttributeAligningDto == null) {
+    public Page<AnalyzerAttributeAligningDto> searchAnalyzerAttributeAligning(AnalyzerAttributeAligningSearchDto analyzerAttributeAligningSearchDto) {
+        if (analyzerAttributeAligningSearchDto == null) {
             throw new IllegalArgumentException("analyzerAttributeAligningDto cannot be empty!");
         }
-        Pageable pageable = PageRequest.of(analyzerAttributeAligningDto.getOffset(),
-          analyzerAttributeAligningDto.getSize(), Sort.by("createdDate").descending());
-        Predicate analyzerAttributeAligningPredicate = AnalyzerAttributeAligningPredicate.searchAnalyzerAttributeAligning(analyzerAttributeAligningDto);
+        Pageable pageable = PageRequest.of(analyzerAttributeAligningSearchDto.getOffset(),
+          analyzerAttributeAligningSearchDto.getSize(), Sort.by("createdDate").descending());
+        Predicate analyzerAttributeAligningPredicate = AnalyzerAttributeAligningPredicate.searchAnalyzerAttributeAligning(analyzerAttributeAligningSearchDto);
 
         final QAnalyzerAttributeAligning qAnalyzerAttributeAligning = QAnalyzerAttributeAligning.analyzerAttributeAligning;
         final QAnalyzerAttribute qAnalyzerAttribute = QAnalyzerAttribute.analyzerAttribute;
@@ -82,14 +83,18 @@ public class AnalyzerAttributeAligningService  {
 
         final JPAQuery<AnalyzerAttributeAligning> query = new JPAQuery<>(entityManager);
         var analyzerAttributeAligningList= query.from(qAnalyzerAttributeAligning)
-          .leftJoin(qAnalyzerAttribute).fetchJoin()
-          .leftJoin(qTestItemAttribute).fetchJoin()
+          .leftJoin(qAnalyzerAttributeAligning.analyzerAttribute,qAnalyzerAttribute).fetchJoin()
+          .leftJoin(qAnalyzerAttributeAligning.testItemAttribute,qTestItemAttribute).fetchJoin()
           .where(analyzerAttributeAligningPredicate)
           .orderBy(qAnalyzerAttributeAligning.createdDate.desc())
           .limit(pageable.getPageSize())
           .offset(pageable.getOffset()).fetch();
         //transform to analyzerAttributeAligningDtoList
-        List<AnalyzerAttributeAligningDto> analyzerAttributeAligningDtoList = List.of();
+        List<AnalyzerAttributeAligningDto> attributeAligningDtoList = new ArrayList<>();
+        List<AnalyzerAttributeAligningDto> analyzerAttributeAligningDtoList =
+                AnalyzerAttributeAligningTransformService
+                        .toAnalyzerAttributeAligningDtoList(analyzerAttributeAligningList, attributeAligningDtoList);
+
         return new PageImpl<>(analyzerAttributeAligningDtoList, pageable, query.fetchCount());
     }
 }

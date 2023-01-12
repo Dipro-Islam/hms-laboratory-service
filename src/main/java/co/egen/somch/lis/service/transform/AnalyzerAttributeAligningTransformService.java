@@ -1,6 +1,8 @@
 package co.egen.somch.lis.service.transform;
 
 import co.egen.somch.lis.dto.AnalyzerAttributeAligningDto;
+import co.egen.somch.lis.dto.AnalyzerAttributeDto;
+import co.egen.somch.lis.dto.TestItemAttributeDto;
 import co.egen.somch.lis.entity.AnalyzerAttribute;
 import co.egen.somch.lis.entity.AnalyzerAttributeAligning;
 import co.egen.somch.lis.entity.TestItemAttribute;
@@ -29,9 +31,30 @@ public class AnalyzerAttributeAligningTransformService {
                 .setId(analyzerAttributeAligning.getId()).setEnabled(analyzerAttributeAligningDto.getEnabled());
     }
 
+    public static AnalyzerAttributeAligningDto analyzerAttributeAligningDto(AnalyzerAttributeAligning analyzerAttributeAligning) {
+
+        return new AnalyzerAttributeAligningDto()
+                .setId(analyzerAttributeAligning.getId())
+                .setAnalyzerAttributeDto(
+                        new AnalyzerAttributeDto()
+                                .setId(analyzerAttributeAligning.getAnalyzerAttributeId())
+                                .setAnalyzerAttributeName(analyzerAttributeAligning.getAnalyzerAttribute().getAnalyzerAttributeName())
+                )
+                .setAnalyzerAttributeId(analyzerAttributeAligning.getAnalyzerAttributeId())
+
+                .setTestItemAttributeDto(
+                        new TestItemAttributeDto()
+                                .setId(analyzerAttributeAligning.getTestItemAttributeId())
+                                .setTestItemName(analyzerAttributeAligning.getTestItemAttribute().getTestItemName())
+                )
+                .setTestItemAttributeId(analyzerAttributeAligning.getTestItemAttributeId())
+                .setEnabled(analyzerAttributeAligning.getEnabled());
+    }
+
+
     public static List<AnalyzerAttributeAligningDto> toAnalyzerAttributeAligningDtoList(List<AnalyzerAttributeAligning> analyzerAttributeAlignings, List<AnalyzerAttributeAligningDto> analyzerAttributeAligningDtos) {
         analyzerAttributeAlignings.forEach(analyzerAttributeAligning -> {
-            analyzerAttributeAligningDtos.add(toAnalyzerAttributeAligningDto(new AnalyzerAttributeAligningDto(), analyzerAttributeAligning));
+            analyzerAttributeAligningDtos.add(analyzerAttributeAligningDto(analyzerAttributeAligning));
         });
         return analyzerAttributeAligningDtos;
     }

@@ -1,5 +1,6 @@
 package co.egen.somch.lis.service.predicate;
 
+import co.egen.somch.lis.controller.requestDto.AnalyzerAttributeSearchDto;
 import co.egen.somch.lis.dto.AnalyzerAttributeDto;
 import co.egen.somch.lis.entity.QAnalyzerAttribute;
 import com.querydsl.core.BooleanBuilder;
@@ -13,13 +14,13 @@ public class AnalyzerAttributePredicate {
         super();
     }
 
-    public static Predicate searchAnalyzerAttribute(AnalyzerAttributeDto analyzerAttributeDto) {
+    public static Predicate searchAnalyzerAttribute(AnalyzerAttributeSearchDto analyzerAttributeSearchDto) {
         BooleanBuilder b = new BooleanBuilder();
-        if (StringUtils.isNotBlank(analyzerAttributeDto.getSearchTerm())) {
-            b.or(Q_ANALYZER_ATTRIBUTE.analyzerAttributeCode.containsIgnoreCase(analyzerAttributeDto.getSearchTerm()))
-                    .or(Q_ANALYZER_ATTRIBUTE.analyzerAttributeName.containsIgnoreCase(analyzerAttributeDto.getSearchTerm()))
-                    .or(Q_ANALYZER_ATTRIBUTE.resultUnit.containsIgnoreCase(analyzerAttributeDto.getSearchTerm()))
-                    .or(Q_ANALYZER_ATTRIBUTE.normalRange.containsIgnoreCase(analyzerAttributeDto.getSearchTerm()));
+        if (StringUtils.isNotBlank(analyzerAttributeSearchDto.getSearchTerm())) {
+            b.or(Q_ANALYZER_ATTRIBUTE.analyzerAttributeCode.containsIgnoreCase(analyzerAttributeSearchDto.getSearchTerm()))
+                    .or(Q_ANALYZER_ATTRIBUTE.analyzerAttributeName.containsIgnoreCase(analyzerAttributeSearchDto.getSearchTerm()))
+                    .or(Q_ANALYZER_ATTRIBUTE.resultUnit.containsIgnoreCase(analyzerAttributeSearchDto.getSearchTerm()))
+                    .or(Q_ANALYZER_ATTRIBUTE.normalRange.containsIgnoreCase(analyzerAttributeSearchDto.getSearchTerm()));
 
         }
         return b;

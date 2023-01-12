@@ -12,10 +12,12 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Accessors(chain = true)
-public class AnalyzerAttributeDto extends SearchDto {
+public class AnalyzerAttributeDto {
 
     private String id;
     private AnalyzerDto analyzerDto;
+    private String analyzerId;
+    private String analyzerName;
     private String analyzerAttributeCode;
     private String analyzerAttributeName;
     private String resultUnit;

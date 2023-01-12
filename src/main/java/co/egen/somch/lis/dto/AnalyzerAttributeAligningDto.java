@@ -10,12 +10,15 @@ import lombok.experimental.Accessors;
 @NoArgsConstructor
 @AllArgsConstructor
 @Accessors(chain = true)
-public class AnalyzerAttributeAligningDto extends SearchDto {
+public class AnalyzerAttributeAligningDto {
 
     private String id;
+
     private AnalyzerAttributeDto analyzerAttributeDto;
     private String analyzerAttributeId;
+
     private TestItemAttributeDto testItemAttributeDto;
     private String testItemAttributeId;
+
     private Boolean enabled;
 }

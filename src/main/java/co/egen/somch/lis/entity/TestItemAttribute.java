@@ -42,6 +42,9 @@ public class TestItemAttribute extends Auditable{
     @Column(name = "test_item_id", insertable = false, updatable = false)
     private String testItemId;
 
+    @Column(name = "test_item_name")
+    private String testItemName;
+
     @Column(name = "attribute_serial_no")
     private Integer attributeSerialNo;
 

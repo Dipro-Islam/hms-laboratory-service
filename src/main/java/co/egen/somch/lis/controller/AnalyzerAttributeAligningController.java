@@ -2,6 +2,7 @@ package co.egen.somch.lis.controller;
 
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
+import co.egen.somch.lis.controller.requestDto.AnalyzerAttributeAligningSearchDto;
 import co.egen.somch.lis.dto.AnalyzerAttributeAligningDto;
 import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.service.AnalyzerAttributeAligningService;
@@ -51,8 +52,8 @@ public class AnalyzerAttributeAligningController {
 
     @PostMapping("/search")
     public ResponseEntity<ApiResponse<Page<AnalyzerAttributeAligningDto>>> searchAnalyzerAttributeAligning(
-      @RequestBody AnalyzerAttributeAligningDto analyzerAttributeAligningDto) {
+      @RequestBody AnalyzerAttributeAligningSearchDto analyzerAttributeAligningSearchDto) {
         return apiResponseEntityFactory.getResponse(
-          analyzerAttributeAligningService.searchAnalyzerAttributeAligning(analyzerAttributeAligningDto));
+          analyzerAttributeAligningService.searchAnalyzerAttributeAligning(analyzerAttributeAligningSearchDto));
     }
 }

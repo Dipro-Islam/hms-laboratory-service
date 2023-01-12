@@ -1,5 +1,6 @@
 package co.egen.somch.lis.service.predicate;
 
+import co.egen.somch.lis.controller.requestDto.AnalyzerAttributeAligningSearchDto;
 import co.egen.somch.lis.dto.AnalyzerAttributeAligningDto;
 import co.egen.somch.lis.entity.QAnalyzerAttributeAligning;
 import com.querydsl.core.BooleanBuilder;
@@ -13,15 +14,15 @@ public class AnalyzerAttributeAligningPredicate {
         super();
     }
 
-    public static Predicate searchAnalyzerAttributeAligning(AnalyzerAttributeAligningDto analyzerAttributeAligningDto) {
+    public static Predicate searchAnalyzerAttributeAligning(AnalyzerAttributeAligningSearchDto analyzerAttributeAligningSearchDto) {
         BooleanBuilder b = new BooleanBuilder();
 
-        if(StringUtils.isNotBlank(analyzerAttributeAligningDto.getSearchTerm())) {
-            b.or(Q_ANALYZER_ATTRIBUTE_ALIGNING.analyzerAttribute.analyzerAttributeName.containsIgnoreCase(analyzerAttributeAligningDto.getSearchTerm()))
-                    .or(Q_ANALYZER_ATTRIBUTE_ALIGNING.testItemAttribute.testItem.name.containsIgnoreCase(analyzerAttributeAligningDto.getSearchTerm()))
-                    .or(Q_ANALYZER_ATTRIBUTE_ALIGNING.testItemAttribute.attributeName.containsIgnoreCase(analyzerAttributeAligningDto.getSearchTerm()))
-                    .or(Q_ANALYZER_ATTRIBUTE_ALIGNING.analyzerAttribute.analyzer.analyzerName.containsIgnoreCase(analyzerAttributeAligningDto.getSearchTerm()))
-                    .or(Q_ANALYZER_ATTRIBUTE_ALIGNING.analyzerAttribute.analyzerAttributeCode.containsIgnoreCase(analyzerAttributeAligningDto.getSearchTerm()))
+        if(StringUtils.isNotBlank(analyzerAttributeAligningSearchDto.getSearchTerm())) {
+            b.or(Q_ANALYZER_ATTRIBUTE_ALIGNING.analyzerAttribute.analyzerAttributeName.containsIgnoreCase(analyzerAttributeAligningSearchDto.getSearchTerm()))
+                    .or(Q_ANALYZER_ATTRIBUTE_ALIGNING.testItemAttribute.testItem.name.containsIgnoreCase(analyzerAttributeAligningSearchDto.getSearchTerm()))
+                    .or(Q_ANALYZER_ATTRIBUTE_ALIGNING.testItemAttribute.attributeName.containsIgnoreCase(analyzerAttributeAligningSearchDto.getSearchTerm()))
+                    .or(Q_ANALYZER_ATTRIBUTE_ALIGNING.analyzerAttribute.analyzer.analyzerName.containsIgnoreCase(analyzerAttributeAligningSearchDto.getSearchTerm()))
+                    .or(Q_ANALYZER_ATTRIBUTE_ALIGNING.analyzerAttribute.analyzerAttributeCode.containsIgnoreCase(analyzerAttributeAligningSearchDto.getSearchTerm()))
 
             ;
         }
