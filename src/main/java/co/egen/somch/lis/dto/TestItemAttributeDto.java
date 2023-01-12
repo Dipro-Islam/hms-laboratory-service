@@ -19,15 +19,15 @@ public class TestItemAttributeDto {
     private String testItemName;
     private Integer attributeSerialNo;
     private String attributeName;
+    private String measurementUnit;
     private Integer attributeGroupSerialNo;
     private TestItemAttributeGroupDto testItemAttributeGroupDto;
-    private String attributeGroupId;
+    private String testItemAttributeGroupId;
     private String defaultValue;
     private String resultUnit;
     private String normalRange;
     private Boolean showInd;
     private Boolean groupInd;
-    private Boolean enabled;
-    private String measurementUnit;
     private Integer groupSequence;
+    private Boolean enabled;
 }
