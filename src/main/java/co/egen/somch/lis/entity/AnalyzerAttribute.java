@@ -40,6 +40,9 @@ public class AnalyzerAttribute extends Auditable {
     @Column(name = "analyzer_id", insertable = false, updatable = false)
     private String analyzerId;
 
+    @Column(name = "analyzer_name")
+    private String analyzerName;
+
     @Column(name = "analyzer_attribute_code")
     private String analyzerAttributeCode;
 

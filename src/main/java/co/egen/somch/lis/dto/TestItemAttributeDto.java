@@ -16,6 +16,7 @@ public class TestItemAttributeDto {
     private String id;
     private TestItemDto testItemDto;
     private String testItemId;
+    private String testItemName;
     private Integer attributeSerialNo;
     private String attributeName;
     private Integer attributeGroupSerialNo;

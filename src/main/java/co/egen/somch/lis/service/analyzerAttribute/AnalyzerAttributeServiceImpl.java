@@ -1,9 +1,8 @@
 package co.egen.somch.lis.service.analyzerAttribute;
 
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.lis.controller.requestDto.AnalyzerAttributeSearchDto;
 import co.egen.somch.lis.dto.AnalyzerAttributeDto;
-import co.egen.somch.lis.dto.AnalyzerDto;
-import co.egen.somch.lis.entity.Analyzer;
 import co.egen.somch.lis.entity.AnalyzerAttribute;
 import co.egen.somch.lis.entity.QAnalyzerAttribute;
 import co.egen.somch.lis.projection.AnalyzerAttributeProjection;
@@ -101,7 +100,8 @@ public class AnalyzerAttributeServiceImpl implements AnalyzerAttributeService {
         final JPAQuery<AnalyzerAttribute> query = new JPAQuery<>(entityManager);
         query.from(qAnalyzerAttribute).where(analyzerAttributePredicate);
 
-        List<AnalyzerAttributeProjection> analyzerAttributeAligningProjectionList = query.select(new QAnalyzerAttributeProjection(qAnalyzerAttribute.id, qAnalyzerAttribute.id,
+        List<AnalyzerAttributeProjection> analyzerAttributeAligningProjectionList =
+                query.select(new QAnalyzerAttributeProjection(qAnalyzerAttribute.id, qAnalyzerAttribute.id,
                 qAnalyzerAttribute.analyzerAttributeName
         )).fetch();
 
@@ -110,12 +110,12 @@ public class AnalyzerAttributeServiceImpl implements AnalyzerAttributeService {
     }
 
     @Override
-    public Page<AnalyzerAttributeDto> searchAnalyzerAttribute(AnalyzerAttributeDto analyzerAttributeDto) {
-        if (analyzerAttributeDto == null) {
-            throw new IllegalArgumentException("analyzerAttributeDto cannot be empty!");
+    public Page<AnalyzerAttributeDto> searchAnalyzerAttribute(AnalyzerAttributeSearchDto analyzerAttributeSearchDto) {
+        if (analyzerAttributeSearchDto == null) {
+            throw new IllegalArgumentException("analyzerAttributeSearchDto cannot be empty!");
         }
-        Pageable pageable = PageRequest.of(analyzerAttributeDto.getPage(), analyzerAttributeDto.getSize(), Sort.by("createdDate").descending());
-        Predicate analyzerAttributePredicate = AnalyzerAttributePredicate.searchAnalyzerAttribute(analyzerAttributeDto);
+        Pageable pageable = PageRequest.of(analyzerAttributeSearchDto.getPage(), analyzerAttributeSearchDto.getSize(), Sort.by("createdDate").descending());
+        Predicate analyzerAttributePredicate = AnalyzerAttributePredicate.searchAnalyzerAttribute(analyzerAttributeSearchDto);
         return AnalyzerAttributeTransformService.toAnalyzerAttributeDtoPage(analyzerAttributeRepository.findAll(analyzerAttributePredicate, pageable), pageable);
     }
 

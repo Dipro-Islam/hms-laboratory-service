@@ -2,6 +2,7 @@ package co.egen.somch.lis.controller;
 
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
+import co.egen.somch.lis.controller.requestDto.AnalyzerAttributeSearchDto;
 import co.egen.somch.lis.dto.AnalyzerAttributeDto;
 import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.projection.AnalyzerAttributeProjection;
@@ -66,9 +67,9 @@ public class AnalyzerAttributeController {
 
     @PostMapping("/search")
     public ResponseEntity<ApiResponse<Page<AnalyzerAttributeDto>>> searchAnalyzerAttribute(
-            @RequestBody AnalyzerAttributeDto analyzerAttributeDto) {
+            @RequestBody AnalyzerAttributeSearchDto analyzerAttributeSearchDtoDto) {
         return apiResponseEntityFactory.getResponse(
-                analyzerAttributeService.searchAnalyzerAttribute(analyzerAttributeDto));
+                analyzerAttributeService.searchAnalyzerAttribute(analyzerAttributeSearchDtoDto));
     }
 
     @GetMapping("/all")

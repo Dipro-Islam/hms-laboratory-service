@@ -1,5 +1,6 @@
 package co.egen.somch.lis.service.analyzerAttribute;
 
+import co.egen.somch.lis.controller.requestDto.AnalyzerAttributeSearchDto;
 import co.egen.somch.lis.dto.AnalyzerAttributeDto;
 import co.egen.somch.lis.projection.AnalyzerAttributeProjection;
 import org.springframework.data.domain.Page;
@@ -17,7 +18,7 @@ public interface AnalyzerAttributeService {
 
     List<AnalyzerAttributeProjection> findListByAnalyzerId(String id);
 
-    Page<AnalyzerAttributeDto> searchAnalyzerAttribute(AnalyzerAttributeDto analyzerAttributeDto);
+    Page<AnalyzerAttributeDto> searchAnalyzerAttribute(AnalyzerAttributeSearchDto analyzerAttributeSearchDto);
 
     List<AnalyzerAttributeDto> findAllAnalyzerAttribute(Boolean enabled);
     boolean isAlreadyAnalyzerAttributeExistByAnalyzerName(String itemName);
