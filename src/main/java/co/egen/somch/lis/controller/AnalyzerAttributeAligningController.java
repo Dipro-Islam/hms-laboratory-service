@@ -4,8 +4,7 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.AnalyzerAttributeAligningDto;
 import co.egen.somch.lis.enums.StatusEnum;
-import co.egen.somch.lis.projection.AnalyzerAttributeAligningProjection;
-import co.egen.somch.lis.service.analyzerAttributeAligning.AnalyzerAttributeAligningService;
+import co.egen.somch.lis.service.AnalyzerAttributeAligningService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -51,7 +50,7 @@ public class AnalyzerAttributeAligningController {
     }
 
     @PostMapping("/search")
-    public ResponseEntity<ApiResponse<Page<AnalyzerAttributeAligningProjection>>> searchAnalyzerAttributeAligning(
+    public ResponseEntity<ApiResponse<Page<AnalyzerAttributeAligningDto>>> searchAnalyzerAttributeAligning(
       @RequestBody AnalyzerAttributeAligningDto analyzerAttributeAligningDto) {
         return apiResponseEntityFactory.getResponse(
           analyzerAttributeAligningService.searchAnalyzerAttributeAligning(analyzerAttributeAligningDto));

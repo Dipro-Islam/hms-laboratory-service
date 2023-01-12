@@ -1,4 +1,4 @@
-package co.egen.somch.lis.service.analyzerAttributeAligning;
+package co.egen.somch.lis.service;
 
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.lis.dto.AnalyzerAttributeAligningDto;
@@ -6,7 +6,6 @@ import co.egen.somch.lis.entity.AnalyzerAttributeAligning;
 import co.egen.somch.lis.entity.QAnalyzerAttribute;
 import co.egen.somch.lis.entity.QAnalyzerAttributeAligning;
 import co.egen.somch.lis.entity.QTestItemAttribute;
-import co.egen.somch.lis.projection.AnalyzerAttributeAligningProjection;
 import co.egen.somch.lis.projection.QAnalyzerAttributeAligningProjection;
 import co.egen.somch.lis.repository.AnalyzerAttributeAligningRepository;
 import co.egen.somch.lis.service.predicate.AnalyzerAttributeAligningPredicate;
@@ -15,11 +14,7 @@ import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
+import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
@@ -28,22 +23,22 @@ import java.util.Optional;
 
 @RequiredArgsConstructor
 @Service
-public class AnalyzerAttributeAligningServiceImpl implements AnalyzerAttributeAligningService {
+public class AnalyzerAttributeAligningService  {
 
     private final AnalyzerAttributeAligningRepository analyzerAttributeAligningRepository;
     private final EntityManager entityManager;
 
-    @Override
+
     public AnalyzerAttributeAligningDto saveAnalyzerAttributeAligning(AnalyzerAttributeAligningDto analyzerAttributeAligningDto) {
         AnalyzerAttributeAligning analyzerAttributeAligning = AnalyzerAttributeAligningTransformService
-                .toAnalyzerAttributeAligning(new AnalyzerAttributeAligning(), analyzerAttributeAligningDto);
+          .toAnalyzerAttributeAligning(new AnalyzerAttributeAligning(), analyzerAttributeAligningDto);
         analyzerAttributeAligning.setEnabled(analyzerAttributeAligningDto.getEnabled());
         analyzerAttributeAligningRepository.save(analyzerAttributeAligning);
         return AnalyzerAttributeAligningTransformService
-                .toAnalyzerAttributeAligningDto(new AnalyzerAttributeAligningDto(), analyzerAttributeAligning);
+          .toAnalyzerAttributeAligningDto(new AnalyzerAttributeAligningDto(), analyzerAttributeAligning);
     }
 
-    @Override
+
     public AnalyzerAttributeAligningDto updateAnalyzerAttributeAligning(AnalyzerAttributeAligningDto analyzerAttributeAligningDto) {
         Optional<AnalyzerAttributeAligning> analyzerAttributeAligningOptional = analyzerAttributeAligningRepository.findById(analyzerAttributeAligningDto.getId());
         if (analyzerAttributeAligningOptional.isEmpty()) {
@@ -54,12 +49,12 @@ public class AnalyzerAttributeAligningServiceImpl implements AnalyzerAttributeAl
         return AnalyzerAttributeAligningTransformService.toAnalyzerAttributeAligningDto(new AnalyzerAttributeAligningDto(), analyzerAttributeAligningRepository.save(analyzerAttributeAligning));
     }
 
-    @Override
+
     public void delete(String id) {
         analyzerAttributeAligningRepository.deleteById(id);
     }
 
-    @Override
+
     public AnalyzerAttributeAligningDto getByAnalyzerAttributeAligningId(String id) {
         if (StringUtils.isBlank(id)) {
             throw new IllegalArgumentException(String.format("analyzerAttributeAligningId cannot be empty [%s]", id));
@@ -71,12 +66,13 @@ public class AnalyzerAttributeAligningServiceImpl implements AnalyzerAttributeAl
         return AnalyzerAttributeAligningTransformService.toAnalyzerAttributeAligningDto(new AnalyzerAttributeAligningDto(), analyzerAttributeAligningOptional.get());
     }
 
-    @Override
-    public Page<AnalyzerAttributeAligningProjection> searchAnalyzerAttributeAligning(AnalyzerAttributeAligningDto analyzerAttributeAligningDto) {
+
+    public Page<AnalyzerAttributeAligningDto> searchAnalyzerAttributeAligning(AnalyzerAttributeAligningDto analyzerAttributeAligningDto) {
         if (analyzerAttributeAligningDto == null) {
             throw new IllegalArgumentException("analyzerAttributeAligningDto cannot be empty!");
         }
-        Pageable pageable = PageRequest.of(analyzerAttributeAligningDto.getOffset(), analyzerAttributeAligningDto.getSize(), Sort.by("createdDate").descending());
+        Pageable pageable = PageRequest.of(analyzerAttributeAligningDto.getOffset(),
+          analyzerAttributeAligningDto.getSize(), Sort.by("createdDate").descending());
         Predicate analyzerAttributeAligningPredicate = AnalyzerAttributeAligningPredicate.searchAnalyzerAttributeAligning(analyzerAttributeAligningDto);
 
         final QAnalyzerAttributeAligning qAnalyzerAttributeAligning = QAnalyzerAttributeAligning.analyzerAttributeAligning;
@@ -85,28 +81,15 @@ public class AnalyzerAttributeAligningServiceImpl implements AnalyzerAttributeAl
 
 
         final JPAQuery<AnalyzerAttributeAligning> query = new JPAQuery<>(entityManager);
-        query.from(qAnalyzerAttributeAligning)
-                .leftJoin(qAnalyzerAttribute).on(qAnalyzerAttributeAligning.analyzerAttributeId.eq(qAnalyzerAttribute.id))
-                .leftJoin(qTestItemAttribute).on(qAnalyzerAttributeAligning.testItemAttributeId.eq(qTestItemAttribute.id))
-                .where(analyzerAttributeAligningPredicate)
-                .orderBy(qAnalyzerAttributeAligning.createdDate.desc())
-                .limit(pageable.getPageSize())
-                .offset(pageable.getOffset());
-
-        List<AnalyzerAttributeAligningProjection> analyzerAttributeAligningProjectionList = query.select(new QAnalyzerAttributeAligningProjection(
-                qAnalyzerAttributeAligning.id,
-                qAnalyzerAttribute.analyzer.analyzerName,
-                qAnalyzerAttribute.analyzer.id,
-                qAnalyzerAttributeAligning.analyzerAttributeId,
-                qAnalyzerAttribute.analyzerAttributeCode,
-                qAnalyzerAttribute.analyzerAttributeName,
-                qTestItemAttribute.testItemId,
-                qTestItemAttribute.testItem.code,
-                qTestItemAttribute.testItem.name,
-                qTestItemAttribute.id,
-                qTestItemAttribute.attributeName
-        )).fetch();
-
-        return new PageImpl<>(analyzerAttributeAligningProjectionList, pageable, query.fetchCount());
+        var analyzerAttributeAligningList= query.from(qAnalyzerAttributeAligning)
+          .leftJoin(qAnalyzerAttribute).fetchJoin()
+          .leftJoin(qTestItemAttribute).fetchJoin()
+          .where(analyzerAttributeAligningPredicate)
+          .orderBy(qAnalyzerAttributeAligning.createdDate.desc())
+          .limit(pageable.getPageSize())
+          .offset(pageable.getOffset()).fetch();
+        //transform to analyzerAttributeAligningDtoList
+        List<AnalyzerAttributeAligningDto> analyzerAttributeAligningDtoList = List.of();
+        return new PageImpl<>(analyzerAttributeAligningDtoList, pageable, query.fetchCount());
     }
 }
