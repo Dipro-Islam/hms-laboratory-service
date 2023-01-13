@@ -31,8 +31,6 @@ public class PatientTestDetailSearchDto extends SearchDto {
     private String departmentId;
     private List<String> departmentIdList;
     private String departmentName;
-    @Enumerated(EnumType.STRING)
-    private DepartmentTypeEnum departmentTypeEnumKey;
 
     private String searchTerm;
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
