@@ -25,7 +25,6 @@ public class ResultEntryProjection {
   private String patientTestDetailId;
   private PathologyStatusEnum patientTestDetailStatus;
   private String patientTestDetailReportNcId;
-  private DepartmentTypeEnum patientTestDetailDepartmentTypeEnumKey;
   private Boolean patientTestDetailCanceled;
   private String testItemId;
   private String testItemName;
@@ -37,24 +36,12 @@ public class ResultEntryProjection {
 
 
   @QueryProjection
-  public ResultEntryProjection(String patientTestId,
-                               String patientTestPatientNcId,
-                               String patientTestPatientName,
-                               String patientTestAdmissionNcId,
-                               String patientTestInvoiceNcId,
-                               String patientTestPrescriptionNcId,
-                               String patientTestDetailId,
-                               PathologyStatusEnum patientTestDetailStatus,
-                               String patientTestDetailReportNcId,
-                               DepartmentTypeEnum patientTestDetailDepartmentTypeEnumKey,
-                               Boolean patientTestDetailCanceled,
-                               String testItemId,
-                               String testItemName,
-                               String testItemDepartmentName,
-                               String testItemDepartmentId,
-                               Boolean testItemReportGroup,
-                               String sampleCollectionId,
-                               String sampleCollectionBarcodeUid) {
+
+  public ResultEntryProjection(String patientTestId, String patientTestPatientNcId, String patientTestPatientName,
+                               String patientTestAdmissionNcId, String patientTestInvoiceNcId, String patientTestPrescriptionNcId,
+                               String patientTestDetailId, PathologyStatusEnum patientTestDetailStatus, String patientTestDetailReportNcId,
+                               Boolean patientTestDetailCanceled, String testItemId, String testItemName, String testItemDepartmentName,
+                               String testItemDepartmentId, Boolean testItemReportGroup, String sampleCollectionId, String sampleCollectionBarcodeUid) {
     this.patientTestId = patientTestId;
     this.patientTestPatientNcId = patientTestPatientNcId;
     this.patientTestPatientName = patientTestPatientName;
@@ -64,7 +51,6 @@ public class ResultEntryProjection {
     this.patientTestDetailId = patientTestDetailId;
     this.patientTestDetailStatus = patientTestDetailStatus;
     this.patientTestDetailReportNcId = patientTestDetailReportNcId;
-    this.patientTestDetailDepartmentTypeEnumKey = patientTestDetailDepartmentTypeEnumKey;
     this.patientTestDetailCanceled = patientTestDetailCanceled;
     this.testItemId = testItemId;
     this.testItemName = testItemName;

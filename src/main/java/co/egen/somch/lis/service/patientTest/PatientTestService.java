@@ -76,6 +76,8 @@ public class PatientTestService {
     var patientTestFromDb = patientTestRepository.save(patientTest);
     List<PatientTestDetail> patientTestDetailList = InvoiceTransform.toPatientTestDetailList(
       invoiceDto, invoiceDto.getInvoiceDetailDtoList(), patientTestFromDb, PathologyStatusEnum.PENDING);
+
+    patientTestDetailList.forEach(e-> System.out.println(e.getDepartmentId()+e.getDepartmentName()));
     List<PatientTestDetail> patientTestDetailListFromDb = patientTestDetailRepository.saveAll(patientTestDetailList);
     return null;
   }

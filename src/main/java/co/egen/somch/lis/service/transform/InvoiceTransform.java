@@ -64,64 +64,10 @@ public class InvoiceTransform {
                 .departmentName(invoiceDetailDto.getDepartmentName())
                 .autoApproved(invoiceDetailDto.isApprovedIndicator())
                 .canceled(false)
-                .departmentTypeEnumKey(getDepartmentTypeEnum(invoiceDto.getInvoiceCreationSource()))
                 .status(pathologyStatusEnum)
                 .build();
     }
 
-    public static DepartmentTypeEnum getDepartmentTypeEnum(InvoiceCreationSource invoiceCreationSource) {
-        if (
-                invoiceCreationSource.equals(InvoiceCreationSource.LABORATORY_OPD) ||
-                        invoiceCreationSource.equals(InvoiceCreationSource.LABORATORY_IPD) ||
-                        invoiceCreationSource.equals(InvoiceCreationSource.LABORATORY_EMERGENCY) ||
-                        invoiceCreationSource.equals(InvoiceCreationSource.LABORATORY_COVID)) {
-            return DepartmentTypeEnum.LABORATORY;
-        } else if (
-                invoiceCreationSource.equals(InvoiceCreationSource.PATHOLOGY_OPD) ||
-                        invoiceCreationSource.equals(InvoiceCreationSource.PATHOLOGY_IPD) ||
-                        invoiceCreationSource.equals(InvoiceCreationSource.PATHOLOGY_EMERGENCY) ||
-                        invoiceCreationSource.equals(InvoiceCreationSource.PATHOLOGY_COVID)) {
-            return DepartmentTypeEnum.PATHOLOGY;
-        } else if (
-                invoiceCreationSource.equals(InvoiceCreationSource.BLOOD_BANK_OPD) ||
-                        invoiceCreationSource.equals(InvoiceCreationSource.BLOOD_BANK_IPD) ||
-                        invoiceCreationSource.equals(InvoiceCreationSource.BLOOD_BANK_EMERGENCY)) {
-            return DepartmentTypeEnum.BLOOD_BANK;
-        } else {
-            return DepartmentTypeEnum.LABORATORY;
-        }
-    }
 
 
-/*
-    public static PatientTest toPatientTest(InvoiceDto dto, PatientTest entity) {
-        return entity.setInvoiceId(dto.getId())
-                .setInvoiceNcId(dto.getInvoiceNcId())
-                .setInvoiceDate(dto.getInvoiceDate())
-                .setPatientId(dto.getPatientId())
-                .setPatientNcId(dto.getPatientRegId())
-                .setPatientName(dto.getPatientName())
-                .setPrescriptionNcId(dto.getPrescriptionNcId())
-                .setDob(dto.getDob())
-                .setContactNo(dto.getContactNumber())
-                .setDoctorId(StringUtils.isNotBlank(dto.getInvoiceDetailDtoList().get(0).getDoctorId())? dto.getInvoiceDetailList().get(0).getDoctorId(): null)
-                .setDoctorName(StringUtils.isNotBlank(dto.getInvoiceDetailDtoList().get(0).getDoctorName())? dto.getInvoiceDetailList().get(0).getDoctorName(): null)
-                .setGenderId(dto.getGenderId())
-                .setGenderName(dto.getGenderName())
-                .setBloodGroupId(dto.getBloodGroupId())
-                .setBloodGroupName(dto.getBloodGroupName())
-                .setAdmissionId(ObjectUtils.isNotEmpty(dto.getReferenceType()) && dto.getReferenceType().equals(InvoiceReferenceType.RADIOLOGY_IPD_PRESCRIPTION.name()) ? dto.getReferenceNumber() : null)
-                .setPatientTestDetailList(dto.getInvoiceDetailDtoList().stream().map(invoiceDetailDto -> toPatientTestDetail(invoiceDetailDto, new PatientTestDetail())).collect(Collectors.toList()));
-    }
-
-    public static PatientTestDetail toPatientTestDetail(InvoiceDetailDto dto, PatientTestDetail entity) {
-        return entity.setInvoiceDetailId(dto.getId())
-                .setTestItem(new TestItem().setId(dto.getItemId()))
-                .setDepartmentId(dto.getDepartmentId())
-                .setReportDeliveredAt(dto.getReportDeliveryDate())
-                .setInvoiceDetailId(dto.getId())
-                .setAutoApproved(dto.isApprovedIndicator())
-                //.setDepartmentInd(dto.getItemReferenceType())
-                .setStatus(PathologyStatusEnum.PENDING);
-    }*/
 }

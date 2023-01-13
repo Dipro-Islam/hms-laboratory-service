@@ -280,7 +280,6 @@ public class PatientTestDetailService {
             qPatientTestDetail.id,
             qPatientTestDetail.status,
             qPatientTestDetail.reportNcId,
-            qPatientTestDetail.departmentTypeEnumKey,
             qPatientTestDetail.canceled,
             qTestItem.id,
             qTestItem.name,

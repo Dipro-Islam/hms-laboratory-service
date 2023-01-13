@@ -151,9 +151,9 @@ public class PatientTestDetail extends Auditable {
     @Column(name = "department_name")
     private String departmentName;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "department_type_enum_key")
-    private DepartmentTypeEnum departmentTypeEnumKey;
+//    @Enumerated(EnumType.STRING)
+//    @Column(name = "department_type_enum_key")
+//    private DepartmentTypeEnum departmentTypeEnumKey;
 
     @Column(name = "urgent_flag")
     private Boolean urgentFlag = false;
