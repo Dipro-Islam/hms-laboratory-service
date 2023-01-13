@@ -4,6 +4,7 @@ import co.egen.somch.common.exception.BadRequestHandler;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.PatientDetailsSearchRadiologyDto;
+import co.egen.somch.lis.dto.PatientTestDetailDto;
 import co.egen.somch.lis.dto.PatientTestDetailSearchDto;
 import co.egen.somch.lis.projection.PatientTestDetailProjection;
 import co.egen.somch.lis.projection.ResultDataForRadiologyReportProjection;
@@ -53,6 +54,15 @@ public class PatientTestDetailController extends BadRequestHandler {
             return apiResponseEntityFactory.badRequest("Department id list cannot be empty");
         return apiResponseEntityFactory.getResponse(
           patientTestDetailService.searchPatientTestDetailPage(patientTestDetailSearchDto));
+    }
+
+    @PostMapping("/search/with-patient-test-and-test-item")
+    public ResponseEntity<ApiResponse<Page<PatientTestDetailDto>>> searchPatientTestDetailDto(
+            @RequestBody PatientTestDetailSearchDto patientTestDetailSearchDto) {
+        if (CollectionUtils.isEmpty(patientTestDetailSearchDto.getDepartmentIdList()))
+            return apiResponseEntityFactory.badRequest("Department id list cannot be empty");
+        return apiResponseEntityFactory.getResponse(
+          patientTestDetailService.searchPatientTestDetailDto(patientTestDetailSearchDto));
     }
 
     //todo no need , use searchPatientTest

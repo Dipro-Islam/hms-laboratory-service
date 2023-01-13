@@ -3,6 +3,7 @@ package co.egen.somch.lis.service.patientTestDetail;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.exception.UserInformException;
+import co.egen.somch.common.utill.TransformUtil;
 import co.egen.somch.lis.dto.*;
 import co.egen.somch.lis.entity.*;
 import co.egen.somch.lis.enums.DepartmentCategoryEnum;
@@ -125,7 +126,41 @@ public class PatientTestDetailService {
         )).fetchFirst();
     }
 
-    public Page<PatientTestDetailProjection> searchPatientTestDetailPage(PatientTestDetailSearchDto patientTestDetailSearchDto) {
+    public Page<PatientTestDetailDto> searchPatientTestDetailDto(PatientTestDetailSearchDto patientTestDetailSearchDto) {
+        if (patientTestDetailSearchDto == null) {
+            throw new NotFoundException("patientTestDetailReportDto cannot be empty!");
+        }
+        Pageable pageable = PageRequest.of(patientTestDetailSearchDto.getPage(),
+          patientTestDetailSearchDto.getSize(), Sort.by("createdDate").descending());
+        Predicate predicate = PatientTestDetailPredicate.searchPatientTestDetail(patientTestDetailSearchDto);
+
+        final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
+        final QTestItem qTestItem = QTestItem.testItem;
+        final QPatientTest qPatientTest = QPatientTest.patientTest;
+        final JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);
+
+        var patientTestDetailList = query.from(qPatientTestDetail)
+          .leftJoin(qPatientTestDetail.testItem, qTestItem).fetchJoin()
+          .leftJoin(qPatientTestDetail.patientTest, qPatientTest).fetchJoin()
+          .where(predicate)
+          .orderBy(qPatientTestDetail.createdDate.desc())
+          .limit(pageable.getPageSize())
+          .offset(pageable.getOffset())
+          .fetch();
+
+        var t= patientTestDetailList.parallelStream().map(e->{
+            var patientTestDetailDto= TransformUtil.copyProp(e,PatientTestDetailDto.class);
+            patientTestDetailDto.setPatientTestDto(TransformUtil.copyProp(e.getPatientTest(),PatientTestDto.class));
+            patientTestDetailDto.setTestItemDto(TransformUtil.copyProp(e.getTestItem(),TestItemDto.class));
+            return patientTestDetailDto;
+        }).collect(Collectors.toList());
+
+        return new PageImpl<>(t, pageable, query.fetchCount());
+
+
+    }
+
+        public Page<PatientTestDetailProjection> searchPatientTestDetailPage(PatientTestDetailSearchDto patientTestDetailSearchDto) {
         if (patientTestDetailSearchDto == null) {
             throw new NotFoundException("patientTestDetailReportDto cannot be empty!");
         }
