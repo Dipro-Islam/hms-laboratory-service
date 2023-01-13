@@ -148,6 +148,10 @@ public class PatientTestDetailService {
           .offset(pageable.getOffset())
           .fetch();
 
+        //todo PatientTestDetail to PatientTestDetailDto
+        //todo PatientTestDetail.setPatientTestDto => PatientTestDetail.getPatientTest() => PatientTestDto
+        //todo PatientTestDetail.setTestItemDto => PatientTestDetail.getTestItem() => TestItemDto
+
         var t= patientTestDetailList.parallelStream().map(e->{
             var patientTestDetailDto= TransformUtil.copyProp(e,PatientTestDetailDto.class);
             patientTestDetailDto.setPatientTestDto(TransformUtil.copyProp(e.getPatientTest(),PatientTestDto.class));
