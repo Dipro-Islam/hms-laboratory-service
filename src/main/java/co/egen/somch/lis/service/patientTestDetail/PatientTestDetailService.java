@@ -31,6 +31,10 @@ import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
 
+import static co.egen.somch.lis.service.transform.PatientTestDetailTransformService.patientTestDetailDto;
+import static co.egen.somch.lis.service.transform.PatientTestTransformService.patientTestDto;
+import static co.egen.somch.lis.service.transform.TestItemTransformService.toTestItemDto;
+
 @AllArgsConstructor
 @Slf4j
 @Service
@@ -151,15 +155,21 @@ public class PatientTestDetailService {
         //todo PatientTestDetail to PatientTestDetailDto
         //todo PatientTestDetail.setPatientTestDto => PatientTestDetail.getPatientTest() => PatientTestDto
         //todo PatientTestDetail.setTestItemDto => PatientTestDetail.getTestItem() => TestItemDto
-
-        var t= patientTestDetailList.parallelStream().map(e->{
-            var patientTestDetailDto= TransformUtil.copyProp(e,PatientTestDetailDto.class);
-            patientTestDetailDto.setPatientTestDto(TransformUtil.copyProp(e.getPatientTest(),PatientTestDto.class));
-            patientTestDetailDto.setTestItemDto(TransformUtil.copyProp(e.getTestItem(),TestItemDto.class));
+        List<PatientTestDetailDto> patientTestDetailDtoList = patientTestDetailList.parallelStream().map(patientTestDetail -> {
+            var patientTestDetailDto = patientTestDetailDto(patientTestDetail);
+            patientTestDetailDto.setPatientTestDto(patientTestDto(patientTestDetail.getPatientTest()));
+            patientTestDetailDto.setTestItemDto(toTestItemDto(patientTestDetail.getTestItem()));
             return patientTestDetailDto;
         }).collect(Collectors.toList());
 
-        return new PageImpl<>(t, pageable, query.fetchCount());
+//        var t= patientTestDetailList.parallelStream().map(e->{
+//            var patientTestDetailDto= TransformUtil.copyProp(e,PatientTestDetailDto.class);
+//            patientTestDetailDto.setPatientTestDto(TransformUtil.copyProp(e.getPatientTest(),PatientTestDto.class));
+//            patientTestDetailDto.setTestItemDto(TransformUtil.copyProp(e.getTestItem(),TestItemDto.class));
+//            return patientTestDetailDto;
+//        }).collect(Collectors.toList());
+
+        return new PageImpl<>(patientTestDetailDtoList, pageable, query.fetchCount());
 
 
     }

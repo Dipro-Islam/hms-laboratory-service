@@ -133,4 +133,66 @@ public class PatientTestDetailTransformService {
         return new PageImpl<>(toPatientTestDetailDtoList(patientTestDetailPage.getContent(), patientTestDetailDtoList), pageable, patientTestDetailPage.getTotalElements());
     }
 
+
+    public static PatientTestDetailDto patientTestDetailDto(PatientTestDetail patientTestDetail) {
+        PatientTestDetailDto patientTestDetailDto = new PatientTestDetailDto();
+        patientTestDetailDto.setId(patientTestDetail.getId());
+        patientTestDetailDto.setPatientTestId(patientTestDetail.getPatientTestId());
+        patientTestDetailDto.setInvoiceDetailId(patientTestDetail.getInvoiceDetailId());
+        patientTestDetailDto.setTestItemId(patientTestDetail.getTestItemId());
+        patientTestDetailDto.setTestItemName(patientTestDetail.getTestItemName());
+        patientTestDetailDto.setTestItemCode(patientTestDetail.getTestItemCode());
+        patientTestDetailDto.setTestSampleId(patientTestDetail.getTestSampleId());
+        patientTestDetailDto.setTestSampleName(patientTestDetail.getTestSampleName());
+        patientTestDetailDto.setTestSampleContainerId(patientTestDetail.getTestSampleContainerId());
+        patientTestDetailDto.setAutoApproved(patientTestDetail.getAutoApproved());
+        patientTestDetailDto.setStatus(patientTestDetail.getStatus());
+        patientTestDetailDto.setCanceled(patientTestDetail.getCanceled());
+        patientTestDetailDto.setCanceledBy(patientTestDetail.getCanceledBy());
+        patientTestDetailDto.setCanceledByName(patientTestDetail.getCanceledByName());
+        patientTestDetailDto.setCanceledAt(patientTestDetail.getCanceledAt());
+        patientTestDetailDto.setSampleCollectionId(patientTestDetail.getSampleCollectionId());
+        patientTestDetailDto.setCollectedCount(patientTestDetail.getCollectedCount());
+        patientTestDetailDto.setCollectedBy(patientTestDetail.getCollectedBy());
+        patientTestDetailDto.setCollectedByName(patientTestDetail.getCollectedByName());
+        patientTestDetailDto.setCollectedAt(patientTestDetail.getCollectedAt());
+        patientTestDetailDto.setReceivedBy(patientTestDetail.getReceivedBy());
+        patientTestDetailDto.setReceivedByName(patientTestDetail.getReceivedByName());
+        patientTestDetailDto.setReceivedAt(patientTestDetail.getReceivedAt());
+        patientTestDetailDto.setPreparedBy(patientTestDetail.getPreparedBy());
+        patientTestDetailDto.setPreparedByName(patientTestDetail.getPreparedByName());
+        patientTestDetailDto.setPreparedAt(patientTestDetail.getPreparedAt());
+        patientTestDetailDto.setVerifiedBy(patientTestDetail.getVerifiedBy());
+        patientTestDetailDto.setVerifiedByName(patientTestDetail.getVerifiedByName());
+        patientTestDetailDto.setVerifiedAt(patientTestDetail.getVerifiedAt());
+        patientTestDetailDto.setFinalizedBy(patientTestDetail.getFinalizedBy());
+        patientTestDetailDto.setFinalizedByName(patientTestDetail.getFinalizedByName());
+        patientTestDetailDto.setFinalizedAt(patientTestDetail.getFinalizedAt());
+        patientTestDetailDto.setPrintedCount(patientTestDetail.getPrintedCount());
+        patientTestDetailDto.setPrintedBy(patientTestDetail.getPrintedBy());
+        patientTestDetailDto.setPrintedByName(patientTestDetail.getPrintedByName());
+        patientTestDetailDto.setPrintedAt(patientTestDetail.getPrintedAt());
+        patientTestDetailDto.setReportReceivedBy(patientTestDetail.getReportReceivedBy());
+        patientTestDetailDto.setReportReceivedByName(patientTestDetail.getReportReceivedByName());
+        patientTestDetailDto.setReportReceivedAt(patientTestDetail.getReportReceivedAt());
+        patientTestDetailDto.setReportDeliveredBy(patientTestDetail.getReportDeliveredBy());
+        patientTestDetailDto.setReportDeliveredByName(patientTestDetail.getReportDeliveredByName());
+        patientTestDetailDto.setReportDeliveredAt(patientTestDetail.getReportDeliveredAt());
+        patientTestDetailDto.setDepartmentId(patientTestDetail.getDepartmentId());
+        patientTestDetailDto.setDepartmentName(patientTestDetail.getDepartmentName());
+        patientTestDetailDto.setUrgentFlag(patientTestDetail.getUrgentFlag());
+        patientTestDetailDto.setInterpretation(patientTestDetail.getInterpretation());
+        patientTestDetailDto.setComment(patientTestDetail.getComment());
+        patientTestDetailDto.setAddendumStatus(patientTestDetail.getAddendumStatus());
+        patientTestDetailDto.setReportNcId(patientTestDetail.getReportNcId());
+        patientTestDetailDto.setReportText(patientTestDetail.getReportText());
+        patientTestDetailDto.setPrescriptionId(patientTestDetail.getPrescriptionId());
+        patientTestDetailDto.setPrescriptionNcId(patientTestDetail.getPrescriptionNcId());
+        patientTestDetailDto.setDoctorId(patientTestDetail.getDoctorId());
+        patientTestDetailDto.setDoctorName(patientTestDetail.getDoctorName());
+
+        return patientTestDetailDto;
+
+    }
+
 }
