@@ -41,25 +41,20 @@ public class PatientTestTransformService {
     public static PatientTestDto patientTestDto(PatientTest patientTest) {
         PatientTestDto patientTestDto = new PatientTestDto();
         patientTestDto.setId(patientTest.getId());
+        patientTestDto.setInvoiceId(patientTest.getInvoiceId());
+        patientTestDto.setInvoiceNcId(patientTest.getInvoiceNcId());
+        patientTestDto.setPrescriptionNcId(patientTest.getPrescriptionNcId());
+        patientTestDto.setAdmissionId(patientTest.getAdmissionId());
+        patientTestDto.setAdmissionNcId(patientTest.getAdmissionNcId());
+        patientTestDto.setDob(patientTest.getDob());
         patientTestDto.setPatientId(patientTest.getPatientId());
         patientTestDto.setPatientNcId(patientTest.getPatientNcId());
         patientTestDto.setPatientName(patientTest.getPatientName());
         patientTestDto.setGenderId(patientTest.getGenderId());
         patientTestDto.setGenderName(patientTest.getGenderName());
-        patientTestDto.setDob(patientTest.getDob());
         patientTestDto.setPrescriptionId(patientTest.getPrescriptionId());
-        patientTestDto.setPrescriptionNcId(patientTest.getPrescriptionNcId());
-        patientTestDto.setAdmissionId(patientTest.getAdmissionId());
-        patientTestDto.setAdmissionNcId(patientTest.getAdmissionNcId());
-        patientTestDto.setInvoiceId(patientTest.getInvoiceId());
-        patientTestDto.setInvoiceNcId(patientTest.getInvoiceNcId());
-        patientTestDto.setInvoiceCreationSourceKey(patientTest.getInvoiceCreationSourceKey());
         patientTestDto.setInvoiceDate(patientTest.getInvoiceDate());
-        patientTestDto.setContactNo(patientTest.getContactNo());
-        patientTestDto.setDoctorId(patientTest.getDoctorId());
-        patientTestDto.setDoctorName(patientTest.getDoctorName());
-        patientTestDto.setBloodGroupId(patientTest.getBloodGroupId());
-        patientTestDto.setBloodGroupName(patientTest.getBloodGroupName());
+
         return patientTestDto;
 
     }

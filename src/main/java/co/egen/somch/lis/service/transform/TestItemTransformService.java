@@ -114,28 +114,18 @@ public class TestItemTransformService {
   }
 
   public static TestItemDto toTestItemDto(TestItem testItem) {
-      TestItemDto testItemDto = new TestItemDto();
-      testItemDto.setId(testItem.getId());
-      testItemDto.setItemId(testItem.getItemId());
-      testItemDto.setCode(testItem.getCode());
-      testItemDto.setName(testItem.getName());
-      testItemDto.setRate(testItem.getRate());
-      testItemDto.setDepartmentId(testItem.getDepartmentId());
-      testItemDto.setDepartmentName(testItem.getDepartmentName());
-      testItemDto.setSampleId(testItem.getSampleId());
-      testItemDto.setSampleName(testItem.getSampleName());
-      testItemDto.setSampleContainerId(testItem.getSampleContainerId());
-      testItemDto.setSampleContainerName(testItem.getSampleContainerName());
-      testItemDto.setTestTemplateId(testItem.getTestTemplateId());
-      testItemDto.setTestTemplateName(testItem.getTestTemplateName());
-      testItemDto.setReportTemplateEnumKey(testItem.getReportTemplateEnumKey());
-      testItemDto.setNormalReportTime(testItem.getNormalReportTime());
-      testItemDto.setUrgentReportTime(testItem.getUrgentReportTime());
-      testItemDto.setReportGroup(testItem.getReportGroup());
-      testItemDto.setLaboratoryInd(testItem.getLaboratoryInd());
-      testItemDto.setPathologyInd(testItem.getPathologyInd());
-      testItemDto.setBloodBankInd(testItem.getBloodBankInd());
-      return testItemDto;
-
+    TestItemDto testItemDto = new TestItemDto();
+    testItemDto.setId(testItem.getId());
+    testItemDto.setName(testItem.getName());
+    testItemDto.setDepartmentId(testItem.getDepartmentId());
+    testItemDto.setDepartmentName(testItem.getDepartmentName());
+    testItemDto.setSampleId(testItem.getSampleId());
+    testItemDto.setSampleName(testItem.getSampleName());
+    testItemDto.setSampleContainerId(testItem.getSampleContainerId());
+    testItemDto.setSampleContainerName(testItem.getSampleContainerName());
+    testItemDto.setCode(testItem.getCode());
+    testItemDto.setNormalReportTime(testItem.getNormalReportTime());
+    testItemDto.setUrgentReportTime(testItem.getUrgentReportTime());
+    return testItemDto;
   }
 }

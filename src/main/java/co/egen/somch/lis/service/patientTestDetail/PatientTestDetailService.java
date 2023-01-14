@@ -162,13 +162,6 @@ public class PatientTestDetailService {
             return patientTestDetailDto;
         }).collect(Collectors.toList());
 
-//        var t= patientTestDetailList.parallelStream().map(e->{
-//            var patientTestDetailDto= TransformUtil.copyProp(e,PatientTestDetailDto.class);
-//            patientTestDetailDto.setPatientTestDto(TransformUtil.copyProp(e.getPatientTest(),PatientTestDto.class));
-//            patientTestDetailDto.setTestItemDto(TransformUtil.copyProp(e.getTestItem(),TestItemDto.class));
-//            return patientTestDetailDto;
-//        }).collect(Collectors.toList());
-
         return new PageImpl<>(patientTestDetailDtoList, pageable, query.fetchCount());
 
 
