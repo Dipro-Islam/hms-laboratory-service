@@ -112,4 +112,20 @@ public class TestItemTransformService {
       .setNormalReportHour(testItem.getNormalReportTime())
       .setAutoApproved(true);
   }
+
+  public static TestItemDto toTestItemDto(TestItem testItem) {
+    TestItemDto testItemDto = new TestItemDto();
+    testItemDto.setId(testItem.getId());
+    testItemDto.setName(testItem.getName());
+    testItemDto.setDepartmentId(testItem.getDepartmentId());
+    testItemDto.setDepartmentName(testItem.getDepartmentName());
+    testItemDto.setSampleId(testItem.getSampleId());
+    testItemDto.setSampleName(testItem.getSampleName());
+    testItemDto.setSampleContainerId(testItem.getSampleContainerId());
+    testItemDto.setSampleContainerName(testItem.getSampleContainerName());
+    testItemDto.setCode(testItem.getCode());
+    testItemDto.setNormalReportTime(testItem.getNormalReportTime());
+    testItemDto.setUrgentReportTime(testItem.getUrgentReportTime());
+    return testItemDto;
+  }
 }

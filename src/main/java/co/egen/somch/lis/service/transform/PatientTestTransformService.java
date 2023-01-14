@@ -37,4 +37,25 @@ public class PatientTestTransformService {
         List<PatientTestDto> patientTestDtoList = new ArrayList<>();
         return new PageImpl<>(toPatientTestDtoList(patientTestPage.getContent(), patientTestDtoList), pageable, patientTestPage.getTotalElements());
     }
+
+    public static PatientTestDto patientTestDto(PatientTest patientTest) {
+        PatientTestDto patientTestDto = new PatientTestDto();
+        patientTestDto.setId(patientTest.getId());
+        patientTestDto.setInvoiceId(patientTest.getInvoiceId());
+        patientTestDto.setInvoiceNcId(patientTest.getInvoiceNcId());
+        patientTestDto.setPrescriptionNcId(patientTest.getPrescriptionNcId());
+        patientTestDto.setAdmissionId(patientTest.getAdmissionId());
+        patientTestDto.setAdmissionNcId(patientTest.getAdmissionNcId());
+        patientTestDto.setDob(patientTest.getDob());
+        patientTestDto.setPatientId(patientTest.getPatientId());
+        patientTestDto.setPatientNcId(patientTest.getPatientNcId());
+        patientTestDto.setPatientName(patientTest.getPatientName());
+        patientTestDto.setGenderId(patientTest.getGenderId());
+        patientTestDto.setGenderName(patientTest.getGenderName());
+        patientTestDto.setPrescriptionId(patientTest.getPrescriptionId());
+        patientTestDto.setInvoiceDate(patientTest.getInvoiceDate());
+
+        return patientTestDto;
+
+    }
 }
