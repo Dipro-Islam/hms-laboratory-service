@@ -153,6 +153,7 @@ public class PatientTestDetailTransformService {
         patientTestDetailDto.setUrgentFlag(patientTestDetail.getUrgentFlag());
         patientTestDetailDto.setInterpretation(patientTestDetail.getInterpretation());
         patientTestDetailDto.setComment(patientTestDetail.getComment());
+        patientTestDetailDto.setCanceled(patientTestDetail.getCanceled());
 
         return patientTestDetailDto;
 
