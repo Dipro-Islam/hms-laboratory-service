@@ -131,11 +131,9 @@ public class PatientTestDetailService {
         }).collect(Collectors.toList());
 
         return new PageImpl<>(patientTestDetailDtoList, pageable, query.fetchCount());
-
-
     }
 
-        public Page<PatientTestDetailProjection> searchPatientTestDetailPage(PatientTestDetailSearchDto patientTestDetailSearchDto) {
+    public Page<PatientTestDetailProjection> searchPatientTestDetailPage(PatientTestDetailSearchDto patientTestDetailSearchDto) {
         if (patientTestDetailSearchDto == null) {
             throw new NotFoundException("patientTestDetailReportDto cannot be empty!");
         }
@@ -156,11 +154,11 @@ public class PatientTestDetailService {
         final QPatientTest qPatientTest = QPatientTest.patientTest;
         final JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);
         query.from(qPatientTestDetail)
-          .leftJoin(qPatientTestDetail.testSample, qTestSample).fetchJoin()
-          .leftJoin(qPatientTestDetail.testItem, qTestItem).fetchJoin()
-          .leftJoin(qPatientTestDetail.sampleCollection, qSampleCollection).fetchJoin()
-          .leftJoin(qPatientTestDetail.testSampleContainer, qTestSampleContainer).fetchJoin()
-          .leftJoin(qPatientTestDetail.patientTest, qPatientTest).fetchJoin()
+          .leftJoin(qPatientTestDetail.testSample, qTestSample)
+          .leftJoin(qPatientTestDetail.testItem, qTestItem)
+          .leftJoin(qPatientTestDetail.sampleCollection, qSampleCollection)
+          .leftJoin(qPatientTestDetail.testSampleContainer, qTestSampleContainer)
+          .leftJoin(qPatientTestDetail.patientTest, qPatientTest)
           .where(predicate)
           .orderBy(qPatientTestDetail.createdDate.desc())
           .limit(pageable.getPageSize())
