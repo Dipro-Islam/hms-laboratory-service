@@ -27,7 +27,8 @@ public class TestItemTransformService {
             .setDepartmentName(testItem.getDepartmentName())
             .setRate(testItem.getRate())
             .setTestSampleDto(null != testItem.getTestSample() ? new TestSampleDto().setId(testItem.getTestSample().getId()) : null)
-            .setSampleName(testItem.getSampleName())
+            .setTestSampleId(testItem.getTestSampleId())
+            .setTestSampleName(testItem.getTestSampleName())
             .setSampleContainerId(testItem.getSampleContainerId())
             .setSampleContainerName(testItem.getSampleContainerName())
             .setPathologyInd(testItem.getPathologyInd())
@@ -44,7 +45,8 @@ public class TestItemTransformService {
   }
 
   public static TestItem toTestItem(TestItem testItem, TestItemDto testItemDto) {
-    var testItem1=  testItem.setId(testItemDto.getId())
+    var testItem1=  testItem
+      .setId(testItemDto.getId())
       .setItemId(testItemDto.getItemId())
       .setCode(testItemDto.getCode())
       .setName(testItemDto.getName())
@@ -52,9 +54,9 @@ public class TestItemTransformService {
       .setDepartmentId(testItemDto.getDepartmentId())
       .setDepartmentName(testItemDto.getDepartmentName())
       .setTestSample(null != testItemDto.getTestSampleDto() ? new TestSample().setId(testItemDto.getTestSampleDto().getId())
-        : (null != testItemDto.getSampleId() ? new TestSample().setId(testItemDto.getSampleId()) : null))
-      .setSampleId(testItemDto.getTestSampleDto().getId())
-      .setSampleName(testItemDto.getTestSampleDto().getSampleName())
+        : (null != testItemDto.getTestSampleId() ? new TestSample().setId(testItemDto.getTestSampleId()) : null))
+      .setTestSampleId(testItemDto.getTestSampleDto().getId())
+      .setTestSampleName(testItemDto.getTestSampleDto().getSampleName())
       .setTestSampleContainer(null != testItemDto.getTestSampleContainerDto() ? new TestSampleContainer().setId(testItemDto.getTestSampleContainerDto().getId()) : (null != testItemDto.getSampleContainerId() ? new TestSampleContainer().setId(testItemDto.getSampleContainerId()) : null))
       .setSampleContainerName(testItemDto.getTestSampleContainerDto().getSampleContainerName())
       .setTestTemplate(null != testItemDto.getTestTemplateDto() ? new TestTemplate().setId(testItemDto.getTestTemplateDto().getId()) : (null != testItemDto.getTestTemplateId() ? new TestTemplate().setId(testItemDto.getTestTemplateId()) : null))

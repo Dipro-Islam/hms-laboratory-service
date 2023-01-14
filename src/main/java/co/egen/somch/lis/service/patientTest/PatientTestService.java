@@ -203,7 +203,7 @@ public class PatientTestService {
     BooleanBuilder booleanBuilder = new BooleanBuilder();
     booleanBuilder.and(qPatientTest.id.eq(pathologyReportRequestDto.getPatientTestId()));
     booleanBuilder.and(qTestItem.departmentId.eq(pathologyReportRequestDto.getDepartmentId()));
-    booleanBuilder.and(qTestItem.sampleId.eq(pathologyReportRequestDto.getSampleId()));
+    booleanBuilder.and(qTestItem.testSampleId.eq(pathologyReportRequestDto.getSampleId()));
     booleanBuilder.and(qTestItem.testTemplateId.eq(pathologyReportRequestDto.getTestTemplateId()));
     booleanBuilder.and(qTestItem.reportGroup.eq(pathologyReportRequestDto.getReportGroup()));
     booleanBuilder.and(qPatientTestResult.showInd.eq(true));
@@ -377,7 +377,7 @@ public class PatientTestService {
         qPatientTestDetail.patientTestId,
         qPatientTestDetail.reportNcId,
         qTestItem.id,
-        qTestItem.sampleId,
+        qTestItem.testSampleId,
         qTestItem.reportGroup,
         qTestItem.testTemplateId
       )).fetch();

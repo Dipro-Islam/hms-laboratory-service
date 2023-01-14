@@ -66,11 +66,11 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
   public String save(List<PatientTestDetailProjection> patientTestDetailProjections) {
     List<SampleCollection> sampleCollection = SampleCollectionTransformService.toSampleCollectionList(
       new ArrayList<>(), patientTestDetailProjections);
-    var sampleCollections = sampleCollection.stream().filter(
+    var sampleCollectionDistinctList = sampleCollection.stream().filter(
       Utils.distinctByKeys(SampleCollection::getDepartmentId, SampleCollection::getTestSampleId,
         SampleCollection::getTestSampleContainerId)).collect(Collectors.toList());
     List<SampleCollection> sampleCollectionList = new ArrayList<>();
-    for (SampleCollection sampleCollection1 : sampleCollections) {
+    for (SampleCollection sampleCollection1 : sampleCollectionDistinctList) {
       Predicate sampleCollectionPredicate = SampleCollectionPredicate
         .searchSampleCollectionByDepartmentIdAndSampleIdAndSampleContainerIdAndInvoiceId(sampleCollection1);
       Optional<SampleCollection> sampleCollectionOptional = sampleCollectionRepository.findOne(sampleCollectionPredicate);
@@ -84,7 +84,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
       }
     }
     List<String> ids = new ArrayList<>();
-    patientTestDetailProjections.forEach((e) -> ids.add(e.getId()));
+    patientTestDetailProjections.forEach((e) -> ids.add(e.getPatientTestDetailId()));
     Predicate predicate = PatientTestDetailPredicate.getPatientTestDetail(ids);
 
     final JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);
@@ -97,14 +97,14 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
     for (int i = 0; i < patientTestDetails.size(); i++) {
       if (Objects.equals(patientTestDetails.get(i).getStatus(), PathologyStatusEnum.PENDING)) {
         for (int j = 0; j < sampleCollectionList.size(); j++) {
-          if (patientTestDetailProjections.get(i).getDepartmentId().equalsIgnoreCase(sampleCollectionList.get(j).getDepartmentId())
+          if (patientTestDetailProjections.get(i).getTestItemDepartmentId().equalsIgnoreCase(sampleCollectionList.get(j).getDepartmentId())
             && patientTestDetailProjections.get(i).getTestSampleId().equalsIgnoreCase(sampleCollectionList.get(j).getTestSampleId())
-            && patientTestDetailProjections.get(i).getContainerId().equalsIgnoreCase(sampleCollectionList.get(j).getTestSampleContainerId())) {
+            && patientTestDetailProjections.get(i).getTestItemSampleContainerId().equalsIgnoreCase(sampleCollectionList.get(j).getTestSampleContainerId())) {
             patientTestDetails.get(i).setSampleCollection(new SampleCollection().setId(sampleCollectionList.get(j).getId()));
             patientTestDetails.get(i).setStatus(PathologyStatusEnum.SAMPLE_COLLECTION);
-            patientTestDetails.get(i).setDepartmentId(patientTestDetailProjections.get(i).getDepartmentId());
+            patientTestDetails.get(i).setDepartmentId(patientTestDetailProjections.get(i).getTestItemDepartmentId());
             patientTestDetails.get(i).setTestSample(new TestSample().setId(patientTestDetailProjections.get(i).getTestSampleId()));
-            patientTestDetails.get(i).setTestSampleContainer(new TestSampleContainer().setId(patientTestDetailProjections.get(i).getContainerId()));
+            patientTestDetails.get(i).setTestSampleContainer(new TestSampleContainer().setId(patientTestDetailProjections.get(i).getTestSampleContainerId()));
             patientTestDetails.get(i).setCollectedAt(LocalDateTime.now());
             patientTestDetails.get(i).setCollectedBy(currentEmployeeProvider.getCurrentEmployee().getId());
             patientTestDetails.get(i).setCanceled(false);

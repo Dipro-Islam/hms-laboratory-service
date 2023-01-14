@@ -63,69 +63,6 @@ public class PatientTestDetailService {
           t.stream().map(EmployeeDepartmentDto::getDepartmentId).anyMatch(e -> !departmentIdList.contains(e));
     }
 
-    //todo no need , use searchPatientTestDetailPage
-    public PatientTestDetailProjection getById(String id) {
-        if (StringUtils.isBlank(id)) {
-            throw new NotFoundException(String.format("patientId cannot be empty [%s]", id));
-        }
-        final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
-        BooleanBuilder booleanBuilder = new BooleanBuilder();
-        booleanBuilder.and(qPatientTestDetail.id.eq(id));
-        final QTestSample qTestSample = QTestSample.testSample;
-        final QSampleCollection qSampleCollection = QSampleCollection.sampleCollection;
-        final QTestItem qTestItem = QTestItem.testItem;
-        final QTestSampleContainer qTestSampleContainer = QTestSampleContainer.testSampleContainer;
-        final QPatientTest qPatientTest = QPatientTest.patientTest;
-        final JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);
-        query.from(qPatientTestDetail)
-          .leftJoin(qPatientTestDetail.testSample, qTestSample)
-          .leftJoin(qPatientTestDetail.testItem, qTestItem)
-          .leftJoin(qPatientTestDetail.sampleCollection, qSampleCollection)
-          .leftJoin(qPatientTestDetail.testSampleContainer, qTestSampleContainer)
-          .leftJoin(qPatientTestDetail.patientTest, qPatientTest)
-          .where(booleanBuilder);
-        return query.select(new QPatientTestDetailProjection(
-          qPatientTestDetail.id,
-          qPatientTest.id,
-          qPatientTest.invoiceNcId,
-          qPatientTest.invoiceId,
-          qPatientTest.prescriptionNcId,
-          qPatientTest.admissionNcId,
-          qPatientTest.dob,
-          qTestItem.name,
-          qTestItem.id,
-          qTestItem.departmentName,
-          qTestItem.departmentId,
-          qTestItem.testSample.sampleName,
-          qTestItem.testSample.id,
-          qTestItem.testSampleContainer.sampleContainerName,
-          qTestItem.testSampleContainer.id,
-          qPatientTestDetail.status,
-          qPatientTest.genderName,
-          qPatientTest.patientNcId,
-          qPatientTest.patientName,
-          qPatientTest.invoiceDate,
-          qPatientTestDetail.receivedAt,
-          qPatientTestDetail.finalizedAt,
-          qPatientTestDetail.urgentFlag,
-          qTestItem.urgentReportTime,
-          qTestItem.normalReportTime,
-          qSampleCollection.barcodeUid,
-          qSampleCollection.id,
-          qTestItem.code,
-          qPatientTestDetail.collectedAt,
-          qPatientTestDetail.collectedBy,
-          qPatientTestDetail.interpretation,
-          qPatientTestDetail.comment,
-          qPatientTestDetail.finalizedBy,
-          qPatientTestDetail.verifiedBy,
-          qPatientTestDetail.preparedBy,
-          qPatientTestDetail.preparedAt,
-          qPatientTestDetail.verifiedAt,
-          qPatientTestDetail.canceled
-        )).fetchFirst();
-    }
-
     public Page<PatientTestDetailDto> searchPatientTestDetailDto(PatientTestDetailSearchDto patientTestDetailSearchDto) {
         if (patientTestDetailSearchDto == null) {
             throw new NotFoundException("patientTestDetailReportDto cannot be empty!");
@@ -185,11 +122,11 @@ public class PatientTestDetailService {
         final QPatientTest qPatientTest = QPatientTest.patientTest;
         final JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);
         query.from(qPatientTestDetail)
-          .leftJoin(qPatientTestDetail.testSample, qTestSample)
-          .leftJoin(qPatientTestDetail.testItem, qTestItem)
-          .leftJoin(qPatientTestDetail.sampleCollection, qSampleCollection)
-          .leftJoin(qPatientTestDetail.testSampleContainer, qTestSampleContainer)
-          .leftJoin(qPatientTestDetail.patientTest, qPatientTest)
+          .leftJoin(qPatientTestDetail.testSample, qTestSample).fetchJoin()
+          .leftJoin(qPatientTestDetail.testItem, qTestItem).fetchJoin()
+          .leftJoin(qPatientTestDetail.sampleCollection, qSampleCollection).fetchJoin()
+          .leftJoin(qPatientTestDetail.testSampleContainer, qTestSampleContainer).fetchJoin()
+          .leftJoin(qPatientTestDetail.patientTest, qPatientTest).fetchJoin()
           .where(predicate)
           .orderBy(qPatientTestDetail.createdDate.desc())
           .limit(pageable.getPageSize())
@@ -200,44 +137,50 @@ public class PatientTestDetailService {
         //todo map it to TestDetailDto
         List<PatientTestDetailProjection> patientTestDetailProjections =
           query.select(new QPatientTestDetailProjection(
-            qPatientTestDetail.id,
             qPatientTest.id,
+            qPatientTest.patientNcId,
+            qPatientTest.genderId,
+            qPatientTest.genderName,
+            qPatientTest.patientName,
+            qPatientTest.invoiceDate,
             qPatientTest.invoiceNcId,
             qPatientTest.invoiceId,
             qPatientTest.prescriptionNcId,
             qPatientTest.admissionNcId,
             qPatientTest.dob,
-            qTestItem.name,
-            qTestItem.id,
-            qTestItem.departmentName,
-            qTestItem.departmentId,
-            qTestItem.testSample.sampleName,
-            qTestItem.testSample.id,
-            qTestItem.testSampleContainer.sampleContainerName,
-            qTestItem.testSampleContainer.id,
+            qPatientTestDetail.id,
             qPatientTestDetail.status,
-            qPatientTest.patientNcId,
-            qPatientTest.genderName,
-            qPatientTest.patientName,
-            qPatientTest.invoiceDate,
             qPatientTestDetail.reportDeliveredAt,
-            qPatientTestDetail.finalizedAt,
             qPatientTestDetail.urgentFlag,
-            qTestItem.urgentReportTime,
-            qTestItem.normalReportTime,
-            qSampleCollection.barcodeUid,
-            qSampleCollection.id,
-            qTestItem.code,
-            qPatientTestDetail.collectedAt,
-            qPatientTestDetail.collectedBy,
             qPatientTestDetail.interpretation,
             qPatientTestDetail.comment,
-            qPatientTestDetail.finalizedBy,
-            qPatientTestDetail.verifiedBy,
-            qPatientTestDetail.preparedBy,
+            qPatientTestDetail.collectedAt,
+            qPatientTestDetail.collectedBy,
             qPatientTestDetail.preparedAt,
+            qPatientTestDetail.preparedBy,
             qPatientTestDetail.verifiedAt,
-            qPatientTestDetail.canceled
+            qPatientTestDetail.verifiedBy,
+            qPatientTestDetail.finalizedAt,
+            qPatientTestDetail.finalizedBy,
+            qPatientTestDetail.canceled,
+
+            qTestItem.id,
+            qTestItem.code,
+            qTestItem.name,
+            qTestItem.departmentId,
+            qTestItem.departmentName,
+            qTestItem.testSampleId,
+            qTestItem.testSampleName,
+            qTestItem.sampleContainerId,
+            qTestItem.sampleContainerName,
+            qTestItem.urgentReportTime,
+            qTestItem.normalReportTime,
+            qTestSample.id,
+            qTestSample.sampleName,
+            qTestSampleContainer.id,
+            qTestSampleContainer.sampleContainerName,
+            qSampleCollection.id,
+            qSampleCollection.barcodeUid
           )).fetch();
         return new PageImpl<>(patientTestDetailProjections, pageable, query.fetchCount());
     }
@@ -358,19 +301,19 @@ public class PatientTestDetailService {
 
         for (PatientTestDetailProjection patientTestDetailProjection : patientTestDetailUnique) {
             SampleCollectionBarcodeDto sampleCollectionBarcodeDto = SampleCollectionBarcodeDto.builder()
-              .barcodeUid(patientTestDetailProjection.getBarcode())
-              .age(Utils.getAge(patientTestDetailProjection.getDob()))
-              .gender(patientTestDetailProjection.getGender())
-              .specimen(patientTestDetailProjection.getSpecimen())
-              .patientId(patientTestDetailProjection.getPatientId())
+              .barcodeUid(patientTestDetailProjection.getSampleCollectionBarcodeUid())
+              .age(Utils.getAge(patientTestDetailProjection.getPatientTestDob()))
+              .gender(patientTestDetailProjection.getPatientTestGenderName())
+              .specimen(patientTestDetailProjection.getTestSampleSampleName())
+              .patientId(patientTestDetailProjection.getPatientTestPatientNcId())
               .build();
             String testNames = StringUtils.EMPTY;
             for (PatientTestDetailProjection patientTestDetailProjection1 : patientTestDetailProjections) {
-                if (patientTestDetailProjection.getDepartmentId().equals(patientTestDetailProjection1.getDepartmentId()) &&
+                if (patientTestDetailProjection.getTestItemDepartmentId().equals(patientTestDetailProjection1.getTestItemDepartmentId()) &&
                   patientTestDetailProjection.getTestSampleId().equals(patientTestDetailProjection1.getTestSampleId()) &&
-                  patientTestDetailProjection.getContainerId().equals(patientTestDetailProjection1.getContainerId())) {
+                  patientTestDetailProjection.getTestItemSampleContainerId().equals(patientTestDetailProjection1.getTestItemSampleContainerId())) {
                     testNames += StringUtils.isNotBlank(patientTestDetailProjection1.getTestItemCode())
-                      ? patientTestDetailProjection1.getTestItemCode() + ", " : patientTestDetailProjection1.getTestName() + ", ";
+                      ? patientTestDetailProjection1.getTestItemCode() + ", " : patientTestDetailProjection1.getTestItemName() + ", ";
 
                 }
             }

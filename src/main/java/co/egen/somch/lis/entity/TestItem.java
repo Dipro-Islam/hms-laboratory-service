@@ -57,10 +57,10 @@ public class TestItem extends Auditable {
     private TestSample testSample;
 
     @Column(name = "sample_id", insertable = false, updatable = false)
-    private String sampleId;
+    private String testSampleId;
 
     @Column(name = "sample_name")
-    private String sampleName;
+    private String testSampleName;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "sample_container_id", nullable = false,

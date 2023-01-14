@@ -26,8 +26,8 @@ public class TestItemDto {
     private String departmentName;
 
     private TestSampleDto testSampleDto;
-    private String sampleId;
-    private String sampleName;
+    private String testSampleId;
+    private String testSampleName;
 
     private TestSampleContainerDto testSampleContainerDto;
     private String sampleContainerId;

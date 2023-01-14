@@ -41,10 +41,10 @@ public class PatientTestDetailController extends BadRequestHandler {
     private final ApiResponseEntityFactory apiResponseEntityFactory;
     private final PatientTestDetailService patientTestDetailService;
 
-    //todo no need , use searchPatientTest
+    //todo no need , use searchPatientTest with PatientTestDetailSearchDto => patientTestDetailId;
     @GetMapping()
     public ResponseEntity<ApiResponse<PatientTestDetailProjection>> getById(@RequestParam("id") String id) {
-        return apiResponseEntityFactory.getResponse(patientTestDetailService.getById(id));
+        return null;
     }
 
     @PostMapping("/search-patient-test-detail")

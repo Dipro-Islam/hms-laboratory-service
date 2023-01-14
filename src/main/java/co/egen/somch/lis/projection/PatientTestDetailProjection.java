@@ -1,13 +1,10 @@
 package co.egen.somch.lis.projection;
 
-
 import co.egen.somch.lis.enums.PathologyStatusEnum;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.querydsl.core.annotations.QueryProjection;
-import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
 import lombok.experimental.Accessors;
 import org.springframework.format.annotation.DateTimeFormat;
 
@@ -15,147 +12,120 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Getter
-@Setter
 @Accessors(chain = true)
-@EqualsAndHashCode(of = {"id"})
 @NoArgsConstructor
 public class PatientTestDetailProjection {
-    private String id;
-    private String patientTestId;
-    private String invoiceNo;
-    private String invoiceId;
-    private String prescriptionId;
-    private String admissionId;
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-    @JsonFormat(pattern = "yyyy-MM-dd")
-    protected LocalDate dob;
-    private String testName;
-    private String testItemId;
-    private String departmentName;
-    private String departmentId;
-    private String specimen;
-    private String testSampleId;
-    private String containerName;
-    private String containerId;
-    private PathologyStatusEnum status;
-    private Boolean canceled;
-    private String patientId;
-    private String gender;
-    private String patientName;
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private LocalDateTime invoiceDate;
 
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private LocalDateTime deliveryDate;
+  private String patientTestId;
+  private String patientTestPatientNcId;
+  private String patientTestGenderId;
+  private String patientTestGenderName;
+  private String patientTestPatientName;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime patientTestInvoiceDate;
+  private String patientTestInvoiceNcId;
+  private String patientTestInvoiceId;
+  private String patientTestPrescriptionNcId;
+  private String patientTestAdmissionNcId;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+  @JsonFormat(pattern = "yyyy-MM-dd")
+  private LocalDate patientTestDob;
 
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private LocalDateTime finalizationDate;
+  private String patientTestDetailId;
+  private PathologyStatusEnum patientTestDetailStatus;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime patientTestDetailReportDeliveredAt;
+  private Boolean patientTestDetailUrgentFlag;
+  private String patientTestDetailInterpretation;
+  private String patientTestDetailComment;
 
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private LocalDateTime verifiedDate;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime patientTestDetailCollectedAt;
+  private String patientTestDetailCollectedBy;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime patientTestDetailPreparedAt;
+  private String patientTestDetailPreparedBy;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime patientTestDetailVerifiedAt;
+  private String patientTestDetailVerifiedBy;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime patientTestDetailFinalizedAt;
+  private String patientTestDetailFinalizedBy;
+  private Boolean patientTestDetailCanceled;
 
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private LocalDateTime collectedDate;
+  private String testItemId;
+  private String testItemCode;
+  private String testItemName;
+  private String testItemDepartmentId;
+  private String testItemDepartmentName;
+  private String testItemTestSampleId;
+  private String testItemTestSampleName;
+  private String testItemSampleContainerId;
+  private String testItemSampleContainerName;
+  private Integer testItemUrgentReportTime;
+  private Integer testItemNormalReportTime;
 
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private LocalDateTime preparedDate;
-    private String collectedBy;
-    private Boolean urgentFlag;
-    private Integer urgentReportTime;
-    private Integer normalReportTime;
-    private String barcode;
-    private String sampleCollectionId;
-    private String testItemCode;
+  private String testSampleId;
+  private String testSampleSampleName;
 
-    private String interpretation;
-    private String comments;
-    private String finalizedBy;
-    private String verifiedBy;
-    private String preparedBy;
+  private String testSampleContainerId;
+  private String testSampleContainerSampleContainerName;
 
-    @QueryProjection
-    public PatientTestDetailProjection(String id, String patientTestId, String invoiceNo, String invoiceId, String prescriptionId, String admissionId, LocalDate dob, String testName, String testItemId, String departmentName, String departmentId, String specimen, String testSampleId, String containerName, String containerId, PathologyStatusEnum status, String patientId, String gender, String patientName, LocalDateTime invoiceDate, LocalDateTime deliveryDate, LocalDateTime finalizationDate, Boolean urgentFlag, Integer urgentReportTime, Integer normalReportTime, String barcode, String sampleCollectionId, String testItemCode, LocalDateTime collectedDate, String collectedBy,
-                                       String interpretation, String comments,
-                                       String finalizedBy, String verifiedBy, String preparedBy, LocalDateTime preparedDate, LocalDateTime verifiedDate, Boolean canceled) {
-        this.id = id;
-        this.patientTestId = patientTestId;
-        this.invoiceNo = invoiceNo;
-        this.invoiceId = invoiceId;
-        this.prescriptionId = prescriptionId;
-        this.admissionId = admissionId;
-        this.dob = dob;
-        this.testName = testName;
-        this.testItemId = testItemId;
-        this.departmentName = departmentName;
-        this.departmentId = departmentId;
-        this.specimen = specimen;
-        this.testSampleId = testSampleId;
-        this.containerName = containerName;
-        this.containerId = containerId;
-        this.status = status;
-        this.patientId = patientId;
-        this.gender = gender;
-        this.patientName = patientName;
-        this.invoiceDate = invoiceDate;
-        this.deliveryDate = deliveryDate;
-        this.finalizationDate = finalizationDate;
-        this.urgentFlag = urgentFlag;
-        this.urgentReportTime = urgentReportTime;
-        this.normalReportTime = normalReportTime;
-        this.barcode = barcode;
-        this.sampleCollectionId = sampleCollectionId;
-        this.testItemCode = testItemCode;
-        this.collectedDate = collectedDate;
-        this.collectedBy = collectedBy;
-        this.interpretation = interpretation;
-        this.comments = comments;
-        this.verifiedBy = verifiedBy;
-        this.finalizedBy = finalizedBy;
-        this.preparedBy = preparedBy;
-        this.preparedDate = preparedDate;
-        this.verifiedDate = verifiedDate;
-        this.canceled = canceled;
+  private String sampleCollectionId;
+  private String sampleCollectionBarcodeUid;
 
 
-    }
+  @QueryProjection
 
-
-    @QueryProjection
-
-    public PatientTestDetailProjection(String patientTestId, String invoiceNo, String invoiceId, String prescriptionId, String admissionId, LocalDate dob, String testName, String testItemId, String departmentName, String departmentId, String specimen, String testSampleId, String containerName, String containerId, PathologyStatusEnum status, String patientId, String gender, String patientName, LocalDateTime invoiceDate, LocalDateTime deliveryDate, LocalDateTime finalizationDate, Boolean urgentFlag, Integer urgentReportTime, Integer normalReportTime, String barcode, String sampleCollectionId, String testItemCode, Boolean canceled) {
-        this.patientTestId = patientTestId;
-        this.invoiceNo = invoiceNo;
-        this.invoiceId = invoiceId;
-        this.prescriptionId = prescriptionId;
-        this.admissionId = admissionId;
-        this.dob = dob;
-        this.testName = testName;
-        this.testItemId = testItemId;
-        this.departmentName = departmentName;
-        this.departmentId = departmentId;
-        this.specimen = specimen;
-        this.testSampleId = testSampleId;
-        this.containerName = containerName;
-        this.containerId = containerId;
-        this.status = status;
-        this.patientId = patientId;
-        this.gender = gender;
-        this.patientName = patientName;
-        this.invoiceDate = invoiceDate;
-        this.deliveryDate = deliveryDate;
-        this.finalizationDate = finalizationDate;
-        this.urgentFlag = urgentFlag;
-        this.urgentReportTime = urgentReportTime;
-        this.normalReportTime = normalReportTime;
-        this.barcode = barcode;
-        this.sampleCollectionId = sampleCollectionId;
-        this.testItemCode = testItemCode;
-        this.canceled = canceled;
-    }
+  public PatientTestDetailProjection(String patientTestId, String patientTestPatientNcId, String patientTestGenderId, String patientTestGenderName, String patientTestPatientName, LocalDateTime patientTestInvoiceDate, String patientTestInvoiceNcId, String patientTestInvoiceId, String patientTestPrescriptionNcId, String patientTestAdmissionNcId, LocalDate patientTestDob, String patientTestDetailId, PathologyStatusEnum patientTestDetailStatus, LocalDateTime patientTestDetailReportDeliveredAt, Boolean patientTestDetailUrgentFlag, String patientTestDetailInterpretation, String patientTestDetailComment, LocalDateTime patientTestDetailCollectedAt, String patientTestDetailCollectedBy, LocalDateTime patientTestDetailPreparedAt, String patientTestDetailPreparedBy, LocalDateTime patientTestDetailVerifiedAt, String patientTestDetailVerifiedBy, LocalDateTime patientTestDetailFinalizedAt, String patientTestDetailFinalizedBy, Boolean patientTestDetailCanceled, String testItemId, String testItemCode, String testItemName, String testItemDepartmentId, String testItemDepartmentName, String testItemTestSampleId, String testItemTestSampleName, String testItemSampleContainerId, String testItemSampleContainerName, Integer testItemUrgentReportTime, Integer testItemNormalReportTime, String testSampleId, String testSampleSampleName, String testSampleContainerId, String testSampleContainerSampleContainerName, String sampleCollectionId, String sampleCollectionBarcodeUid) {
+    this.patientTestId = patientTestId;
+    this.patientTestPatientNcId = patientTestPatientNcId;
+    this.patientTestGenderId = patientTestGenderId;
+    this.patientTestGenderName = patientTestGenderName;
+    this.patientTestPatientName = patientTestPatientName;
+    this.patientTestInvoiceDate = patientTestInvoiceDate;
+    this.patientTestInvoiceNcId = patientTestInvoiceNcId;
+    this.patientTestInvoiceId = patientTestInvoiceId;
+    this.patientTestPrescriptionNcId = patientTestPrescriptionNcId;
+    this.patientTestAdmissionNcId = patientTestAdmissionNcId;
+    this.patientTestDob = patientTestDob;
+    this.patientTestDetailId = patientTestDetailId;
+    this.patientTestDetailStatus = patientTestDetailStatus;
+    this.patientTestDetailReportDeliveredAt = patientTestDetailReportDeliveredAt;
+    this.patientTestDetailUrgentFlag = patientTestDetailUrgentFlag;
+    this.patientTestDetailInterpretation = patientTestDetailInterpretation;
+    this.patientTestDetailComment = patientTestDetailComment;
+    this.patientTestDetailCollectedAt = patientTestDetailCollectedAt;
+    this.patientTestDetailCollectedBy = patientTestDetailCollectedBy;
+    this.patientTestDetailPreparedAt = patientTestDetailPreparedAt;
+    this.patientTestDetailPreparedBy = patientTestDetailPreparedBy;
+    this.patientTestDetailVerifiedAt = patientTestDetailVerifiedAt;
+    this.patientTestDetailVerifiedBy = patientTestDetailVerifiedBy;
+    this.patientTestDetailFinalizedAt = patientTestDetailFinalizedAt;
+    this.patientTestDetailFinalizedBy = patientTestDetailFinalizedBy;
+    this.patientTestDetailCanceled = patientTestDetailCanceled;
+    this.testItemId = testItemId;
+    this.testItemCode = testItemCode;
+    this.testItemName = testItemName;
+    this.testItemDepartmentId = testItemDepartmentId;
+    this.testItemDepartmentName = testItemDepartmentName;
+    this.testItemTestSampleId = testItemTestSampleId;
+    this.testItemTestSampleName = testItemTestSampleName;
+    this.testItemSampleContainerId = testItemSampleContainerId;
+    this.testItemSampleContainerName = testItemSampleContainerName;
+    this.testItemUrgentReportTime = testItemUrgentReportTime;
+    this.testItemNormalReportTime = testItemNormalReportTime;
+    this.testSampleId = testSampleId;
+    this.testSampleSampleName = testSampleSampleName;
+    this.testSampleContainerId = testSampleContainerId;
+    this.testSampleContainerSampleContainerName = testSampleContainerSampleContainerName;
+    this.sampleCollectionId = sampleCollectionId;
+    this.sampleCollectionBarcodeUid = sampleCollectionBarcodeUid;
+  }
 }

@@ -46,7 +46,7 @@ public class TestItemPredicateService {
             b.and(Q_TEST_ITEM.name.containsIgnoreCase(testItemSearchDto.getTestItemName()));
         }
         if (StringUtils.isNotBlank(testItemSearchDto.getSampleId())) {
-            b.and(Q_TEST_ITEM.sampleId.eq(testItemSearchDto.getSampleId()));
+            b.and(Q_TEST_ITEM.testSampleId.eq(testItemSearchDto.getSampleId()));
         }
 
         if (StringUtils.isNotBlank(testItemSearchDto.getDepartmentId())) {

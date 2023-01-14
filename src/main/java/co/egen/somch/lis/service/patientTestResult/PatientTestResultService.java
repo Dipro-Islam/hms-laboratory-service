@@ -268,6 +268,7 @@ public class PatientTestResultService {
   }
 
 
+  //todo not_working
   public PathologyReportRequestDto getPathologyReportRequestByPatientTestDetailId(
     PathologyReportRequestPatientTestDetailIdDto pathologyReportRequestPatientTestDetailIdDto) {
     final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
@@ -278,7 +279,7 @@ public class PatientTestResultService {
       patientTestResultJPAQuery.select(
           new QPathologyReportRequestProjection(qPatientTestDetail.patientTestId,
             qPatientTestDetail.departmentId,
-            qTestItem.sampleId,
+            qTestItem.testSampleId,
             qTestItem.testTemplateId,
             qTestItem.reportGroup,
             qPatientTestDetail.reportNcId

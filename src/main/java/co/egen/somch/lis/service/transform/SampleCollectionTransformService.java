@@ -16,27 +16,28 @@ import java.util.List;
 public class SampleCollectionTransformService {
     public static SampleCollectionDto toSampleCollectionDto(SampleCollectionDto sampleCollectionDto, SampleCollection sampleCollection) {
         return sampleCollectionDto.setSampleId(sampleCollection.getTestSampleId())
-                .setBarcodeUid(sampleCollection.getBarcodeUid())
-                .setSampleContainerId(sampleCollection.getTestSampleContainerId())
-                .setId(sampleCollection.getId());
+          .setBarcodeUid(sampleCollection.getBarcodeUid())
+          .setSampleContainerId(sampleCollection.getTestSampleContainerId())
+          .setId(sampleCollection.getId());
     }
 
     public static SampleCollection toSampleCollection(SampleCollection sampleCollection, SampleCollectionDto sampleCollectionDto) {
         return sampleCollection.setTestSampleId(sampleCollectionDto.getTestSampleDto().getId())
-                .setBarcodeUid(sampleCollectionDto.getBarcodeUid())
-                .setTestSampleContainerId(sampleCollectionDto.getTestSampleContainerDto().getId())
-                .setId(sampleCollectionDto.getId());
+          .setBarcodeUid(sampleCollectionDto.getBarcodeUid())
+          .setTestSampleContainerId(sampleCollectionDto.getTestSampleContainerDto().getId())
+          .setId(sampleCollectionDto.getId());
     }
 
     public static SampleCollection toSampleCollection(SampleCollection sampleCollection, PatientTestDetailProjection patientTestDetailProjection) {
-        return sampleCollection.setTestSample(new TestSample().setId(patientTestDetailProjection.getTestSampleId()))
-                .setTestSampleContainer(new TestSampleContainer().setId(patientTestDetailProjection.getContainerId()))
-                .setDepartmentId(patientTestDetailProjection.getDepartmentId())
-                .setTestSampleContainerId(patientTestDetailProjection.getContainerId())
-                .setTestSampleId(patientTestDetailProjection.getTestSampleId())
-                .setBarcodeUid(patientTestDetailProjection.getBarcode())
-                .setId(patientTestDetailProjection.getSampleCollectionId())
-                .setPatientTest(new PatientTest().setId(patientTestDetailProjection.getPatientTestId()));
+        return sampleCollection
+          .setTestSample(new TestSample().setId(patientTestDetailProjection.getTestSampleId()))
+          .setTestSampleContainer(new TestSampleContainer().setId(patientTestDetailProjection.getTestSampleContainerId()))
+          .setDepartmentId(patientTestDetailProjection.getTestItemDepartmentId())
+          .setTestSampleContainerId(patientTestDetailProjection.getTestSampleContainerId())
+          .setTestSampleId(patientTestDetailProjection.getTestSampleId())
+          .setBarcodeUid(patientTestDetailProjection.getSampleCollectionBarcodeUid())
+          .setId(patientTestDetailProjection.getSampleCollectionId())
+          .setPatientTest(new PatientTest().setId(patientTestDetailProjection.getPatientTestId()));
     }
 
     public static List<SampleCollectionDto> toSampleCollectionDtoList(List<SampleCollection> sampleCollections, List<SampleCollectionDto> sampleCollectionDtos) {
