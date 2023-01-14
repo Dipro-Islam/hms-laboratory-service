@@ -12,6 +12,7 @@ import org.springframework.data.domain.Pageable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class SampleCollectionTransformService {
     public static SampleCollectionDto toSampleCollectionDto(SampleCollectionDto sampleCollectionDto, SampleCollection sampleCollection) {
@@ -28,17 +29,7 @@ public class SampleCollectionTransformService {
           .setId(sampleCollectionDto.getId());
     }
 
-    public static SampleCollection toSampleCollection(SampleCollection sampleCollection, PatientTestDetailProjection patientTestDetailProjection) {
-        return sampleCollection
-          .setTestSample(new TestSample().setId(patientTestDetailProjection.getTestSampleId()))
-          .setTestSampleContainer(new TestSampleContainer().setId(patientTestDetailProjection.getTestSampleContainerId()))
-          .setDepartmentId(patientTestDetailProjection.getTestItemDepartmentId())
-          .setTestSampleContainerId(patientTestDetailProjection.getTestSampleContainerId())
-          .setTestSampleId(patientTestDetailProjection.getTestSampleId())
-          .setBarcodeUid(patientTestDetailProjection.getSampleCollectionBarcodeUid())
-          .setId(patientTestDetailProjection.getSampleCollectionId())
-          .setPatientTest(new PatientTest().setId(patientTestDetailProjection.getPatientTestId()));
-    }
+
 
     public static List<SampleCollectionDto> toSampleCollectionDtoList(List<SampleCollection> sampleCollections, List<SampleCollectionDto> sampleCollectionDtos) {
         sampleCollections.forEach(sampleCollection -> {
@@ -47,11 +38,18 @@ public class SampleCollectionTransformService {
         return sampleCollectionDtos;
     }
 
-    public static List<SampleCollection> toSampleCollectionList(List<SampleCollection> sampleCollections, List<PatientTestDetailProjection> patientTestDetailProjections) {
-        patientTestDetailProjections.forEach(patientTestDetailProjection -> {
-            sampleCollections.add(toSampleCollection(new SampleCollection(), patientTestDetailProjection));
-        });
-        return sampleCollections;
+    public static List<SampleCollection> toSampleCollectionList(List<PatientTestDetailProjection> patientTestDetailProjectionList) {
+       return  patientTestDetailProjectionList.parallelStream()
+         .map(e-> new SampleCollection()
+          .setTestSample(new TestSample().setId(e.getTestSampleId()))
+          .setTestSampleContainer(new TestSampleContainer().setId(e.getTestSampleContainerId()))
+          .setDepartmentId(e.getTestItemDepartmentId())
+          .setTestSampleContainerId(e.getTestSampleContainerId())
+          .setTestSampleId(e.getTestSampleId())
+          .setBarcodeUid(e.getSampleCollectionBarcodeUid())
+          .setId(e.getSampleCollectionId())
+          .setPatientTest(new PatientTest().setId(e.getPatientTestId())))
+         .collect(Collectors.toList());
     }
 
     public static Page<SampleCollectionDto> toSampleCollectionDtoPage(Page<SampleCollection> sampleCollectionPage, Pageable pageable) {

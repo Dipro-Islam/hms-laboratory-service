@@ -17,6 +17,7 @@ import co.egen.somch.lis.service.predicate.SampleCollectionPredicate;
 import co.egen.somch.lis.service.transform.PatientTestResultTransformService;
 import co.egen.somch.lis.service.transform.SampleCollectionTransformService;
 import co.egen.somch.lis.utils.Utils;
+import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -54,44 +55,46 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
   private final PatientTestService patientTestService;
   private final PatientTestResultRepository patientTestResultRepository;
 
-  @Override
+  /*@Override
   public SampleCollectionDto save(SampleCollectionDto sampleCollectionDto) {
     return SampleCollectionTransformService.toSampleCollectionDto(new SampleCollectionDto(),
       sampleCollectionRepository.save(SampleCollectionTransformService.toSampleCollection(
         new SampleCollection(), sampleCollectionDto)));
-  }
+  }*/
 
   @Transactional
   @Override
   public String save(List<PatientTestDetailProjection> patientTestDetailProjections) {
-    List<SampleCollection> sampleCollection = SampleCollectionTransformService.toSampleCollectionList(
-      new ArrayList<>(), patientTestDetailProjections);
-    var sampleCollectionDistinctList = sampleCollection.stream().filter(
-      Utils.distinctByKeys(SampleCollection::getDepartmentId, SampleCollection::getTestSampleId,
-        SampleCollection::getTestSampleContainerId)).collect(Collectors.toList());
-    List<SampleCollection> sampleCollectionList = new ArrayList<>();
+    var sampleCollectionList = SampleCollectionTransformService.toSampleCollectionList(patientTestDetailProjections);
+    var sampleCollectionDistinctList = sampleCollectionList.stream().filter(
+      Utils.distinctByKeys(SampleCollection::getDepartmentId, SampleCollection::getTestSampleId, SampleCollection::getTestSampleContainerId))
+      .collect(Collectors.toList());
     for (SampleCollection sampleCollection1 : sampleCollectionDistinctList) {
-      Predicate sampleCollectionPredicate = SampleCollectionPredicate
-        .searchSampleCollectionByDepartmentIdAndSampleIdAndSampleContainerIdAndInvoiceId(sampleCollection1);
-      Optional<SampleCollection> sampleCollectionOptional = sampleCollectionRepository.findOne(sampleCollectionPredicate);
-
+      QSampleCollection qSampleCollection = QSampleCollection.sampleCollection;
+      BooleanBuilder bb = new BooleanBuilder();
+      if(StringUtils.isNotBlank(sampleCollection1.getDepartmentId())
+        && StringUtils.isNotBlank(sampleCollection1.getTestSampleId())
+        && StringUtils.isNotBlank(sampleCollection1.getTestSampleContainerId())) {
+        bb.and(qSampleCollection.departmentId.containsIgnoreCase(sampleCollection1.getDepartmentId()))
+          .and(qSampleCollection.testSampleId.containsIgnoreCase(sampleCollection1.getTestSampleId()))
+          .and(qSampleCollection.testSampleContainerId.containsIgnoreCase(sampleCollection1.getTestSampleContainerId()));
+      }
+      Optional<SampleCollection> sampleCollectionOptional = sampleCollectionRepository.findOne(bb);
+      List<SampleCollection> sampleCollectionListTemp = new ArrayList<>();
       if (sampleCollectionOptional.isPresent()) {
-        sampleCollectionList.add(sampleCollectionOptional.get());
+        sampleCollectionListTemp.add(sampleCollectionOptional.get());
       } else {
         sampleCollection1.setBarcodeUid(barcodeGenerator());
         log.info("barcode for sample collection {}", sampleCollection1.getBarcodeUid());
-        sampleCollectionList.add(sampleCollectionRepository.save(sampleCollection1));
+        sampleCollectionListTemp.add(sampleCollectionRepository.save(sampleCollection1));
       }
     }
-    List<String> ids = new ArrayList<>();
-    patientTestDetailProjections.forEach((e) -> ids.add(e.getPatientTestDetailId()));
-    Predicate predicate = PatientTestDetailPredicate.getPatientTestDetail(ids);
-
+    List<String> patientTestDetailIdList = patientTestDetailProjections.parallelStream()
+      .map(PatientTestDetailProjection::getPatientTestDetailId).collect(Collectors.toList());
     final JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);
     final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
     List<PatientTestDetail> patientTestDetails = query.from(qPatientTestDetail)
-      .where(predicate)
-      .orderBy(qPatientTestDetail.id.asc())
+      .where(qPatientTestDetail.id.in(patientTestDetailIdList))
       .fetch();
 
     for (int i = 0; i < patientTestDetails.size(); i++) {
@@ -118,7 +121,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
       }
     }
 
-    patientTestDetails = patientTestDetailRepository.saveAll(patientTestDetails);
+    var patientTestDetailSaved = patientTestDetailRepository.saveAll(patientTestDetails);
     //Todo this implementation will add in result entry Page
     /*for (PatientTestDetail patientTestDetail : patientTestDetails) {
       if (Objects.equals(patientTestDetail.getStatus(), PathologyStatusEnum.SAMPLE_COLLECTION)) {

@@ -149,13 +149,7 @@ public class PatientTestDetailPredicate {
     }
 
 
-    public static Predicate getPatientTestDetail(List<String> ids) {
-        BooleanBuilder b = new BooleanBuilder();
-        if (ids.size() > 0) {
-            b.and(Q_PATIENT_TEST_DETAIL.id.in(ids));
-        }
-        return b;
-    }
+
 
     public static Predicate getPatientTestDetail(String id) {
         BooleanBuilder b = new BooleanBuilder();

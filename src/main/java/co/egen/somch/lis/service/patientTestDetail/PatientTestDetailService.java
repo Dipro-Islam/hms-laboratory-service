@@ -195,7 +195,6 @@ public class PatientTestDetailService {
             qPatientTestDetail.finalizedAt,
             qPatientTestDetail.finalizedBy,
             qPatientTestDetail.canceled,
-
             qTestItem.id,
             qTestItem.code,
             qTestItem.name,

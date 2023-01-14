@@ -23,13 +23,13 @@ public class SampleCollectionController {
     private final ApiResponseEntityFactory apiResponseEntityFactory;
     private final SampleCollectionService sampleCollectionService;
 
-    @PostMapping()
+   /* @PostMapping()
     public ResponseEntity<ApiResponse<SampleCollectionDto>> save(
       @Valid @RequestBody SampleCollectionDto sampleCollectionDto) {
         log.info("Saving sample collection", sampleCollectionDto);
         return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(),
           sampleCollectionService.save(sampleCollectionDto));
-    }
+    }*/
 
     @PostMapping("/save")
     public ResponseEntity<ApiResponse<SampleCollectionDto>> save(

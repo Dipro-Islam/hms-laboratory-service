@@ -27,33 +27,5 @@ public class SampleCollectionPredicate {
         return b;
     }
 
-    public static Predicate searchSampleCollections(List<String> barcodes) {
-        BooleanBuilder b = new BooleanBuilder();
-        if (Objects.nonNull(barcodes)) {
-            b.or(Q_SAMPLE_COLLECTION.barcodeUid.in(barcodes));
-        }
-        return b;
-    }
 
-    public static Predicate getSampleCollection(List<String> ids) {
-        BooleanBuilder b = new BooleanBuilder();
-
-        if (ids.size() > 0) {
-            b.and(Q_SAMPLE_COLLECTION.id.in(ids));
-        }
-        return b;
-    }
-
-    public static Predicate searchSampleCollectionByDepartmentIdAndSampleIdAndSampleContainerIdAndInvoiceId(SampleCollection sampleCollection) {
-        BooleanBuilder b = new BooleanBuilder();
-        if(StringUtils.isNotBlank(sampleCollection.getDepartmentId())
-                && StringUtils.isNotBlank(sampleCollection.getTestSampleId())
-                && StringUtils.isNotBlank(sampleCollection.getTestSampleContainerId())) {
-
-            b.and(Q_SAMPLE_COLLECTION.departmentId.containsIgnoreCase(sampleCollection.getDepartmentId()))
-                    .and(Q_SAMPLE_COLLECTION.testSampleId.containsIgnoreCase(sampleCollection.getTestSampleId()))
-                    .and(Q_SAMPLE_COLLECTION.testSampleContainerId.containsIgnoreCase(sampleCollection.getTestSampleContainerId()));
-        }
-        return b;
-    }
 }
