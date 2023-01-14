@@ -121,8 +121,8 @@ public class TestItemTransformService {
     testItemDto.setName(testItem.getName());
     testItemDto.setDepartmentId(testItem.getDepartmentId());
     testItemDto.setDepartmentName(testItem.getDepartmentName());
-    testItemDto.setSampleId(testItem.getSampleId());
-    testItemDto.setSampleName(testItem.getSampleName());
+    testItemDto.setTestSampleId(testItem.getTestSampleId());
+    testItemDto.setTestSampleName(testItem.getTestSampleName());
     testItemDto.setSampleContainerId(testItem.getSampleContainerId());
     testItemDto.setSampleContainerName(testItem.getSampleContainerName());
     testItemDto.setCode(testItem.getCode());
