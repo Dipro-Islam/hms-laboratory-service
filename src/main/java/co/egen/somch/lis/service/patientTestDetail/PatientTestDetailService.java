@@ -3,12 +3,28 @@ package co.egen.somch.lis.service.patientTestDetail;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.exception.UserInformException;
-import co.egen.somch.common.utill.TransformUtil;
-import co.egen.somch.lis.dto.*;
-import co.egen.somch.lis.entity.*;
+import co.egen.somch.lis.dto.EmployeeDepartmentDto;
+import co.egen.somch.lis.dto.PatientDetailsSearchRadiologyDto;
+import co.egen.somch.lis.dto.PatientTestDetailDto;
+import co.egen.somch.lis.dto.PatientTestDetailSearchDto;
+import co.egen.somch.lis.dto.SampleCollectionBarcodeDto;
+import co.egen.somch.lis.entity.PatientTestDetail;
+import co.egen.somch.lis.entity.QAnalyzer;
+import co.egen.somch.lis.entity.QAnalyzerAttributeAligning;
+import co.egen.somch.lis.entity.QPatientTest;
+import co.egen.somch.lis.entity.QPatientTestDetail;
+import co.egen.somch.lis.entity.QSampleCollection;
+import co.egen.somch.lis.entity.QTestItem;
+import co.egen.somch.lis.entity.QTestSample;
+import co.egen.somch.lis.entity.QTestSampleContainer;
 import co.egen.somch.lis.enums.DepartmentCategoryEnum;
 import co.egen.somch.lis.enums.PathologyStatusEnum;
-import co.egen.somch.lis.projection.*;
+import co.egen.somch.lis.projection.PatientTestDetailProjection;
+import co.egen.somch.lis.projection.QPatientTestDetailProjection;
+import co.egen.somch.lis.projection.QResultDataForRadiologyReportProjection;
+import co.egen.somch.lis.projection.QResultEntryProjection;
+import co.egen.somch.lis.projection.ResultDataForRadiologyReportProjection;
+import co.egen.somch.lis.projection.ResultEntryProjection;
 import co.egen.somch.lis.proxy.support.RegistrationSupport;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
 import co.egen.somch.lis.service.predicate.PatientTestDetailPredicate;
@@ -19,17 +35,35 @@ import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import net.sf.jasperreports.engine.*;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JasperCompileManager;
+import net.sf.jasperreports.engine.JasperExportManager;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.JasperReport;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.data.domain.*;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
 import java.io.InputStream;
 import java.time.LocalDateTime;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.stream.Collectors;
+
+import static co.egen.somch.lis.service.transform.PatientTestDetailTransformService.patientTestDetailDto;
+import static co.egen.somch.lis.service.transform.PatientTestTransformService.patientTestDto;
+import static co.egen.somch.lis.service.transform.TestItemTransformService.toTestItemDto;
 
 @AllArgsConstructor
 @Slf4j
@@ -88,15 +122,15 @@ public class PatientTestDetailService {
         //todo PatientTestDetail to PatientTestDetailDto
         //todo PatientTestDetail.setPatientTestDto => PatientTestDetail.getPatientTest() => PatientTestDto
         //todo PatientTestDetail.setTestItemDto => PatientTestDetail.getTestItem() => TestItemDto
-
-        var t= patientTestDetailList.parallelStream().map(e->{
-            var patientTestDetailDto= TransformUtil.copyProp(e,PatientTestDetailDto.class);
-            patientTestDetailDto.setPatientTestDto(TransformUtil.copyProp(e.getPatientTest(),PatientTestDto.class));
-            patientTestDetailDto.setTestItemDto(TransformUtil.copyProp(e.getTestItem(),TestItemDto.class));
+        List<PatientTestDetailDto> patientTestDetailDtoList = patientTestDetailList.parallelStream().map(patientTestDetail -> {
+            var patientTestDetailDto = patientTestDetailDto(patientTestDetail);
+            patientTestDetailDto.setPatientTestDto(patientTestDto(patientTestDetail.getPatientTest()));
+            patientTestDetailDto.setTestItemDto(toTestItemDto(patientTestDetail.getTestItem()));
+//            patientTestDetailDto.setSampleCollectionDto(toSampleCollectionDto(patientTestDetail.getSampleCollection()));
             return patientTestDetailDto;
         }).collect(Collectors.toList());
 
-        return new PageImpl<>(t, pageable, query.fetchCount());
+        return new PageImpl<>(patientTestDetailDtoList, pageable, query.fetchCount());
 
 
     }

@@ -133,4 +133,30 @@ public class PatientTestDetailTransformService {
         return new PageImpl<>(toPatientTestDetailDtoList(patientTestDetailPage.getContent(), patientTestDetailDtoList), pageable, patientTestDetailPage.getTotalElements());
     }
 
+
+    public static PatientTestDetailDto patientTestDetailDto(PatientTestDetail patientTestDetail) {
+        PatientTestDetailDto patientTestDetailDto = new PatientTestDetailDto();
+        patientTestDetailDto.setId(patientTestDetail.getId());
+        patientTestDetailDto.setStatus(patientTestDetail.getStatus());
+        patientTestDetailDto.setReportDeliveredAt(patientTestDetail.getReportDeliveredAt());
+        patientTestDetailDto.setFinalizedAt(patientTestDetail.getFinalizedAt());
+        patientTestDetailDto.setCollectedByName(patientTestDetail.getCollectedByName());
+        patientTestDetailDto.setCollectedAt(patientTestDetail.getCollectedAt());
+        patientTestDetailDto.setVerifiedByName(patientTestDetail.getVerifiedByName());
+        patientTestDetailDto.setVerifiedAt(patientTestDetail.getVerifiedAt());
+        patientTestDetailDto.setFinalizedBy(patientTestDetail.getFinalizedBy());
+        patientTestDetailDto.setFinalizedByName(patientTestDetail.getFinalizedByName());
+        patientTestDetailDto.setDepartmentName(patientTestDetail.getDepartmentName());
+        patientTestDetailDto.setUrgentFlag(patientTestDetail.getUrgentFlag());
+        patientTestDetailDto.setInterpretation(patientTestDetail.getInterpretation());
+        patientTestDetailDto.setComment(patientTestDetail.getComment());
+        patientTestDetailDto.setUrgentFlag(patientTestDetail.getUrgentFlag());
+        patientTestDetailDto.setInterpretation(patientTestDetail.getInterpretation());
+        patientTestDetailDto.setComment(patientTestDetail.getComment());
+        patientTestDetailDto.setCanceled(patientTestDetail.getCanceled());
+
+        return patientTestDetailDto;
+
+    }
+
 }

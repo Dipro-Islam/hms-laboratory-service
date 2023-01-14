@@ -58,4 +58,12 @@ public class SampleCollectionTransformService {
         List<SampleCollectionDto> sampleCollectionDtos = new ArrayList<>();
         return new PageImpl<>(toSampleCollectionDtoList(sampleCollectionPage.getContent(), sampleCollectionDtos), pageable, sampleCollectionPage.getTotalElements());
     }
+
+    public static SampleCollectionDto toSampleCollectionDto(SampleCollection sampleCollection) {
+        SampleCollectionDto sampleCollectionDto = new SampleCollectionDto();
+        sampleCollectionDto.setId(sampleCollection.getId());
+        sampleCollectionDto.setBarcodeUid(sampleCollection.getBarcodeUid());
+        return sampleCollectionDto;
+
+    }
 }
