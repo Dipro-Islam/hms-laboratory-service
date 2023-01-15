@@ -492,7 +492,8 @@ public class PatientTestService {
     Iterable<PatientTestDetail> patientTestDetailList = patientTestDetailRepository.findAll(predicate);
     List<PatientTestDetailForResultProjection> patientTestDetailForResultProjections = new ArrayList<>();
     for (PatientTestDetail patientTestDetail : patientTestDetailList) {
-      patientTestDetailForResultProjections.addAll(searchPatientTestForTestResult(patientTestDetail.getPatientTestId(), patientTestDetail.getTestItemId()));
+      patientTestDetailForResultProjections.addAll(
+              searchPatientTestForTestResult(patientTestDetail.getPatientTestId(), patientTestDetail.getTestItemId()));
     }
     return patientTestDetailForResultProjections;
 

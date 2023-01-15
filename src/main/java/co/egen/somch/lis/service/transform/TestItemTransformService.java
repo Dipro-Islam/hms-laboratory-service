@@ -128,6 +128,7 @@ public class TestItemTransformService {
     testItemDto.setCode(testItem.getCode());
     testItemDto.setNormalReportTime(testItem.getNormalReportTime());
     testItemDto.setUrgentReportTime(testItem.getUrgentReportTime());
+    testItemDto.setReportGroup(testItem.getReportGroup());
     return testItemDto;
   }
 }
