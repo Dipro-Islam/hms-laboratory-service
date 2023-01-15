@@ -24,6 +24,7 @@ import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -63,53 +64,51 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
         new SampleCollection(), sampleCollectionDto)));
   }*/
 
-  public String alreadySavedSampleCollectForPatientTestDetail(
-    PatientTestDetailProjection patientTestDetailProjection, int index, List<PatientTestDetailProjection> patientTestDetailProjectionList){
-    for(int j=0;j<index;j++){
+  public SampleCollection alreadySavedSampleCollectForPatientTestDetail(
+    PatientTestDetailProjection patientTestDetailProjection, int index, List<SampleCollection> sampleCollectionList){
+    for(int j=0;j<sampleCollectionList.size();j++){
       if(Objects.nonNull(patientTestDetailProjection.getTestItemDepartmentId()) &&
-        patientTestDetailProjection.getTestItemDepartmentId().equals(patientTestDetailProjectionList.get(j).getTestItemDepartmentId()) &&
-      Objects.nonNull(patientTestDetailProjection.getTestItemTestSampleId()) &&
-        patientTestDetailProjection.getTestItemTestSampleId().equals(patientTestDetailProjectionList.get(j).getTestItemTestSampleId()) &&
-      Objects.nonNull(patientTestDetailProjection.getTestSampleContainerId()) &&
-        patientTestDetailProjection.getTestSampleContainerId().equals(patientTestDetailProjectionList.get(j).getTestSampleContainerId())) {
-        return patientTestDetailProjectionList.get(j).getPatientTestDetailId();
+        patientTestDetailProjection.getTestItemDepartmentId().equals(sampleCollectionList.get(j).getDepartmentId()) &&
+        Objects.nonNull(patientTestDetailProjection.getTestItemTestSampleId()) &&
+        patientTestDetailProjection.getTestItemTestSampleId().equals(sampleCollectionList.get(j).getTestSample().getId()) &&
+        Objects.nonNull(patientTestDetailProjection.getTestItemSampleContainerId()) &&
+        patientTestDetailProjection.getTestItemSampleContainerId().equals(sampleCollectionList.get(j).getTestSampleContainer().getId())) {
+        return sampleCollectionList.get(j);
       }
     }
     return null;
   }
 
-
-
   @Transactional
   @Override
   public String save(List<PatientTestDetailProjection> patientTestDetailProjectionList) {
+    List<SampleCollection> proxySampleCollectionList = new ArrayList<>();
     for (int i = 0; i < patientTestDetailProjectionList.size(); i++) {
       if (Objects.nonNull(patientTestDetailProjectionList.get(i).getSampleCollectionId())) {
-        //sample is already collected for this patient detail, now in update mode
+        //already have SampleCollectionId in patientTestDetail,so now in update mode
         continue;
       }
-      String patientTestDetailIdForAlreadyHaveSampleId = alreadySavedSampleCollectForPatientTestDetail(
-        patientTestDetailProjectionList.get(i), i, patientTestDetailProjectionList);
-      if (Objects.nonNull(patientTestDetailIdForAlreadyHaveSampleId) && Objects.isNull(patientTestDetailProjectionList.get(i).getSampleCollectionId())) {
+      SampleCollection sampleCollectionSimilar = alreadySavedSampleCollectForPatientTestDetail(
+        patientTestDetailProjectionList.get(i), i, proxySampleCollectionList);
+      if (Objects.nonNull(sampleCollectionSimilar) && Objects.isNull(patientTestDetailProjectionList.get(i).getSampleCollectionId())) {
         //already sample collected for similar patientTestDetail previously, so updating this patientTestDetail
-        var patientTestDetailFormDbWithSampleId = patientTestDetailRepository.findById(patientTestDetailIdForAlreadyHaveSampleId)
-          .orElseThrow(() -> new UserInformException("Unexpected error"));
         var patientTestDetailFormDb = patientTestDetailRepository.findById(patientTestDetailProjectionList.get(i).getPatientTestDetailId())
           .orElseThrow(() -> new UserInformException("Unexpected error"));
-        patientTestDetailFormDb.setSampleCollection(new SampleCollection().setId(patientTestDetailFormDbWithSampleId.getSampleCollectionId()));
+        patientTestDetailFormDb.setSampleCollection(sampleCollectionSimilar);
         patientTestDetailFormDb.setStatus(PathologyStatusEnum.SAMPLE_COLLECTION);
         patientTestDetailFormDb.setCollectedAt(LocalDateTime.now());
         patientTestDetailFormDb.setCollectedBy(currentEmployeeProvider.getCurrentEmployee().getId());
         patientTestDetailFormDb.setCanceled(false);
         patientTestDetailRepository.save(patientTestDetailFormDb);
       }
-      if (Objects.isNull(patientTestDetailIdForAlreadyHaveSampleId) && Objects.isNull(patientTestDetailProjectionList.get(i).getSampleCollectionId())) {
+      if (Objects.isNull(sampleCollectionSimilar) && Objects.isNull(patientTestDetailProjectionList.get(i).getSampleCollectionId())) {
         var sc = SampleCollectionTransformService.toSampleCollection(patientTestDetailProjectionList.get(i));
-        var scFromDb = sampleCollectionRepository.save(sc);
+        var scSaved = sampleCollectionRepository.save(sc);
+        proxySampleCollectionList.add(scSaved);
         var ptdFromDb = patientTestDetailRepository.findById(patientTestDetailProjectionList.get(i).getPatientTestDetailId())
           .orElseThrow(() -> new UserInformException("Unexpected error"));
         //todo set other props
-        ptdFromDb.setSampleCollection(new SampleCollection().setId(scFromDb.getId()));
+        ptdFromDb.setSampleCollection(new SampleCollection().setId(scSaved.getId()));
         ptdFromDb.setStatus(PathologyStatusEnum.SAMPLE_COLLECTION);
         ptdFromDb.setCollectedAt(LocalDateTime.now());
         ptdFromDb.setCollectedBy(currentEmployeeProvider.getCurrentEmployee().getId());
