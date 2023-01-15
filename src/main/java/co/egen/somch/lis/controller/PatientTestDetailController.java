@@ -57,12 +57,22 @@ public class PatientTestDetailController extends BadRequestHandler {
     }
 
     @PostMapping("/search/with-patient-test-and-test-item")
-    public ResponseEntity<ApiResponse<Page<PatientTestDetailDto>>> searchPatientTestDetailDto(
+    public ResponseEntity<ApiResponse<Page<PatientTestDetailDto>>> searchPatientTestDetailWithPatientTestAndTestItem(
             @RequestBody PatientTestDetailSearchDto patientTestDetailSearchDto) {
         if (CollectionUtils.isEmpty(patientTestDetailSearchDto.getDepartmentIdList()))
             return apiResponseEntityFactory.badRequest("Department id list cannot be empty");
         return apiResponseEntityFactory.getResponse(
-          patientTestDetailService.searchPatientTestDetailDto(patientTestDetailSearchDto));
+          patientTestDetailService.searchPatientTestDetailWithPatientTestAndTestItem(patientTestDetailSearchDto));
+    }
+
+
+    @PostMapping("/search/with-patient-test-and-test-item-and-sample-collection")
+    public ResponseEntity<ApiResponse<Page<PatientTestDetailDto>>> searchPatientTestDetailWithPatientTestAndTestItemAndSampleCollection(
+            @RequestBody PatientTestDetailSearchDto patientTestDetailSearchDto) {
+        if (CollectionUtils.isEmpty(patientTestDetailSearchDto.getDepartmentIdList()))
+            return apiResponseEntityFactory.badRequest("Department id list cannot be empty");
+        return apiResponseEntityFactory.getResponse(
+          patientTestDetailService.searchPatientTestDetailWithPatientTestAndTestItemAndSampleCollection(patientTestDetailSearchDto));
     }
 
     //todo no need , use searchPatientTest
@@ -97,5 +107,11 @@ public class PatientTestDetailController extends BadRequestHandler {
     @PutMapping("/update-print")
     public ResponseEntity<ApiResponse<Boolean>> updatePrintStatus(@RequestParam("patientTestDetailId") String patientTestDetailId) {
         return apiResponseEntityFactory.getResponse(patientTestDetailService.updatePrint(patientTestDetailId));
+    }
+
+    @PostMapping("/update-for-sample-receive")
+    public ResponseEntity<ApiResponse<String>> updateForSampleReceive(@RequestParam String patientTestDetailId) {
+        return apiResponseEntityFactory.getResponse(
+                patientTestDetailService.updateForSampleReceive(patientTestDetailId));
     }
 }
