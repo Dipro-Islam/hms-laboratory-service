@@ -99,7 +99,8 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
           .where(bb)
           .fetch()
           .stream()
-          .map(testItem -> TestItemTransformSetupService.toTestDetailForPrescriptionDto(testItem, new TestItemDtoForPrescription()))
+          .map(testItem -> TestItemTransformSetupService.toTestDetailForPrescriptionDto(
+            testItem, new TestItemDtoForPrescription()))
           .collect(Collectors.toList());
     }
 

@@ -15,7 +15,7 @@ public class TestItemDtoForPrescription {
     private String investigationId;
     private String investigationCode;
     private String investigationName;
-    private String departmentType;
+
     private String departmentId;
     private String departmentName;
     private String branchId;

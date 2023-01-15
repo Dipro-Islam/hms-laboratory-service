@@ -72,13 +72,11 @@ public class TestItemTransformSetupService {
       .setInvestigationId(testItem.getId())
       .setInvestigationName(testItem.getName())
       .setInvestigationCode(testItem.getCode())
-      .setDepartmentType("Pathology")
       .setDepartmentId(testItem.getDepartmentId())
       .setDepartmentName(testItem.getDepartmentName())
       .setPathologyInd(testItem.getPathologyInd())
       .setLaboratoryInd(testItem.getLaboratoryInd())
-      .setBloodBankInd(testItem.getBloodBankInd())
-      .setBranchId("1");
+      .setBloodBankInd(testItem.getBloodBankInd());
   }
 
   public static List<TestItemDto> toTestItemDtoList(List<TestItem> TestItemSetups, List<TestItemDto> testItemDtoList) {

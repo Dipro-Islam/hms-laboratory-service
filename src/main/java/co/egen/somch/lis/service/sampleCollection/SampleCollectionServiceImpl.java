@@ -64,6 +64,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
         new SampleCollection(), sampleCollectionDto)));
   }*/
 
+
   public SampleCollection alreadySavedSampleCollectForPatientTestDetail(
     PatientTestDetailProjection patientTestDetailProjection, int index, List<SampleCollection> sampleCollectionList){
     for(int j=0;j<sampleCollectionList.size();j++){
@@ -102,6 +103,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
       }
       if (Objects.isNull(sampleCollectionSimilar) && Objects.isNull(patientTestDetailProjectionList.get(i).getSampleCollectionId())) {
         var sc = SampleCollectionTransformService.toSampleCollection(patientTestDetailProjectionList.get(i));
+        sc.setBarcodeUid(barcodeGenerator());
         var scSaved = sampleCollectionRepository.save(sc);
         proxySampleCollectionList.add(scSaved);
         var ptdFromDb = patientTestDetailRepository.findById(patientTestDetailProjectionList.get(i).getPatientTestDetailId())
@@ -115,6 +117,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
         patientTestDetailRepository.save(ptdFromDb);
       }
     }
+    patientTestService.generatingUUIDForSameDepartmentReports(patientTestDetailProjectionList.get(0).getPatientTestId());
     return StatusEnum.SAVE_SUCCESSFULLY.getValue();
   }
 
