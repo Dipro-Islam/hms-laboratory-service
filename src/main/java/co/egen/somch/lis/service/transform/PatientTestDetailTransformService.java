@@ -146,6 +146,7 @@ public class PatientTestDetailTransformService {
         patientTestDetailDto.setVerifiedAt(patientTestDetail.getVerifiedAt());
         patientTestDetailDto.setFinalizedBy(patientTestDetail.getFinalizedBy());
         patientTestDetailDto.setFinalizedByName(patientTestDetail.getFinalizedByName());
+        patientTestDetailDto.setDepartmentId(patientTestDetail.getDepartmentId());
         patientTestDetailDto.setDepartmentName(patientTestDetail.getDepartmentName());
         patientTestDetailDto.setUrgentFlag(patientTestDetail.getUrgentFlag());
         patientTestDetailDto.setInterpretation(patientTestDetail.getInterpretation());
@@ -154,6 +155,7 @@ public class PatientTestDetailTransformService {
         patientTestDetailDto.setInterpretation(patientTestDetail.getInterpretation());
         patientTestDetailDto.setComment(patientTestDetail.getComment());
         patientTestDetailDto.setCanceled(patientTestDetail.getCanceled());
+        patientTestDetailDto.setReportNcId(patientTestDetail.getReportNcId());
 
         return patientTestDetailDto;
 
