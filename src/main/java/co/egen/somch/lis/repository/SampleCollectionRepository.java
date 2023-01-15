@@ -6,6 +6,7 @@ import org.springframework.data.querydsl.QuerydslPredicateExecutor;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface SampleCollectionRepository extends JpaRepository<SampleCollection, String>, QuerydslPredicateExecutor<SampleCollection> {
+public interface SampleCollectionRepository extends JpaRepository<SampleCollection, String>,
+  QuerydslPredicateExecutor<SampleCollection> {
     SampleCollection findByBarcodeUid(String barcode);
 }

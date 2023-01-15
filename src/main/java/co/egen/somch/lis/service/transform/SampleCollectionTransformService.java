@@ -15,6 +15,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class SampleCollectionTransformService {
+
     public static SampleCollectionDto toSampleCollectionDto(SampleCollectionDto sampleCollectionDto, SampleCollection sampleCollection) {
         return sampleCollectionDto.setSampleId(sampleCollection.getTestSampleId())
           .setBarcodeUid(sampleCollection.getBarcodeUid())
@@ -38,17 +39,21 @@ public class SampleCollectionTransformService {
         return sampleCollectionDtos;
     }
 
+    public static SampleCollection toSampleCollection(PatientTestDetailProjection patientTestDetailProjection) {
+        return new SampleCollection()
+          .setTestSample(new TestSample().setId(patientTestDetailProjection.getTestItemTestSampleId()))
+          .setTestSampleId(patientTestDetailProjection.getTestSampleId())
+          .setTestSampleContainer(new TestSampleContainer().setId(patientTestDetailProjection.getTestItemSampleContainerId()))
+          .setDepartmentId(patientTestDetailProjection.getTestItemDepartmentId())
+          .setTestSampleContainerId(patientTestDetailProjection.getTestSampleContainerId())
+          .setBarcodeUid(patientTestDetailProjection.getSampleCollectionBarcodeUid())
+          .setId(patientTestDetailProjection.getSampleCollectionId())
+          .setPatientTest(new PatientTest().setId(patientTestDetailProjection.getPatientTestId()));
+    }
+
     public static List<SampleCollection> toSampleCollectionList(List<PatientTestDetailProjection> patientTestDetailProjectionList) {
        return  patientTestDetailProjectionList.parallelStream()
-         .map(e-> new SampleCollection()
-          .setTestSample(new TestSample().setId(e.getTestSampleId()))
-          .setTestSampleContainer(new TestSampleContainer().setId(e.getTestSampleContainerId()))
-          .setDepartmentId(e.getTestItemDepartmentId())
-          .setTestSampleContainerId(e.getTestSampleContainerId())
-          .setTestSampleId(e.getTestSampleId())
-          .setBarcodeUid(e.getSampleCollectionBarcodeUid())
-          .setId(e.getSampleCollectionId())
-          .setPatientTest(new PatientTest().setId(e.getPatientTestId())))
+         .map(SampleCollectionTransformService::toSampleCollection)
          .collect(Collectors.toList());
     }
 

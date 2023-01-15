@@ -361,15 +361,11 @@ public class PatientTestService {
 
     QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
     QTestItem qTestItem = QTestItem.testItem;
-
-    BooleanBuilder booleanBuilder = new BooleanBuilder();
-    booleanBuilder.and(qPatientTestDetail.patientTestId.eq(patientTestId));
-
     final JPAQuery<PatientTest> patientTestJPAQuery = new JPAQuery<>(entityManager);
 
     patientTestJPAQuery.from(qPatientTestDetail)
       .leftJoin(qPatientTestDetail.testItem, qTestItem)
-      .where(booleanBuilder);
+      .where(qPatientTestDetail.patientTestId.eq(patientTestId));
     List<TestUUIDGenerateHelperProjection> testUUIDGenerateHelperProjections =
       patientTestJPAQuery.select(new QTestUUIDGenerateHelperProjection(
         qPatientTestDetail.id,

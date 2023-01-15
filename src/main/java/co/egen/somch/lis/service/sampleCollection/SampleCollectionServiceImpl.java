@@ -1,6 +1,7 @@
 package co.egen.somch.lis.service.sampleCollection;
 
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.lis.dto.SampleCollectionDto;
 import co.egen.somch.lis.entity.*;
@@ -62,12 +63,68 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
         new SampleCollection(), sampleCollectionDto)));
   }*/
 
+  public String alreadySavedSampleCollectForPatientTestDetail(
+    PatientTestDetailProjection patientTestDetailProjection, int index, List<PatientTestDetailProjection> patientTestDetailProjectionList){
+    for(int j=0;j<index;j++){
+      if(Objects.nonNull(patientTestDetailProjection.getTestItemDepartmentId()) &&
+        patientTestDetailProjection.getTestItemDepartmentId().equals(patientTestDetailProjectionList.get(j).getTestItemDepartmentId()) &&
+      Objects.nonNull(patientTestDetailProjection.getTestItemTestSampleId()) &&
+        patientTestDetailProjection.getTestItemTestSampleId().equals(patientTestDetailProjectionList.get(j).getTestItemTestSampleId()) &&
+      Objects.nonNull(patientTestDetailProjection.getTestSampleContainerId()) &&
+        patientTestDetailProjection.getTestSampleContainerId().equals(patientTestDetailProjectionList.get(j).getTestSampleContainerId())) {
+        return patientTestDetailProjectionList.get(j).getPatientTestDetailId();
+      }
+    }
+    return null;
+  }
+
+
+
   @Transactional
   @Override
-  public String save(List<PatientTestDetailProjection> patientTestDetailProjections) {
+  public String save(List<PatientTestDetailProjection> patientTestDetailProjectionList) {
+    for (int i = 0; i < patientTestDetailProjectionList.size(); i++) {
+      if (Objects.nonNull(patientTestDetailProjectionList.get(i).getSampleCollectionId())) {
+        //sample is already collected for this patient detail, now in update mode
+        continue;
+      }
+      String patientTestDetailIdForAlreadyHaveSampleId = alreadySavedSampleCollectForPatientTestDetail(
+        patientTestDetailProjectionList.get(i), i, patientTestDetailProjectionList);
+      if (Objects.nonNull(patientTestDetailIdForAlreadyHaveSampleId) && Objects.isNull(patientTestDetailProjectionList.get(i).getSampleCollectionId())) {
+        //already sample collected for similar patientTestDetail previously, so updating this patientTestDetail
+        var patientTestDetailFormDbWithSampleId = patientTestDetailRepository.findById(patientTestDetailIdForAlreadyHaveSampleId)
+          .orElseThrow(() -> new UserInformException("Unexpected error"));
+        var patientTestDetailFormDb = patientTestDetailRepository.findById(patientTestDetailProjectionList.get(i).getPatientTestDetailId())
+          .orElseThrow(() -> new UserInformException("Unexpected error"));
+        patientTestDetailFormDb.setSampleCollection(new SampleCollection().setId(patientTestDetailFormDbWithSampleId.getSampleCollectionId()));
+        patientTestDetailFormDb.setStatus(PathologyStatusEnum.SAMPLE_COLLECTION);
+        patientTestDetailFormDb.setCollectedAt(LocalDateTime.now());
+        patientTestDetailFormDb.setCollectedBy(currentEmployeeProvider.getCurrentEmployee().getId());
+        patientTestDetailFormDb.setCanceled(false);
+        patientTestDetailRepository.save(patientTestDetailFormDb);
+      }
+      if (Objects.isNull(patientTestDetailIdForAlreadyHaveSampleId) && Objects.isNull(patientTestDetailProjectionList.get(i).getSampleCollectionId())) {
+        var sc = SampleCollectionTransformService.toSampleCollection(patientTestDetailProjectionList.get(i));
+        var scFromDb = sampleCollectionRepository.save(sc);
+        var ptdFromDb = patientTestDetailRepository.findById(patientTestDetailProjectionList.get(i).getPatientTestDetailId())
+          .orElseThrow(() -> new UserInformException("Unexpected error"));
+        //todo set other props
+        ptdFromDb.setSampleCollection(new SampleCollection().setId(scFromDb.getId()));
+        ptdFromDb.setStatus(PathologyStatusEnum.SAMPLE_COLLECTION);
+        ptdFromDb.setCollectedAt(LocalDateTime.now());
+        ptdFromDb.setCollectedBy(currentEmployeeProvider.getCurrentEmployee().getId());
+        ptdFromDb.setCanceled(false);
+        patientTestDetailRepository.save(ptdFromDb);
+      }
+    }
+    return StatusEnum.SAVE_SUCCESSFULLY.getValue();
+  }
+
+  @Transactional
+  public String saveBackup(List<PatientTestDetailProjection> patientTestDetailProjections) {
     var sampleCollectionList = SampleCollectionTransformService.toSampleCollectionList(patientTestDetailProjections);
     var sampleCollectionDistinctList = sampleCollectionList.stream().filter(
-      Utils.distinctByKeys(SampleCollection::getDepartmentId, SampleCollection::getTestSampleId, SampleCollection::getTestSampleContainerId))
+        Utils.distinctByKeys(SampleCollection::getDepartmentId, SampleCollection::getTestSampleId, SampleCollection::getTestSampleContainerId))
       .collect(Collectors.toList());
     for (SampleCollection sampleCollection1 : sampleCollectionDistinctList) {
       QSampleCollection qSampleCollection = QSampleCollection.sampleCollection;
