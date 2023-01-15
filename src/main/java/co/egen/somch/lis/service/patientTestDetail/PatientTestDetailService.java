@@ -3,6 +3,8 @@ package co.egen.somch.lis.service.patientTestDetail;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.exception.UserInformException;
+import co.egen.somch.common.security_config.CurrentEmployeeProvider;
+import co.egen.somch.common.utill.ObjectUtil;
 import co.egen.somch.lis.dto.EmployeeDepartmentDto;
 import co.egen.somch.lis.dto.PatientDetailsSearchRadiologyDto;
 import co.egen.somch.lis.dto.PatientTestDetailDto;
@@ -19,6 +21,7 @@ import co.egen.somch.lis.entity.QTestSample;
 import co.egen.somch.lis.entity.QTestSampleContainer;
 import co.egen.somch.lis.enums.DepartmentCategoryEnum;
 import co.egen.somch.lis.enums.PathologyStatusEnum;
+import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.projection.PatientTestDetailProjection;
 import co.egen.somch.lis.projection.QPatientTestDetailProjection;
 import co.egen.somch.lis.projection.QResultDataForRadiologyReportProjection;
@@ -63,6 +66,7 @@ import java.util.stream.Collectors;
 
 import static co.egen.somch.lis.service.transform.PatientTestDetailTransformService.patientTestDetailDto;
 import static co.egen.somch.lis.service.transform.PatientTestTransformService.patientTestDto;
+import static co.egen.somch.lis.service.transform.SampleCollectionTransformService.toSampleCollectionDto;
 import static co.egen.somch.lis.service.transform.TestItemTransformService.toTestItemDto;
 
 @AllArgsConstructor
@@ -73,6 +77,7 @@ public class PatientTestDetailService {
     private final PatientTestDetailRepository patientTestDetailRepository;
     private final EntityManager entityManager;
     private final RegistrationSupport registrationSupport;
+    private final CurrentEmployeeProvider currentEmployeeProvider;
 
     public void delete(String id) {
         patientTestDetailRepository.deleteById(id);
@@ -97,7 +102,7 @@ public class PatientTestDetailService {
           t.stream().map(EmployeeDepartmentDto::getDepartmentId).anyMatch(e -> !departmentIdList.contains(e));
     }
 
-    public Page<PatientTestDetailDto> searchPatientTestDetailDto(PatientTestDetailSearchDto patientTestDetailSearchDto) {
+    public Page<PatientTestDetailDto> searchPatientTestDetailWithPatientTestAndTestItem(PatientTestDetailSearchDto patientTestDetailSearchDto) {
         if (patientTestDetailSearchDto == null) {
             throw new NotFoundException("patientTestDetailReportDto cannot be empty!");
         }
@@ -118,15 +123,44 @@ public class PatientTestDetailService {
           .limit(pageable.getPageSize())
           .offset(pageable.getOffset())
           .fetch();
-
-        //todo PatientTestDetail to PatientTestDetailDto
-        //todo PatientTestDetail.setPatientTestDto => PatientTestDetail.getPatientTest() => PatientTestDto
-        //todo PatientTestDetail.setTestItemDto => PatientTestDetail.getTestItem() => TestItemDto
         List<PatientTestDetailDto> patientTestDetailDtoList = patientTestDetailList.parallelStream().map(patientTestDetail -> {
             var patientTestDetailDto = patientTestDetailDto(patientTestDetail);
             patientTestDetailDto.setPatientTestDto(patientTestDto(patientTestDetail.getPatientTest()));
             patientTestDetailDto.setTestItemDto(toTestItemDto(patientTestDetail.getTestItem()));
-//            patientTestDetailDto.setSampleCollectionDto(toSampleCollectionDto(patientTestDetail.getSampleCollection()));
+            return patientTestDetailDto;
+        }).collect(Collectors.toList());
+
+        return new PageImpl<>(patientTestDetailDtoList, pageable, query.fetchCount());
+    }
+
+    public Page<PatientTestDetailDto> searchPatientTestDetailWithPatientTestAndTestItemAndSampleCollection(PatientTestDetailSearchDto patientTestDetailSearchDto) {
+        if (patientTestDetailSearchDto == null) {
+            throw new NotFoundException("patientTestDetailReportDto cannot be empty!");
+        }
+        Pageable pageable = PageRequest.of(patientTestDetailSearchDto.getPage(),
+          patientTestDetailSearchDto.getSize(), Sort.by("createdDate").descending());
+        Predicate predicate = PatientTestDetailPredicate.searchPatientTestDetail(patientTestDetailSearchDto);
+
+        final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
+        final QTestItem qTestItem = QTestItem.testItem;
+        final QPatientTest qPatientTest = QPatientTest.patientTest;
+        final QSampleCollection qSampleCollection = QSampleCollection.sampleCollection;
+        final JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);
+
+        var patientTestDetailList = query.from(qPatientTestDetail)
+          .leftJoin(qPatientTestDetail.testItem, qTestItem).fetchJoin()
+          .leftJoin(qPatientTestDetail.patientTest, qPatientTest).fetchJoin()
+          .leftJoin(qPatientTestDetail.sampleCollection, qSampleCollection).fetchJoin()
+          .where(predicate)
+          .orderBy(qPatientTestDetail.createdDate.desc())
+          .limit(pageable.getPageSize())
+          .offset(pageable.getOffset())
+          .fetch();
+        List<PatientTestDetailDto> patientTestDetailDtoList = patientTestDetailList.parallelStream().map(patientTestDetail -> {
+            var patientTestDetailDto = patientTestDetailDto(patientTestDetail);
+            patientTestDetailDto.setPatientTestDto(patientTestDto(patientTestDetail.getPatientTest()));
+            patientTestDetailDto.setTestItemDto(toTestItemDto(patientTestDetail.getTestItem()));
+            patientTestDetailDto.setSampleCollectionDto(toSampleCollectionDto(patientTestDetail.getSampleCollection()));
             return patientTestDetailDto;
         }).collect(Collectors.toList());
 
@@ -374,5 +408,22 @@ public class PatientTestDetailService {
         patientTestDetailRepository.save(patientTestDetail);
 
         return true;
+    }
+
+    public String updateForSampleReceive(String patientTestDetailId) {
+        final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
+        final JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);
+
+        var patientTestDetail = query.from(qPatientTestDetail)
+                .where(qPatientTestDetail.canceled.eq(false).and(qPatientTestDetail.id.eq(patientTestDetailId)))
+                .fetchFirst();
+
+        if (Objects.nonNull(patientTestDetail)) {
+            patientTestDetail.setReceivedBy(currentEmployeeProvider.getCurrentEmployee().getId());
+            patientTestDetail.setReceivedAt(LocalDateTime.now());
+            patientTestDetail.setStatus(PathologyStatusEnum.SAMPLE_RECEIVED);
+            patientTestDetailRepository.save(patientTestDetail);
+        }
+        return StatusEnum.SAMPLE_RECEIVED.getValue();
     }
 }
