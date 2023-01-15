@@ -80,8 +80,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
   }
 
   @Transactional
-  @Override
-  public String save(List<PatientTestDetailProjection> patientTestDetailProjectionList) {
+  public String save1(List<PatientTestDetailProjection> patientTestDetailProjectionList) {
     List<SampleCollection> proxySampleCollectionList = new ArrayList<>();
     for (int i = 0; i < patientTestDetailProjectionList.size(); i++) {
       if (Objects.nonNull(patientTestDetailProjectionList.get(i).getSampleCollectionId())) {
@@ -120,23 +119,25 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
   }
 
   @Transactional
-  public String saveBackup(List<PatientTestDetailProjection> patientTestDetailProjections) {
+  @Override
+  public String save(List<PatientTestDetailProjection> patientTestDetailProjections) {
     var sampleCollectionList = SampleCollectionTransformService.toSampleCollectionList(patientTestDetailProjections);
     var sampleCollectionDistinctList = sampleCollectionList.stream().filter(
         Utils.distinctByKeys(SampleCollection::getDepartmentId, SampleCollection::getTestSampleId, SampleCollection::getTestSampleContainerId))
       .collect(Collectors.toList());
+    List<SampleCollection> sampleCollectionListTemp = new ArrayList<>();
     for (SampleCollection sampleCollection1 : sampleCollectionDistinctList) {
       QSampleCollection qSampleCollection = QSampleCollection.sampleCollection;
       BooleanBuilder bb = new BooleanBuilder();
       if(StringUtils.isNotBlank(sampleCollection1.getDepartmentId())
-        && StringUtils.isNotBlank(sampleCollection1.getTestSampleId())
-        && StringUtils.isNotBlank(sampleCollection1.getTestSampleContainerId())) {
-        bb.and(qSampleCollection.departmentId.containsIgnoreCase(sampleCollection1.getDepartmentId()))
-          .and(qSampleCollection.testSampleId.containsIgnoreCase(sampleCollection1.getTestSampleId()))
-          .and(qSampleCollection.testSampleContainerId.containsIgnoreCase(sampleCollection1.getTestSampleContainerId()));
+        && StringUtils.isNotBlank(sampleCollection1.getTestSample().getId())
+        && StringUtils.isNotBlank(sampleCollection1.getTestSampleContainer().getId())) {
+        bb.and(qSampleCollection.patientTestId.equalsIgnoreCase(sampleCollection1.getPatientTest().getId()))
+          .and(qSampleCollection.departmentId.equalsIgnoreCase(sampleCollection1.getDepartmentId()))
+          .and(qSampleCollection.testSampleId.equalsIgnoreCase(sampleCollection1.getTestSample().getId()))
+          .and(qSampleCollection.testSampleContainerId.equalsIgnoreCase(sampleCollection1.getTestSampleContainer().getId()));
       }
       Optional<SampleCollection> sampleCollectionOptional = sampleCollectionRepository.findOne(bb);
-      List<SampleCollection> sampleCollectionListTemp = new ArrayList<>();
       if (sampleCollectionOptional.isPresent()) {
         sampleCollectionListTemp.add(sampleCollectionOptional.get());
       } else {
@@ -155,15 +156,14 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
 
     for (int i = 0; i < patientTestDetails.size(); i++) {
       if (Objects.equals(patientTestDetails.get(i).getStatus(), PathologyStatusEnum.PENDING)) {
-        for (int j = 0; j < sampleCollectionList.size(); j++) {
-          if (patientTestDetailProjections.get(i).getTestItemDepartmentId().equalsIgnoreCase(sampleCollectionList.get(j).getDepartmentId())
-            && patientTestDetailProjections.get(i).getTestSampleId().equalsIgnoreCase(sampleCollectionList.get(j).getTestSampleId())
-            && patientTestDetailProjections.get(i).getTestItemSampleContainerId().equalsIgnoreCase(sampleCollectionList.get(j).getTestSampleContainerId())) {
-            patientTestDetails.get(i).setSampleCollection(new SampleCollection().setId(sampleCollectionList.get(j).getId()));
+        for (int j = 0; j < sampleCollectionListTemp.size(); j++) {
+          if (patientTestDetailProjections.get(i).getTestItemDepartmentId().equalsIgnoreCase(sampleCollectionListTemp.get(j).getDepartmentId())
+            && patientTestDetailProjections.get(i).getTestItemTestSampleId().equalsIgnoreCase(sampleCollectionListTemp.get(j).getTestSample().getId())
+            && patientTestDetailProjections.get(i).getTestItemSampleContainerId().equalsIgnoreCase(sampleCollectionListTemp.get(j).getTestSampleContainer().getId())) {
+            patientTestDetails.get(i).setSampleCollection(new SampleCollection().setId(sampleCollectionListTemp.get(j).getId()));
             patientTestDetails.get(i).setStatus(PathologyStatusEnum.SAMPLE_COLLECTION);
-            patientTestDetails.get(i).setDepartmentId(patientTestDetailProjections.get(i).getTestItemDepartmentId());
-            patientTestDetails.get(i).setTestSample(new TestSample().setId(patientTestDetailProjections.get(i).getTestSampleId()));
-            patientTestDetails.get(i).setTestSampleContainer(new TestSampleContainer().setId(patientTestDetailProjections.get(i).getTestSampleContainerId()));
+            patientTestDetails.get(i).setTestSample(new TestSample().setId(patientTestDetailProjections.get(i).getTestItemTestSampleId()));
+            patientTestDetails.get(i).setTestSampleContainer(new TestSampleContainer().setId(patientTestDetailProjections.get(i).getTestItemSampleContainerId()));
             patientTestDetails.get(i).setCollectedAt(LocalDateTime.now());
             patientTestDetails.get(i).setCollectedBy(currentEmployeeProvider.getCurrentEmployee().getId());
             patientTestDetails.get(i).setCanceled(false);
@@ -178,19 +178,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
     }
 
     var patientTestDetailSaved = patientTestDetailRepository.saveAll(patientTestDetails);
-    //Todo this implementation will add in result entry Page
-    /*for (PatientTestDetail patientTestDetail : patientTestDetails) {
-      if (Objects.equals(patientTestDetail.getStatus(), PathologyStatusEnum.SAMPLE_COLLECTION)) {
-        List<PatientTestResult> patientTestResults = PatientTestResultTransformService
-          .toPatientTestResultList(new ArrayList<PatientTestResult>(),
-            this.concatenationTestReferenceValueForSameItemAttribute(
-              patientTestService.searchPatientTestForTestResult(patientTestDetail.getPatientTestId(), patientTestDetail.getTestItemId())));
-        if (patientTestResults.size() > 0)
-          patientTestResultRepository.saveAll(patientTestResults);
-
-      }
-    }*/
-    patientTestService.generatingUUIDForSameDepartmentReports(patientTestDetails.get(0).getPatientTestId());
+    patientTestService.generatingUUIDForSameDepartmentReports(patientTestDetailSaved.get(0).getPatientTestId());
     return StatusEnum.SAVE_SUCCESSFULLY.getValue();
   }
 
