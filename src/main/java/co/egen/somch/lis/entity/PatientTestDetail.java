@@ -214,7 +214,7 @@ public class PatientTestDetail extends Auditable {
     private String testItemName; //todo check data in db
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "sample_id", nullable = false)
+    @JoinColumn(name = "test_sample_id", nullable = false)
     private TestSample testSample;
 
     @Column(name = "test_sample_id", insertable = false, updatable = false)
@@ -224,7 +224,7 @@ public class PatientTestDetail extends Auditable {
     private String testSampleName; //todo check data in db
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "sample_container_id", nullable = false)
+    @JoinColumn(name = "test_sample_container_id", nullable = false)
     private TestSampleContainer testSampleContainer;
 
     @Column(name = "test_sample_container_id", insertable = false, updatable = false)

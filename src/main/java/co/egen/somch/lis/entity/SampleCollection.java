@@ -32,7 +32,6 @@ public class SampleCollection extends Auditable {
     @Column(name = "barcode_uid", unique = true)
     private String barcodeUid;  //lab id
 
-
     @Column(name = "department_id")
     private String departmentId;
 
@@ -40,7 +39,7 @@ public class SampleCollection extends Auditable {
     private String departmentName;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "sample_container_id", nullable = false)
+    @JoinColumn(name = "test_sample_container_id", nullable = false)
     private TestSampleContainer testSampleContainer;
 
     @Column(name = "test_sample_container_id", insertable = false, updatable = false)
