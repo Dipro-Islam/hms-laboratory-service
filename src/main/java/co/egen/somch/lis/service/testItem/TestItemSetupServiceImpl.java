@@ -1,10 +1,9 @@
 package co.egen.somch.lis.service.testItem;
 
+import co.egen.somch.common.dto.ris_service.response_dto.TestDetailForBillingDto;
 import co.egen.somch.common.enums.billing_service.LisDepartmentEnum;
 import co.egen.somch.common.exception.NotFoundException;
-import co.egen.somch.lis.dto.*;
 import co.egen.somch.lis.dto.TestDetailBillingRequestDto;
-import co.egen.somch.lis.dto.TestDetailForBillingDto;
 import co.egen.somch.lis.dto.TestDetailSearchDto;
 import co.egen.somch.lis.dto.TestItemDto;
 import co.egen.somch.lis.dto.TestItemDtoForPrescription;
@@ -33,11 +32,9 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
-import javax.persistence.EntityNotFoundException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Slf4j
@@ -69,7 +66,6 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
 
     @Override
     public Page<TestItemDto> searchTestItem(TestItemSearchDto testItemSearchDto) {
-
         Predicate predicate = TestItemPredicateService.searchEnabledTestItem(testItemSearchDto);
         if (Objects.nonNull(testItemSearchDto.getPage())) {
             Pageable pageable = PageRequest.of(testItemSearchDto.getPage(), testItemSearchDto.getSize(), Sort.by("createdDate").descending());
@@ -84,7 +80,6 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
             return new PageImpl<>(testItemDtoList);
         }
     }
-
 
     public List<TestItemDtoForPrescription> testDetailForPrescription(TestDetailSearchDto search) {
         JPAQuery<TestItem> query = new JPAQuery<>(entityManager);
@@ -103,45 +98,6 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
             testItem, new TestItemDtoForPrescription()))
           .collect(Collectors.toList());
     }
-
-    public List<TestDetailForBillingDto> testDetailListForBilling(TestDetailSearchDto search) {
-        JPAQuery<TestItem> query = new JPAQuery<>(entityManager);
-        QTestItem ti = QTestItem.testItem;
-
-        BooleanBuilder booleanBuilder = new BooleanBuilder();
-        BooleanBuilder booleanBuilder1 = new BooleanBuilder();
-        BooleanBuilder booleanBuilder2 = new BooleanBuilder();
-        BooleanBuilder booleanBuilder3 = new BooleanBuilder();
-        if (null != search.getLisDepartmentEnums() && !search.getLisDepartmentEnums().isEmpty()) {
-            for (LisDepartmentEnum lisDepartmentEnum : search.getLisDepartmentEnums()) {
-                if (lisDepartmentEnum.getValue().equals(Constants.LABORATORY)) {
-                    booleanBuilder.or(ti.laboratoryInd.eq(true));
-                } else if (lisDepartmentEnum.getValue().equals(Constants.PATHOLOGY)) {
-                    booleanBuilder.or(ti.pathologyInd.eq(true));
-                } else if (lisDepartmentEnum.getValue().equals(Constants.BLOOD_BANK)) {
-                    booleanBuilder.or(ti.bloodBankInd.eq(true));
-                }
-            }
-        }
-
-        if (StringUtils.isNotBlank(search.getSearch())) {
-            booleanBuilder1.and(ti.name.containsIgnoreCase(search.getSearch()).or(ti.code.containsIgnoreCase(search.getSearch())).or(ti.departmentName.containsIgnoreCase(search.getSearch())));
-        }
-        if (StringUtils.isNotBlank(search.getTestNameOrCodeParam())) {
-            booleanBuilder3.and(ti.name.containsIgnoreCase(search.getTestNameOrCodeParam()).or(ti.code.containsIgnoreCase(search.getTestNameOrCodeParam())));
-        }
-        booleanBuilder2.and(ti.enabled.eq(true));
-        booleanBuilder.and(booleanBuilder1).and(booleanBuilder2).and(booleanBuilder3);
-
-        return query
-          .from(ti)
-          .where(booleanBuilder)
-          .fetch()
-          .stream()
-          .map(testItem -> TestItemTransformSetupService.toTestDetailForBillingDto(testItem, new TestDetailForBillingDto()))
-          .collect(Collectors.toList());
-    }
-
 
     public List<TestDetailForBillingDto> testDetailListForBilling(TestDetailBillingRequestDto testDetailBillingRequestDto) {
         JPAQuery<TestItem> query = new JPAQuery<>(entityManager);

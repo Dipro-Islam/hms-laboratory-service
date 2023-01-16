@@ -159,7 +159,7 @@ public class PatientTestResultService {
     final QTestItemAttributeGroup qTestItemAttributeGroup = QTestItemAttributeGroup.testItemAttributeGroup;
     final QTestItem qTestItem = QTestItem.testItem;
     BooleanBuilder booleanBuilder = new BooleanBuilder();
-    booleanBuilder.and(qPatientTestResult.patientTestDetail.id.eq(resultEntryFetchDto.getPatientTestDetailsId()));
+    booleanBuilder.and(qPatientTestResult.patientTestDetail.id.eq(resultEntryFetchDto.getPatientTestDetailId()));
     final JPAQuery<PatientTestResult> patientTestResultJPAQuery = new JPAQuery<>(entityManager);
     patientTestResultJPAQuery.from(qPatientTestResult)
       .leftJoin(qTestItemAttributeGroup).on(qPatientTestResult.testItemAttributeGroupId.eq(qTestItemAttributeGroup.id))

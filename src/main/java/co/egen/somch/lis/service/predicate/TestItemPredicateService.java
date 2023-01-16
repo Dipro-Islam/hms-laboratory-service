@@ -32,12 +32,14 @@ public class TestItemPredicateService {
         BooleanBuilder b = new BooleanBuilder();
         if (null != testItemSearchDto.getGlobalSearchText() && StringUtils.isNotBlank(testItemSearchDto.getGlobalSearchText())) {
             BooleanBuilder storeBB = new BooleanBuilder();
-            storeBB.or(Q_TEST_ITEM.rate.eq(Double.parseDouble(testItemSearchDto.getGlobalSearchText())))
-                    .or(Q_TEST_ITEM.departmentId.eq(testItemSearchDto.getGlobalSearchText()))
-                    .or(Q_TEST_ITEM.code.containsIgnoreCase(testItemSearchDto.getGlobalSearchText()))
-                    .or(Q_TEST_ITEM.testSample.sampleName.containsIgnoreCase(testItemSearchDto.getGlobalSearchText()))
-                    .or(Q_TEST_ITEM.testSampleContainer.sampleContainerName.containsIgnoreCase(testItemSearchDto.getGlobalSearchText()))
-                    .or(Q_TEST_ITEM.testTemplate.templateName.containsIgnoreCase(testItemSearchDto.getGlobalSearchText()))
+            storeBB.or(
+              Q_TEST_ITEM.name.eq(testItemSearchDto.getGlobalSearchText())
+                .or(Q_TEST_ITEM.rate.eq(testItemSearchDto.getGlobalSearchText().matches(".*\\d.*") ? Double.parseDouble(testItemSearchDto.getGlobalSearchText()) : 0.0))
+                .or(Q_TEST_ITEM.departmentId.eq(testItemSearchDto.getGlobalSearchText()))
+                .or(Q_TEST_ITEM.code.containsIgnoreCase(testItemSearchDto.getGlobalSearchText()))
+                .or(Q_TEST_ITEM.testSample.sampleName.containsIgnoreCase(testItemSearchDto.getGlobalSearchText()))
+                .or(Q_TEST_ITEM.testSampleContainer.sampleContainerName.containsIgnoreCase(testItemSearchDto.getGlobalSearchText()))
+                .or(Q_TEST_ITEM.testTemplate.templateName.containsIgnoreCase(testItemSearchDto.getGlobalSearchText())))
             ;
             b.and(storeBB);
         }

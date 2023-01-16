@@ -13,6 +13,6 @@ public class ResultEntryFetchDto {
     private String departmentId;
     private String reportNcId;
     private Boolean reportGroup;
-    private String patientTestDetailsId;
+    private String patientTestDetailId;
 
 }
