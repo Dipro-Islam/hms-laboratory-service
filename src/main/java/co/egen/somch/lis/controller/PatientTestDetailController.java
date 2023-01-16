@@ -116,7 +116,7 @@ public class PatientTestDetailController extends BadRequestHandler {
     }
 
     @PostMapping("/patient-test-detail-for-ehr")
-    public ResponseEntity<ApiResponse<PatientTestDetailDto>> patientTestDetailForEhr(
+    public ResponseEntity<ApiResponse<List<PatientTestDetailDto>>> patientTestDetailForEhr(
             @RequestBody PatientTestDetailSearchDto patientTestDetailSearchDto) {
         return apiResponseEntityFactory.getResponse(
                 patientTestDetailService.patientTestDetailForEhr(patientTestDetailSearchDto));

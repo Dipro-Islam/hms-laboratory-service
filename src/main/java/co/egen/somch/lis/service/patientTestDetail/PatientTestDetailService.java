@@ -52,6 +52,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
 
 import javax.persistence.EntityManager;
 import java.io.InputStream;
@@ -65,6 +66,7 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.lis.service.transform.PatientTestDetailTransformService.patientTestDetailDto;
+import static co.egen.somch.lis.service.transform.PatientTestDetailTransformService.toPatientTestDetailDto;
 import static co.egen.somch.lis.service.transform.PatientTestTransformService.patientTestDto;
 import static co.egen.somch.lis.service.transform.SampleCollectionTransformService.toSampleCollectionDto;
 import static co.egen.somch.lis.service.transform.TestItemTransformService.toTestItemDto;
@@ -90,7 +92,7 @@ public class PatientTestDetailService {
         PatientTestDetail patientTestDetail = patientTestDetailRepository
           .findByTestItemIdAndPatientTestId(testItemId, patientTestId)
           .orElseThrow();
-        return PatientTestDetailTransformService.toPatientTestDetailDto(patientTestDetail, new PatientTestDetailDto());
+        return toPatientTestDetailDto(patientTestDetail, new PatientTestDetailDto());
     }
 
     public boolean isUserHasDepartmentAccess(List<ResourceWiseAccessEnum> resourceWiseAccessEnumList,
@@ -427,7 +429,7 @@ public class PatientTestDetailService {
         return StatusEnum.SAMPLE_RECEIVED.getValue();
     }
 
-    public PatientTestDetailDto patientTestDetailForEhr(PatientTestDetailSearchDto patientTestDetailSearchDto) {
+    public List<PatientTestDetailDto> patientTestDetailForEhr(PatientTestDetailSearchDto patientTestDetailSearchDto) {
 
         Predicate predicate = PatientTestDetailPredicate.patientTestDetailForEhrPredicate(patientTestDetailSearchDto);
 
@@ -435,17 +437,20 @@ public class PatientTestDetailService {
         final QPatientTest qPatientTest = QPatientTest.patientTest;
 
         final JPAQuery<PatientTestDetail> patientTestDetailJPAQuery = new JPAQuery<>(entityManager);
-        PatientTestDetail patientTestDetail = patientTestDetailJPAQuery
+        List<PatientTestDetail> patientTestDetailList = patientTestDetailJPAQuery
                 .from(qPatientTestDetail)
-                .leftJoin(qPatientTest).on(qPatientTestDetail.patientTest.id.eq(qPatientTest.id))
+                .leftJoin(qPatientTestDetail.patientTest, qPatientTest).fetchJoin()
                 .where(predicate)
-                .fetchFirst();
+                .fetch();
 
-        PatientTestDetailDto patientTestDetailDto = new PatientTestDetailDto();
-        if (Objects.nonNull(patientTestDetail)) {
-             patientTestDetailDto = patientTestDetailDto(patientTestDetail);
-            return patientTestDetailDto;
+        List<PatientTestDetailDto> patientTestDetailDtoList = new ArrayList<>();
+
+        if (!CollectionUtils.isEmpty(patientTestDetailList)) {
+            patientTestDetailDtoList = patientTestDetailList
+                    .stream()
+                    .map(e -> toPatientTestDetailDto(e, new PatientTestDetailDto()))
+                    .collect(Collectors.toList());
         }
-        return patientTestDetailDto;
+        return patientTestDetailDtoList;
     }
 }
