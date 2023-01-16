@@ -426,4 +426,26 @@ public class PatientTestDetailService {
         }
         return StatusEnum.SAMPLE_RECEIVED.getValue();
     }
+
+    public PatientTestDetailDto patientTestDetailForEhr(PatientTestDetailSearchDto patientTestDetailSearchDto) {
+
+        Predicate predicate = PatientTestDetailPredicate.patientTestDetailForEhrPredicate(patientTestDetailSearchDto);
+
+        final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
+        final QPatientTest qPatientTest = QPatientTest.patientTest;
+
+        final JPAQuery<PatientTestDetail> patientTestDetailJPAQuery = new JPAQuery<>(entityManager);
+        PatientTestDetail patientTestDetail = patientTestDetailJPAQuery
+                .from(qPatientTestDetail)
+                .leftJoin(qPatientTest).on(qPatientTestDetail.patientTest.id.eq(qPatientTest.id))
+                .where(predicate)
+                .fetchFirst();
+
+        PatientTestDetailDto patientTestDetailDto = new PatientTestDetailDto();
+        if (Objects.nonNull(patientTestDetail)) {
+             patientTestDetailDto = patientTestDetailDto(patientTestDetail);
+            return patientTestDetailDto;
+        }
+        return patientTestDetailDto;
+    }
 }
