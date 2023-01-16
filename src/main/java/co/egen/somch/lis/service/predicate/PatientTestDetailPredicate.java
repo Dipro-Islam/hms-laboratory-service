@@ -166,4 +166,16 @@ public class PatientTestDetailPredicate {
         }
         return booleanBuilder;
     }
+
+    public static Predicate patientTestDetailForEhrPredicate(PatientTestDetailSearchDto
+                                                                     patientTestDetailSearchDto) {
+        BooleanBuilder booleanBuilder = new BooleanBuilder();
+        if (StringUtils.isNotBlank(patientTestDetailSearchDto.getPatientNcId())) {
+            booleanBuilder.and(Q_PATIENT_TEST.patientNcId.eq(patientTestDetailSearchDto.getPatientNcId()));
+        }
+        if (StringUtils.isNotBlank(patientTestDetailSearchDto.getPatientId())) {
+            booleanBuilder.and(Q_PATIENT_TEST.patientId.eq(patientTestDetailSearchDto.getPatientId()));
+        }
+        return booleanBuilder;
+    }
 }
