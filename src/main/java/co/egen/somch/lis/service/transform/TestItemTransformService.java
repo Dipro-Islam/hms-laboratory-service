@@ -1,8 +1,7 @@
 package co.egen.somch.lis.service.transform;
 
-import co.egen.somch.lis.dto.TestDetailForBillingDto;
+import co.egen.somch.common.dto.ris_service.response_dto.TestDetailForBillingDto;
 import co.egen.somch.lis.dto.TestItemDto;
-import co.egen.somch.lis.dto.TestItemDtoForPrescription;
 import co.egen.somch.lis.dto.TestSampleDto;
 import co.egen.somch.lis.entity.TestItem;
 import co.egen.somch.lis.entity.TestSample;
@@ -87,19 +86,6 @@ public class TestItemTransformService {
     return new PageImpl<>(toTestItemDtoList(testItemPage.getContent(), testItemDtoList), pageable, testItemPage.getTotalElements());
   }
 
-  public static TestDetailForBillingDto toTestDetailForBillingDto(TestItem testItem, TestDetailForBillingDto dto) {
-    return dto.setTestId(testItem.getId())
-      .setId(testItem.getId())
-      .setItemId(testItem.getItemId())
-      .setName(testItem.getName())
-      .setCode(testItem.getCode())
-      .setDepartmentType(DepartmentCategoryEnum.PATHOLOGY.getValue())
-      .setDepartmentId(testItem.getDepartmentId())
-      .setDepartmentName(testItem.getDepartmentName())
-      .setTestRate(testItem.getRate())
-      .setNormalReportHour(testItem.getNormalReportTime())
-      .setAutoApproved(true);
-  }
 
   public static TestItemDto toTestItemDto(TestItem testItem) {
     TestItemDto testItemDto = new TestItemDto();
