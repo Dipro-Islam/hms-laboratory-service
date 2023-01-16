@@ -2,7 +2,6 @@ package co.egen.somch.lis.service.testItem;
 
 import co.egen.somch.common.enums.billing_service.LisDepartmentEnum;
 import co.egen.somch.common.exception.NotFoundException;
-import co.egen.somch.lis.dto.*;
 import co.egen.somch.lis.dto.TestDetailBillingRequestDto;
 import co.egen.somch.lis.dto.TestDetailForBillingDto;
 import co.egen.somch.lis.dto.TestDetailSearchDto;
@@ -33,11 +32,9 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
-import javax.persistence.EntityNotFoundException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Slf4j
@@ -69,7 +66,6 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
 
     @Override
     public Page<TestItemDto> searchTestItem(TestItemSearchDto testItemSearchDto) {
-
         Predicate predicate = TestItemPredicateService.searchEnabledTestItem(testItemSearchDto);
         if (Objects.nonNull(testItemSearchDto.getPage())) {
             Pageable pageable = PageRequest.of(testItemSearchDto.getPage(), testItemSearchDto.getSize(), Sort.by("createdDate").descending());

@@ -2,7 +2,11 @@ package co.egen.somch.lis.service.testItemAttribute;
 
 import co.egen.somch.lis.dto.GlobalTextSearchDto;
 import co.egen.somch.lis.dto.TestItemAttributeDto;
-import co.egen.somch.lis.entity.*;
+import co.egen.somch.lis.entity.QTestItem;
+import co.egen.somch.lis.entity.QTestItemAttribute;
+import co.egen.somch.lis.entity.QTestItemAttributeGroup;
+import co.egen.somch.lis.entity.TestItem;
+import co.egen.somch.lis.entity.TestItemAttribute;
 import co.egen.somch.lis.projection.QTestItemAttributeProjection;
 import co.egen.somch.lis.projection.TestItemAttributeProjection;
 import co.egen.somch.lis.repository.TestItemAttributeRepository;
@@ -13,7 +17,11 @@ import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.IterableUtils;
-import org.springframework.data.domain.*;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
@@ -141,7 +149,9 @@ public class TestItemAttributeServiceImpl implements TestItemAttributeService {
     return qTestItemJPAQuery.from(qTestItemAttribute)
       .leftJoin(qTestItem).on(qTestItemAttribute.testItem.id.eq(qTestItem.id))
       .leftJoin(qTestItemAttributeGroup).on(qTestItemAttribute.testItemAttributeGroup.id.eq(qTestItemAttributeGroup.id))
-      .where(qTestItemAttribute.testItemId.eq(id)).select(new QTestItemAttributeProjection(
+      .where(qTestItemAttribute.testItemId.eq(id))
+      .orderBy(qTestItemAttribute.attributeName.asc())
+      .select(new QTestItemAttributeProjection(
         qTestItemAttribute.id,
         qTestItem.id,
         qTestItemAttribute.attributeSerialNo,
@@ -164,7 +174,7 @@ public class TestItemAttributeServiceImpl implements TestItemAttributeService {
 
   @Override
   public boolean isAlreadyTestItemAttributeExistByTestItemAttributeName(String name) {
-    if(testItemAttributeRepository.findByAttributeName(name).isPresent()) {
+    if (testItemAttributeRepository.findByAttributeName(name).isPresent()) {
       return true;
     }
     return false;
