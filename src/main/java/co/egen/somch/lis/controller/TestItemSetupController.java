@@ -1,10 +1,10 @@
 package co.egen.somch.lis.controller;
 
+import co.egen.somch.common.dto.ris_service.response_dto.TestDetailForBillingDto;
 import co.egen.somch.common.exception.BadRequestHandler;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.*;
-import co.egen.somch.lis.dto.TestItemDtoForPrescription;
 import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.service.testItem.TestItemSetupService;
 import lombok.RequiredArgsConstructor;
@@ -41,39 +41,35 @@ public class TestItemSetupController extends BadRequestHandler {
         }
     }
 
-    @PostMapping("/search-for-billing")
+   /* @PostMapping("/search-for-billing")
     ResponseEntity<ApiResponse<List<TestDetailForBillingDto>>> testDetailForBilling(
       @RequestBody TestDetailSearchDto testDetailSearchDto) {
         log.info("req for testDetailForBilling {}", testDetailSearchDto.toString());
         return apiResponseEntityFactory.getResponse(
           testItemSetupService.testDetailListForBilling(testDetailSearchDto));
-    }
+    }*/
 
-    @PostMapping("/get-all-by-ids-for-billing")
-    ResponseEntity<ApiResponse<List<TestDetailForBillingDto>>> testDetailForBilling(
-      @Valid @RequestBody TestDetailBillingRequestDto testDetailBillingRequestDto) {
-        log.info("req for TestDetailForBillingDto {}", testDetailBillingRequestDto);
-        return apiResponseEntityFactory.getResponse(
-          testItemSetupService.testDetailListForBilling(testDetailBillingRequestDto));
-    }
+
 
     @PutMapping()
     ResponseEntity<ApiResponse<TestItemDto>> updateTestItemSetup(@RequestBody TestItemDto testItemDto) {
         log.info("req for save test item {} : ", testItemDto.toString());
-        /*if(testItemSetupService.isAlreadyItemExistByItemNameAndItemCode(testItemDto.getItemName(), testItemDto.getTestItemCode())) {
-            return apiResponseEntityFactory.conflict("Item name and code already exist!");
-        } else if (testItemSetupService.isAlreadyItemExistByItemCode(testItemDto.getTestItemCode())) {
-            return apiResponseEntityFactory.conflict("Item code already exist!");
-        } else {*/
             return apiResponseEntityFactory.updateResponse(
                     StatusEnum.UPDATE_SUCCESSFULLY.getValue(), testItemSetupService.updateTestItemSetup(testItemDto));
-        /*}*/
     }
 
     @PostMapping("/search")
     ResponseEntity<ApiResponse<Page<TestItemDto>>> searchTestItem(@RequestBody TestItemSearchDto testItemSearchDto) {
         log.info("req to get all item by pageable data");
         return apiResponseEntityFactory.getResponse(testItemSetupService.searchTestItem(testItemSearchDto));
+    }
+
+    @PostMapping("/test-detail-for-billing")
+    ResponseEntity<ApiResponse<List<TestDetailForBillingDto>>> testDetailForBilling(
+      @Valid @RequestBody TestDetailBillingRequestDto testDetailBillingRequestDto) {
+        log.info("req for TestDetailForBillingDto {}", testDetailBillingRequestDto);
+        return apiResponseEntityFactory.getResponse(
+          testItemSetupService.testDetailListForBilling(testDetailBillingRequestDto));
     }
 
     @PostMapping("/search-test-item-for-prescription")

@@ -1,7 +1,7 @@
 package co.egen.somch.lis.service.testItem;
 
+import co.egen.somch.common.dto.ris_service.response_dto.TestDetailForBillingDto;
 import co.egen.somch.lis.dto.*;
-import co.egen.somch.lis.dto.TestItemDtoForPrescription;
 import org.springframework.data.domain.Page;
 
 import java.util.List;
@@ -14,8 +14,6 @@ public interface TestItemSetupService {
     Page<TestItemDto> searchTestItem(TestItemSearchDto TestItemSearchDto);
 
     List<TestItemDtoForPrescription> testDetailForPrescription(TestDetailSearchDto search);
-
-    List<TestDetailForBillingDto> testDetailListForBilling(TestDetailSearchDto search);
 
     List<TestDetailForBillingDto> testDetailListForBilling(TestDetailBillingRequestDto testDetailBillingRequestDto);
 
