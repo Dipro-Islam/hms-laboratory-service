@@ -39,6 +39,8 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
+  "page": 0,
+  "size": 10,
   "patientNcId": "R012212000012",
   "patientId": "56e44d30-102e-4924-b2e6-9d6b4292d07b"
 }

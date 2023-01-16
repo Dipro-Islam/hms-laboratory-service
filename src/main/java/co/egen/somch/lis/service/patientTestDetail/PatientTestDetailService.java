@@ -429,18 +429,23 @@ public class PatientTestDetailService {
         return StatusEnum.SAMPLE_RECEIVED.getValue();
     }
 
-    public List<PatientTestDetailDto> patientTestDetailForEhr(PatientTestDetailSearchDto patientTestDetailSearchDto) {
+    public Page<PatientTestDetailDto> patientTestDetailForEhr(PatientTestDetailSearchDto patientTestDetailSearchDto) {
 
+        Pageable pageable = PageRequest.of(patientTestDetailSearchDto.getPage(),
+                patientTestDetailSearchDto.getSize(), Sort.by("createdDate").descending());
         Predicate predicate = PatientTestDetailPredicate.patientTestDetailForEhrPredicate(patientTestDetailSearchDto);
 
         final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
         final QPatientTest qPatientTest = QPatientTest.patientTest;
 
         final JPAQuery<PatientTestDetail> patientTestDetailJPAQuery = new JPAQuery<>(entityManager);
-        List<PatientTestDetail> patientTestDetailList = patientTestDetailJPAQuery
+        var patientTestDetailList = patientTestDetailJPAQuery
                 .from(qPatientTestDetail)
                 .leftJoin(qPatientTestDetail.patientTest, qPatientTest).fetchJoin()
                 .where(predicate)
+                .orderBy(qPatientTestDetail.createdDate.desc())
+                .limit(pageable.getPageSize())
+                .offset(pageable.getOffset())
                 .fetch();
 
         List<PatientTestDetailDto> patientTestDetailDtoList = new ArrayList<>();
@@ -448,9 +453,9 @@ public class PatientTestDetailService {
         if (!CollectionUtils.isEmpty(patientTestDetailList)) {
             patientTestDetailDtoList = patientTestDetailList
                     .stream()
-                    .map(e -> toPatientTestDetailDto(e, new PatientTestDetailDto()))
+                    .map(patientTestDetail -> toPatientTestDetailDto(patientTestDetail, new PatientTestDetailDto()))
                     .collect(Collectors.toList());
         }
-        return patientTestDetailDtoList;
+        return new PageImpl<>(patientTestDetailDtoList, pageable, patientTestDetailJPAQuery.fetchCount());
     }
 }
