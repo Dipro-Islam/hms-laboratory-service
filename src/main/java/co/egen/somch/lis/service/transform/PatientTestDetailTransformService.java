@@ -143,6 +143,7 @@ public class PatientTestDetailTransformService {
         patientTestDetailDto.setPatientTestDto(Objects.nonNull(patientTestDetail.getPatientTest()) ? new PatientTestDto()
                 .setId(patientTestDetail.getPatientTest().getId())
                 .setPatientName(patientTestDetail.getPatientTest().getPatientName())
+                .setPatientNcId(patientTestDetail.getPatientTest().getPatientNcId())
                 .setPrescriptionNcId(patientTestDetail.getPrescriptionNcId())
                 .setInvoiceNcId(patientTestDetail.getPatientTest().getInvoiceNcId())
                 .setPrescriptionNcId(patientTestDetail.getPatientTest().getPrescriptionNcId()) : null);
