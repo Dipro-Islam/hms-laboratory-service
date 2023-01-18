@@ -35,10 +35,10 @@ public class InvoiceTransform {
                 .doctorName(null)
                 .bloodGroupId(invoiceDto.getBloodGroupId())
                 .bloodGroupName(invoiceDto.getBloodGroupName())
-                .doctorId(StringUtils.isNotBlank(invoiceDto.getInvoiceDetailDtoList().get(0).getDoctorId())
-                        ? invoiceDto.getInvoiceDetailDtoList().get(0).getDoctorId() : null)
-                .doctorName(StringUtils.isNotBlank(invoiceDto.getInvoiceDetailDtoList().get(0).getDoctorName())
-                        ? invoiceDto.getInvoiceDetailDtoList().get(0).getDoctorName() : null)
+//                .doctorId(StringUtils.isNotBlank(invoiceDto.getInvoiceDetailDtoList().get(0).getDoctorId())
+//                        ? invoiceDto.getInvoiceDetailDtoList().get(0).getDoctorId() : null)
+//                .doctorName(StringUtils.isNotBlank(invoiceDto.getInvoiceDetailDtoList().get(0).getDoctorName())
+//                        ? invoiceDto.getInvoiceDetailDtoList().get(0).getDoctorName() : null)
                 .build();
     }
 
@@ -57,9 +57,9 @@ public class InvoiceTransform {
         return PatientTestDetail.builder()
                 .patientTest(patientTest)
                 .invoiceDetailId(invoiceDetailDto.getId())
-                .testItem(new TestItem().setId(invoiceDetailDto.getItemId()))
-                .testItemName(invoiceDetailDto.getItemName())
-                .testItemCode(invoiceDetailDto.getItemCode())
+                .testItem(new TestItem().setId(invoiceDetailDto.getTestId()))
+                .testItemName(invoiceDetailDto.getTestName())
+                .testItemCode(invoiceDetailDto.getTestCode())
                 .departmentId(invoiceDetailDto.getDepartmentId())
                 .departmentName(invoiceDetailDto.getDepartmentName())
                 .autoApproved(invoiceDetailDto.isApprovedIndicator())
