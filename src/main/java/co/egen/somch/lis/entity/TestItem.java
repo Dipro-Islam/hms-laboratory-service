@@ -34,8 +34,6 @@ public class TestItem extends Auditable {
     @GenericGenerator(name = "uuid", strategy = "uuid2")
     private String id;
 
-    @Column(name = "item_id")
-    private String itemId;
 
     @Column(name = "code")
     private String code;

@@ -1,13 +1,11 @@
 package co.egen.somch.lis.service.transform;
 
-import co.egen.somch.common.dto.ris_service.response_dto.TestDetailForBillingDto;
 import co.egen.somch.lis.dto.TestItemDto;
 import co.egen.somch.lis.dto.TestSampleDto;
 import co.egen.somch.lis.entity.TestItem;
 import co.egen.somch.lis.entity.TestSample;
 import co.egen.somch.lis.entity.TestSampleContainer;
 import co.egen.somch.lis.entity.TestTemplate;
-import co.egen.somch.lis.enums.DepartmentCategoryEnum;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -19,7 +17,7 @@ public class TestItemTransformService {
 
   public static TestItemDto toTestItemDto(TestItem testItem, TestItemDto testItemDto) {
     return testItemDto.setId(testItem.getId())
-            .setItemId(testItem.getItemId())
+
             .setName(testItem.getName())
             .setCode(testItem.getCode())
             .setDepartmentId(testItem.getDepartmentId())
@@ -46,7 +44,6 @@ public class TestItemTransformService {
   public static TestItem toTestItem(TestItem testItem, TestItemDto testItemDto) {
     var testItem1=  testItem
       .setId(testItemDto.getId())
-      .setItemId(testItemDto.getItemId())
       .setCode(testItemDto.getCode())
       .setName(testItemDto.getName())
       .setRate(testItemDto.getRate())

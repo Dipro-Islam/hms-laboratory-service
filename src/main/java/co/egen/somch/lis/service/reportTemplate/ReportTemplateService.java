@@ -53,13 +53,13 @@ public class ReportTemplateService {
         JPAQuery<TestItem> query = new JPAQuery<>(entityManager);
         QTestItem ti = QTestItem.testItem;
         var tupleList = query
-                .select(ti.id, ti.itemId, ti.name)
+                .select(ti.id,  ti.name)
                 .from(ti)
                 .where(ti.departmentId.eq(departmentId).and(ti.enabled.eq(true)))
                 .distinct()
                 .fetch();
         List<TestDto> dtoList = new ArrayList<>();
-        tupleList.forEach(tuple -> dtoList.add(new TestDto(tuple.get(ti.id), tuple.get(ti.itemId), tuple.get(ti.name))));
+        tupleList.forEach(tuple -> dtoList.add(new TestDto(tuple.get(ti.id), tuple.get(ti.name))));
 
         return dtoList;
     }

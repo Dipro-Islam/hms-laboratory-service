@@ -1,7 +1,7 @@
 package co.egen.somch.lis.service.testItem;
 
-import co.egen.somch.common.dto.billing_service.request.TestDetailForBillingRequestDto;
-import co.egen.somch.common.dto.ris_service.response_dto.TestDetailForBillingDto;
+import co.egen.somch.common.dto.billing_service.request.TestItemForBillingRequestDto;
+import co.egen.somch.common.dto.ris_service.response_dto.TestItemForBillingDto;
 import co.egen.somch.lis.dto.TestDetailSearchDto;
 import co.egen.somch.lis.dto.TestItemDto;
 import co.egen.somch.lis.dto.TestItemDtoForPrescription;
@@ -19,7 +19,7 @@ public interface TestItemSetupService {
 
     List<TestItemDtoForPrescription> testDetailForPrescription(TestDetailSearchDto search);
 
-    List<TestDetailForBillingDto> testDetailListForBilling(TestDetailForBillingRequestDto testDetailForBillingRequestDto);
+    List<TestItemForBillingDto> testDetailListForBilling(TestItemForBillingRequestDto testDetailForBillingRequestDto);
 
     boolean isAlreadyItemExistByItemName(String itemName);
     boolean isAlreadyItemExistByItemCode(String itemCode);

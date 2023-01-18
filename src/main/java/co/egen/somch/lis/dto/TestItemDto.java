@@ -17,7 +17,6 @@ import java.util.List;
 public class TestItemDto {
 
     private String id;
-    private String itemId;
     private String code;
     private String name;
     private Double rate;

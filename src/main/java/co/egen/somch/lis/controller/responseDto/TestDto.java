@@ -12,6 +12,5 @@ import lombok.experimental.Accessors;
 public class TestDto {
 
     private String id;
-    private String itemId;
     private String itemName;
 }

@@ -1,8 +1,7 @@
 package co.egen.somch.lis.service.testItem;
 
-import co.egen.somch.common.dto.billing_service.request.TestDetailForBillingRequestDto;
-import co.egen.somch.common.dto.ris_service.response_dto.TestDetailForBillingDto;
-import co.egen.somch.common.enums.billing_service.LisDepartmentEnum;
+import co.egen.somch.common.dto.billing_service.request.TestItemForBillingRequestDto;
+import co.egen.somch.common.dto.ris_service.response_dto.TestItemForBillingDto;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.lis.dto.TestDetailSearchDto;
 import co.egen.somch.lis.dto.TestItemDto;
@@ -98,7 +97,7 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
           .collect(Collectors.toList());
     }
 
-    public List<TestDetailForBillingDto> testDetailListForBilling(TestDetailForBillingRequestDto testDetailForBillingRequestDto) {
+    public List<TestItemForBillingDto> testDetailListForBilling(TestItemForBillingRequestDto testDetailForBillingRequestDto) {
         JPAQuery<TestItem> query = new JPAQuery<>(entityManager);
         QTestItem qTestItem = QTestItem.testItem;
         return query
@@ -106,7 +105,7 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
           .where(qTestItem.id.in(testDetailForBillingRequestDto.getTestIdList()).and(qTestItem.enabled.eq(true)))
           .fetch()
           .stream()
-          .map(testItem -> TestItemTransformSetupService.toTestDetailForBillingDto(testItem, new TestDetailForBillingDto()))
+          .map(testItem -> TestItemTransformSetupService.toTestDetailForBillingDto(testItem, new TestItemForBillingDto()))
           .collect(Collectors.toList());
 
     }

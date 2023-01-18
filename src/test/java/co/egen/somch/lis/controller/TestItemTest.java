@@ -91,7 +91,6 @@ public class TestItemTest {
 
         TestItemDto testItemDto = new TestItemDto();
         testItemDto.setName("Blood Test");
-        testItemDto.setItemId("test-001");
         testItemDto.setCode("test001");
         testItemDto.setEnabled(true);
         testItemDto.setTestSampleDto(testSampleDto);
@@ -124,7 +123,6 @@ public class TestItemTest {
 
         TestItemDto testItemDto = new TestItemDto();
         testItemDto.setName("Blood Test");
-        testItemDto.setItemId("test-001");
         testItemDto.setCode("test001");
         testItemDto.setEnabled(true);
         testItemDto.setTestSampleDto(testSampleDto);

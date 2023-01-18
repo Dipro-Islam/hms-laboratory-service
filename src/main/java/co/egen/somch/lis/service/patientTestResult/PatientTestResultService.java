@@ -454,11 +454,11 @@ public class PatientTestResultService {
         && null != patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().get(0).getItemId()) {
         testItem = testItemRepository.findById(patientTestResultEntryItemDto.getItemId()).orElse(null);
       }
-      PatientTestResult patientTestResult = StringUtils.isNotBlank(patientTestResultEntryItemDto.getId()) ? patientTestResultRepository.findById(patientTestResultEntryItemDto.getId()).orElseThrow(() -> new NotFoundException("Patient Test Result", "", patientTestResultEntryItemDto.getId())) : new PatientTestResult();
+      PatientTestResult patientTestResult = StringUtils.isNotBlank(patientTestResultEntryItemDto.getId())
+        ? patientTestResultRepository.findById(patientTestResultEntryItemDto.getId())
+        .orElseThrow(() -> new NotFoundException("Patient Test Result", "", patientTestResultEntryItemDto.getId())) : new PatientTestResult();
       if (null != patientTestResultEntryItemDto.getItemId()) {
         patientTestResult.setTestItem(testItem);
-        if (null != testItem.getItemId())
-          log.info("Test Item Set  id : {} , name : {} ", testItem.getItemId(), testItem.getName());
       }
       patientTestResult.setResult(patientTestResultEntryItemDto.getResult());
       patientTestResult.setResult1(patientTestResultEntryItemDto.getResult1());

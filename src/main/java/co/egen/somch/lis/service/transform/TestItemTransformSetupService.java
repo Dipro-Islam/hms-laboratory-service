@@ -1,6 +1,6 @@
 package co.egen.somch.lis.service.transform;
 
-import co.egen.somch.common.dto.ris_service.response_dto.TestDetailForBillingDto;
+import co.egen.somch.common.dto.ris_service.response_dto.TestItemForBillingDto;
 import co.egen.somch.lis.dto.TestItemDto;
 import co.egen.somch.lis.dto.TestItemDtoForPrescription;
 import co.egen.somch.lis.dto.TestSampleDto;
@@ -18,7 +18,6 @@ import java.util.List;
 public class TestItemTransformSetupService {
   public static TestItemDto toTestItemDto(TestItem testItem, TestItemDto testItemDto) {
     return testItemDto.setId(testItem.getId())
-      .setItemId(testItem.getItemId())
       .setName(testItem.getName())
       .setCode(testItem.getCode())
       .setDepartmentId(testItem.getDepartmentId())
@@ -37,8 +36,8 @@ public class TestItemTransformSetupService {
   }
 
   public static TestItem toTestItem(TestItem testItem, TestItemDto testItemDto) {
-    var testItem1=  testItem.setId(testItemDto.getId())
-      .setItemId(testItemDto.getItemId())
+    var testItem1=  testItem
+      .setId(testItemDto.getId())
       .setCode(testItemDto.getCode())
       .setName(testItemDto.getName())
       .setRate(testItemDto.getRate())
@@ -90,9 +89,8 @@ public class TestItemTransformSetupService {
     return new PageImpl<>(toTestItemDtoList(testItemPage.getContent(), testItemDtoList), pageable, testItemPage.getTotalElements());
   }
 
-  public static TestDetailForBillingDto toTestDetailForBillingDto(TestItem testItem, TestDetailForBillingDto dto) {
-    return dto
-      .setTestId(testItem.getItemId())
+  public static TestItemForBillingDto toTestDetailForBillingDto(TestItem testItem, TestItemForBillingDto testItemForBillingDto) {
+    return testItemForBillingDto
       .setName(testItem.getName())
       .setCode(testItem.getCode())
       .setDepartmentId(testItem.getDepartmentId())
