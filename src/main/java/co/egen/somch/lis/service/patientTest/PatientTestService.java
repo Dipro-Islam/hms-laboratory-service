@@ -490,8 +490,10 @@ public class PatientTestService {
   }
 
   public List<PatientTestDetailForResultProjection> testAttributeListByReportNcId(String reportNcId) {
+
     Predicate predicate = PatientTestDetailPredicate.getPatientTestDetailByUUID(reportNcId);
     Iterable<PatientTestDetail> patientTestDetailList = patientTestDetailRepository.findAll(predicate);
+    //todo fetch data by one query and save data by one query
     List<PatientTestDetailForResultProjection> patientTestDetailForResultProjections = new ArrayList<>();
     for (PatientTestDetail patientTestDetail : patientTestDetailList) {
       patientTestDetailForResultProjections.addAll(

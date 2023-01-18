@@ -275,6 +275,7 @@ public class PatientTestResultService {
     final QTestItem qTestItem = QTestItem.testItem;
     final JPAQuery<PatientTestResult> patientTestResultJPAQuery = new JPAQuery<>(entityManager);
     PathologyReportRequestDto pathologyReportRequestDto = new PathologyReportRequestDto();
+    //todo no need projection, use entity
     PathologyReportRequestProjection pathologyReportRequestProjection =
       patientTestResultJPAQuery.select(
           new QPathologyReportRequestProjection(qPatientTestDetail.patientTestId,

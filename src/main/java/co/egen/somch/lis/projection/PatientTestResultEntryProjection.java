@@ -10,8 +10,8 @@ import lombok.experimental.Accessors;
 @Getter
 @Setter
 @Accessors(chain = true)
-@EqualsAndHashCode(of = {"id"})
 @NoArgsConstructor
+//todo naming convention EntityProp list PatientTestInvoiceId
 public class PatientTestResultEntryProjection {
 
     private String patientTestResultEntryId;
