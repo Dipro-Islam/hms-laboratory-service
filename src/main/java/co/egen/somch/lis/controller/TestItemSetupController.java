@@ -1,5 +1,6 @@
 package co.egen.somch.lis.controller;
 
+import co.egen.somch.common.dto.billing_service.request.TestDetailForBillingRequestDto;
 import co.egen.somch.common.dto.ris_service.response_dto.TestDetailForBillingDto;
 import co.egen.somch.common.exception.BadRequestHandler;
 import co.egen.somch.common.model.ApiResponse;
@@ -66,10 +67,10 @@ public class TestItemSetupController extends BadRequestHandler {
 
     @PostMapping("/test-detail-for-billing")
     ResponseEntity<ApiResponse<List<TestDetailForBillingDto>>> testDetailForBilling(
-      @Valid @RequestBody TestDetailBillingRequestDto testDetailBillingRequestDto) {
-        log.info("req for TestDetailForBillingDto {}", testDetailBillingRequestDto);
+      @Valid @RequestBody TestDetailForBillingRequestDto testDetailForBillingRequestDto) {
+        log.info("req for TestDetailForBillingDto {}", testDetailForBillingRequestDto);
         return apiResponseEntityFactory.getResponse(
-          testItemSetupService.testDetailListForBilling(testDetailBillingRequestDto));
+          testItemSetupService.testDetailListForBilling(testDetailForBillingRequestDto));
     }
 
     @PostMapping("/search-test-item-for-prescription")

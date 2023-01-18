@@ -1,9 +1,9 @@
 package co.egen.somch.lis.service.testItem;
 
+import co.egen.somch.common.dto.billing_service.request.TestDetailForBillingRequestDto;
 import co.egen.somch.common.dto.ris_service.response_dto.TestDetailForBillingDto;
 import co.egen.somch.common.enums.billing_service.LisDepartmentEnum;
 import co.egen.somch.common.exception.NotFoundException;
-import co.egen.somch.lis.dto.TestDetailBillingRequestDto;
 import co.egen.somch.lis.dto.TestDetailSearchDto;
 import co.egen.somch.lis.dto.TestItemDto;
 import co.egen.somch.lis.dto.TestItemDtoForPrescription;
@@ -23,7 +23,6 @@ import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -58,7 +57,7 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
     @Override
     public TestItemDto updateTestItemSetup(TestItemDto testItemDto) {
         TestItem testItem = testItemRepository.findById(testItemDto.getId()).orElseThrow(
-                () ->  new NotFoundException(String.format("Department not found with id: [%s]", testItemDto.getId())));
+          () ->  new NotFoundException(String.format("Department not found with id: [%s]", testItemDto.getId())));
 
         var transformedTestItem = TestItemTransformSetupService.toTestItem(testItem, testItemDto);
         return TestItemTransformSetupService.toTestItemDto(testItemRepository.save(transformedTestItem), new TestItemDto());
@@ -99,38 +98,12 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
           .collect(Collectors.toList());
     }
 
-    public List<TestDetailForBillingDto> testDetailListForBilling(TestDetailBillingRequestDto testDetailBillingRequestDto) {
+    public List<TestDetailForBillingDto> testDetailListForBilling(TestDetailForBillingRequestDto testDetailForBillingRequestDto) {
         JPAQuery<TestItem> query = new JPAQuery<>(entityManager);
         QTestItem qTestItem = QTestItem.testItem;
-        BooleanBuilder booleanBuilder = new BooleanBuilder();
-        BooleanBuilder booleanBuilder1 = new BooleanBuilder();
-        BooleanBuilder booleanBuilder2 = new BooleanBuilder();
-        BooleanBuilder booleanBuilder3 = new BooleanBuilder();
-        if (null != testDetailBillingRequestDto.getLisDepartmentEnums() && !testDetailBillingRequestDto.getLisDepartmentEnums().isEmpty()) {
-            for (LisDepartmentEnum lisDepartmentEnum : testDetailBillingRequestDto.getLisDepartmentEnums()) {
-                if (lisDepartmentEnum.getValue().equals(Constants.LABORATORY)) {
-                    booleanBuilder.or(qTestItem.laboratoryInd.eq(true));
-                } else if (lisDepartmentEnum.getValue().equals(Constants.PATHOLOGY)) {
-                    booleanBuilder.or(qTestItem.pathologyInd.eq(true));
-                } else if (lisDepartmentEnum.getValue().equals(Constants.BLOOD_BANK)) {
-                    booleanBuilder.or(qTestItem.bloodBankInd.eq(true));
-                }
-            }
-        }
-        if (null != testDetailBillingRequestDto.getIds() && testDetailBillingRequestDto.getIds().size() > 0) {
-            booleanBuilder1.and(qTestItem.id.in(testDetailBillingRequestDto.getIds()));
-        }
-
-        if (null != testDetailBillingRequestDto.getDepartmentIdList() && testDetailBillingRequestDto.getDepartmentIdList().size() > 0) {
-            booleanBuilder3.and(qTestItem.departmentId.in(testDetailBillingRequestDto.getDepartmentIdList()));
-        }
-
-        booleanBuilder2.and(qTestItem.enabled.eq(true));
-        booleanBuilder.and(booleanBuilder1).and(booleanBuilder2).and(booleanBuilder3);
-
         return query
           .from(qTestItem)
-          .where(booleanBuilder)
+          .where(qTestItem.id.in(testDetailForBillingRequestDto.getIdList()).and(qTestItem.enabled.eq(true)))
           .fetch()
           .stream()
           .map(testItem -> TestItemTransformSetupService.toTestDetailForBillingDto(testItem, new TestDetailForBillingDto()))
