@@ -103,7 +103,7 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
         QTestItem qTestItem = QTestItem.testItem;
         return query
           .from(qTestItem)
-          .where(qTestItem.id.in(testDetailForBillingRequestDto.getIdList()).and(qTestItem.enabled.eq(true)))
+          .where(qTestItem.id.in(testDetailForBillingRequestDto.getTestIdList()).and(qTestItem.enabled.eq(true)))
           .fetch()
           .stream()
           .map(testItem -> TestItemTransformSetupService.toTestDetailForBillingDto(testItem, new TestDetailForBillingDto()))
