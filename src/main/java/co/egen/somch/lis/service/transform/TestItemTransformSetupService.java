@@ -91,6 +91,7 @@ public class TestItemTransformSetupService {
 
   public static TestItemForBillingDto toTestDetailForBillingDto(TestItem testItem, TestItemForBillingDto testItemForBillingDto) {
     return testItemForBillingDto
+      .setId(testItem.getId())
       .setName(testItem.getName())
       .setCode(testItem.getCode())
       .setDepartmentId(testItem.getDepartmentId())
