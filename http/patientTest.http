@@ -27,3 +27,14 @@ Authorization: Bearer {{access_token}}
 }
 
 #####
+
+POST http://localhost:9009/api/v1/lis/patient-test-detail/patient-test-detail-for-ehr
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "page": 0,
+  "size": 10,
+  "patientNcId": "R012212000002",
+  "patientId": "95468dc2-9747-4ade-9f44-ce681b92ccda"
+}

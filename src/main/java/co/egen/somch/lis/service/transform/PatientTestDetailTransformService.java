@@ -2,7 +2,9 @@ package co.egen.somch.lis.service.transform;
 
 import co.egen.somch.common.utill.AgeUtil;
 import co.egen.somch.lis.dto.PatientTestDetailDto;
+import co.egen.somch.lis.dto.PatientTestDto;
 import co.egen.somch.lis.dto.ReportEntryDetailDto;
+import co.egen.somch.lis.dto.SampleCollectionDto;
 import co.egen.somch.lis.entity.PatientTestDetail;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -11,6 +13,7 @@ import org.springframework.data.domain.Pageable;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class PatientTestDetailTransformService {
 
@@ -136,6 +139,14 @@ public class PatientTestDetailTransformService {
 
     public static PatientTestDetailDto patientTestDetailDto(PatientTestDetail patientTestDetail) {
         PatientTestDetailDto patientTestDetailDto = new PatientTestDetailDto();
+
+        patientTestDetailDto.setPatientTestDto(Objects.nonNull(patientTestDetail.getPatientTest()) ? new PatientTestDto()
+                .setId(patientTestDetail.getPatientTest().getId())
+                .setPatientName(patientTestDetail.getPatientTest().getPatientName())
+                .setInvoiceNcId(patientTestDetail.getPatientTest().getInvoiceNcId())
+                .setPrescriptionNcId(patientTestDetail.getPatientTest().getPrescriptionNcId()) : null);
+
+        patientTestDetailDto.setTestItemName(patientTestDetail.getTestItemName());
         patientTestDetailDto.setId(patientTestDetail.getId());
         patientTestDetailDto.setStatus(patientTestDetail.getStatus());
         patientTestDetailDto.setReportDeliveredAt(patientTestDetail.getReportDeliveredAt());

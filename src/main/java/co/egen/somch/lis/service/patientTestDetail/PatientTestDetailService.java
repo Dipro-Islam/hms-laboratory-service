@@ -437,6 +437,7 @@ public class PatientTestDetailService {
 
         final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
         final QPatientTest qPatientTest = QPatientTest.patientTest;
+//        final QSampleCollection qSampleCollection = QSampleCollection.sampleCollection;
 
         final JPAQuery<PatientTestDetail> patientTestDetailJPAQuery = new JPAQuery<>(entityManager);
         var patientTestDetailList = patientTestDetailJPAQuery
@@ -453,7 +454,7 @@ public class PatientTestDetailService {
         if (!CollectionUtils.isEmpty(patientTestDetailList)) {
             patientTestDetailDtoList = patientTestDetailList
                     .stream()
-                    .map(patientTestDetail -> toPatientTestDetailDto(patientTestDetail, new PatientTestDetailDto()))
+                    .map(patientTestDetail -> patientTestDetailDto(patientTestDetail))
                     .collect(Collectors.toList());
         }
         return new PageImpl<>(patientTestDetailDtoList, pageable, patientTestDetailJPAQuery.fetchCount());
