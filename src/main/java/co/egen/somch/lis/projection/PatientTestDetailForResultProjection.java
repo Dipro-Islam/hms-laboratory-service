@@ -10,6 +10,7 @@ import lombok.experimental.Accessors;
 @Accessors(chain = true)
 @Getter
 @Setter
+//todo naming convention EntityProp list PatientTestInvoiceId
 public class PatientTestDetailForResultProjection {
 
   private String patientTestId;

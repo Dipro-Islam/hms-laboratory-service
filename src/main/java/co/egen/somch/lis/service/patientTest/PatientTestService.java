@@ -162,6 +162,7 @@ public class PatientTestService {
       .leftJoin(qTestItemAttribute.testItemAttributeGroup, qTestItemAttributeGroup)
       .leftJoin(qTestItemAttribute.testReferenceValueList, qTestReferenceValue)
       .where(booleanBuilder);
+    //todo one entity prop then other entity prop , entity
     List<PatientTestDetailForResultProjection> patientTestDetailForResultProjections =
       patientTestJPAQuery.select(new QPatientTestDetailForResultProjection(
         qPatientTest.id,
@@ -363,6 +364,7 @@ public class PatientTestService {
     QTestItem qTestItem = QTestItem.testItem;
     final JPAQuery<PatientTest> patientTestJPAQuery = new JPAQuery<>(entityManager);
 
+    //todo do not use TestUUIDGenerateHelperProjection, use PatientTestDetail list
     patientTestJPAQuery.from(qPatientTestDetail)
       .leftJoin(qPatientTestDetail.testItem, qTestItem)
       .where(qPatientTestDetail.patientTestId.eq(patientTestId));
