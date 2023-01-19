@@ -10,6 +10,7 @@ import lombok.experimental.Accessors;
 @NoArgsConstructor
 @AllArgsConstructor
 @Accessors(chain = true)
+//todo no need
 public class TestDetailSearchDto {
 
     private String search;
