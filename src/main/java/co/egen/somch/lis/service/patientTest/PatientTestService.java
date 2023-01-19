@@ -47,10 +47,8 @@ import javax.transaction.Transactional;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 
 @Slf4j
@@ -433,6 +431,38 @@ public class PatientTestService {
       }
     }
   }
+
+  public List<PatientTestDetail> getUniquePatientTestDetailWithTestItem(){
+    QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
+    QTestItem qTestItem = QTestItem.testItem;
+    final JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);
+    var patientTestDetailList = query.from(qPatientTestDetail)
+      .leftJoin(qPatientTestDetail.testItem, qTestItem).fetchJoin()
+      .fetch();
+    final Map<List<?>, Boolean> chm = new ConcurrentHashMap<>();
+    List<PatientTestDetail> uniquePatientTestDetailList = patientTestDetailList.stream()
+      .filter(e-> predicate(e, chm))
+      .collect(Collectors.toList());
+    uniquePatientTestDetailList.forEach(e-> System.out.println(e.getDepartmentId() + " "+e.getTestItem().getTestSampleId()
+      + " "+e.getTestItem().getSampleContainerId()));
+    return patientTestDetailList;
+  }
+
+  private static boolean predicate(PatientTestDetail patientTestDetail, Map<List<?>, Boolean> chm) {
+    return chm.putIfAbsent(List.of(patientTestDetail.getDepartmentId(), patientTestDetail.getTestItem().getTestSampleId(),
+      patientTestDetail.getTestItem().getSampleContainerId()), Boolean.TRUE) == null;
+  }
+
+  /*private static boolean predicate(PatientTestDetail patientTestDetail, final Map<List<?>, Boolean> chm) {
+      try {
+          var t1 = PropertyUtils.getSimpleProperty(patientTestDetail, "departmentId");
+          var t2 =PropertyUtils.getSimpleProperty( PropertyUtils.getSimpleProperty(patientTestDetail, "testItem"),"testSampleId");
+          var t3 =PropertyUtils.getSimpleProperty( PropertyUtils.getSimpleProperty(patientTestDetail, "testItem"),"sampleContainerId");
+          return chm.putIfAbsent(List.of(t1,t2,t3), Boolean.TRUE) == null;
+      } catch (IllegalAccessException | InvocationTargetException | NoSuchMethodException e) {
+          throw new RuntimeException(e);
+      }
+  }*/
 
   public List<PatientTestDetail> listOfIdWisePatientTestDetail(List<String> ids) {
     final JPAQuery<PatientTestDetail> patientTestDetailJPAQuery = new JPAQuery<>(entityManager);
