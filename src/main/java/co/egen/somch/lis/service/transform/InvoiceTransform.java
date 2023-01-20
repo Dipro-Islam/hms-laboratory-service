@@ -62,7 +62,7 @@ public class InvoiceTransform {
                 .testItemCode(invoiceDetailDto.getTestCode())
                 .departmentId(invoiceDetailDto.getDepartmentId())
                 .departmentName(invoiceDetailDto.getDepartmentName())
-                .autoApproved(invoiceDetailDto.isApprovedIndicator())
+                .autoApproved(invoiceDetailDto.getApprovedIndicator())
                 .canceled(false)
                 .status(pathologyStatusEnum)
                 .build();
