@@ -82,6 +82,9 @@ public class TestItem extends Auditable {
     @Column(name = "test_template_name")
     private String testTemplateName;
 
+    @Column(name = "sub_template_id")
+    private String subTemplateId;
+
     @Enumerated(EnumType.STRING)
     @Column(name = "report_template_enum_key")
     private ReportTemplateEnum reportTemplateEnumKey;
