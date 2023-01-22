@@ -389,7 +389,7 @@ public class PatientTestService {
                 patientTestDetail.getTestItem().getTestSampleId().equalsIgnoreCase(patientTestDetail1.getTestItem().getTestSampleId()) &&
                 patientTestDetail.getPatientTestId().equalsIgnoreCase(patientTestDetail1.getPatientTestId()) &&
                 patientTestDetail.getTestItem().getReportGroup().equals(patientTestDetail1.getTestItem().getReportGroup()) &&
-                patientTestDetail.getTestItem().getSubTemplateId().equalsIgnoreCase(patientTestDetail1.getTestItem().getSubTemplateId())) {
+                patientTestDetail.getTestItem().getReportTemplateEnumKey().equals(patientTestDetail1.getTestItem().getReportTemplateEnumKey())) {
           if (StringUtils.isNotBlank(ncId) && StringUtils.isNotBlank(patientTestDetail1.getReportNcId())) {
             ncId = patientTestDetail1.getReportNcId();
           } else if (StringUtils.isBlank(ncId)) {
@@ -433,7 +433,7 @@ public class PatientTestService {
   private static boolean predicate(PatientTestDetail patientTestDetail, Map<List<?>, Boolean> chm) {
     return chm.putIfAbsent(List.of(patientTestDetail.getDepartmentId(), patientTestDetail.getTestItem().getTestTemplateId(),
             patientTestDetail.getTestItem().getReportGroup(),patientTestDetail.getTestItem().getTestSampleId(),
-      patientTestDetail.getPatientTestId(), patientTestDetail.getTestItem().getSubTemplateId()), Boolean.TRUE) == null;
+      patientTestDetail.getPatientTestId(), patientTestDetail.getTestItem().getReportTemplateEnumKey()), Boolean.TRUE) == null;
   }
 
   /*private static boolean predicate(PatientTestDetail patientTestDetail, final Map<List<?>, Boolean> chm) {
