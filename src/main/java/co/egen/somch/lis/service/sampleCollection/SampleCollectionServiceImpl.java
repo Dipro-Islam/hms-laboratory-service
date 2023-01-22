@@ -117,7 +117,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
         patientTestDetailRepository.save(ptdFromDb);
       }
     }
-    patientTestService.generatingUUIDForSameDepartmentReports(patientTestDetailProjectionList.get(0).getPatientTestId());
+    patientTestService.generatingPatientReportNcId(patientTestDetailProjectionList.get(0).getPatientTestId());
     return StatusEnum.SAVE_SUCCESSFULLY.getValue();
   }
 
@@ -181,7 +181,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
     }
 
     var patientTestDetailSaved = patientTestDetailRepository.saveAll(patientTestDetails);
-    patientTestService.generatingUUIDForSameDepartmentReports(patientTestDetailSaved.get(0).getPatientTestId());
+    patientTestService.generatingPatientReportNcId(patientTestDetailSaved.get(0).getPatientTestId());
     return StatusEnum.SAVE_SUCCESSFULLY.getValue();
   }
 
