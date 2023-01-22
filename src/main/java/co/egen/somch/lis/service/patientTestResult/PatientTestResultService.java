@@ -283,7 +283,8 @@ public class PatientTestResultService {
             qTestItem.testSampleId,
             qTestItem.testTemplateId,
             qTestItem.reportGroup,
-            qPatientTestDetail.reportNcId
+            qPatientTestDetail.reportNcId,
+                  qTestItem.reportTemplateEnumKey
           )
         ).from(qPatientTestDetail)
         .leftJoin(qTestItem).on(qPatientTestDetail.testItemId.eq(qTestItem.id))
@@ -296,17 +297,17 @@ public class PatientTestResultService {
     pathologyReportRequestDto.setReportGroup(pathologyReportRequestProjection.getReportGroup());
     pathologyReportRequestDto.setTestTemplateId(pathologyReportRequestProjection.getTemplateId());
     pathologyReportRequestDto.setIslogo(pathologyReportRequestPatientTestDetailIdDto.isIslogo());
+    pathologyReportRequestDto.setReportTemplateEnum(pathologyReportRequestDto.getReportTemplateEnum());
     return pathologyReportRequestDto;
   }
 
   public byte[] generateLaboratoryHematologyReport(PathologyReportRequestDto pathologyReportRequestDto) throws JRException {
-    TestTemplateDto testTemplateDto = testTemplateSetupService.getTestTemplateSetup(pathologyReportRequestDto.getTestTemplateId());
-    InputStream reportFile = this.getReportFile(testTemplateDto, pathologyReportRequestDto);
+    InputStream reportFile = this.getReportFile(pathologyReportRequestDto);
     if (Objects.isNull(reportFile)) {
       return new byte[0];
     }
     List<PatientTestResultProjectionTwo> patientTestResultProjectionTwos;
-    if (testTemplateDto.getTemplateName().equalsIgnoreCase(ReportTemplateEnum.MICROBIOLOGY.getValue())) {
+    if (pathologyReportRequestDto.getReportTemplateEnum().equals(ReportTemplateEnum.MICROBIOLOGY)) {
       patientTestResultProjectionTwos = getSingleAttributeItemEmpty(
         patientTestService.getPatientTestByReportByUUIDForMicrobiology(pathologyReportRequestDto));
     } else {
@@ -333,7 +334,7 @@ public class PatientTestResultService {
       patientTestReportDto.setSampleName(patientTestResultProjectionTwos.get(0).getTestSampleName());
       patientTestDetailDto = patientTestDetailService.getByTestItemIdAndPatientTestId(
         patientTestResultProjectionTwos.get(0).getTestItemId(), pathologyReportRequestDto.getPatientTestId());
-      if (testTemplateDto.getTemplateName().equalsIgnoreCase(ReportTemplateEnum.MICROBIOLOGY.getValue())) {
+      if (pathologyReportRequestDto.getReportTemplateEnum().equals(ReportTemplateEnum.MICROBIOLOGY)) {
         microbiologyReportObjDto = microbiologyResultService.getMicrobiologyResultObjByPatientTestDetailId(
           patientTestDetailDto.getId());
         patientTestReportDto.setMicrobiologyResult(microbiologyReportObjDto);
@@ -349,8 +350,8 @@ public class PatientTestResultService {
       patientTestReportDto.setFinalizedAtStr(DateUtility.getStringFromDateTime(patientTestDetailDto.getFinalizedAt(), "dd/MM/yy hh:mm a"));
       patientTestReportDto.setReportNcId(patientTestDetailDto.getReportNcId());
     }
-    if (testTemplateDto.getTemplateName().equalsIgnoreCase(ReportTemplateEnum.HEMATOLOGY.getValue())
-      || testTemplateDto.getTemplateName().equalsIgnoreCase(ReportTemplateEnum.MICROBIOLOGY.getValue())) {
+    if (pathologyReportRequestDto.getReportTemplateEnum().equals(ReportTemplateEnum.HEMATOLOGY)
+      || pathologyReportRequestDto.getReportTemplateEnum().equals(ReportTemplateEnum.MICROBIOLOGY)) {
       patientTestReportDto.setTestItemName(patientTestResultProjectionTwos.get(0).getTestItemName());
     }
     if (null != finalizedByEmployeeDto) {
@@ -369,9 +370,9 @@ public class PatientTestResultService {
     return Objects.nonNull(localDateTime) ? Date.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant()) : null;
   }
 
-  public InputStream getReportFile(TestTemplateDto testTemplateDto, PathologyReportRequestDto pathologyReportRequestDto) {
+  public InputStream getReportFile(PathologyReportRequestDto pathologyReportRequestDto) {
     InputStream reportFile = null;
-    if (testTemplateDto.getTemplateName().equalsIgnoreCase(ReportTemplateEnum.HEMATOLOGY.getValue())) {
+    if (pathologyReportRequestDto.getReportTemplateEnum().equals(ReportTemplateEnum.HEMATOLOGY)) {
       if (pathologyReportRequestDto.getReportGroup().equals(Constants.ONE)) {
         reportFile = pathologyReportRequestDto.isIslogo()
           ? this.getClass().getResourceAsStream("/reports/jrxml/haematology_report_one_logo.jrxml")
@@ -381,18 +382,18 @@ public class PatientTestResultService {
           ? this.getClass().getResourceAsStream("/reports/jrxml/haematology_report_zero_logo.jrxml")
           : this.getClass().getResourceAsStream("/reports/jrxml/haematology_report_zero.jrxml");
       }
-    } else if (testTemplateDto.getReportTitle().equalsIgnoreCase(ReportTemplateEnum.BIOCHEMISTRY.getValue())
-      || testTemplateDto.getReportTitle().equalsIgnoreCase(ReportTemplateEnum.SEROLOGY.getValue())) {
+    } else if (pathologyReportRequestDto.getReportTemplateEnum().equals(ReportTemplateEnum.BIOCHEMISTRY)
+      || pathologyReportRequestDto.getReportTemplateEnum().equals(ReportTemplateEnum.SEROLOGY)) {
 
       reportFile = pathologyReportRequestDto.isIslogo()
         ? this.getClass().getResourceAsStream("/reports/jrxml/biochemistry_report_with_logo.jrxml")
         : this.getClass().getResourceAsStream("/reports/jrxml/biochemistry_report.jrxml");
 
-    } else if (testTemplateDto.getTemplateName().equalsIgnoreCase(ReportTemplateEnum.MICROBIOLOGY.getValue())) {
+    } else if (pathologyReportRequestDto.getReportTemplateEnum().equals(ReportTemplateEnum.MICROBIOLOGY)) {
       reportFile = pathologyReportRequestDto.isIslogo()
         ? this.getClass().getResourceAsStream("/reports/jrxml/microbiology_report_logo.jrxml")
         : this.getClass().getResourceAsStream("/reports/jrxml/microbiology_report.jrxml");
-    } else if (testTemplateDto.getTemplateName().equalsIgnoreCase(ReportTemplateEnum.BLOOD_BANK.getValue())) {
+    } else if (pathologyReportRequestDto.getReportTemplateEnum().equals(ReportTemplateEnum.BLOOD_BANK)) {
       reportFile = pathologyReportRequestDto.isIslogo()
         ? this.getClass().getResourceAsStream("/reports/jrxml/transfusion_medicine_report_logo.jrxml")
         : this.getClass().getResourceAsStream("/reports/jrxml/transfusion_medicine_report.jrxml");
