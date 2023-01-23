@@ -68,6 +68,6 @@ public class PatientTestDetailSearchDto extends SearchDto {
     private List<DepartmentTypeEnum> departmentTypeEnumKeyList;
 
     private List<String> prescriptionIdList;
-    private List<String> prescriptionNcList;
+    private List<String> prescriptionNcIdList;
 
 }
