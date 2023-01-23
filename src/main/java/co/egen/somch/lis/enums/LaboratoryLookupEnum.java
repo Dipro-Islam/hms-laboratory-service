@@ -11,7 +11,8 @@ public enum LaboratoryLookupEnum {
   MICROBIOLOGY_NO_GROWTH("No Growth"),
   MICROBIOLOGY_BOTH("Both"),
   ORGANISM_VALUE("ORGANISM VALUE"),
-  ORGANISM_UNIT("ORGANISM UNIT");
+  ORGANISM_UNIT("ORGANISM UNIT"),
+  INCUBATION("Incubation");
 
   private final String value;
 
