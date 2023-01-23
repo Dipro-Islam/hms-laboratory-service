@@ -9,7 +9,7 @@ import javax.persistence.*;
 
 
 @Entity
-@Table(name = "reg_laboratory_lookup_detail")
+@Table(name = "lis_laboratory_lookup_detail")
 @Setter
 @Getter
 @NoArgsConstructor

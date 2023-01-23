@@ -132,13 +132,16 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
     for (SampleCollection sampleCollection1 : sampleCollectionDistinctList) {
       QSampleCollection qSampleCollection = QSampleCollection.sampleCollection;
       BooleanBuilder bb = new BooleanBuilder();
-      if(StringUtils.isNotBlank(sampleCollection1.getDepartmentId())
-        && StringUtils.isNotBlank(sampleCollection1.getTestSample().getId())
-        && StringUtils.isNotBlank(sampleCollection1.getTestSampleContainer().getId())) {
+      if(null!= sampleCollection1.getTestSampleContainer().getId() && StringUtils.isNotBlank(sampleCollection1.getTestSampleContainer().getId()) &&
+         null!= sampleCollection1.getDepartmentId() && StringUtils.isNotBlank(sampleCollection1.getDepartmentId()) &&
+         null!= sampleCollection1.getTestSample().getId() && StringUtils.isNotBlank(sampleCollection1.getTestSample().getId()) &&
+         null!=sampleCollection1.getTestSampleContainer().getId() && StringUtils.isNotBlank(sampleCollection1.getTestSampleContainer().getId())) {
         bb.and(qSampleCollection.patientTestId.equalsIgnoreCase(sampleCollection1.getPatientTest().getId()))
           .and(qSampleCollection.departmentId.equalsIgnoreCase(sampleCollection1.getDepartmentId()))
           .and(qSampleCollection.testSampleId.equalsIgnoreCase(sampleCollection1.getTestSample().getId()))
           .and(qSampleCollection.testSampleContainerId.equalsIgnoreCase(sampleCollection1.getTestSampleContainer().getId()));
+      } else {
+        throw new NotFoundException("DepartmentId, testSampleId and testSampleContainerId must not be empty!");
       }
       Optional<SampleCollection> sampleCollectionOptional = sampleCollectionRepository.findOne(bb);
       if (sampleCollectionOptional.isPresent()) {
