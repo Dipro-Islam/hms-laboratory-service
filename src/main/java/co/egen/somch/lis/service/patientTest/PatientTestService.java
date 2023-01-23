@@ -431,6 +431,9 @@ public class PatientTestService {
   }
 
   private static boolean predicate(PatientTestDetail patientTestDetail, Map<List<?>, Boolean> chm) {
+    if(Objects.isNull(patientTestDetail.getTestItem().getReportTemplateEnumKey())) {
+      throw new NotFoundException("ReportTemplateEnumKey must not be empty!");
+    }
     return chm.putIfAbsent(List.of(patientTestDetail.getDepartmentId(), patientTestDetail.getTestItem().getTestTemplateId(),
             patientTestDetail.getTestItem().getReportGroup(),patientTestDetail.getTestItem().getTestSampleId(),
       patientTestDetail.getPatientTestId(), patientTestDetail.getTestItem().getReportTemplateEnumKey()), Boolean.TRUE) == null;
