@@ -176,6 +176,12 @@ public class PatientTestDetailPredicate {
         if (StringUtils.isNotBlank(patientTestDetailSearchDto.getPatientId())) {
             booleanBuilder.and(Q_PATIENT_TEST.patientId.eq(patientTestDetailSearchDto.getPatientId()));
         }
+        if (!CollectionUtils.isEmpty(patientTestDetailSearchDto.getPrescriptionIdList())) {
+            booleanBuilder.and(Q_PATIENT_TEST.prescriptionId.in(patientTestDetailSearchDto.getPrescriptionIdList()));
+        }
+        if (!CollectionUtils.isEmpty(patientTestDetailSearchDto.getPrescriptionNcList())) {
+            booleanBuilder.and(Q_PATIENT_TEST.prescriptionNcId.in(patientTestDetailSearchDto.getPrescriptionNcList()));
+        }
         return booleanBuilder;
     }
 }
