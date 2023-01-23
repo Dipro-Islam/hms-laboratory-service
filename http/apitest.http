@@ -1,5 +1,5 @@
 
-POST http://localhost:9021/api/v1/lis/api-test/test1
+POST http://localhost:9021/api/v1/lis/test-with-out-auth
 Content-Type: application/json
 
 
