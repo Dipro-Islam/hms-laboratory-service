@@ -356,15 +356,19 @@ public class PatientTestService {
     return patientTestResultProjectionTwos;
   }
 
-  public void generatingPatientReportNcId(String patientTestId) {
+  public void generatingPatientReportNcId(String patientTestId, List<String> collectedPatientTestDetailsIds) {
 
     //todo do not use TestUUIDGenerateHelperProjection, use PatientTestDetail list
     QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
     QTestItem qTestItem = QTestItem.testItem;
     final JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);
+    BooleanBuilder booleanBuilder = new BooleanBuilder();
+    booleanBuilder.and(qPatientTestDetail.id.in(collectedPatientTestDetailsIds));
+    booleanBuilder.and(qPatientTestDetail.patientTestId.eq(patientTestId));
+
     var patientTestDetailList = query.from(qPatientTestDetail)
             .leftJoin(qPatientTestDetail.testItem, qTestItem).fetchJoin()
-            .where(qPatientTestDetail.patientTestId.eq(patientTestId))
+            .where(booleanBuilder)
             .fetch();
 
     var groupOnePatientTestDetails = patientTestDetailList.stream()
