@@ -5,9 +5,11 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.AnalyzerDto;
 import co.egen.somch.lis.entity.Analyzer;
+import co.egen.somch.lis.entity.QAnalyzer;
 import co.egen.somch.lis.repository.AnalyzerRepository;
 import co.egen.somch.lis.service.predicate.AnalyzerPredicate;
 import co.egen.somch.lis.service.transform.AnalyzerTransformService;
+import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import lombok.AllArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
@@ -31,16 +33,17 @@ public class AnalyzerServiceImpl implements AnalyzerService {
 
     @Override
     public AnalyzerDto saveAnalyzer(AnalyzerDto analyzerDto) {
+        QAnalyzer qAnalyzer=QAnalyzer.analyzer;
+        BooleanBuilder bb=new BooleanBuilder();
+        bb.and(qAnalyzer.analyzerUid.equalsIgnoreCase(analyzerDto.getAnalyzerUid()));
 
-        if (analyzerRepository.findFirstByAnalyzerName(analyzerDto.getAnalyzerName()).isPresent()) {
-            throw new IllegalArgumentException(String.format("[%s] Analyzer name already exist", analyzerDto.getAnalyzerName()));
-        }
-        if (analyzerRepository.findFirstByAnalyzerUid(analyzerDto.getAnalyzerUid()).isPresent()) {
+        if (analyzerRepository.exists(bb)) {
             throw new IllegalArgumentException(String.format("[%s] Analyzer UID already exist", analyzerDto.getAnalyzerUid()));
         }
 
-        Analyzer analyzer = analyzerRepository.save(AnalyzerTransformService.toAnalyzer(new Analyzer(), analyzerDto));
+        Analyzer analyzer=AnalyzerTransformService.toAnalyzer(new Analyzer(), analyzerDto);
         analyzer.setEnabled(analyzerDto.getEnabled());
+        analyzer = analyzerRepository.save(analyzer);
         return AnalyzerTransformService.toAnalyzerDto(new AnalyzerDto(), analyzer);
     }
 

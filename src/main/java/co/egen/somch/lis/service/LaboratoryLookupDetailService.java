@@ -1,5 +1,6 @@
 package co.egen.somch.lis.service;
 
+import co.egen.somch.common.exception.BadRequestHandler;
 import co.egen.somch.lis.controller.requestDto.LaboratoryLookupDetailSearchDto;
 import co.egen.somch.lis.controller.responseDto.LaboratoryLookupDetailByLookupEnumResponse;
 import co.egen.somch.lis.dto.LaboratoryLookupDetailDto;
@@ -25,16 +26,19 @@ import java.util.stream.Collectors;
 @Slf4j
 @AllArgsConstructor
 @Transactional
-public class LaboratoryLookupDetailService {
+public class LaboratoryLookupDetailService extends BadRequestHandler {
 
   private final EntityManager entityManager;
   private final LaboratoryLookupDetailRepository laboratoryLookupDetailRepository;
   private final EntityValidationService entityValidationService;
 
   public LaboratoryLookupDetailDto save(LaboratoryLookupDetailDto laboratoryLookupDetailDto) {
-    return LaboratoryLookupDetailTransformService.toLaboratoryLookupDetailDto(
-      laboratoryLookupDetailRepository.save(
-        LaboratoryLookupDetailTransformService.toLaboratoryLookupDetail(laboratoryLookupDetailDto)));
+
+    LaboratoryLookupDetail laboratoryLookupDetail = LaboratoryLookupDetailTransformService.toLaboratoryLookupDetail(laboratoryLookupDetailDto);
+    laboratoryLookupDetail.setEnabled(laboratoryLookupDetailDto.getEnabled());
+    LaboratoryLookupDetail lookupDetail = laboratoryLookupDetailRepository.save(laboratoryLookupDetail);
+    LaboratoryLookupDetailDto dto = LaboratoryLookupDetailTransformService.toLaboratoryLookupDetailDto(lookupDetail);
+    return dto;
   }
 
   public LaboratoryLookupDetailDto update(String id, LaboratoryLookupDetailDto laboratoryLookupDetailDto) {

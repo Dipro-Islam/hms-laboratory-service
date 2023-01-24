@@ -14,7 +14,7 @@ public class LaboratoryLookupDetailPredicateService {
     BooleanBuilder b = new BooleanBuilder();
 
     if (StringUtils.isNotBlank(laboratoryLookupDetailSearchDto.getName())) {
-      b.or(qLaboratoryLookupDetail.name.equalsIgnoreCase(laboratoryLookupDetailSearchDto.getName()));
+      b.or(qLaboratoryLookupDetail.name.containsIgnoreCase(laboratoryLookupDetailSearchDto.getName()));
     }
     return b;
   }
