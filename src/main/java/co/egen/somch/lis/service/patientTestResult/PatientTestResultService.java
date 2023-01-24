@@ -273,32 +273,24 @@ public class PatientTestResultService {
     PathologyReportRequestPatientTestDetailIdDto pathologyReportRequestPatientTestDetailIdDto) {
     final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
     final QTestItem qTestItem = QTestItem.testItem;
-    final JPAQuery<PatientTestResult> patientTestResultJPAQuery = new JPAQuery<>(entityManager);
-    PathologyReportRequestDto pathologyReportRequestDto = new PathologyReportRequestDto();
+    final JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);
+
     //todo no need projection, use entity
-    PathologyReportRequestProjection pathologyReportRequestProjection =
-      patientTestResultJPAQuery.select(
-          new QPathologyReportRequestProjection(qPatientTestDetail.patientTestId,
-            qPatientTestDetail.departmentId,
-            qTestItem.testSampleId,
-            qTestItem.testTemplateId,
-            qTestItem.reportGroup,
-            qPatientTestDetail.reportNcId,
-                  qTestItem.reportTemplateEnumKey
-          )
-        ).from(qPatientTestDetail)
-        .leftJoin(qTestItem).on(qPatientTestDetail.testItemId.eq(qTestItem.id))
+    var patientTestDetail =
+            query.from(qPatientTestDetail)
+        .leftJoin(qPatientTestDetail.testItem, qTestItem).fetchJoin()
         .where(qPatientTestDetail.id.eq(pathologyReportRequestPatientTestDetailIdDto.getPatientTestDetailId())).fetchOne();
 
-    pathologyReportRequestDto.setReportNcId(pathologyReportRequestProjection.getReportNcId());
-    pathologyReportRequestDto.setPatientTestId(pathologyReportRequestProjection.getPatientTestId());
-    pathologyReportRequestDto.setDepartmentId(pathologyReportRequestProjection.getDepartmentId());
-    pathologyReportRequestDto.setSampleId(pathologyReportRequestProjection.getSampleId());
-    pathologyReportRequestDto.setReportGroup(pathologyReportRequestProjection.getReportGroup());
-    pathologyReportRequestDto.setTestTemplateId(pathologyReportRequestProjection.getTemplateId());
-    pathologyReportRequestDto.setIslogo(pathologyReportRequestPatientTestDetailIdDto.isIslogo());
-    pathologyReportRequestDto.setReportTemplateEnum(pathologyReportRequestDto.getReportTemplateEnum());
-    return pathologyReportRequestDto;
+    return PathologyReportRequestDto.builder()
+            .reportNcId(patientTestDetail.getReportNcId())
+            .patientTestId(patientTestDetail.getPatientTestId())
+            .departmentId(patientTestDetail.getDepartmentId())
+            .sampleId(patientTestDetail.getTestSampleId())
+            .reportGroup(patientTestDetail.getTestItem().getReportGroup())
+            .testTemplateId(patientTestDetail.getTestItem().getTestTemplateId())
+            .islogo(pathologyReportRequestPatientTestDetailIdDto.isIslogo())
+            .reportTemplateEnum(patientTestDetail.getTestItem().getReportTemplateEnumKey())
+            .build();
   }
 
   public byte[] generateLaboratoryHematologyReport(PathologyReportRequestDto pathologyReportRequestDto) throws JRException {
@@ -373,7 +365,7 @@ public class PatientTestResultService {
   public InputStream getReportFile(PathologyReportRequestDto pathologyReportRequestDto) {
     InputStream reportFile = null;
     if (pathologyReportRequestDto.getReportTemplateEnum().equals(ReportTemplateEnum.HEMATOLOGY)) {
-      if (pathologyReportRequestDto.getReportGroup().equals(Constants.ONE)) {
+      if (pathologyReportRequestDto.getReportGroup().equals(Constants.True)) {
         reportFile = pathologyReportRequestDto.isIslogo()
           ? this.getClass().getResourceAsStream("/reports/jrxml/haematology_report_one_logo.jrxml")
           : this.getClass().getResourceAsStream("/reports/jrxml/haematology_report_one.jrxml");

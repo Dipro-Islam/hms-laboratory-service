@@ -1,9 +1,15 @@
 package co.egen.somch.lis.request_dto;
 
 import co.egen.somch.lis.enums.ReportTemplateEnum;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 @Getter
 @Setter
 public class PathologyReportRequestDto {
