@@ -41,8 +41,9 @@ public class AnalyzerAttributeServiceImpl implements AnalyzerAttributeService {
         if (analyzerAttributeRepository.findFirstByAnalyzerAttributeName(analyzerAttributeDto.getAnalyzerAttributeName()).isPresent()) {
             throw new IllegalArgumentException(String.format("[%s] Analyzer attribute name already exist", analyzerAttributeDto.getAnalyzerAttributeName()));
         }
-        AnalyzerAttribute analyzerAttribute = analyzerAttributeRepository.save(AnalyzerAttributeTransformService.toAnalyzerAttribute(new AnalyzerAttribute(), analyzerAttributeDto));
+        AnalyzerAttribute analyzerAttribute = AnalyzerAttributeTransformService.toAnalyzerAttribute(new AnalyzerAttribute(), analyzerAttributeDto);
         analyzerAttribute.setEnabled(analyzerAttributeDto.getEnabled());
+        analyzerAttribute = analyzerAttributeRepository.save(analyzerAttribute);
         return AnalyzerAttributeTransformService.toAnalyzerAttributeDto(new AnalyzerAttributeDto(), analyzerAttribute);
     }
 
