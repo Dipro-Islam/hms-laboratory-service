@@ -115,11 +115,13 @@ public class PatientTestDetailService {
         final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
         final QTestItem qTestItem = QTestItem.testItem;
         final QPatientTest qPatientTest = QPatientTest.patientTest;
+        final QSampleCollection qSampleCollection = QSampleCollection.sampleCollection;
         final JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);
 
         var patientTestDetailList = query.from(qPatientTestDetail)
           .leftJoin(qPatientTestDetail.testItem, qTestItem).fetchJoin()
           .leftJoin(qPatientTestDetail.patientTest, qPatientTest).fetchJoin()
+                .leftJoin(qPatientTestDetail.sampleCollection, qSampleCollection).fetchJoin()
           .where(predicate)
           .orderBy(qPatientTestDetail.createdDate.desc())
           .limit(pageable.getPageSize())
@@ -129,12 +131,16 @@ public class PatientTestDetailService {
             var patientTestDetailDto = patientTestDetailDto(patientTestDetail);
             patientTestDetailDto.setPatientTestDto(patientTestDto(patientTestDetail.getPatientTest()));
             patientTestDetailDto.setTestItemDto(toTestItemDto(patientTestDetail.getTestItem()));
+            patientTestDetailDto.setSampleCollectionDto(toSampleCollectionDto(patientTestDetail.getSampleCollection()));
             return patientTestDetailDto;
         }).collect(Collectors.toList());
 
         return new PageImpl<>(patientTestDetailDtoList, pageable, query.fetchCount());
     }
 
+    /*Todo : why did create Similar services? Similar : (searchPatientTestDetailWithPatientTestAndTestItemAndSampleCollection ,searchPatientTestDetailWithPatientTestAndTestItem)
+    * searchPatientTestDetailPage service can use in all the workList, for corresponding status
+    * */
     public Page<PatientTestDetailDto> searchPatientTestDetailWithPatientTestAndTestItemAndSampleCollection(PatientTestDetailSearchDto patientTestDetailSearchDto) {
         if (patientTestDetailSearchDto == null) {
             throw new NotFoundException("patientTestDetailReportDto cannot be empty!");
