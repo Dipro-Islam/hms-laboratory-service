@@ -117,13 +117,18 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
         patientTestDetailRepository.save(ptdFromDb);
       }
     }
-    patientTestService.generatingPatientReportNcId(patientTestDetailProjectionList.get(0).getPatientTestId());
+    //patientTestService.generatingPatientReportNcId(patientTestDetailProjectionList.get(0).getPatientTestId());
     return StatusEnum.SAVE_SUCCESSFULLY.getValue();
   }
 
   @Transactional
   @Override
   public String save(List<PatientTestDetailProjection> patientTestDetailProjections) {
+
+    if(Objects.isNull(patientTestDetailProjections) || patientTestDetailProjections.size() == 0){
+      throw new NotFoundException("In sample collection, Request parameter patientTestDetailProjections cannot be empty!");
+    }
+
     var sampleCollectionList = SampleCollectionTransformService.toSampleCollectionList(patientTestDetailProjections);
     var sampleCollectionDistinctList = sampleCollectionList.stream().filter(
         Utils.distinctByKeys(SampleCollection::getDepartmentId, SampleCollection::getTestSampleId, SampleCollection::getTestSampleContainerId))
@@ -182,9 +187,12 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
         }
       }
     }
-
     var patientTestDetailSaved = patientTestDetailRepository.saveAll(patientTestDetails);
-    patientTestService.generatingPatientReportNcId(patientTestDetailSaved.get(0).getPatientTestId());
+
+    patientTestService.generatingPatientReportNcId(patientTestDetailSaved.get(0).getPatientTestId(),
+            patientTestDetailSaved.stream().map(PatientTestDetail::getId).collect(Collectors.toList())
+    );
+
     return StatusEnum.SAVE_SUCCESSFULLY.getValue();
   }
 

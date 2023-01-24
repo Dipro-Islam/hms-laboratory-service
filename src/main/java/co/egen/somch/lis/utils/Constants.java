@@ -6,6 +6,6 @@ public class Constants {
     public final static String LABORATORY = "Laboratory";
     public final static  String AUTHORIZATION = "Authorization";
     public final static  String BEARER = "Bearer ";
-    public final static Integer ONE = 1;
+    public final static Boolean True = true;
     public final static Integer ZERO = 0;
 }
