@@ -7,12 +7,12 @@ import java.util.List;
 /** instruction: if update this please update the value in Frontend enum as well */
 public enum LaboratoryLookupEnum {
 
-  MICROBIOLOGY_GROWTH("Growth"),
-  MICROBIOLOGY_NO_GROWTH("No Growth"),
-  MICROBIOLOGY_BOTH("Both"),
+  GROWTH_INCUBATION("Growth"),
+  NO_GROWTH_INCUBATION("No Growth"),
+  BOTH_INCUBATION("Both"),
+  ANTIBIOTIC("Antibiotic"),
   ORGANISM_VALUE("ORGANISM VALUE"),
-  ORGANISM_UNIT("ORGANISM UNIT"),
-  INCUBATION("Incubation");
+  ORGANISM_UNIT("ORGANISM UNIT");
 
   private final String value;
 
