@@ -81,4 +81,10 @@ public class TestAttributeController {
         testItemAttributeService.deleteTestTestItemAttribute(id);
         return apiResponseEntityFactory.deleteResponse();
     }
+
+    @PostMapping("/attribute-by-test-item-id")
+    ResponseEntity<ApiResponse<List<TestItemAttributeDto>>> getAllTestItemAttribute(@RequestParam("testItemId") String testItemId) {
+        return apiResponseEntityFactory.getResponse(testItemAttributeService.getTestItemAttributeByTestItemId(testItemId));
+    }
+
 }

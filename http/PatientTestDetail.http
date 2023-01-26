@@ -1,0 +1,18 @@
+### login
+POST http://116.68.206.158:9009/api/v1/authentication/employee/authenticate
+Content-Type: application/json
+
+{
+  "username": "system-admin-0",
+  "password": "123Abc"
+}
+
+> {% client.global.set("access_token", response.body.access_token);  %}
+
+
+###patient test detail for microbiology result entry
+
+POST http://localhost:9009/api/v1/lis/patient-test-detail/by-patient-test-detail-id?patientTestDetailId="0deefbf3-c3df-4a11-83a3-dd2c35e62ddc"
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+

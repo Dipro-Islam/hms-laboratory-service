@@ -25,7 +25,11 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
+import java.util.ArrayList;
 import java.util.List;
+
+import static co.egen.somch.lis.service.transform.TestItemAttributeSetupTransformService.toTestAttributeDtoList;
+import static co.egen.somch.lis.service.transform.TestItemAttributeSetupTransformService.toTestItemDtoList;
 
 @Slf4j
 @Service
@@ -170,6 +174,20 @@ public class TestItemAttributeServiceImpl implements TestItemAttributeService {
       )).fetch();
 
 
+  }
+
+  @Override
+  public List<TestItemAttributeDto> getTestItemAttributeByTestItemId(String id) {
+
+    final QTestItemAttribute qTestItemAttribute = QTestItemAttribute.testItemAttribute;
+    final QTestItem qTestItem = QTestItem.testItem;
+    final JPAQuery<TestItemAttribute> qTestItemJPAQuery = new JPAQuery<>(entityManager);
+
+    List<TestItemAttribute> testItemAttributeList = qTestItemJPAQuery.from(qTestItemAttribute)
+            .leftJoin(qTestItemAttribute.testItem, qTestItem).fetchJoin()
+            .where(qTestItemAttribute.testItem.id.eq(id).and(qTestItemAttribute.enabled.eq(true)))
+            .fetch();
+    return toTestAttributeDtoList(testItemAttributeList);
   }
 
   @Override
