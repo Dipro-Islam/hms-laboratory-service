@@ -126,6 +126,7 @@ public class PatientTestService {
       .orElseThrow(() -> new co.egen.somch.lis.exception.NotFoundException("patientTest", "id", patientTestDetailId));
     var patientTestDto = new PatientTestDto();
     BeanUtils.copyProperties(patientTest, patientTestDto);
+    patientTestDto.setAge(Utils.getAge(patientTestDto.getDob()));
     return patientTestDto;
   }
 
