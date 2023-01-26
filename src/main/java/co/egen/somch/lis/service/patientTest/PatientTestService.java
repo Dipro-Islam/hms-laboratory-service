@@ -159,7 +159,8 @@ public class PatientTestService {
       .join(qTestItem.testItemAttributeList, qTestItemAttribute)
       .leftJoin(qTestItemAttribute.testItemAttributeGroup, qTestItemAttributeGroup)
       .leftJoin(qTestItemAttribute.testReferenceValueList, qTestReferenceValue)
-      .where(booleanBuilder);
+      .where(booleanBuilder)
+            .orderBy(qTestItemAttribute.attributeSerialNo.asc());
     //todo one entity prop then other entity prop , entity
     List<PatientTestDetailForResultProjection> patientTestDetailForResultProjections =
       patientTestJPAQuery.select(new QPatientTestDetailForResultProjection(
