@@ -126,6 +126,7 @@ public class PatientTestService {
       .orElseThrow(() -> new co.egen.somch.lis.exception.NotFoundException("patientTest", "id", patientTestDetailId));
     var patientTestDto = new PatientTestDto();
     BeanUtils.copyProperties(patientTest, patientTestDto);
+    patientTestDto.setAge(Utils.getAge(patientTestDto.getDob()));
     return patientTestDto;
   }
 
@@ -159,7 +160,8 @@ public class PatientTestService {
       .join(qTestItem.testItemAttributeList, qTestItemAttribute)
       .leftJoin(qTestItemAttribute.testItemAttributeGroup, qTestItemAttributeGroup)
       .leftJoin(qTestItemAttribute.testReferenceValueList, qTestReferenceValue)
-      .where(booleanBuilder);
+      .where(booleanBuilder)
+            .orderBy(qTestItemAttribute.attributeSerialNo.asc());
     //todo one entity prop then other entity prop , entity
     List<PatientTestDetailForResultProjection> patientTestDetailForResultProjections =
       patientTestJPAQuery.select(new QPatientTestDetailForResultProjection(
