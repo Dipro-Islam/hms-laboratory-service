@@ -307,55 +307,6 @@ public class PatientTestDetailService {
 
     }
 
-    //todo no need , use searchPatientTestDetailPage
-    public Page<ResultDataForRadiologyReportProjection> patientDetailsListForRadiology(
-      PatientDetailsSearchRadiologyDto patientDetailsSearchRadiologyDto, Pageable pageable) {
-        Predicate predicate = PatientTestDetailPredicate.searchPatientTestDetailRadiology(patientDetailsSearchRadiologyDto);
-
-        final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
-        final QPatientTest qPatientTest = QPatientTest.patientTest;
-        final QTestItem qTestItem = QTestItem.testItem;
-        final QAnalyzerAttributeAligning qAnalyzerAttributeAligning = QAnalyzerAttributeAligning.analyzerAttributeAligning;
-        final QAnalyzer qAnalyzer = QAnalyzer.analyzer;
-        final JPAQuery<PatientTestDetail> patientTestDetailJPAQuery = new JPAQuery<>(entityManager);
-        //todo why left join by on
-        patientTestDetailJPAQuery.from(qPatientTestDetail)
-          .leftJoin(qPatientTest).on(qPatientTestDetail.patientTest.id.eq(qPatientTest.id))
-          .leftJoin(qTestItem).on(qPatientTestDetail.testItemId.eq(qTestItem.id))
-          .leftJoin(qAnalyzerAttributeAligning).on(qPatientTestDetail.testItemId.eq(qTestItem.id))
-          .leftJoin(qAnalyzer).on(qAnalyzerAttributeAligning.analyzerAttribute.analyzer.id.eq(qAnalyzer.id))
-          .where(predicate)
-          .orderBy(qPatientTestDetail.createdDate.desc())
-          .limit(pageable.getPageSize())
-          .offset(pageable.getOffset());
-
-        List<ResultDataForRadiologyReportProjection> resultEntryProjectionList =
-          patientTestDetailJPAQuery.select(new QResultDataForRadiologyReportProjection(
-            qPatientTestDetail.id,
-            qPatientTest.patientId,
-            qPatientTest.patientName,
-            qPatientTest.admissionId,
-            qPatientTest.invoiceNcId,
-            qTestItem.name,
-            qTestItem.departmentName,
-            qAnalyzer.analyzerName,
-            qPatientTest.prescriptionNcId,
-            qPatientTestDetail.status,
-            qPatientTest.admissionNcId,
-            qPatientTest.contactNo,
-            qPatientTest.invoiceNcId,
-            qPatientTest.patientNcId,
-            qPatientTestDetail.printedAt,
-            qPatientTestDetail.reportNcId,
-            qPatientTest.invoiceDate
-          )).fetch();
-        resultEntryProjectionList.forEach(resultDataForRadiologyReportProjection -> {
-            resultDataForRadiologyReportProjection.setDepartmentType(DepartmentCategoryEnum.PATHOLOGY.getValue());
-        });
-        return new PageImpl<>(resultEntryProjectionList, pageable, patientTestDetailJPAQuery.fetchCount());
-    }
-
-
     public byte[] generateBarcodeLabel(List<PatientTestDetailProjection> patientTestDetailProjections) throws JRException {
         InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/pathology_barcode.jrxml");
         if (Objects.isNull(reportFile)) {

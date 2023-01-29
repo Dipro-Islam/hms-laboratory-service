@@ -51,9 +51,11 @@ public class PatientTestDetailPredicate {
         if (StringUtils.isNotBlank(patientTestDetailSearchDto.getAdmissionNcId())) {
             b.and(Q_PATIENT_TEST_DETAIL.patientTest.admissionNcId.containsIgnoreCase(patientTestDetailSearchDto.getAdmissionNcId()));
         }
-        if (!CollectionUtils.isEmpty(patientTestDetailSearchDto.getPathologyStatusEnumList())
-          && patientTestDetailSearchDto.getPathologyStatusEnumList().size() > 0) {
+        if (!CollectionUtils.isEmpty(patientTestDetailSearchDto.getPathologyStatusEnumList())) {
             b.and(Q_PATIENT_TEST_DETAIL.status.in(patientTestDetailSearchDto.getPathologyStatusEnumList()));
+        }
+        if (!Objects.isNull(patientTestDetailSearchDto.getPathologyStatusEnumKey())) {
+            b.and(Q_PATIENT_TEST_DETAIL.status.eq(patientTestDetailSearchDto.getPathologyStatusEnumKey()));
         }
         if (StringUtils.isNotBlank(patientTestDetailSearchDto.getPatientNcId())) {
             b.and(Q_PATIENT_TEST_DETAIL.patientTest.patientNcId.containsIgnoreCase(patientTestDetailSearchDto.getPatientNcId()));

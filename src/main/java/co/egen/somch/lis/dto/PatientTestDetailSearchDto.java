@@ -22,52 +22,53 @@ import java.util.List;
 @Accessors(chain = true)
 public class PatientTestDetailSearchDto extends SearchDto {
 
-    private List<ResourceWiseAccessEnum> resourceWiseAccessEnumList;
+  private List<ResourceWiseAccessEnum> resourceWiseAccessEnumList;
 
-    private String barcode;
-    private String reportNcId;
-    private String reportGroup;
-    private String patientTestDetailId;
-    private String departmentId;
-    private List<String> departmentIdList;
-    private String departmentName;
+  private String barcode;
+  private String reportNcId;
+  private String reportGroup;
+  private String patientTestDetailId;
+  private String departmentId;
+  private List<String> departmentIdList;
+  private String departmentName;
 
-    private String searchTerm;
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private LocalDateTime fromDate;
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private LocalDateTime toDate;
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private LocalDateTime fromDateCollectedAt;
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private LocalDateTime toDateCollectedAt;
+  private String searchTerm;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime fromDate;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime toDate;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime fromDateCollectedAt;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime toDateCollectedAt;
 
-    private String patientId;
-    private String patientNcId;
-    private String prescriptionId;
-    private String prescriptionNcId;
-    private String admissionId;
-    private String admissionNcId;
-    private String invoiceId;
-    private String invoiceNcId;
+  private String patientId;
+  private String patientNcId;
+  private String prescriptionId;
+  private String prescriptionNcId;
+  private String admissionId;
+  private String admissionNcId;
+  private String invoiceId;
+  private String invoiceNcId;
 
-    private String testItemId;
-    private String testItemName;
+  private String testItemId;
+  private String testItemName;
 
-    private String patientTestId;
-    private List<PathologyStatusEnum> pathologyStatusEnumList;
+  private String patientTestId;
 
+  @Enumerated(EnumType.STRING)
+  private List<PathologyStatusEnum> pathologyStatusEnumList;
 
+  @Enumerated(EnumType.STRING)
+  private PathologyStatusEnum pathologyStatusEnumKey;
 
+  private List<DepartmentTypeEnum> departmentTypeEnumKeyList;
 
-
-    private List<DepartmentTypeEnum> departmentTypeEnumKeyList;
-
-    private List<String> prescriptionIdList;
-    private List<String> prescriptionNcIdList;
+  private List<String> prescriptionIdList;
+  private List<String> prescriptionNcIdList;
 
 }

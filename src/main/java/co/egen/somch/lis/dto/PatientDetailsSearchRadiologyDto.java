@@ -13,6 +13,7 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @Accessors(chain = true)
 public class PatientDetailsSearchRadiologyDto {
+
     private String patientId;
     private String prescriptionId;
     private String admissionId;

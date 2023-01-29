@@ -85,13 +85,7 @@ public class PatientTestDetailController extends BadRequestHandler {
           patientTestDetailService.patientDetailsList(patientTestDetailSearchDto));
     }
 
-    //todo no use
-    @PostMapping("/list-search-radiology")
-    public ResponseEntity<ApiResponse<Page<ResultDataForRadiologyReportProjection>>> patientDetailsListRadiology(
-      @RequestBody PatientDetailsSearchRadiologyDto patientDetailsSearchRadiologyDto, Pageable pageable) {
-        return apiResponseEntityFactory.getResponse(
-          patientTestDetailService.patientDetailsListForRadiology(patientDetailsSearchRadiologyDto, pageable));
-    }
+
 
     @PostMapping("/generate-test-sample-barcode")
     public ResponseEntity<?> getSampleCollectionBarcode(
@@ -121,4 +115,5 @@ public class PatientTestDetailController extends BadRequestHandler {
         return apiResponseEntityFactory.getResponse(
                 patientTestDetailService.patientTestDetailForEhr(patientTestDetailSearchDto));
     }
+
 }
