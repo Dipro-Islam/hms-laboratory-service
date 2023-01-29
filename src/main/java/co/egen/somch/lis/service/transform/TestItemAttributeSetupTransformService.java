@@ -13,6 +13,8 @@ import org.springframework.data.domain.Pageable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
+import java.util.stream.Collectors;
 
 public class TestItemAttributeSetupTransformService {
     public static TestItemAttributeDto toTestItemAttributeDto(TestItemAttribute testItemAttribute, TestItemAttributeDto testItemAttributeDto) {
@@ -52,11 +54,35 @@ public class TestItemAttributeSetupTransformService {
 
     }
 
+    public static TestItemAttributeDto toTestItemAttributeDto( TestItemAttribute testItemAttribute) {
+        return new TestItemAttributeDto().setId(testItemAttribute.getId())
+                .setTestItemDto(Objects.nonNull(testItemAttribute.getTestItem()) ? new TestItemDto()
+                        .setId(testItemAttribute.getTestItemId()) : null)
+                .setTestItemId(testItemAttribute.getTestItemId())
+                .setTestItemName(testItemAttribute.getTestItemName())
+                .setAttributeSerialNo(testItemAttribute.getAttributeSerialNo())
+                .setAttributeName(testItemAttribute.getAttributeName())
+                .setAttributeGroupSerialNo(testItemAttribute.getAttributeGroupSerialNo())
+                .setTestItemAttributeGroupDto(Objects.nonNull(testItemAttribute.getTestItemAttributeGroupId()) ?
+                        new TestItemAttributeGroupDto().setId(testItemAttribute.getTestItemAttributeGroupId()) : null)
+                .setDefaultValue(testItemAttribute.getDefaultValue())
+                .setResultUnit(testItemAttribute.getResultUnit())
+                .setMeasurementUnit(testItemAttribute.getMeasurementUnit())
+                .setNormalRange(testItemAttribute.getNormalRange())
+                .setShowInd(testItemAttribute.getShowInd())
+                .setGroupInd(testItemAttribute.getGroupInd());
+
+    }
+
     public static List<TestItemAttributeDto> toTestItemDtoList(List<TestItemAttribute> testItemAttributeList, List<TestItemAttributeDto> testItemAttributeDtoList) {
         testItemAttributeList.forEach(testItemAttribute -> {
             testItemAttributeDtoList.add(toTestItemAttributeDto(testItemAttribute, new TestItemAttributeDto()));
         });
         return testItemAttributeDtoList;
+    }
+
+    public static List<TestItemAttributeDto> toTestAttributeDtoList( List<TestItemAttribute> testItemAttributeList) {
+        return testItemAttributeList.parallelStream().map(e -> toTestItemAttributeDto(e)).collect(Collectors.toList());
     }
 
 }
