@@ -3,6 +3,7 @@ package co.egen.somch.lis.service.reportEntryService;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.common.utill.AgeUtil;
 import co.egen.somch.lis.controller.requestDto.ReportEntryDto;
+import co.egen.somch.lis.dto.PatientTestDetailDto;
 import co.egen.somch.lis.dto.ReportEntryDetailDto;
 import co.egen.somch.lis.entity.PatientTestDetail;
 import co.egen.somch.lis.entity.QPatientTest;
@@ -71,7 +72,7 @@ public class ReportEntryService {
     @Transactional
     public ReportEntryDetailDto saveTestReport(ReportEntryDto reportEntryDto) {
 
-        var patientTestDetail = entityValidationService.validatePatientTestDetails(reportEntryDto.getId());
+        var patientTestDetail = entityValidationService.validatePatientTestDetail(reportEntryDto.getId());
         patientTestDetail.setReportText(reportEntryDto.getReportText())
                 .setPreparedBy(StringUtils.isNotBlank(reportEntryDto.getPreparedBy()) ? reportEntryDto.getPreparedBy() : patientTestDetail.getPreparedBy())
                 .setPreparedAt(StringUtils.isNotBlank(reportEntryDto.getPreparedBy()) ? LocalDateTime.now() : patientTestDetail.getPreparedAt())
@@ -138,5 +139,32 @@ public class ReportEntryService {
                 .verifiedBy(reportEntryDetailProjection.getVerifiedBy())
                 .finalizedBy(reportEntryDetailProjection.getFinalizedBy())
                 .build();
+    }
+
+
+    @Transactional
+    public PatientTestDetailDto resultEntryOnPatientTestDetail(PatientTestDetailDto patientTestDetailDto) {
+        var patientTestDetailFromDb = entityValidationService.validatePatientTestDetail(patientTestDetailDto.getId());
+        patientTestDetailFromDb.setReportText(patientTestDetailDto.getReportText());
+
+        if (!StringUtils.isEmpty(patientTestDetailDto.getPreparedBy())) {
+            patientTestDetailFromDb.setPreparedBy(patientTestDetailDto.getPreparedBy());
+            patientTestDetailFromDb.setPreparedByName(patientTestDetailDto.getPreparedByName());
+            patientTestDetailFromDb.setPreparedAt(LocalDateTime.now());
+            patientTestDetailFromDb.setStatus(PathologyStatusEnum.RESULT_ENTRY);
+        }
+        if (!StringUtils.isEmpty(patientTestDetailDto.getVerifiedBy())) {
+            patientTestDetailFromDb.setVerifiedBy(patientTestDetailDto.getVerifiedBy());
+            patientTestDetailFromDb.setVerifiedByName(patientTestDetailDto.getVerifiedByName());
+            patientTestDetailFromDb.setVerifiedAt(LocalDateTime.now());
+            patientTestDetailFromDb.setStatus(PathologyStatusEnum.REPORT_VERIFIED);
+        }
+        if (!StringUtils.isEmpty(patientTestDetailDto.getFinalizedBy())) {
+            patientTestDetailFromDb.setFinalizedBy(patientTestDetailDto.getFinalizedBy());
+            patientTestDetailFromDb.setFinalizedByName(patientTestDetailDto.getFinalizedByName());
+            patientTestDetailFromDb.setFinalizedAt(LocalDateTime.now());
+            patientTestDetailFromDb.setStatus(PathologyStatusEnum.REPORT_FINALIZED);
+        }
+        return PatientTestDetailTransformService.toPatientTestDetailDto(this.patientTestDetailRepository.save(patientTestDetailFromDb));
     }
 }
