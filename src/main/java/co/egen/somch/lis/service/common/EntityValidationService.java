@@ -43,11 +43,11 @@ public class EntityValidationService {
 
     }
 
-    public PatientTestDetail validatePatientTestDetails(String id) {
+    public PatientTestDetail validatePatientTestDetail(String id) {
         Objects.requireNonNull(id);
         return patientTestDetailRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException(String
-                        .format("Patient Test not found with id: [%s]", id)));
+                        .format("Patient Test detail not found with id: [%s]", id)));
     }
 
     public PatientTestResult validatePatientTestResult(String id) {

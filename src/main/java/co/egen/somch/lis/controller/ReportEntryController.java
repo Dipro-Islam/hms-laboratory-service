@@ -3,6 +3,7 @@ package co.egen.somch.lis.controller;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.controller.requestDto.ReportEntryDto;
+import co.egen.somch.lis.dto.PatientTestDetailDto;
 import co.egen.somch.lis.dto.ReportEntryDetailDto;
 import co.egen.somch.lis.service.reportEntryService.ReportEntryService;
 import lombok.RequiredArgsConstructor;
@@ -34,6 +35,17 @@ public class ReportEntryController {
     public ResponseEntity<ApiResponse<ReportEntryDetailDto>> saveReportDetail(@RequestBody ReportEntryDto request) {
         try {
             return responseFactory.getResponse(reportEntryService.saveTestReport(request));
+
+        } catch (Exception e) {
+            log.error("Error in saving Test Result {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
+    }
+
+    @PutMapping("/save-patient-test-detail")
+    public ResponseEntity<ApiResponse<PatientTestDetailDto>> resultEntryOnPatientTestDetail(@RequestBody PatientTestDetailDto patientTestDetailDto) {
+        try {
+            return responseFactory.getResponse(reportEntryService.resultEntryOnPatientTestDetail(patientTestDetailDto));
 
         } catch (Exception e) {
             log.error("Error in saving Test Result {}", e.getMessage());

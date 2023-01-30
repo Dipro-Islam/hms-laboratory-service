@@ -17,161 +17,254 @@ import java.util.Objects;
 
 public class PatientTestDetailTransformService {
 
-    public static PatientTestDetailDto toPatientTestDetailDto(PatientTestDetail patientTestDetail, PatientTestDetailDto patientTestDetailDto) {
-        return patientTestDetailDto.setId(patientTestDetail.getId())
-                .setPatientTestId(patientTestDetail.getPatientTestId())
-                .setInvoiceDetailId(patientTestDetail.getInvoiceDetailId())
-                .setTestItemId(patientTestDetail.getTestItemId())
-                .setTestItemName(patientTestDetail.getTestItemName())
-                .setTestItemCode(patientTestDetail.getTestItemCode())
-                .setTestSampleId(patientTestDetail.getTestSampleId())
-                .setTestSampleName(patientTestDetail.getTestSampleName())
-                .setTestSampleContainerId(patientTestDetail.getTestSampleContainerId())
-                .setAutoApproved(patientTestDetail.getAutoApproved())
-                .setStatus(patientTestDetail.getStatus())
-                .setDepartmentId(patientTestDetail.getDepartmentId())
-                .setDepartmentName(patientTestDetail.getDepartmentName())
-                .setCanceled(patientTestDetail.getCanceled())
-                .setCanceledBy(patientTestDetail.getCanceledBy())
-                .setCanceledByName(patientTestDetail.getCanceledByName())
-                .setCollectedAt(patientTestDetail.getCollectedAt())
-                .setReceivedBy(patientTestDetail.getReceivedBy())
-                .setReceivedByName(patientTestDetail.getReceivedByName())
-                .setReceivedAt(patientTestDetail.getReceivedAt())
-                .setPreparedBy(patientTestDetail.getPreparedBy())
-                .setPreparedByName(patientTestDetail.getPreparedByName())
-                .setPreparedAt(patientTestDetail.getPreparedAt())
-                .setVerifiedBy(patientTestDetail.getVerifiedBy())
-                .setVerifiedByName(patientTestDetail.getVerifiedByName())
-                .setVerifiedAt(patientTestDetail.getVerifiedAt())
-                .setFinalizedBy(patientTestDetail.getFinalizedBy())
-                .setFinalizedByName(patientTestDetail.getFinalizedByName())
-                .setFinalizedAt(patientTestDetail.getFinalizedAt())
-                .setPrintedCount(patientTestDetail.getPrintedCount())
-                .setPrintedBy(patientTestDetail.getPrintedBy())
-                .setPrintedByName(patientTestDetail.getPrintedByName())
-                .setPrintedAt(patientTestDetail.getPrintedAt())
-                .setReportReceivedBy(patientTestDetail.getReportReceivedBy())
-                .setReportReceivedByName(patientTestDetail.getReportReceivedByName())
-                .setReportReceivedAt(patientTestDetail.getReportReceivedAt())
-                .setReportDeliveredBy(patientTestDetail.getReportDeliveredBy())
-                .setReportDeliveredByName(patientTestDetail.getReportDeliveredByName())
-                .setReportNcId(patientTestDetail.getReportNcId())
-                .setComment(patientTestDetail.getComment())
-                .setInterpretation(patientTestDetail.getInterpretation())
-                .setReportDeliveredAt(patientTestDetail.getReportDeliveredAt());
-    }
+  public static PatientTestDetailDto toPatientTestDetailDto(PatientTestDetail patientTestDetail, PatientTestDetailDto patientTestDetailDto) {
+    return patientTestDetailDto.setId(patientTestDetail.getId())
+            .setPatientTestId(patientTestDetail.getPatientTestId())
+            .setInvoiceDetailId(patientTestDetail.getInvoiceDetailId())
+            .setTestItemId(patientTestDetail.getTestItemId())
+            .setTestItemName(patientTestDetail.getTestItemName())
+            .setTestItemCode(patientTestDetail.getTestItemCode())
+            .setTestSampleId(patientTestDetail.getTestSampleId())
+            .setTestSampleName(patientTestDetail.getTestSampleName())
+            .setTestSampleContainerId(patientTestDetail.getTestSampleContainerId())
+            .setAutoApproved(patientTestDetail.getAutoApproved())
+            .setStatus(patientTestDetail.getStatus())
+            .setDepartmentId(patientTestDetail.getDepartmentId())
+            .setDepartmentName(patientTestDetail.getDepartmentName())
+            .setCanceled(patientTestDetail.getCanceled())
+            .setCanceledBy(patientTestDetail.getCanceledBy())
+            .setCanceledByName(patientTestDetail.getCanceledByName())
+            .setCollectedAt(patientTestDetail.getCollectedAt())
+            .setReceivedBy(patientTestDetail.getReceivedBy())
+            .setReceivedByName(patientTestDetail.getReceivedByName())
+            .setReceivedAt(patientTestDetail.getReceivedAt())
+            .setPreparedBy(patientTestDetail.getPreparedBy())
+            .setPreparedByName(patientTestDetail.getPreparedByName())
+            .setPreparedAt(patientTestDetail.getPreparedAt())
+            .setVerifiedBy(patientTestDetail.getVerifiedBy())
+            .setVerifiedByName(patientTestDetail.getVerifiedByName())
+            .setVerifiedAt(patientTestDetail.getVerifiedAt())
+            .setFinalizedBy(patientTestDetail.getFinalizedBy())
+            .setFinalizedByName(patientTestDetail.getFinalizedByName())
+            .setFinalizedAt(patientTestDetail.getFinalizedAt())
+            .setPrintedCount(patientTestDetail.getPrintedCount())
+            .setPrintedBy(patientTestDetail.getPrintedBy())
+            .setPrintedByName(patientTestDetail.getPrintedByName())
+            .setPrintedAt(patientTestDetail.getPrintedAt())
+            .setReportReceivedBy(patientTestDetail.getReportReceivedBy())
+            .setReportReceivedByName(patientTestDetail.getReportReceivedByName())
+            .setReportReceivedAt(patientTestDetail.getReportReceivedAt())
+            .setReportDeliveredBy(patientTestDetail.getReportDeliveredBy())
+            .setReportDeliveredByName(patientTestDetail.getReportDeliveredByName())
+            .setReportNcId(patientTestDetail.getReportNcId())
+            .setComment(patientTestDetail.getComment())
+            .setInterpretation(patientTestDetail.getInterpretation())
+            .setReportDeliveredAt(patientTestDetail.getReportDeliveredAt());
+  }
 
-    public static PatientTestDetail toPatientTestDetail(PatientTestDetailDto patientTestDetailDto, PatientTestDetail patientTestDetail) {
-        return patientTestDetail.setId(patientTestDetailDto.getId())
-                .setPatientTestId(patientTestDetailDto.getPatientTestId())
-                .setInvoiceDetailId(patientTestDetailDto.getInvoiceDetailId())
-                .setTestItemId(patientTestDetailDto.getTestItemId())
-                .setTestItemName(patientTestDetailDto.getTestItemName())
-                .setTestItemCode(patientTestDetailDto.getTestItemCode())
-                .setTestSampleId(patientTestDetailDto.getTestSampleId())
-                .setTestSampleName(patientTestDetailDto.getTestSampleName())
-                .setTestSampleContainerId(patientTestDetailDto.getTestSampleContainerId())
-                .setAutoApproved(patientTestDetailDto.getAutoApproved())
-                .setStatus(patientTestDetailDto.getStatus())
-                .setDepartmentId(patientTestDetailDto.getDepartmentId())
-                .setDepartmentName(patientTestDetailDto.getDepartmentName())
-                .setCanceled(patientTestDetailDto.getCanceled())
-                .setCanceledBy(patientTestDetailDto.getCanceledBy())
-                .setCanceledByName(patientTestDetailDto.getCanceledByName())
-                .setCollectedAt(patientTestDetailDto.getCollectedAt())
-                .setReceivedBy(patientTestDetailDto.getReceivedBy())
-                .setReceivedByName(patientTestDetailDto.getReceivedByName())
-                .setReceivedAt(patientTestDetailDto.getReceivedAt())
-                .setPreparedBy(patientTestDetailDto.getPreparedBy())
-                .setPreparedByName(patientTestDetailDto.getPreparedByName())
-                .setPreparedAt(patientTestDetailDto.getPreparedAt())
-                .setVerifiedBy(patientTestDetailDto.getVerifiedBy())
-                .setVerifiedByName(patientTestDetailDto.getVerifiedByName())
-                .setVerifiedAt(patientTestDetailDto.getVerifiedAt())
-                .setFinalizedBy(patientTestDetailDto.getFinalizedBy())
-                .setFinalizedByName(patientTestDetailDto.getFinalizedByName())
-                .setFinalizedAt(patientTestDetailDto.getFinalizedAt())
-                .setPrintedCount(patientTestDetailDto.getPrintedCount())
-                .setPrintedBy(patientTestDetailDto.getPrintedBy())
-                .setPrintedByName(patientTestDetailDto.getPrintedByName())
-                .setPrintedAt(patientTestDetailDto.getPrintedAt())
-                .setReportNcId(patientTestDetailDto.getReportNcId())
-                .setComment(patientTestDetailDto.getComment())
-                .setReportReceivedBy(patientTestDetailDto.getReportReceivedBy())
-                .setReportReceivedByName(patientTestDetailDto.getReportReceivedByName())
-                .setReportReceivedAt(patientTestDetailDto.getReportReceivedAt())
-                .setReportDeliveredBy(patientTestDetailDto.getReportDeliveredBy())
-                .setReportDeliveredByName(patientTestDetailDto.getReportDeliveredByName())
-                .setReportDeliveredAt(patientTestDetailDto.getReportDeliveredAt());
-    }
+  public static PatientTestDetail toPatientTestDetail(PatientTestDetailDto patientTestDetailDto, PatientTestDetail patientTestDetail) {
+    return patientTestDetail.setId(patientTestDetailDto.getId())
+            .setPatientTestId(patientTestDetailDto.getPatientTestId())
+            .setInvoiceDetailId(patientTestDetailDto.getInvoiceDetailId())
+            .setTestItemId(patientTestDetailDto.getTestItemId())
+            .setTestItemName(patientTestDetailDto.getTestItemName())
+            .setTestItemCode(patientTestDetailDto.getTestItemCode())
+            .setTestSampleId(patientTestDetailDto.getTestSampleId())
+            .setTestSampleName(patientTestDetailDto.getTestSampleName())
+            .setTestSampleContainerId(patientTestDetailDto.getTestSampleContainerId())
+            .setAutoApproved(patientTestDetailDto.getAutoApproved())
+            .setStatus(patientTestDetailDto.getStatus())
+            .setDepartmentId(patientTestDetailDto.getDepartmentId())
+            .setDepartmentName(patientTestDetailDto.getDepartmentName())
+            .setCanceled(patientTestDetailDto.getCanceled())
+            .setCanceledBy(patientTestDetailDto.getCanceledBy())
+            .setCanceledByName(patientTestDetailDto.getCanceledByName())
+            .setCollectedAt(patientTestDetailDto.getCollectedAt())
+            .setReceivedBy(patientTestDetailDto.getReceivedBy())
+            .setReceivedByName(patientTestDetailDto.getReceivedByName())
+            .setReceivedAt(patientTestDetailDto.getReceivedAt())
+            .setPreparedBy(patientTestDetailDto.getPreparedBy())
+            .setPreparedByName(patientTestDetailDto.getPreparedByName())
+            .setPreparedAt(patientTestDetailDto.getPreparedAt())
+            .setVerifiedBy(patientTestDetailDto.getVerifiedBy())
+            .setVerifiedByName(patientTestDetailDto.getVerifiedByName())
+            .setVerifiedAt(patientTestDetailDto.getVerifiedAt())
+            .setFinalizedBy(patientTestDetailDto.getFinalizedBy())
+            .setFinalizedByName(patientTestDetailDto.getFinalizedByName())
+            .setFinalizedAt(patientTestDetailDto.getFinalizedAt())
+            .setPrintedCount(patientTestDetailDto.getPrintedCount())
+            .setPrintedBy(patientTestDetailDto.getPrintedBy())
+            .setPrintedByName(patientTestDetailDto.getPrintedByName())
+            .setPrintedAt(patientTestDetailDto.getPrintedAt())
+            .setReportNcId(patientTestDetailDto.getReportNcId())
+            .setComment(patientTestDetailDto.getComment())
+            .setReportReceivedBy(patientTestDetailDto.getReportReceivedBy())
+            .setReportReceivedByName(patientTestDetailDto.getReportReceivedByName())
+            .setReportReceivedAt(patientTestDetailDto.getReportReceivedAt())
+            .setReportDeliveredBy(patientTestDetailDto.getReportDeliveredBy())
+            .setReportDeliveredByName(patientTestDetailDto.getReportDeliveredByName())
+            .setReportDeliveredAt(patientTestDetailDto.getReportDeliveredAt());
+  }
 
-    public static ReportEntryDetailDto toReportEntryDetailDto(PatientTestDetail entity, ReportEntryDetailDto dto) {
-        return dto.setId(entity.getId())
-                .setDepartmentName(entity.getTestItem().getDepartmentName())
-                .setTestItemId(entity.getTestItemId())
-                .setItemName(entity.getTestItem().getName())
-                .setPatientNcId(entity.getPatientTest().getPatientNcId())
-                .setPatientName(entity.getPatientTest().getPatientName())
-                .setGenderName(entity.getPatientTest().getGenderName())
-                .setPatientAge(null != entity.getPatientTest().getDob() ? AgeUtil.getAge(entity.getPatientTest().getDob(), LocalDate.now(), AgeUtil.AGE_SHORT_FORMATTER) : "")
-                .setPrescriptionNcId(entity.getPatientTest().getPrescriptionNcId())
-                .setAdmissionNcId(entity.getPatientTest().getAdmissionNcId())
-                .setBarcodeNcId(entity.getSampleCollection().getBarcodeUid())
-                .setReportText(entity.getReportText())
-                .setStatus(entity.getStatus())
-                .setPreparedBy(entity.getPreparedBy())
-                .setVerifiedBy(entity.getVerifiedBy())
-                .setFinalizedBy(entity.getFinalizedBy());
-    }
-
-
-    public static List<PatientTestDetailDto> toPatientTestDetailDtoList(List<PatientTestDetail> patientTestDetails, List<PatientTestDetailDto> patientTestDetailDtoList) {
-        patientTestDetails.forEach(patientTestDetail -> patientTestDetailDtoList.add(toPatientTestDetailDto(patientTestDetail, new PatientTestDetailDto())));
-        return patientTestDetailDtoList;
-    }
-
-    public static Page<PatientTestDetailDto> toPatientTestDetailDtoPage(Page<PatientTestDetail> patientTestDetailPage, Pageable pageable) {
-        List<PatientTestDetailDto> patientTestDetailDtoList = new ArrayList<>();
-        return new PageImpl<>(toPatientTestDetailDtoList(patientTestDetailPage.getContent(), patientTestDetailDtoList), pageable, patientTestDetailPage.getTotalElements());
-    }
+  public static ReportEntryDetailDto toReportEntryDetailDto(PatientTestDetail entity, ReportEntryDetailDto dto) {
+    return dto.setId(entity.getId())
+            .setDepartmentName(entity.getTestItem().getDepartmentName())
+            .setTestItemId(entity.getTestItemId())
+            .setItemName(entity.getTestItem().getName())
+            .setPatientNcId(entity.getPatientTest().getPatientNcId())
+            .setPatientName(entity.getPatientTest().getPatientName())
+            .setGenderName(entity.getPatientTest().getGenderName())
+            .setPatientAge(null != entity.getPatientTest().getDob() ? AgeUtil.getAge(entity.getPatientTest().getDob(), LocalDate.now(), AgeUtil.AGE_SHORT_FORMATTER) : "")
+            .setPrescriptionNcId(entity.getPatientTest().getPrescriptionNcId())
+            .setAdmissionNcId(entity.getPatientTest().getAdmissionNcId())
+            .setBarcodeNcId(entity.getSampleCollection().getBarcodeUid())
+            .setReportText(entity.getReportText())
+            .setStatus(entity.getStatus())
+            .setPreparedBy(entity.getPreparedBy())
+            .setVerifiedBy(entity.getVerifiedBy())
+            .setFinalizedBy(entity.getFinalizedBy());
+  }
 
 
-    public static PatientTestDetailDto patientTestDetailDto(PatientTestDetail patientTestDetail) {
-        PatientTestDetailDto patientTestDetailDto = new PatientTestDetailDto();
+  public static List<PatientTestDetailDto> toPatientTestDetailDtoList(List<PatientTestDetail> patientTestDetails, List<PatientTestDetailDto> patientTestDetailDtoList) {
+    patientTestDetails.forEach(patientTestDetail -> patientTestDetailDtoList.add(toPatientTestDetailDto(patientTestDetail, new PatientTestDetailDto())));
+    return patientTestDetailDtoList;
+  }
 
-        patientTestDetailDto.setPatientTestDto(Objects.nonNull(patientTestDetail.getPatientTest()) ? new PatientTestDto()
-                .setId(patientTestDetail.getPatientTest().getId())
-                .setPatientName(patientTestDetail.getPatientTest().getPatientName())
-                .setPatientNcId(patientTestDetail.getPatientTest().getPatientNcId())
-                .setPrescriptionNcId(patientTestDetail.getPrescriptionNcId())
-                .setInvoiceNcId(patientTestDetail.getPatientTest().getInvoiceNcId())
-                .setPrescriptionNcId(patientTestDetail.getPatientTest().getPrescriptionNcId()) : null);
+  public static Page<PatientTestDetailDto> toPatientTestDetailDtoPage(Page<PatientTestDetail> patientTestDetailPage, Pageable pageable) {
+    List<PatientTestDetailDto> patientTestDetailDtoList = new ArrayList<>();
+    return new PageImpl<>(toPatientTestDetailDtoList(patientTestDetailPage.getContent(), patientTestDetailDtoList), pageable, patientTestDetailPage.getTotalElements());
+  }
 
-        patientTestDetailDto.setTestItemName(patientTestDetail.getTestItemName());
-        patientTestDetailDto.setId(patientTestDetail.getId());
-        patientTestDetailDto.setStatus(patientTestDetail.getStatus());
-        patientTestDetailDto.setReportDeliveredAt(patientTestDetail.getReportDeliveredAt());
-        patientTestDetailDto.setFinalizedAt(patientTestDetail.getFinalizedAt());
-        patientTestDetailDto.setCollectedByName(patientTestDetail.getCollectedByName());
-        patientTestDetailDto.setCollectedAt(patientTestDetail.getCollectedAt());
-        patientTestDetailDto.setVerifiedByName(patientTestDetail.getVerifiedByName());
-        patientTestDetailDto.setVerifiedAt(patientTestDetail.getVerifiedAt());
-        patientTestDetailDto.setFinalizedBy(patientTestDetail.getFinalizedBy());
-        patientTestDetailDto.setFinalizedByName(patientTestDetail.getFinalizedByName());
-        patientTestDetailDto.setDepartmentId(patientTestDetail.getDepartmentId());
-        patientTestDetailDto.setDepartmentName(patientTestDetail.getDepartmentName());
-        patientTestDetailDto.setUrgentFlag(patientTestDetail.getUrgentFlag());
-        patientTestDetailDto.setInterpretation(patientTestDetail.getInterpretation());
-        patientTestDetailDto.setComment(patientTestDetail.getComment());
-        patientTestDetailDto.setUrgentFlag(patientTestDetail.getUrgentFlag());
-        patientTestDetailDto.setInterpretation(patientTestDetail.getInterpretation());
-        patientTestDetailDto.setComment(patientTestDetail.getComment());
-        patientTestDetailDto.setCanceled(patientTestDetail.getCanceled());
-        patientTestDetailDto.setReportNcId(patientTestDetail.getReportNcId());
 
-        return patientTestDetailDto;
+  public static PatientTestDetailDto patientTestDetailDto(PatientTestDetail patientTestDetail) {
+    PatientTestDetailDto patientTestDetailDto = new PatientTestDetailDto();
 
-    }
+    patientTestDetailDto.setPatientTestDto(Objects.nonNull(patientTestDetail.getPatientTest()) ? new PatientTestDto()
+            .setId(patientTestDetail.getPatientTest().getId())
+            .setPatientName(patientTestDetail.getPatientTest().getPatientName())
+            .setPatientNcId(patientTestDetail.getPatientTest().getPatientNcId())
+            .setPrescriptionNcId(patientTestDetail.getPrescriptionNcId())
+            .setInvoiceNcId(patientTestDetail.getPatientTest().getInvoiceNcId())
+            .setPrescriptionNcId(patientTestDetail.getPatientTest().getPrescriptionNcId()) : null);
+
+    patientTestDetailDto.setTestItemName(patientTestDetail.getTestItemName());
+    patientTestDetailDto.setId(patientTestDetail.getId());
+    patientTestDetailDto.setStatus(patientTestDetail.getStatus());
+    patientTestDetailDto.setReportDeliveredAt(patientTestDetail.getReportDeliveredAt());
+    patientTestDetailDto.setFinalizedAt(patientTestDetail.getFinalizedAt());
+    patientTestDetailDto.setCollectedByName(patientTestDetail.getCollectedByName());
+    patientTestDetailDto.setCollectedAt(patientTestDetail.getCollectedAt());
+    patientTestDetailDto.setVerifiedByName(patientTestDetail.getVerifiedByName());
+    patientTestDetailDto.setVerifiedAt(patientTestDetail.getVerifiedAt());
+    patientTestDetailDto.setFinalizedBy(patientTestDetail.getFinalizedBy());
+    patientTestDetailDto.setFinalizedByName(patientTestDetail.getFinalizedByName());
+    patientTestDetailDto.setDepartmentId(patientTestDetail.getDepartmentId());
+    patientTestDetailDto.setDepartmentName(patientTestDetail.getDepartmentName());
+    patientTestDetailDto.setUrgentFlag(patientTestDetail.getUrgentFlag());
+    patientTestDetailDto.setInterpretation(patientTestDetail.getInterpretation());
+    patientTestDetailDto.setComment(patientTestDetail.getComment());
+    patientTestDetailDto.setUrgentFlag(patientTestDetail.getUrgentFlag());
+    patientTestDetailDto.setInterpretation(patientTestDetail.getInterpretation());
+    patientTestDetailDto.setComment(patientTestDetail.getComment());
+    patientTestDetailDto.setCanceled(patientTestDetail.getCanceled());
+    patientTestDetailDto.setReportNcId(patientTestDetail.getReportNcId());
+
+    return patientTestDetailDto;
+
+  }
+
+
+  public static PatientTestDetail toPatientTestDetail(PatientTestDetailDto patientTestDetailDto) {
+    return new PatientTestDetail().setId(patientTestDetailDto.getId())
+            .setPatientTestId(patientTestDetailDto.getPatientTestId())
+            .setInvoiceDetailId(patientTestDetailDto.getInvoiceDetailId())
+            .setTestItemId(patientTestDetailDto.getTestItemId())
+            .setTestItemName(patientTestDetailDto.getTestItemName())
+            .setTestItemCode(patientTestDetailDto.getTestItemCode())
+            .setTestSampleId(patientTestDetailDto.getTestSampleId())
+            .setTestSampleName(patientTestDetailDto.getTestSampleName())
+            .setTestSampleContainerId(patientTestDetailDto.getTestSampleContainerId())
+            .setAutoApproved(patientTestDetailDto.getAutoApproved())
+            .setStatus(patientTestDetailDto.getStatus())
+            .setDepartmentId(patientTestDetailDto.getDepartmentId())
+            .setDepartmentName(patientTestDetailDto.getDepartmentName())
+            .setCanceled(patientTestDetailDto.getCanceled())
+            .setCanceledBy(patientTestDetailDto.getCanceledBy())
+            .setCanceledByName(patientTestDetailDto.getCanceledByName())
+            .setCollectedAt(patientTestDetailDto.getCollectedAt())
+            .setReceivedBy(patientTestDetailDto.getReceivedBy())
+            .setReceivedByName(patientTestDetailDto.getReceivedByName())
+            .setReceivedAt(patientTestDetailDto.getReceivedAt())
+            .setPreparedBy(patientTestDetailDto.getPreparedBy())
+            .setPreparedByName(patientTestDetailDto.getPreparedByName())
+            .setPreparedAt(patientTestDetailDto.getPreparedAt())
+            .setVerifiedBy(patientTestDetailDto.getVerifiedBy())
+            .setVerifiedByName(patientTestDetailDto.getVerifiedByName())
+            .setVerifiedAt(patientTestDetailDto.getVerifiedAt())
+            .setFinalizedBy(patientTestDetailDto.getFinalizedBy())
+            .setFinalizedByName(patientTestDetailDto.getFinalizedByName())
+            .setFinalizedAt(patientTestDetailDto.getFinalizedAt())
+            .setPrintedCount(patientTestDetailDto.getPrintedCount())
+            .setPrintedBy(patientTestDetailDto.getPrintedBy())
+            .setPrintedByName(patientTestDetailDto.getPrintedByName())
+            .setPrintedAt(patientTestDetailDto.getPrintedAt())
+            .setReportNcId(patientTestDetailDto.getReportNcId())
+            .setComment(patientTestDetailDto.getComment())
+            .setReportReceivedBy(patientTestDetailDto.getReportReceivedBy())
+            .setReportReceivedByName(patientTestDetailDto.getReportReceivedByName())
+            .setReportReceivedAt(patientTestDetailDto.getReportReceivedAt())
+            .setReportDeliveredBy(patientTestDetailDto.getReportDeliveredBy())
+            .setReportDeliveredByName(patientTestDetailDto.getReportDeliveredByName())
+            .setReportDeliveredAt(patientTestDetailDto.getReportDeliveredAt());
+  }
+
+
+  public static PatientTestDetailDto toPatientTestDetailDto(PatientTestDetail patientTestDetail) {
+    return new PatientTestDetailDto()
+            .setId(patientTestDetail.getId())
+            .setPatientTestId(patientTestDetail.getPatientTestId())
+            .setInvoiceDetailId(patientTestDetail.getInvoiceDetailId())
+            .setTestItemId(patientTestDetail.getTestItemId())
+            .setTestItemName(patientTestDetail.getTestItemName())
+            .setTestItemCode(patientTestDetail.getTestItemCode())
+            .setTestSampleId(patientTestDetail.getTestSampleId())
+            .setTestSampleName(patientTestDetail.getTestSampleName())
+            .setTestSampleContainerId(patientTestDetail.getTestSampleContainerId())
+            .setAutoApproved(patientTestDetail.getAutoApproved())
+            .setStatus(patientTestDetail.getStatus())
+            .setDepartmentId(patientTestDetail.getDepartmentId())
+            .setDepartmentName(patientTestDetail.getDepartmentName())
+            .setCanceled(patientTestDetail.getCanceled())
+            .setCanceledBy(patientTestDetail.getCanceledBy())
+            .setCanceledByName(patientTestDetail.getCanceledByName())
+            .setCollectedAt(patientTestDetail.getCollectedAt())
+            .setReceivedBy(patientTestDetail.getReceivedBy())
+            .setReceivedByName(patientTestDetail.getReceivedByName())
+            .setReceivedAt(patientTestDetail.getReceivedAt())
+            .setPreparedBy(patientTestDetail.getPreparedBy())
+            .setPreparedByName(patientTestDetail.getPreparedByName())
+            .setPreparedAt(patientTestDetail.getPreparedAt())
+            .setVerifiedBy(patientTestDetail.getVerifiedBy())
+            .setVerifiedByName(patientTestDetail.getVerifiedByName())
+            .setVerifiedAt(patientTestDetail.getVerifiedAt())
+            .setFinalizedBy(patientTestDetail.getFinalizedBy())
+            .setFinalizedByName(patientTestDetail.getFinalizedByName())
+            .setFinalizedAt(patientTestDetail.getFinalizedAt())
+            .setPrintedCount(patientTestDetail.getPrintedCount())
+            .setPrintedBy(patientTestDetail.getPrintedBy())
+            .setPrintedByName(patientTestDetail.getPrintedByName())
+            .setPrintedAt(patientTestDetail.getPrintedAt())
+            .setReportReceivedBy(patientTestDetail.getReportReceivedBy())
+            .setReportReceivedByName(patientTestDetail.getReportReceivedByName())
+            .setReportReceivedAt(patientTestDetail.getReportReceivedAt())
+            .setReportDeliveredBy(patientTestDetail.getReportDeliveredBy())
+            .setReportDeliveredByName(patientTestDetail.getReportDeliveredByName())
+            .setReportNcId(patientTestDetail.getReportNcId())
+            .setComment(patientTestDetail.getComment())
+            .setInterpretation(patientTestDetail.getInterpretation())
+            .setReportDeliveredAt(patientTestDetail.getReportDeliveredAt());
+  }
+
 
 }

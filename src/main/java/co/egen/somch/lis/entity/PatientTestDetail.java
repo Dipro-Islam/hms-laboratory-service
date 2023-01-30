@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
+import org.hibernate.annotations.Type;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.*;
@@ -172,6 +173,7 @@ public class PatientTestDetail extends Auditable {
 
     @Column(name = "report_text")
     @Lob
+    @Type(type = "org.hibernate.type.TextType")
     private String reportText;
 
     @Column(name = "prescription_id")
