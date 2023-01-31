@@ -479,18 +479,38 @@ public class PatientTestResultService {
           .orElseThrow(() -> new NotFoundException("Patient Test Result", "",
             patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().get(0))).getPatientTestDetail();
     }
-    patientTestDetail.setVerifiedBy(patientTestResultEntrySaveDto.getVerifiedBy());
-    patientTestDetail.setFinalizedBy(patientTestResultEntrySaveDto.getFinalizedBy());
-    patientTestDetail.setPreparedBy(patientTestResultEntrySaveDto.getPreparedBy());
-    patientTestDetail.setInterpretation(patientTestResultEntrySaveDto.getInterpretation());
-    patientTestDetail.setComment(patientTestResultEntrySaveDto.getComments());
-    patientTestDetail.setStatus(PathologyStatusEnum.RESULT_ENTRY);
-    if (null != patientTestResultEntrySaveDto.getFinalizedBy())
-      patientTestDetail.setFinalizedAt(LocalDateTime.now());
-    if (null != patientTestResultEntrySaveDto.getPreparedBy())
+
+    if (!StringUtils.isEmpty(patientTestResultEntrySaveDto.getPreparedBy())) {
+      patientTestDetail.setPreparedBy(patientTestResultEntrySaveDto.getPreparedBy());
+      patientTestDetail.setPreparedByName(patientTestResultEntrySaveDto.getPreparedByName());
       patientTestDetail.setPreparedAt(LocalDateTime.now());
-    if (null != patientTestResultEntrySaveDto.getVerifiedBy())
+      patientTestDetail.setStatus(PathologyStatusEnum.RESULT_ENTRY);
+    }
+    if (!StringUtils.isEmpty(patientTestResultEntrySaveDto.getVerifiedBy())) {
+      patientTestDetail.setVerifiedBy(patientTestResultEntrySaveDto.getVerifiedBy());
+      patientTestDetail.setVerifiedByName(patientTestResultEntrySaveDto.getVerifiedByName());
       patientTestDetail.setVerifiedAt(LocalDateTime.now());
+      patientTestDetail.setStatus(PathologyStatusEnum.REPORT_VERIFIED);
+    }
+    if (!StringUtils.isEmpty(patientTestResultEntrySaveDto.getFinalizedBy())) {
+      patientTestDetail.setFinalizedBy(patientTestResultEntrySaveDto.getFinalizedBy());
+      patientTestDetail.setFinalizedByName(patientTestResultEntrySaveDto.getFinalizedByName());
+      patientTestDetail.setFinalizedAt(LocalDateTime.now());
+      patientTestDetail.setStatus(PathologyStatusEnum.REPORT_FINALIZED);
+    }
+
+//    patientTestDetail.setVerifiedBy(patientTestResultEntrySaveDto.getVerifiedBy());
+//    patientTestDetail.setFinalizedBy(patientTestResultEntrySaveDto.getFinalizedBy());
+//    patientTestDetail.setPreparedBy(patientTestResultEntrySaveDto.getPreparedBy());
+//    patientTestDetail.setInterpretation(patientTestResultEntrySaveDto.getInterpretation());
+//    patientTestDetail.setComment(patientTestResultEntrySaveDto.getComments());
+//    patientTestDetail.setStatus(PathologyStatusEnum.RESULT_ENTRY);
+//    if (null != patientTestResultEntrySaveDto.getFinalizedBy())
+//      patientTestDetail.setFinalizedAt(LocalDateTime.now());
+//    if (null != patientTestResultEntrySaveDto.getPreparedBy())
+//      patientTestDetail.setPreparedAt(LocalDateTime.now());
+//    if (null != patientTestResultEntrySaveDto.getVerifiedBy())
+//      patientTestDetail.setVerifiedAt(LocalDateTime.now());
     patientTestDetail = patientTestDetailRepository.save(patientTestDetail);
     return true;
   }

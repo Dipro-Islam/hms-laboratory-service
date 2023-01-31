@@ -16,10 +16,13 @@ import java.util.List;
 public class PatientTestResultEntrySaveDto {
     private List<PatientTestResultEntryItemDto> patientTestResultEntryItemDtoList;
     private String verifiedBy;
+    private String verifiedByName;
     private String finalizedBy;
+    private String finalizedByName;
     private String testMethod;
     private String comments;
     private String interpretation;
     private String preparedBy;
+    private String preparedByName;
     private String patientTestDetailId;
 }
