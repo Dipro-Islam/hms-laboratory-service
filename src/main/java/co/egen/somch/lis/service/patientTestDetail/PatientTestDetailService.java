@@ -357,7 +357,7 @@ public class PatientTestDetailService {
         patientTestDetail.setPrintedAt(LocalDateTime.now());
 //        patientTestDetail.setPrintedBy()
         patientTestDetail.setPrintedCount(null != patientTestDetail.getPrintedCount() ? patientTestDetail.getPrintedCount() + 1 : 1);
-        patientTestDetail.setStatus(PathologyStatusEnum.REPORT_PRINTED);
+//        patientTestDetail.setStatus(PathologyStatusEnum.REPORT_PRINTED);
         patientTestDetailRepository.save(patientTestDetail);
 
         return true;
