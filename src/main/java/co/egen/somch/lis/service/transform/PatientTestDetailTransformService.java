@@ -121,8 +121,11 @@ public class PatientTestDetailTransformService {
             .setReportText(entity.getReportText())
             .setStatus(entity.getStatus())
             .setPreparedBy(entity.getPreparedBy())
+            .setPreparedByName(entity.getPreparedByName())
             .setVerifiedBy(entity.getVerifiedBy())
-            .setFinalizedBy(entity.getFinalizedBy());
+            .setVerifiedByName(entity.getVerifiedByName())
+            .setFinalizedBy(entity.getFinalizedBy())
+            .setFinalizedByName(entity.getFinalizedByName());
   }
 
 
