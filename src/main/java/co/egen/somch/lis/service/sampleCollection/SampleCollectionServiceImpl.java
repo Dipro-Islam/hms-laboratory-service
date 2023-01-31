@@ -269,7 +269,14 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
     if (StringUtils.isBlank(barcode)) {
       throw new IllegalArgumentException("Barcode should not be empty");
     }
-    SampleCollection sampleCollection = sampleCollectionRepository.findByBarcodeUid(barcode);
+    final JPAQuery<SampleCollection> query = new JPAQuery<>(entityManager);
+    final QSampleCollection qSampleCollection = QSampleCollection.sampleCollection;
+
+    SampleCollection sampleCollection = query
+            .from(qSampleCollection)
+            .where(qSampleCollection.barcodeUid.eq(barcode))
+            .fetchFirst();
+
     if (Objects.nonNull(sampleCollection)) {
       List<PatientTestDetail> patientTestDetails = patientTestDetailRepository.findBySampleCollectionId(sampleCollection.getId());
 
