@@ -40,8 +40,10 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Collectors;
 
@@ -130,9 +132,8 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
     }
 
     var sampleCollectionList = SampleCollectionTransformService.toSampleCollectionList(patientTestDetailProjections);
-    var sampleCollectionDistinctList = sampleCollectionList.stream().filter(
-        Utils.distinctByKeys(SampleCollection::getDepartmentId, SampleCollection::getTestSampleId, SampleCollection::getTestSampleContainerId))
-      .collect(Collectors.toList());
+    var sampleCollectionDistinctList = getUniqueSampleCollectionWithDepartmentAndSampleAndSampleContainer(sampleCollectionList);
+
     List<SampleCollection> sampleCollectionListTemp = new ArrayList<>();
     for (SampleCollection sampleCollection1 : sampleCollectionDistinctList) {
       QSampleCollection qSampleCollection = QSampleCollection.sampleCollection;
@@ -157,31 +158,36 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
         sampleCollectionListTemp.add(sampleCollectionRepository.save(sampleCollection1));
       }
     }
-    List<String> patientTestDetailIdList = patientTestDetailProjections.parallelStream()
+    List<String> patientTestDetailIdList = patientTestDetailProjections.stream()
       .map(PatientTestDetailProjection::getPatientTestDetailId).collect(Collectors.toList());
     final JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);
     final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
+
     List<PatientTestDetail> patientTestDetails = query.from(qPatientTestDetail)
       .where(qPatientTestDetail.id.in(patientTestDetailIdList))
       .fetch();
 
     for (int i = 0; i < patientTestDetails.size(); i++) {
       if (Objects.equals(patientTestDetails.get(i).getStatus(), PathologyStatusEnum.PENDING)) {
-        for (int j = 0; j < sampleCollectionListTemp.size(); j++) {
-          if (patientTestDetailProjections.get(i).getTestItemDepartmentId().equalsIgnoreCase(sampleCollectionListTemp.get(j).getDepartmentId())
-            && patientTestDetailProjections.get(i).getTestItemTestSampleId().equalsIgnoreCase(sampleCollectionListTemp.get(j).getTestSample().getId())
-            && patientTestDetailProjections.get(i).getTestItemSampleContainerId().equalsIgnoreCase(sampleCollectionListTemp.get(j).getTestSampleContainer().getId())) {
-            patientTestDetails.get(i).setSampleCollection(new SampleCollection().setId(sampleCollectionListTemp.get(j).getId()));
-            patientTestDetails.get(i).setStatus(PathologyStatusEnum.SAMPLE_COLLECTION);
-            patientTestDetails.get(i).setTestSample(new TestSample().setId(patientTestDetailProjections.get(i).getTestItemTestSampleId()));
-            patientTestDetails.get(i).setTestSampleContainer(new TestSampleContainer().setId(patientTestDetailProjections.get(i).getTestItemSampleContainerId()));
-            patientTestDetails.get(i).setCollectedAt(LocalDateTime.now());
-            patientTestDetails.get(i).setCollectedBy(currentEmployeeProvider.getCurrentEmployee().getId());
-            patientTestDetails.get(i).setCanceled(false);
-            if (Objects.nonNull(patientTestDetails.get(i).getCollectedCount())) {
-              patientTestDetails.get(i).setCollectedCount(patientTestDetails.get(i).getCollectedCount() + 1);
-            } else {
-              patientTestDetails.get(i).setCollectedCount(1);
+        for(int k = 0; k< patientTestDetailProjections.size(); k++) {
+          if(patientTestDetails.get(i).getId().equalsIgnoreCase(patientTestDetailProjections.get(k).getPatientTestDetailId())) {
+            for (int j = 0; j < sampleCollectionListTemp.size(); j++) {
+              if (patientTestDetailProjections.get(k).getTestItemDepartmentId().equalsIgnoreCase(sampleCollectionListTemp.get(j).getDepartmentId())
+                      && patientTestDetailProjections.get(k).getTestItemTestSampleId().equalsIgnoreCase(sampleCollectionListTemp.get(j).getTestSample().getId())
+                      && patientTestDetailProjections.get(k).getTestItemSampleContainerId().equalsIgnoreCase(sampleCollectionListTemp.get(j).getTestSampleContainer().getId())) {
+                patientTestDetails.get(i).setSampleCollection(new SampleCollection().setId(sampleCollectionListTemp.get(j).getId()));
+                patientTestDetails.get(i).setStatus(PathologyStatusEnum.SAMPLE_COLLECTION);
+                patientTestDetails.get(i).setTestSample(new TestSample().setId(patientTestDetailProjections.get(k).getTestItemTestSampleId()));
+                patientTestDetails.get(i).setTestSampleContainer(new TestSampleContainer().setId(patientTestDetailProjections.get(k).getTestItemSampleContainerId()));
+                patientTestDetails.get(i).setCollectedAt(LocalDateTime.now());
+                patientTestDetails.get(i).setCollectedBy(currentEmployeeProvider.getCurrentEmployee().getId());
+                patientTestDetails.get(i).setCanceled(false);
+                if (Objects.nonNull(patientTestDetails.get(i).getCollectedCount())) {
+                  patientTestDetails.get(i).setCollectedCount(patientTestDetails.get(i).getCollectedCount() + 1);
+                } else {
+                  patientTestDetails.get(i).setCollectedCount(1);
+                }
+              }
             }
           }
         }
@@ -366,6 +372,20 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
         .orderBy(qSampleCollection.id.desc())
         .fetchFirst();
     }
+  }
+
+  public List<SampleCollection> getUniqueSampleCollectionWithDepartmentAndSampleAndSampleContainer(List<SampleCollection> sampleCollectionList){
+    final Map<List<?>, Boolean> chm = new ConcurrentHashMap<>();
+    return sampleCollectionList.stream()
+            .filter(e-> predicate(e, chm))
+            .collect(Collectors.toList());
+  }
+
+  private static boolean predicate(SampleCollection sampleCollection, Map<List<?>, Boolean> chm) {
+    if(null==sampleCollection.getDepartmentId() && null==sampleCollection.getTestSample().getId() && null==sampleCollection.getTestSampleContainer().getId()) {
+      throw new NotFoundException("DepartmentId, testSampleId and testSampleContainerId must not be empty!");
+    }
+    return chm.putIfAbsent(List.of(sampleCollection.getDepartmentId(), sampleCollection.getTestSample().getId(), sampleCollection.getTestSampleContainer().getId()), Boolean.TRUE) == null;
   }
 
 }
