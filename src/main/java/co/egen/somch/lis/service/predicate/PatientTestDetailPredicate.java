@@ -21,8 +21,6 @@ public class PatientTestDetailPredicate {
     private final static QPatientTestDetail Q_PATIENT_TEST_DETAIL = QPatientTestDetail.patientTestDetail;
     private final static QPatientTest Q_PATIENT_TEST = QPatientTest.patientTest;
 
-    private final static QTestItem Q_TEST_ITEM = QTestItem.testItem;
-
     public static Predicate searchPatientTestDetail(PatientTestDetailSearchDto patientTestDetailSearchDto) {
 
         BooleanBuilder b = new BooleanBuilder();
@@ -83,76 +81,6 @@ public class PatientTestDetailPredicate {
         return b;
     }
 
-    public static Predicate searchPatientTestDetailRadiology(PatientDetailsSearchRadiologyDto patientDetailsSearchRadiologyDto) {
-        BooleanBuilder booleanBuilder = new BooleanBuilder();
-        if (StringUtils.isNotBlank(patientDetailsSearchRadiologyDto.getPatientId())) {
-            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.patientTest.patientId.eq(patientDetailsSearchRadiologyDto.getPatientId()));
-        }
-        if (StringUtils.isNotBlank(patientDetailsSearchRadiologyDto.getPrescriptionId())) {
-            booleanBuilder.and(Q_PATIENT_TEST.prescriptionNcId.eq(patientDetailsSearchRadiologyDto.getPrescriptionId()));
-        }
-        if (StringUtils.isNotBlank(patientDetailsSearchRadiologyDto.getAdmissionId())) {
-            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.patientTest.admissionId.eq(patientDetailsSearchRadiologyDto.getAdmissionId()));
-        }
-        if (StringUtils.isNotBlank(patientDetailsSearchRadiologyDto.getDepartmentName())) {
-            booleanBuilder.and(Q_TEST_ITEM.departmentName.eq(patientDetailsSearchRadiologyDto.getDepartmentName()));
-        }
-        if (StringUtils.isNotBlank(patientDetailsSearchRadiologyDto.getDepartmentId())) {
-            booleanBuilder.and(Q_TEST_ITEM.departmentId.eq(patientDetailsSearchRadiologyDto.getDepartmentId()));
-        }
-        if (StringUtils.isNotBlank(patientDetailsSearchRadiologyDto.getAdmissionId())) {
-            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.invoiceDetailId.eq(patientDetailsSearchRadiologyDto.getInvoiceNo()));
-        }
-        if (null != patientDetailsSearchRadiologyDto.getStatus()) {
-            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.status.eq(patientDetailsSearchRadiologyDto.getStatus()));
-        }
-        if (StringUtils.isNotBlank(patientDetailsSearchRadiologyDto.getAdmissionNcId())) {
-            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.patientTest.admissionNcId.eq(patientDetailsSearchRadiologyDto.getAdmissionNcId()));
-        }
-        if (StringUtils.isNotBlank(patientDetailsSearchRadiologyDto.getPatientNcId())) {
-            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.patientTest.patientNcId.eq(patientDetailsSearchRadiologyDto.getPatientNcId()));
-        }
-        if (StringUtils.isNotBlank(patientDetailsSearchRadiologyDto.getPrescriptionNcId())) {
-            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.patientTest.prescriptionNcId.eq(patientDetailsSearchRadiologyDto.getPrescriptionNcId()));
-        }
-//        if (StringUtils.isNotBlank(patientDetailsSearchRadiologyDto.getDepartmentId())) {
-//            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.departmentId.eq(patientDetailsSearchRadiologyDto.getDepartmentId()));
-//        }
-        if (null != patientDetailsSearchRadiologyDto.getDateFrom() && null == patientDetailsSearchRadiologyDto.getDateTo()) {
-            booleanBuilder.and(Q_PATIENT_TEST_DETAIL.collectedAt.between(ConverterUtils.atStartOfDateTimeFromString(
-              patientDetailsSearchRadiologyDto.getDateTo().split("T")[0], "yyyy-MM-dd"),
-              LocalDateTime.now()));
-        }
-        if (null != patientDetailsSearchRadiologyDto.getDateTo() && null == patientDetailsSearchRadiologyDto.getDateFrom()) {
-            if (patientDetailsSearchRadiologyDto.getStatus().equals(PathologyStatusEnum.PENDING)) {
-                booleanBuilder.and(Q_PATIENT_TEST_DETAIL.createdDate.between(ConverterUtils.localDateTimeFromStartOfCounting(),
-                  ConverterUtils.atEndOfDateTimeFromString(patientDetailsSearchRadiologyDto.getDateTo().split("T")[0], "yyyy-MM-dd")
-                ));
-            } else {
-                booleanBuilder.and(Q_PATIENT_TEST_DETAIL.collectedAt.between(ConverterUtils.localDateTimeFromStartOfCounting(),
-                  ConverterUtils.atEndOfDateTimeFromString(patientDetailsSearchRadiologyDto.getDateTo().split("T")[0], "yyyy-MM-dd")
-                ));
-            }
-        }
-        if (null != patientDetailsSearchRadiologyDto.getDateTo() && null != patientDetailsSearchRadiologyDto.getDateFrom()) {
-            if (patientDetailsSearchRadiologyDto.getStatus().equals(PathologyStatusEnum.PENDING)) {
-                booleanBuilder.and(Q_PATIENT_TEST_DETAIL.createdDate
-                  .between(ConverterUtils.atStartOfDateTimeFromString(patientDetailsSearchRadiologyDto.getDateFrom().split("T")[0], "yyyy-MM-dd"),
-                  ConverterUtils.atEndOfDateTimeFromString(patientDetailsSearchRadiologyDto.getDateTo().split("T")[0], "yyyy-MM-dd")
-                ));
-            } else {
-                booleanBuilder.and(Q_PATIENT_TEST_DETAIL.collectedAt
-                  .between(ConverterUtils.atStartOfDateTimeFromString(patientDetailsSearchRadiologyDto.getDateFrom().split("T")[0], "yyyy-MM-dd"),
-                  ConverterUtils.atEndOfDateTimeFromString(patientDetailsSearchRadiologyDto.getDateTo().split("T")[0], "yyyy-MM-dd")
-                ));
-            }
-        }
-        return booleanBuilder;
-    }
-
-
-
-
     public static Predicate getPatientTestDetail(String id) {
         BooleanBuilder b = new BooleanBuilder();
         if (StringUtils.isNotBlank(id)) {
@@ -169,8 +97,7 @@ public class PatientTestDetailPredicate {
         return booleanBuilder;
     }
 
-    public static Predicate patientTestDetailForEhrPredicate(PatientTestDetailSearchDto
-                                                                     patientTestDetailSearchDto) {
+    public static Predicate patientTestDetailForEhrPredicate(PatientTestDetailSearchDto patientTestDetailSearchDto) {
         BooleanBuilder booleanBuilder = new BooleanBuilder();
         if (StringUtils.isNotBlank(patientTestDetailSearchDto.getPatientNcId())) {
             booleanBuilder.and(Q_PATIENT_TEST.patientNcId.eq(patientTestDetailSearchDto.getPatientNcId()));
