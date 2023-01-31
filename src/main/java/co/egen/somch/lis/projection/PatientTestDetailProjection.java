@@ -49,14 +49,17 @@ public class PatientTestDetailProjection {
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDateTime patientTestDetailPreparedAt;
   private String patientTestDetailPreparedBy;
+  private String patientTestDetailPreparedByName;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDateTime patientTestDetailVerifiedAt;
   private String patientTestDetailVerifiedBy;
+  private String patientTestDetailVerifiedByName;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDateTime patientTestDetailFinalizedAt;
   private String patientTestDetailFinalizedBy;
+  private String patientTestDetailFinalizedByName;
   private Boolean patientTestDetailCanceled;
 
   private String testItemId;
@@ -83,7 +86,20 @@ public class PatientTestDetailProjection {
 
   @QueryProjection
 
-  public PatientTestDetailProjection(String patientTestId, String patientTestPatientNcId, String patientTestGenderId, String patientTestGenderName, String patientTestPatientName, LocalDateTime patientTestInvoiceDate, String patientTestInvoiceNcId, String patientTestInvoiceId, String patientTestPrescriptionNcId, String patientTestAdmissionNcId, LocalDate patientTestDob, String patientTestDetailId, PathologyStatusEnum patientTestDetailStatus, LocalDateTime patientTestDetailReportDeliveredAt, Boolean patientTestDetailUrgentFlag, String patientTestDetailInterpretation, String patientTestDetailComment, LocalDateTime patientTestDetailCollectedAt, String patientTestDetailCollectedBy, LocalDateTime patientTestDetailPreparedAt, String patientTestDetailPreparedBy, LocalDateTime patientTestDetailVerifiedAt, String patientTestDetailVerifiedBy, LocalDateTime patientTestDetailFinalizedAt, String patientTestDetailFinalizedBy, Boolean patientTestDetailCanceled, String testItemId, String testItemCode, String testItemName, String testItemDepartmentId, String testItemDepartmentName, String testItemTestSampleId, String testItemTestSampleName, String testItemSampleContainerId, String testItemSampleContainerName, Integer testItemUrgentReportTime, Integer testItemNormalReportTime, String testSampleId, String testSampleSampleName, String testSampleContainerId, String testSampleContainerSampleContainerName, String sampleCollectionId, String sampleCollectionBarcodeUid) {
+  public PatientTestDetailProjection(String patientTestId, String patientTestPatientNcId, String patientTestGenderId, String patientTestGenderName,
+                                     String patientTestPatientName, LocalDateTime patientTestInvoiceDate, String patientTestInvoiceNcId,
+                                     String patientTestInvoiceId, String patientTestPrescriptionNcId, String patientTestAdmissionNcId,
+                                     LocalDate patientTestDob, String patientTestDetailId, PathologyStatusEnum patientTestDetailStatus,
+                                     LocalDateTime patientTestDetailReportDeliveredAt, Boolean patientTestDetailUrgentFlag, String patientTestDetailInterpretation,
+                                     String patientTestDetailComment, LocalDateTime patientTestDetailCollectedAt, String patientTestDetailCollectedBy,
+                                     LocalDateTime patientTestDetailPreparedAt, String patientTestDetailPreparedBy,String patientTestDetailPreparedByName,
+                                     LocalDateTime patientTestDetailVerifiedAt, String patientTestDetailVerifiedBy,  String patientTestDetailVerifiedByName,
+                                     LocalDateTime patientTestDetailFinalizedAt, String patientTestDetailFinalizedBy,String patientTestDetailFinalizedByName,
+                                     Boolean patientTestDetailCanceled, String testItemId, String testItemCode, String testItemName,
+                                     String testItemDepartmentId, String testItemDepartmentName, String testItemTestSampleId, String testItemTestSampleName,
+                                     String testItemSampleContainerId, String testItemSampleContainerName, Integer testItemUrgentReportTime,
+                                     Integer testItemNormalReportTime, String testSampleId, String testSampleSampleName, String testSampleContainerId,
+                                     String testSampleContainerSampleContainerName, String sampleCollectionId, String sampleCollectionBarcodeUid) {
     this.patientTestId = patientTestId;
     this.patientTestPatientNcId = patientTestPatientNcId;
     this.patientTestGenderId = patientTestGenderId;
@@ -105,10 +121,13 @@ public class PatientTestDetailProjection {
     this.patientTestDetailCollectedBy = patientTestDetailCollectedBy;
     this.patientTestDetailPreparedAt = patientTestDetailPreparedAt;
     this.patientTestDetailPreparedBy = patientTestDetailPreparedBy;
+    this.patientTestDetailPreparedByName = patientTestDetailPreparedByName;
     this.patientTestDetailVerifiedAt = patientTestDetailVerifiedAt;
     this.patientTestDetailVerifiedBy = patientTestDetailVerifiedBy;
+    this.patientTestDetailVerifiedByName = patientTestDetailVerifiedByName;
     this.patientTestDetailFinalizedAt = patientTestDetailFinalizedAt;
     this.patientTestDetailFinalizedBy = patientTestDetailFinalizedBy;
+    this.patientTestDetailFinalizedByName = patientTestDetailFinalizedByName;
     this.patientTestDetailCanceled = patientTestDetailCanceled;
     this.testItemId = testItemId;
     this.testItemCode = testItemCode;
