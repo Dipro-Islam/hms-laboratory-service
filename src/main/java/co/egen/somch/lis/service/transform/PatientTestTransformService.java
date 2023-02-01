@@ -55,6 +55,7 @@ public class PatientTestTransformService {
         patientTestDto.setPrescriptionId(patientTest.getPrescriptionId());
         patientTestDto.setInvoiceDate(patientTest.getInvoiceDate());
         patientTestDto.setDob(patientTest.getDob());
+        patientTestDto.setContactNo(patientTest.getContactNo());
         patientTestDto.setAdmissionNcId(patientTest.getAdmissionNcId());
 
         return patientTestDto;
