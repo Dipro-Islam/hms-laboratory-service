@@ -868,7 +868,7 @@
 				<textFieldExpression><![CDATA[$F{signatory}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="125" y="0" width="266" height="30" uuid="a6ebfde5-98bf-4e57-90e9-922e5be6ce6d">
+				<reportElement positionType="Float" x="125" y="0" width="266" height="30" uuid="a6ebfde5-98bf-4e57-90e9-922e5be6ce6d">
 					<printWhenExpression><![CDATA[$F{comments} != null && !$F{comments}.isEmpty()]]></printWhenExpression>
 				</reportElement>
 				<box leftPadding="2" rightPadding="0"/>
@@ -892,7 +892,7 @@
 				<text><![CDATA[Comment:]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="125" y="32" width="266" height="30" uuid="cd6727f1-dc1b-4f84-b5d7-2a9c0cf68640">
+				<reportElement positionType="Float" x="125" y="32" width="266" height="30" uuid="cd6727f1-dc1b-4f84-b5d7-2a9c0cf68640">
 					<printWhenExpression><![CDATA[$F{interpretation} != null && !$F{interpretation}.isEmpty()]]></printWhenExpression>
 				</reportElement>
 				<box leftPadding="2" rightPadding="0"/>
