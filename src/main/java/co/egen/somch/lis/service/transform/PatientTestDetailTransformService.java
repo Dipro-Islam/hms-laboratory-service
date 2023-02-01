@@ -171,6 +171,7 @@ public class PatientTestDetailTransformService {
     patientTestDetailDto.setInterpretation(patientTestDetail.getInterpretation());
     patientTestDetailDto.setComment(patientTestDetail.getComment());
     patientTestDetailDto.setCanceled(patientTestDetail.getCanceled());
+    patientTestDetailDto.setPrintedAt(patientTestDetail.getPrintedAt());
     patientTestDetailDto.setReportNcId(patientTestDetail.getReportNcId());
 
     return patientTestDetailDto;
