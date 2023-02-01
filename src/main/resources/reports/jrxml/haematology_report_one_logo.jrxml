@@ -543,7 +543,7 @@
 		<band height="160" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<componentElement>
-				<reportElement stretchType="ElementGroupBottom" x="0" y="0" width="545" height="80" uuid="b9373b3f-4b7a-42d9-b543-4cbaf233f744">
+				<reportElement stretchType="ElementGroupBottom" x="0" y="0" width="545" height="70" uuid="b9373b3f-4b7a-42d9-b543-4cbaf233f744">
 					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
 					<property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
 					<property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
@@ -558,7 +558,7 @@
 						<jr:groupHeader groupName="Group1">
 							<jr:cell height="30" rowSpan="1">
 								<textField isBlankWhenNull="true">
-									<reportElement x="0" y="0" width="545" height="30" uuid="d2a8c31b-e78c-439d-ba55-2522d778e3e7"/>
+									<reportElement positionType="Float" x="0" y="0" width="545" height="30" uuid="d2a8c31b-e78c-439d-ba55-2522d778e3e7"/>
 									<box leftPadding="0"/>
 									<textElement textAlignment="Left" verticalAlignment="Middle">
 										<font fontName="SansSerif" size="12" isBold="true" isUnderline="true"/>
@@ -598,7 +598,7 @@
 									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 								</box>
 								<textField isBlankWhenNull="true">
-									<reportElement x="0" y="0" width="195" height="15" uuid="c4be557d-c534-4afc-abd0-3206c8466f44"/>
+									<reportElement positionType="Float" x="0" y="0" width="195" height="15" uuid="c4be557d-c534-4afc-abd0-3206c8466f44"/>
 									<box leftPadding="10">
 										<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 										<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -638,7 +638,7 @@
 									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 								</box>
 								<textField isBlankWhenNull="true">
-									<reportElement x="0" y="0" width="150" height="15" uuid="fabd1bb2-8208-466d-9477-1cfb0d70400f"/>
+									<reportElement positionType="Float" x="0" y="0" width="150" height="15" uuid="fabd1bb2-8208-466d-9477-1cfb0d70400f"/>
 									<textElement textAlignment="Left" verticalAlignment="Top">
 										<font fontName="SansSerif" size="10"/>
 									</textElement>
@@ -671,7 +671,7 @@
 									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 								</box>
 								<textField isBlankWhenNull="true">
-									<reportElement x="0" y="0" width="200" height="15" uuid="a8a70389-4169-4fea-ac41-510bfc8d2b35"/>
+									<reportElement positionType="Float" x="0" y="0" width="200" height="15" uuid="a8a70389-4169-4fea-ac41-510bfc8d2b35"/>
 									<textElement textAlignment="Left" verticalAlignment="Top">
 										<font fontName="SansSerif" size="10"/>
 									</textElement>
@@ -683,7 +683,7 @@
 				</jr:table>
 			</componentElement>
 			<textField isBlankWhenNull="true">
-				<reportElement x="103" y="130" width="266" height="30" uuid="0f5c3030-f132-427a-b09e-fafebbb8b5ce">
+				<reportElement positionType="Float" x="103" y="130" width="266" height="30" uuid="0f5c3030-f132-427a-b09e-fafebbb8b5ce">
 					<printWhenExpression><![CDATA[$F{interpretation} != null && !$F{interpretation}.isEmpty()]]></printWhenExpression>
 				</reportElement>
 				<box leftPadding="2" rightPadding="0"/>
@@ -693,7 +693,7 @@
 				<textFieldExpression><![CDATA[$F{interpretation}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="103" y="90" width="266" height="30" uuid="8e6316a9-fa5f-4422-b93b-6ef2890d8806">
+				<reportElement positionType="Float" x="103" y="90" width="266" height="30" uuid="8e6316a9-fa5f-4422-b93b-6ef2890d8806">
 					<printWhenExpression><![CDATA[$F{comments} != null && !$F{comments}.isEmpty()]]></printWhenExpression>
 				</reportElement>
 				<box leftPadding="2" rightPadding="0"/>
