@@ -1,11 +1,14 @@
 package co.egen.somch.lis.controller;
 
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
+import co.egen.somch.lis.dto.PatientTestDetailDto;
 import co.egen.somch.lis.dto.PatientTestResultEntrySaveDto;
 import co.egen.somch.lis.dto.PatientTestResultUpdateStatusDto;
 import co.egen.somch.lis.dto.ReportStatusUpdateDto;
 import co.egen.somch.lis.dto.ResultEntryFetchDto;
+import co.egen.somch.lis.enums.PathologyStatusEnum;
 import co.egen.somch.lis.projection.PatientTestResultEntryProjection;
 import co.egen.somch.lis.service.patientTestResult.PatientTestResultService;
 import lombok.RequiredArgsConstructor;
@@ -13,11 +16,14 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import java.util.Objects;
 
 @RestController
 @RequestMapping(path = "/patient-test-result-detail")
@@ -52,6 +58,20 @@ public class PatientTestResultDetailController {
     public ResponseEntity<?> patientTestDetailStatusUpdate(
             @RequestBody ReportStatusUpdateDto reportStatusUpdateDto) {
         return apiResponseEntityFactory.updateResponse(patientTestResultService.reportStatusUpdateByReportNcId(reportStatusUpdateDto));
+    }
+
+    @PutMapping("/update-report-status-patient-test-detail-id")
+    public ResponseEntity<ApiResponse<PatientTestDetailDto>> reportStatusUpdateByPatientTestDetailId(@RequestParam("patientTestDetailId") String patientTestDetailId,
+                                                                                                     @RequestParam("status") String status) {
+
+        var patientTestDetailDto = patientTestResultService.reportStatusUpdateByPatientTestDetailId(patientTestDetailId, status);
+        if (Objects.equals(patientTestDetailDto.getStatus(), PathologyStatusEnum.REPORT_RECEIVED)) {
+            return apiResponseEntityFactory.updateResponse("Report Received", patientTestDetailDto);
+        } else if (Objects.equals(patientTestDetailDto.getStatus(), PathologyStatusEnum.REPORT_DELIVERED)) {
+            return apiResponseEntityFactory.updateResponse("Report Delivered", patientTestDetailDto);
+        } else {
+            throw new UserInformException("Unknown Laboratory Report Status.");
+        }
     }
 
     @PostMapping("/save-entry")
