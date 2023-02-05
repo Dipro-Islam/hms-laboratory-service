@@ -2,6 +2,8 @@ package co.egen.somch.lis.service.patientTestResult;
 
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.enums.registration_service.ReportResourceEnum;
+import co.egen.somch.common.exception.UserInformException;
+import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.lis.dto.MicrobiologyReportObjDto;
 import co.egen.somch.lis.dto.PatientTestDetailDto;
@@ -44,6 +46,7 @@ import co.egen.somch.lis.service.patientTestDetail.PatientTestDetailService;
 import co.egen.somch.lis.service.predicate.PatientTestDetailPredicate;
 import co.egen.somch.lis.service.reportResourceService.ReportResourceService;
 import co.egen.somch.lis.service.testTemplateSetup.TestTemplateSetupService;
+import co.egen.somch.lis.service.transform.PatientTestDetailTransformService;
 import co.egen.somch.lis.service.transform.PatientTestResultTransformService;
 import co.egen.somch.lis.utils.Constants;
 import co.egen.somch.lis.utils.Utils;
@@ -94,6 +97,11 @@ public class PatientTestResultService {
   private final TestItemRepository testItemRepository;
   private final ReportResourceService reportResourceService;
   private final BillingSupport billingSupport;
+  private final CurrentEmployeeProvider currentEmployeeProvider;
+
+  private static final String REPORT_FINALIZED = "REPORT_FINALIZED";
+  private static final String REPORT_PRINTED = "REPORT_PRINTED";
+  private static final String REPORT_RECEIVED = "REPORT_RECEIVED";
 
   private final TestItemAttributeGroupRepository testItemAttributeGroupRepository;
 
@@ -265,6 +273,36 @@ public class PatientTestResultService {
         return "Report Successfully Delivered";
     }
     return "No report found with id " + reportStatusUpdateDto.getReportNcId();
+  }
+
+  @Transactional
+  public PatientTestDetailDto reportStatusUpdateByPatientTestDetailId(String patientTestDetailId, String status) {
+    final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
+    final JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);
+    PatientTestDetail patientTestDetail = query
+            .from(qPatientTestDetail)
+            .where(qPatientTestDetail.id.eq(patientTestDetailId)).fetchFirst();
+    PatientTestDetail patientTestDetailFromDb = null;
+   if(Objects.nonNull(patientTestDetail)){
+     if ((Objects.equals(status, REPORT_FINALIZED)) || (Objects.equals(status,REPORT_PRINTED ))) {
+       patientTestDetail.setStatus(PathologyStatusEnum.REPORT_RECEIVED);
+       patientTestDetail.setReportReceivedBy(currentEmployeeProvider.getCurrentEmployee().getId());
+       patientTestDetail.setReportReceivedByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
+       patientTestDetail.setReportReceivedAt(LocalDateTime.now());
+       patientTestDetailFromDb = patientTestDetailRepository.save(patientTestDetail);
+     } else if (Objects.equals(status, REPORT_RECEIVED)) {
+       patientTestDetail.setStatus(PathologyStatusEnum.REPORT_DELIVERED);
+       patientTestDetail.setReportDeliveredBy(currentEmployeeProvider.getCurrentEmployee().getId());
+       patientTestDetail.setReportDeliveredAt(LocalDateTime.now());
+       patientTestDetail.setReportDeliveredByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
+       patientTestDetailFromDb = patientTestDetailRepository.save(patientTestDetail);
+     } else {
+       throw new UserInformException("Unknown Laboratory Report Status.");
+     }
+   }
+
+    PatientTestDetailDto patientTestDetailDto = PatientTestDetailTransformService.toPatientTestDetailDto(patientTestDetailFromDb);
+    return patientTestDetailDto;
   }
 
 
