@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.Accessors;
+import org.apache.xpath.operations.Bool;
 
 import java.util.List;
 
@@ -25,4 +26,5 @@ public class PatientTestResultEntrySaveDto {
     private String preparedBy;
     private String preparedByName;
     private String patientTestDetailId;
+    private Boolean reportGroup;
 }
