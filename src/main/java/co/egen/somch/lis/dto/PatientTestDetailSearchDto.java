@@ -46,6 +46,13 @@ public class PatientTestDetailSearchDto extends SearchDto {
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDateTime toDateCollectedAt;
 
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime fromDateForReportFinalized;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime toDateForReportFinalized;
+
   private String patientId;
   private String patientNcId;
   private String prescriptionId;
