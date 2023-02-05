@@ -48,10 +48,10 @@ public class PatientTestDetailSearchDto extends SearchDto {
 
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-  private LocalDateTime finalizedFromDate;
+  private LocalDateTime fromDateForFinalized;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-  private LocalDateTime finalizedToDate;
+  private LocalDateTime toDateForFinalized;
 
   private String patientId;
   private String patientNcId;
