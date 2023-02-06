@@ -63,9 +63,11 @@ import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.JasperReport;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.logging.log4j.util.Strings;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.CollectionUtils;
 
 import javax.persistence.EntityManager;
 import java.io.InputStream;
@@ -80,6 +82,8 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
+
+import static co.egen.somch.lis.service.transform.PatientTestDetailTransformService.toPatientTestDetailDto;
 
 @Slf4j
 @Service
@@ -102,6 +106,8 @@ public class PatientTestResultService {
   private static final String REPORT_FINALIZED = "REPORT_FINALIZED";
   private static final String REPORT_PRINTED = "REPORT_PRINTED";
   private static final String REPORT_RECEIVED = "REPORT_RECEIVED";
+  private static final String REPORT_RECEIVE = "REPORT_RECEIVE";
+  private static final String REPORT_DELIVERY = "REPORT_DELIVERY";
 
   private final TestItemAttributeGroupRepository testItemAttributeGroupRepository;
 
@@ -279,30 +285,73 @@ public class PatientTestResultService {
   public PatientTestDetailDto reportStatusUpdateByPatientTestDetailId(String patientTestDetailId, String status) {
     final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
     final JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);
-    PatientTestDetail patientTestDetail = query
-            .from(qPatientTestDetail)
-            .where(qPatientTestDetail.id.eq(patientTestDetailId)).fetchFirst();
-    PatientTestDetail patientTestDetailFromDb = null;
-   if(Objects.nonNull(patientTestDetail)){
-     if ((Objects.equals(status, REPORT_FINALIZED)) || (Objects.equals(status,REPORT_PRINTED ))) {
-       patientTestDetail.setStatus(PathologyStatusEnum.REPORT_RECEIVED);
-       patientTestDetail.setReportReceivedBy(currentEmployeeProvider.getCurrentEmployee().getId());
-       patientTestDetail.setReportReceivedByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
-       patientTestDetail.setReportReceivedAt(LocalDateTime.now());
-       patientTestDetailFromDb = patientTestDetailRepository.save(patientTestDetail);
-     } else if (Objects.equals(status, REPORT_RECEIVED)) {
-       patientTestDetail.setStatus(PathologyStatusEnum.REPORT_DELIVERED);
-       patientTestDetail.setReportDeliveredBy(currentEmployeeProvider.getCurrentEmployee().getId());
-       patientTestDetail.setReportDeliveredAt(LocalDateTime.now());
-       patientTestDetail.setReportDeliveredByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
-       patientTestDetailFromDb = patientTestDetailRepository.save(patientTestDetail);
-     } else {
-       throw new UserInformException("Unknown Laboratory Report Status.");
-     }
-   }
+    PatientTestDetail patientTestDetail = null;
+    if (Strings.isNotEmpty(patientTestDetailId)) {
+       patientTestDetail = query
+              .from(qPatientTestDetail)
+              .where(qPatientTestDetail.id.eq(patientTestDetailId)).fetchFirst();
+    }
 
-    PatientTestDetailDto patientTestDetailDto = PatientTestDetailTransformService.toPatientTestDetailDto(patientTestDetailFromDb);
+    PatientTestDetail patientTestDetailFromDb = null;
+    if (Objects.nonNull(patientTestDetail) && StringUtils.isNotEmpty(status)) {
+      if (Objects.equals(status, REPORT_RECEIVE)) {
+        patientTestDetail.setStatus(PathologyStatusEnum.REPORT_RECEIVED);
+        patientTestDetail.setReportReceivedBy(currentEmployeeProvider.getCurrentEmployee().getId());
+        patientTestDetail.setReportReceivedByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
+        patientTestDetail.setReportReceivedAt(LocalDateTime.now());
+        patientTestDetailFromDb = patientTestDetailRepository.save(patientTestDetail);
+      } else if (Objects.equals(status, REPORT_DELIVERY)) {
+        patientTestDetail.setStatus(PathologyStatusEnum.REPORT_DELIVERED);
+        patientTestDetail.setReportDeliveredBy(currentEmployeeProvider.getCurrentEmployee().getId());
+        patientTestDetail.setReportDeliveredAt(LocalDateTime.now());
+        patientTestDetail.setReportDeliveredByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
+        patientTestDetailFromDb = patientTestDetailRepository.save(patientTestDetail);
+      } else {
+        throw new UserInformException("Unknown Laboratory Report Status.");
+      }
+    }
+
+    PatientTestDetailDto patientTestDetailDto = toPatientTestDetailDto(patientTestDetailFromDb);
     return patientTestDetailDto;
+  }
+
+  @Transactional
+  public List<PatientTestDetailDto> reportStatusUpdateByReportNcID(String reportNcId, String status) {
+    final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
+    final JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);
+    List<PatientTestDetail> patientTestDetailList = new ArrayList<>();
+    List<PatientTestDetailDto> patientTestDetailDtoList = new ArrayList<>();
+    if (StringUtils.isNotBlank(reportNcId)) {
+      patientTestDetailList = query
+              .from(qPatientTestDetail)
+              .where(qPatientTestDetail.reportNcId.eq(reportNcId)).fetch();
+    }
+
+    if (!CollectionUtils.isEmpty(patientTestDetailList)) {
+      patientTestDetailList.stream().map(patientTestDetail -> {
+
+        if (Objects.equals(status, REPORT_RECEIVE)) {
+          patientTestDetail.setStatus(PathologyStatusEnum.REPORT_RECEIVED);
+          patientTestDetail.setReportReceivedBy(currentEmployeeProvider.getCurrentEmployee().getId());
+          patientTestDetail.setReportReceivedByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
+          patientTestDetail.setReportReceivedAt(LocalDateTime.now());
+          patientTestDetailDtoList.add(toPatientTestDetailDto( patientTestDetailRepository.save(patientTestDetail)));
+          return patientTestDetail;
+        } else if (Objects.equals(status, REPORT_DELIVERY)) {
+          patientTestDetail.setStatus(PathologyStatusEnum.REPORT_DELIVERED);
+          patientTestDetail.setReportDeliveredBy(currentEmployeeProvider.getCurrentEmployee().getId());
+          patientTestDetail.setReportDeliveredAt(LocalDateTime.now());
+          patientTestDetail.setReportDeliveredByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
+          patientTestDetailDtoList.add(toPatientTestDetailDto( patientTestDetailRepository.save(patientTestDetail)));
+          return patientTestDetail;
+        } else {
+          throw new UserInformException("Unknown Laboratory Report Status.");
+        }
+      }).collect(Collectors.toList());
+    }
+
+
+    return patientTestDetailDtoList;
   }
 
 
