@@ -197,7 +197,6 @@ public class PatientTestResultService {
   }
 
   //todo check transactional , uniqueness , get multiple and save multiple at once
-  @Transactional
   public void patientTestDetailStatusUpdate(PatientTestResultUpdateStatusDto patientTestResultUpdateStatusDto) {
     List<PatientTestDetail> patientTestDetailList = new ArrayList<>();
     log.info("Request to update patientTestDetailStatusUpdate");
@@ -599,6 +598,15 @@ public class PatientTestResultService {
 //    if (null != patientTestResultEntrySaveDto.getVerifiedBy())
 //      patientTestDetail.setVerifiedAt(LocalDateTime.now());
     patientTestDetail = patientTestDetailRepository.save(patientTestDetail);
+      this.patientTestDetailStatusUpdate(PatientTestResultUpdateStatusDto
+              .builder()
+              .departmentId(patientTestDetail.getDepartmentId())
+              .finalizeByEmployeeId(patientTestDetail.getFinalizedBy())
+              .patientTestDetailId(patientTestDetail.getId())
+              .reportNcId(patientTestDetail.getReportNcId())
+              .reportGroup(patientTestResultEntrySaveDto.getReportGroup())
+              .sampleCollectionStatus(patientTestDetail.getStatus())
+              .build());
     return true;
   }
 
