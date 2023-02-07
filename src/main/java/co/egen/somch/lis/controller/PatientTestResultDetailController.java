@@ -13,6 +13,7 @@ import co.egen.somch.lis.projection.PatientTestResultEntryProjection;
 import co.egen.somch.lis.service.patientTestResult.PatientTestResultService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -22,6 +23,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -30,6 +32,12 @@ import java.util.Objects;
 @Slf4j
 @RequiredArgsConstructor
 public class PatientTestResultDetailController {
+
+    public static final String REPORT_RECEIVE_MESSAGE = "Report Received";
+    public static final String REPORT_DELIVERED_MESSAGE = "Report Delivered";
+
+    public static final String REPORT_RECEIVE_STATUS = "REPORT_RECEIVE";
+    public static final String REPORT_DELIVERED_STATUS = "REPORT_DELIVER";
 
     private final ApiResponseEntityFactory apiResponseEntityFactory;
 
@@ -61,16 +69,36 @@ public class PatientTestResultDetailController {
     }
 
     @PutMapping("/update-report-status-patient-test-detail-id")
-    public ResponseEntity<ApiResponse<PatientTestDetailDto>> reportStatusUpdateByPatientTestDetailId(@RequestParam("patientTestDetailId") String patientTestDetailId,
-                                                                                                     @RequestParam("status") String status) {
+    public ResponseEntity<ApiResponse<PatientTestDetailDto>> reportStatusUpdateByPatientTestDetailId(@RequestParam(value = "patientTestDetailId", defaultValue = "") String patientTestDetailId,
+                                                                                                     @RequestParam("status") String status,
+                                                                                                     @RequestParam(value = "reportNcId", defaultValue = "") String reportNcId) {
 
-        var patientTestDetailDto = patientTestResultService.reportStatusUpdateByPatientTestDetailId(patientTestDetailId, status);
-        if (Objects.equals(patientTestDetailDto.getStatus(), PathologyStatusEnum.REPORT_RECEIVED)) {
-            return apiResponseEntityFactory.updateResponse("Report Received", patientTestDetailDto);
-        } else if (Objects.equals(patientTestDetailDto.getStatus(), PathologyStatusEnum.REPORT_DELIVERED)) {
-            return apiResponseEntityFactory.updateResponse("Report Delivered", patientTestDetailDto);
+        PatientTestDetailDto patientTestDetailDto = null;
+        List<PatientTestDetailDto> patientTestDetailDtoList = new ArrayList<>();
+        if (StringUtils.isNotEmpty(patientTestDetailId)) {
+            patientTestDetailDto = patientTestResultService.reportStatusUpdateByPatientTestDetailId(patientTestDetailId, status);
+            if (Objects.equals(patientTestDetailDto.getStatus(), PathologyStatusEnum.REPORT_RECEIVED)) {
+                return apiResponseEntityFactory.updateResponse(REPORT_RECEIVE_MESSAGE, patientTestDetailDto);
+            } else if (Objects.equals(patientTestDetailDto.getStatus(), PathologyStatusEnum.REPORT_DELIVERED)) {
+                return apiResponseEntityFactory.updateResponse(REPORT_DELIVERED_MESSAGE, patientTestDetailDto);
+            } else {
+                throw new UserInformException("Unknown Laboratory Report Status.");
+            }
+        } else if (StringUtils.isNotEmpty(reportNcId)) {
+            if (patientTestResultService.isReportNcIdExist(reportNcId)) {
+                patientTestDetailDtoList = patientTestResultService.reportStatusUpdateByReportNcID(reportNcId, status);
+                if (Objects.equals(status, REPORT_RECEIVE_STATUS)) {
+                    return apiResponseEntityFactory.updateResponse(REPORT_RECEIVE_MESSAGE);
+                } else if (Objects.equals(status, REPORT_DELIVERED_STATUS)) {
+                    return apiResponseEntityFactory.updateResponse(REPORT_DELIVERED_MESSAGE);
+                } else {
+                    throw new UserInformException("Unknown Laboratory Report Status.");
+                }
+            } else{
+                return apiResponseEntityFactory.notFound("Report nc id is not found");
+            }
         } else {
-            throw new UserInformException("Unknown Laboratory Report Status.");
+            throw new UserInformException("Invalid Patient Test Detail Id/Report Id)");
         }
     }
 
