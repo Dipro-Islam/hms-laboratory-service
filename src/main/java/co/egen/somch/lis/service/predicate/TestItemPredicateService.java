@@ -34,6 +34,17 @@ public class TestItemPredicateService {
     if (StringUtils.isNotBlank(testItemSearchDto.getCode())) {
       bb.and(Q_TEST_ITEM.code.containsIgnoreCase(testItemSearchDto.getCode()));
     }
+
+    if (null != testItemSearchDto.getLaboratoryInd()) {
+      bb.and(Q_TEST_ITEM.laboratoryInd.eq(testItemSearchDto.getLaboratoryInd()));
+    }
+    if (null != testItemSearchDto.getPathologyInd()) {
+      bb.and(Q_TEST_ITEM.pathologyInd.eq(testItemSearchDto.getPathologyInd()));
+    }
+    if (null != testItemSearchDto.getBloodBankInd()) {
+      bb.and(Q_TEST_ITEM.bloodBankInd.eq(testItemSearchDto.getBloodBankInd()));
+    }
+
     if (null != testItemSearchDto.getEnabled()) {
       bb.and(Q_TEST_ITEM.enabled.eq(testItemSearchDto.getEnabled()));
     }

@@ -8,6 +8,8 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 import org.apache.xpath.operations.Bool;
 
+import javax.persistence.Column;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -20,5 +22,10 @@ public class TestItemSearchDto extends SearchDto {
     private String templateId;
     private String testItemName;
     private String code;
+
+    private Boolean laboratoryInd;
+    private Boolean pathologyInd;
+    private Boolean bloodBankInd;
+
     private Boolean enabled;
 }
