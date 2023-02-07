@@ -33,12 +33,6 @@ import java.util.Objects;
 @RequiredArgsConstructor
 public class PatientTestResultDetailController {
 
-    public static final String REPORT_RECEIVE_MESSAGE = "Report Received";
-    public static final String REPORT_DELIVERED_MESSAGE = "Report Delivered";
-
-    public static final String REPORT_RECEIVE_STATUS = "REPORT_RECEIVE";
-    public static final String REPORT_DELIVERED_STATUS = "REPORT_DELIVER";
-
     private final ApiResponseEntityFactory apiResponseEntityFactory;
 
     private final PatientTestResultService patientTestResultService;
@@ -78,19 +72,19 @@ public class PatientTestResultDetailController {
         if (StringUtils.isNotEmpty(patientTestDetailId)) {
             patientTestDetailDto = patientTestResultService.reportStatusUpdateByPatientTestDetailId(patientTestDetailId, status);
             if (Objects.equals(patientTestDetailDto.getStatus(), PathologyStatusEnum.REPORT_RECEIVED)) {
-                return apiResponseEntityFactory.updateResponse(REPORT_RECEIVE_MESSAGE, patientTestDetailDto);
+                return apiResponseEntityFactory.updateResponse("Report Received", patientTestDetailDto);
             } else if (Objects.equals(patientTestDetailDto.getStatus(), PathologyStatusEnum.REPORT_DELIVERED)) {
-                return apiResponseEntityFactory.updateResponse(REPORT_DELIVERED_MESSAGE, patientTestDetailDto);
+                return apiResponseEntityFactory.updateResponse("Report Delivered", patientTestDetailDto);
             } else {
                 throw new UserInformException("Unknown Laboratory Report Status.");
             }
         } else if (StringUtils.isNotEmpty(reportNcId)) {
             if (patientTestResultService.isReportNcIdExist(reportNcId)) {
                 patientTestDetailDtoList = patientTestResultService.reportStatusUpdateByReportNcID(reportNcId, status);
-                if (Objects.equals(status, REPORT_RECEIVE_STATUS)) {
-                    return apiResponseEntityFactory.updateResponse(REPORT_RECEIVE_MESSAGE);
-                } else if (Objects.equals(status, REPORT_DELIVERED_STATUS)) {
-                    return apiResponseEntityFactory.updateResponse(REPORT_DELIVERED_MESSAGE);
+                if (Objects.equals(status, PathologyStatusEnum.REPORT_RECEIVED.toString())) {
+                    return apiResponseEntityFactory.updateResponse("Report Received");
+                } else if (Objects.equals(status, PathologyStatusEnum.REPORT_DELIVERED.toString())) {
+                    return apiResponseEntityFactory.updateResponse("Report Delivered");
                 } else {
                     throw new UserInformException("Unknown Laboratory Report Status.");
                 }
