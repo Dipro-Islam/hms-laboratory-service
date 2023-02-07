@@ -104,12 +104,6 @@ public class PatientTestResultService {
   private final BillingSupport billingSupport;
   private final CurrentEmployeeProvider currentEmployeeProvider;
 
-  private static final String REPORT_FINALIZED = "REPORT_FINALIZED";
-  private static final String REPORT_PRINTED = "REPORT_PRINTED";
-  private static final String REPORT_RECEIVED = "REPORT_RECEIVED";
-  private static final String REPORT_RECEIVE = "REPORT_RECEIVE";
-  private static final String REPORT_DELIVERY = "REPORT_DELIVER";
-
   private final TestItemAttributeGroupRepository testItemAttributeGroupRepository;
 
   public PatientTestResultDto savePatientTestResult(PatientTestResultDto patientTestResultDto) {
@@ -286,21 +280,22 @@ public class PatientTestResultService {
     final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
     final JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);
     PatientTestDetail patientTestDetail = null;
-    if (Strings.isNotEmpty(patientTestDetailId)) {
+
        patientTestDetail = query
               .from(qPatientTestDetail)
-              .where(qPatientTestDetail.id.eq(patientTestDetailId)).fetchFirst();
-    }
+              .where(qPatientTestDetail.id.eq(patientTestDetailId))
+               .fetchFirst();
+
 
     PatientTestDetail patientTestDetailFromDb = null;
     if (Objects.nonNull(patientTestDetail) && StringUtils.isNotEmpty(status)) {
-      if (Objects.equals(status, REPORT_RECEIVE)) {
+      if (Objects.equals(status, PathologyStatusEnum.REPORT_FINALIZED.toString())) {
         patientTestDetail.setStatus(PathologyStatusEnum.REPORT_RECEIVED);
         patientTestDetail.setReportReceivedBy(currentEmployeeProvider.getCurrentEmployee().getId());
         patientTestDetail.setReportReceivedByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
         patientTestDetail.setReportReceivedAt(LocalDateTime.now());
         patientTestDetailFromDb = patientTestDetailRepository.save(patientTestDetail);
-      } else if (Objects.equals(status, REPORT_DELIVERY)) {
+      } else if (Objects.equals(status, PathologyStatusEnum.REPORT_RECEIVED.toString())) {
         patientTestDetail.setStatus(PathologyStatusEnum.REPORT_DELIVERED);
         patientTestDetail.setReportDeliveredBy(currentEmployeeProvider.getCurrentEmployee().getId());
         patientTestDetail.setReportDeliveredAt(LocalDateTime.now());
@@ -321,26 +316,23 @@ public class PatientTestResultService {
     final JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);
     List<PatientTestDetail> patientTestDetailList = new ArrayList<>();
     List<PatientTestDetailDto> patientTestDetailDtoList = new ArrayList<>();
-    if (StringUtils.isNotBlank(reportNcId)) {
+
       patientTestDetailList = query
               .from(qPatientTestDetail)
               .where(qPatientTestDetail.reportNcId.eq(reportNcId)).fetch();
-    } else {
-      throw new NotFoundException("Patient test detail with this reportNcId is not found",
-              reportNcId, HttpStatus.NOT_FOUND);
-    }
+
 
     if (!CollectionUtils.isEmpty(patientTestDetailList)) {
       patientTestDetailList.stream().map(patientTestDetail -> {
 
-        if (Objects.equals(status, REPORT_RECEIVE)) {
+        if (Objects.equals(status, PathologyStatusEnum.REPORT_FINALIZED.toString())) {
           patientTestDetail.setStatus(PathologyStatusEnum.REPORT_RECEIVED);
           patientTestDetail.setReportReceivedBy(currentEmployeeProvider.getCurrentEmployee().getId());
           patientTestDetail.setReportReceivedByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
           patientTestDetail.setReportReceivedAt(LocalDateTime.now());
           patientTestDetailDtoList.add(toPatientTestDetailDto(patientTestDetailRepository.save(patientTestDetail)));
           return patientTestDetail;
-        } else if (Objects.equals(status, REPORT_DELIVERY)) {
+        } else if (Objects.equals(status, PathologyStatusEnum.REPORT_RECEIVED.toString())) {
           patientTestDetail.setStatus(PathologyStatusEnum.REPORT_DELIVERED);
           patientTestDetail.setReportDeliveredBy(currentEmployeeProvider.getCurrentEmployee().getId());
           patientTestDetail.setReportDeliveredAt(LocalDateTime.now());
