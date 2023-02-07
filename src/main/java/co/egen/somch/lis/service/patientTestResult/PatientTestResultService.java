@@ -65,6 +65,7 @@ import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.util.Strings;
 import org.springframework.beans.BeanUtils;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
@@ -107,7 +108,7 @@ public class PatientTestResultService {
   private static final String REPORT_PRINTED = "REPORT_PRINTED";
   private static final String REPORT_RECEIVED = "REPORT_RECEIVED";
   private static final String REPORT_RECEIVE = "REPORT_RECEIVE";
-  private static final String REPORT_DELIVERY = "REPORT_DELIVERY";
+  private static final String REPORT_DELIVERY = "REPORT_DELIVER";
 
   private final TestItemAttributeGroupRepository testItemAttributeGroupRepository;
 
@@ -324,6 +325,9 @@ public class PatientTestResultService {
       patientTestDetailList = query
               .from(qPatientTestDetail)
               .where(qPatientTestDetail.reportNcId.eq(reportNcId)).fetch();
+    } else {
+      throw new NotFoundException("Patient test detail with this reportNcId is not found",
+              reportNcId, HttpStatus.NOT_FOUND);
     }
 
     if (!CollectionUtils.isEmpty(patientTestDetailList)) {
@@ -334,14 +338,14 @@ public class PatientTestResultService {
           patientTestDetail.setReportReceivedBy(currentEmployeeProvider.getCurrentEmployee().getId());
           patientTestDetail.setReportReceivedByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
           patientTestDetail.setReportReceivedAt(LocalDateTime.now());
-          patientTestDetailDtoList.add(toPatientTestDetailDto( patientTestDetailRepository.save(patientTestDetail)));
+          patientTestDetailDtoList.add(toPatientTestDetailDto(patientTestDetailRepository.save(patientTestDetail)));
           return patientTestDetail;
         } else if (Objects.equals(status, REPORT_DELIVERY)) {
           patientTestDetail.setStatus(PathologyStatusEnum.REPORT_DELIVERED);
           patientTestDetail.setReportDeliveredBy(currentEmployeeProvider.getCurrentEmployee().getId());
           patientTestDetail.setReportDeliveredAt(LocalDateTime.now());
           patientTestDetail.setReportDeliveredByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
-          patientTestDetailDtoList.add(toPatientTestDetailDto( patientTestDetailRepository.save(patientTestDetail)));
+          patientTestDetailDtoList.add(toPatientTestDetailDto(patientTestDetailRepository.save(patientTestDetail)));
           return patientTestDetail;
         } else {
           throw new UserInformException("Unknown Laboratory Report Status.");
@@ -630,4 +634,19 @@ public class PatientTestResultService {
     return patientTestResultProjectionTwos;
   }
 
+  public boolean isReportNcIdExist(String reportNcId) {
+
+    final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
+    final JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);
+    List<PatientTestDetail> patientTestDetailList = new ArrayList<>();
+    patientTestDetailList = query
+            .from(qPatientTestDetail)
+            .where(qPatientTestDetail.reportNcId.eq(reportNcId))
+            .fetch();
+
+    if (!CollectionUtils.isEmpty(patientTestDetailList) && patientTestDetailList.size() > 0) {
+      return true;
+    } else return false;
+
+  }
 }
