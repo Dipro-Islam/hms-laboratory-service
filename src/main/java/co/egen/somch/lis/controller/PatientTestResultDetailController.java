@@ -81,9 +81,9 @@ public class PatientTestResultDetailController {
         } else if (StringUtils.isNotEmpty(reportNcId)) {
             if (patientTestResultService.isReportNcIdExist(reportNcId)) {
                 patientTestDetailDtoList = patientTestResultService.reportStatusUpdateByReportNcID(reportNcId, status);
-                if (Objects.equals(status, PathologyStatusEnum.REPORT_RECEIVED.toString())) {
+                if (Objects.equals(status, PathologyStatusEnum.REPORT_FINALIZED.toString())) {
                     return apiResponseEntityFactory.updateResponse("Report Received");
-                } else if (Objects.equals(status, PathologyStatusEnum.REPORT_DELIVERED.toString())) {
+                } else if (Objects.equals(status, PathologyStatusEnum.REPORT_RECEIVED.toString())) {
                     return apiResponseEntityFactory.updateResponse("Report Delivered");
                 } else {
                     throw new UserInformException("Unknown Laboratory Report Status.");
