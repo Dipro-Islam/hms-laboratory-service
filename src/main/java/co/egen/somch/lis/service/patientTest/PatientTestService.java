@@ -440,6 +440,9 @@ public class PatientTestService {
     if(Objects.isNull(patientTestDetail.getTestItem().getReportTemplateEnumKey())) {
       throw new NotFoundException("ReportTemplateEnumKey must not be empty!");
     }
+    if(Objects.isNull(patientTestDetail.getTestItem().getTestTemplateId())) {
+      throw new NotFoundException("TestTemplateId must not be empty!");
+    }
     return chm.putIfAbsent(List.of(patientTestDetail.getDepartmentId(), patientTestDetail.getTestItem().getTestTemplateId(),
             patientTestDetail.getTestItem().getReportGroup(),patientTestDetail.getTestItem().getTestSampleId(),
       patientTestDetail.getPatientTestId(), patientTestDetail.getTestItem().getReportTemplateEnumKey()), Boolean.TRUE) == null;
