@@ -181,6 +181,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
                 patientTestDetails.get(i).setTestSampleContainer(new TestSampleContainer().setId(patientTestDetailProjections.get(k).getTestItemSampleContainerId()));
                 patientTestDetails.get(i).setCollectedAt(LocalDateTime.now());
                 patientTestDetails.get(i).setCollectedBy(currentEmployeeProvider.getCurrentEmployee().getId());
+                patientTestDetails.get(i).setCollectedByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
                 patientTestDetails.get(i).setCanceled(false);
                 if (Objects.nonNull(patientTestDetails.get(i).getCollectedCount())) {
                   patientTestDetails.get(i).setCollectedCount(patientTestDetails.get(i).getCollectedCount() + 1);
