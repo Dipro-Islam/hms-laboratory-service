@@ -29,6 +29,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static co.egen.somch.lis.service.transform.TestItemAttributeSetupTransformService.toTestAttributeDtoList;
+import static co.egen.somch.lis.service.transform.TestItemAttributeSetupTransformService.toTestItemAttribute;
 import static co.egen.somch.lis.service.transform.TestItemAttributeSetupTransformService.toTestItemDtoList;
 
 @Slf4j
@@ -42,15 +43,15 @@ public class TestItemAttributeServiceImpl implements TestItemAttributeService {
   @Override
   public TestItemAttributeDto saveTestTestItemAttribute(TestItemAttributeDto testItemAttributeDto) {
     return TestItemAttributeSetupTransformService
-      .toTestItemAttributeDto(testItemAttributeRepository.save(TestItemAttributeSetupTransformService
-        .toTestItemAttribute(new TestItemAttribute(), testItemAttributeDto)), new TestItemAttributeDto());
+      .toTestItemAttributeDto(testItemAttributeRepository.save(toTestItemAttribute(new TestItemAttribute(), testItemAttributeDto)), new TestItemAttributeDto());
   }
 
   @Override
   public TestItemAttributeDto updateTestTestItemAttribute(TestItemAttributeDto testItemAttributeDto) {
-    return TestItemAttributeSetupTransformService
-      .toTestItemAttributeDto(testItemAttributeRepository.save(TestItemAttributeSetupTransformService.toTestItemAttribute(
-        new TestItemAttribute(), testItemAttributeDto)), new TestItemAttributeDto());
+    TestItemAttribute testItemAttribute = toTestItemAttribute(new TestItemAttribute(), testItemAttributeDto);
+    testItemAttribute.setEnabled(testItemAttributeDto.getEnabled());
+    TestItemAttribute testItemAttributeFromDb = testItemAttributeRepository.save(testItemAttribute);
+    return TestItemAttributeSetupTransformService.toTestItemAttributeDto(testItemAttributeFromDb, new TestItemAttributeDto());
   }
 
   @Override
