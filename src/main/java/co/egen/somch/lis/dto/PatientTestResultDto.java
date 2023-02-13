@@ -58,8 +58,6 @@ public class PatientTestResultDto {
     private TestItemDto testItemDto;
     private String testItemId;
     private String testTemplateId;
-
-
     private LocalDateTime createdDate;
     private String lastModifiedBy;
     private LocalDateTime lastModifiedDate;
