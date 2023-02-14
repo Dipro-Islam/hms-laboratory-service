@@ -20,6 +20,7 @@ public class PatientTestDetailPredicate {
 
     private final static QPatientTestDetail Q_PATIENT_TEST_DETAIL = QPatientTestDetail.patientTestDetail;
     private final static QPatientTest Q_PATIENT_TEST = QPatientTest.patientTest;
+    private final static QTestItem Q_TEST_Item = QTestItem.testItem;
 
     public static Predicate searchPatientTestDetail(PatientTestDetailSearchDto patientTestDetailSearchDto) {
 
@@ -115,6 +116,26 @@ public class PatientTestDetailPredicate {
         }
         if (!CollectionUtils.isEmpty(patientTestDetailSearchDto.getPrescriptionNcIdList())) {
             booleanBuilder.and(Q_PATIENT_TEST.prescriptionNcId.in(patientTestDetailSearchDto.getPrescriptionNcIdList()));
+        }
+        return booleanBuilder;
+    }
+
+    public static Predicate patientTestDetailWithTestAndTestResultPredicate(PatientTestDetailSearchDto patientTestDetailSearchDto) {
+        BooleanBuilder booleanBuilder = new BooleanBuilder();
+        if (StringUtils.isNotBlank(patientTestDetailSearchDto.getPatientNcId())) {
+            booleanBuilder.and(Q_PATIENT_TEST.patientNcId.eq(patientTestDetailSearchDto.getPatientNcId()));
+        }
+        if (StringUtils.isNotBlank(patientTestDetailSearchDto.getPatientId())) {
+            booleanBuilder.and(Q_PATIENT_TEST.patientId.eq(patientTestDetailSearchDto.getPatientId()));
+        }
+        if (!CollectionUtils.isEmpty(patientTestDetailSearchDto.getPrescriptionIdList())) {
+            booleanBuilder.and(Q_PATIENT_TEST.prescriptionId.in(patientTestDetailSearchDto.getPrescriptionIdList()));
+        }
+        if (!CollectionUtils.isEmpty(patientTestDetailSearchDto.getPrescriptionNcIdList())) {
+            booleanBuilder.and(Q_PATIENT_TEST.prescriptionNcId.in(patientTestDetailSearchDto.getPrescriptionNcIdList()));
+        }
+        if (StringUtils.isNotBlank(patientTestDetailSearchDto.getTestItemId())) {
+            booleanBuilder.and(Q_TEST_Item.id.eq(patientTestDetailSearchDto.getTestItemId()));
         }
         return booleanBuilder;
     }

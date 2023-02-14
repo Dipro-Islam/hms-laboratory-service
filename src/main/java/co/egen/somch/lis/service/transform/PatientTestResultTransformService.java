@@ -123,4 +123,41 @@ public class PatientTestResultTransformService {
         return patientTestResultList;
     }
 
+
+
+    public static PatientTestResultDto toPatientTestResultDto(PatientTestResult patientTestResult) {
+        return new PatientTestResultDto().setId(patientTestResult.getId())
+          .setTestResult(patientTestResult.getTestResult())
+          .setCreatedDate(patientTestResult.getCreatedDate())
+          .setInvoicedtlId(patientTestResult.getInvoicedtlId())
+          .setLabId(patientTestResult.getLabId())
+          .setItemId(patientTestResult.getItemId())
+          .setAnalyzerId(patientTestResult.getAnalyzerId())
+          .setTestAttributeId(patientTestResult.getTestAttributeId())
+          .setAttributeSerialNo(patientTestResult.getAttributeSerialNo())
+          .setAttributeName(patientTestResult.getAttributeName())
+          .setMachineAttribute(patientTestResult.getMachineAttribute())
+          .setReportText(patientTestResult.getReportText())
+          .setResult(patientTestResult.getResult())
+          .setResult1(patientTestResult.getResult1())
+          .setResult2(patientTestResult.getResult2())
+          .setResult3(patientTestResult.getResult3())
+          .setComments(patientTestResult.getComments())
+          .setNote(patientTestResult.getNote())
+          .setInterpretation(patientTestResult.getInterpretation())
+          .setPlainText(patientTestResult.getPlainText())
+          .setUnit(patientTestResult.getUnit())
+          .setTestGroupId(patientTestResult.getTestGroupId())
+          .setGroupTxt(patientTestResult.getGroupTxt())
+          .setReferencevalueId(patientTestResult.getReferencevalueId())
+          .setReferencevalue(patientTestResult.getReferencevalue())
+          .setTestMethod(patientTestResult.getTestMethod())
+          .setShowInd(patientTestResult.getShowInd())
+          .setResultType(patientTestResult.getResultType())
+          .setMachineInt(patientTestResult.getMachineInt())
+          .setMachineValArrived(patientTestResult.getMachineValArrived())
+          .setOriginalResult(patientTestResult.getOriginalResult())
+          .setRepeatQty(patientTestResult.getRepeatQty());
+    }
+
 }
