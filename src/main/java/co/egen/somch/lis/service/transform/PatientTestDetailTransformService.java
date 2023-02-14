@@ -175,11 +175,11 @@ public class PatientTestDetailTransformService {
           .setBloodBankInd(patientTestDetail.getTestItem().getBloodBankInd())
         : null
       )
-      .setPatientTestResultDtoList(CollectionUtils.isEmpty(patientTestDetail.getPatientTestResultList()) ?
+      /*.setPatientTestResultDtoList(CollectionUtils.isEmpty(patientTestDetail.getPatientTestResultList()) ?
         List.of() :
         patientTestDetail.getPatientTestResultList().parallelStream()
           .map(PatientTestResultTransformService::toPatientTestResultDto).collect(Collectors.toList())
-      )
+      )*/
       .setTestItemName(patientTestDetail.getTestItemName())
       .setId(patientTestDetail.getId())
       .setStatus(patientTestDetail.getStatus())
