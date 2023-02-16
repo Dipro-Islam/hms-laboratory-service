@@ -128,7 +128,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
   public String save(List<PatientTestDetailProjection> patientTestDetailProjections) {
 
     if(Objects.isNull(patientTestDetailProjections) || patientTestDetailProjections.size() == 0){
-      throw new NotFoundException("In sample collection, Request parameter patientTestDetailProjections cannot be empty!");
+      throw new UserInformException("In sample collection, Request parameter patientTestDetailProjections cannot be empty!");
     }
 
     var sampleCollectionList = SampleCollectionTransformService.toSampleCollectionList(patientTestDetailProjections);
@@ -147,7 +147,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
           .and(qSampleCollection.testSampleId.equalsIgnoreCase(sampleCollection1.getTestSample().getId()))
           .and(qSampleCollection.testSampleContainerId.equalsIgnoreCase(sampleCollection1.getTestSampleContainer().getId()));
       } else {
-        throw new NotFoundException("DepartmentId, testSampleId and testSampleContainerId must not be empty!");
+        throw new UserInformException("DepartmentId, testSampleId and testSampleContainerId must not be empty!");
       }
       Optional<SampleCollection> sampleCollectionOptional = sampleCollectionRepository.findOne(bb);
       if (sampleCollectionOptional.isPresent()) {
