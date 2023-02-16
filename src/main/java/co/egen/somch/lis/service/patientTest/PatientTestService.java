@@ -438,10 +438,19 @@ public class PatientTestService {
 
   private static boolean predicate(PatientTestDetail patientTestDetail, Map<List<?>, Boolean> chm) {
     if(Objects.isNull(patientTestDetail.getTestItem().getReportTemplateEnumKey())) {
-      throw new NotFoundException("ReportTemplateEnumKey must not be empty!");
+      throw new NotFoundException("ReportTemplate cannot be empty!");
     }
     if(Objects.isNull(patientTestDetail.getTestItem().getTestTemplateId())) {
-      throw new NotFoundException("TestTemplateId must not be empty!");
+      throw new NotFoundException("TestTemplate cannot be empty!");
+    }
+    if(Objects.isNull(patientTestDetail.getTestItem().getDepartmentId())) {
+      throw new NotFoundException("Department cannot be empty!");
+    }
+    if(Objects.isNull(patientTestDetail.getTestItem().getReportGroup())) {
+      throw new NotFoundException("ReportGroup cannot be empty!");
+    }
+    if(Objects.isNull(patientTestDetail.getTestItem().getTestSampleId())) {
+      throw new NotFoundException("TestSample cannot be empty!");
     }
     return chm.putIfAbsent(List.of(patientTestDetail.getDepartmentId(), patientTestDetail.getTestItem().getTestTemplateId(),
             patientTestDetail.getTestItem().getReportGroup(),patientTestDetail.getTestItem().getTestSampleId(),
