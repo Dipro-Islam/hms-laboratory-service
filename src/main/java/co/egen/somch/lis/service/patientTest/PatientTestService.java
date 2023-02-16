@@ -107,7 +107,7 @@ public class PatientTestService {
 
   public PatientTestDto getById(String id) {
     if (StringUtils.isBlank(id)) {
-      throw new NotFoundException(String.format("patientId cannot be empty [%s]", id));
+      throw new UserInformException(String.format("patientId cannot be empty [%s]", id));
     }
     PatientTest patientTest = patientTestRepository.findById(id).orElseThrow();
     var patientTestDto = new PatientTestDto();
@@ -120,7 +120,7 @@ public class PatientTestService {
       .orElseThrow(() -> new co.egen.somch.lis.exception.NotFoundException("test detail", "id", patientTestDetailId));
 
     if (StringUtils.isBlank(patientTestDetail.getPatientTestId())) {
-      throw new NotFoundException(String.format("patientId cannot be empty [%s]", patientTestDetail.getPatientTestId()));
+      throw new UserInformException(String.format("patientId cannot be empty [%s]", patientTestDetail.getPatientTestId()));
     }
     PatientTest patientTest = patientTestRepository.findById(patientTestDetail.getPatientTestId())
       .orElseThrow(() -> new co.egen.somch.lis.exception.NotFoundException("patientTest", "id", patientTestDetailId));
@@ -438,19 +438,19 @@ public class PatientTestService {
 
   private static boolean predicate(PatientTestDetail patientTestDetail, Map<List<?>, Boolean> chm) {
     if(Objects.isNull(patientTestDetail.getTestItem().getReportTemplateEnumKey())) {
-      throw new NotFoundException("ReportTemplate cannot be empty!");
+      throw new UserInformException("ReportTemplate cannot be empty!");
     }
     if(Objects.isNull(patientTestDetail.getTestItem().getTestTemplateId())) {
-      throw new NotFoundException("TestTemplate cannot be empty!");
+      throw new UserInformException("TestTemplate cannot be empty!");
     }
     if(Objects.isNull(patientTestDetail.getTestItem().getDepartmentId())) {
-      throw new NotFoundException("Department cannot be empty!");
+      throw new UserInformException("Department cannot be empty!");
     }
     if(Objects.isNull(patientTestDetail.getTestItem().getReportGroup())) {
-      throw new NotFoundException("ReportGroup cannot be empty!");
+      throw new UserInformException("ReportGroup cannot be empty!");
     }
     if(Objects.isNull(patientTestDetail.getTestItem().getTestSampleId())) {
-      throw new NotFoundException("TestSample cannot be empty!");
+      throw new UserInformException("TestSample cannot be empty!");
     }
     return chm.putIfAbsent(List.of(patientTestDetail.getDepartmentId(), patientTestDetail.getTestItem().getTestTemplateId(),
             patientTestDetail.getTestItem().getReportGroup(),patientTestDetail.getTestItem().getTestSampleId(),
