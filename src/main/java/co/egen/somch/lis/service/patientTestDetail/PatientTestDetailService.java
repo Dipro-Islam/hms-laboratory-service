@@ -425,7 +425,7 @@ public class PatientTestDetailService {
         if (!CollectionUtils.isEmpty(patientTestDetailList)) {
             patientTestDetailDtoList = patientTestDetailList
                     .stream()
-                    .map(PatientTestDetailTransformService::patientTestDetailDto)
+                    .map(PatientTestDetailTransformService::patientTestDetailDtoWithPatientTestResultDtoList)
                     .collect(Collectors.toList());
         }
         return new PageImpl<>(patientTestDetailDtoList, pageable, patientTestDetailJPAQuery.fetchCount());
