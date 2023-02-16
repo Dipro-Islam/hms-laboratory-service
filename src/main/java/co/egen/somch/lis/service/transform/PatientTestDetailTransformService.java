@@ -175,11 +175,72 @@ public class PatientTestDetailTransformService {
           .setBloodBankInd(patientTestDetail.getTestItem().getBloodBankInd())
         : null
       )
-      /*.setPatientTestResultDtoList(CollectionUtils.isEmpty(patientTestDetail.getPatientTestResultList()) ?
+      .setTestItemName(patientTestDetail.getTestItemName())
+      .setId(patientTestDetail.getId())
+      .setStatus(patientTestDetail.getStatus())
+      .setReportDeliveredAt(patientTestDetail.getReportDeliveredAt())
+      .setFinalizedAt(patientTestDetail.getFinalizedAt())
+      .setCollectedByName(patientTestDetail.getCollectedByName())
+      .setCollectedAt(patientTestDetail.getCollectedAt())
+      .setVerifiedByName(patientTestDetail.getVerifiedByName())
+      .setVerifiedAt(patientTestDetail.getVerifiedAt())
+      .setFinalizedBy(patientTestDetail.getFinalizedBy())
+      .setFinalizedByName(patientTestDetail.getFinalizedByName())
+      .setDepartmentId(patientTestDetail.getDepartmentId())
+      .setDepartmentName(patientTestDetail.getDepartmentName())
+      .setUrgentFlag(patientTestDetail.getUrgentFlag())
+      .setInterpretation(patientTestDetail.getInterpretation())
+      .setComment(patientTestDetail.getComment())
+      .setUrgentFlag(patientTestDetail.getUrgentFlag())
+      .setInterpretation(patientTestDetail.getInterpretation())
+      .setComment(patientTestDetail.getComment())
+      .setCanceled(patientTestDetail.getCanceled())
+      .setPrintedAt(patientTestDetail.getPrintedAt())
+      .setReportNcId(patientTestDetail.getReportNcId());
+
+  }
+
+
+  public static PatientTestDetailDto patientTestDetailDtoWithPatientTestResultDtoList(PatientTestDetail patientTestDetail) {
+    return new PatientTestDetailDto()
+      .setPatientTestDto(
+        Objects.nonNull(patientTestDetail.getPatientTest()) ?
+          new PatientTestDto()
+            .setId(patientTestDetail.getPatientTest().getId())
+            .setPatientName(patientTestDetail.getPatientTest().getPatientName())
+            .setPatientNcId(patientTestDetail.getPatientTest().getPatientNcId())
+            .setPrescriptionNcId(patientTestDetail.getPrescriptionNcId())
+            .setInvoiceNcId(patientTestDetail.getPatientTest().getInvoiceNcId())
+            .setPrescriptionNcId(patientTestDetail.getPatientTest().getPrescriptionNcId())
+          : null)
+      .setTestItemDto(Objects.nonNull(patientTestDetail.getTestItem()) ?
+        new TestItemDto()
+          .setId(patientTestDetail.getTestItem().getId())
+          .setName(patientTestDetail.getTestItem().getName())
+          .setCode(patientTestDetail.getTestItem().getCode())
+          .setRate(patientTestDetail.getTestItem().getRate())
+          .setDepartmentId(patientTestDetail.getTestItem().getDepartmentId())
+          .setDepartmentName(patientTestDetail.getTestItem().getDepartmentName())
+          .setTestSampleId(patientTestDetail.getTestItem().getTestSampleId())
+          .setTestSampleName(patientTestDetail.getTestItem().getTestSampleName())
+          .setSampleContainerId(patientTestDetail.getTestItem().getSampleContainerId())
+          .setSampleContainerName(patientTestDetail.getTestItem().getSampleContainerName())
+          .setTestTemplateId(patientTestDetail.getTestItem().getTestTemplateId())
+          .setTestTemplateName(patientTestDetail.getTestItem().getTestTemplateName())
+          .setReportTemplateEnumKey(patientTestDetail.getTestItem().getReportTemplateEnumKey())
+          .setNormalReportTime(patientTestDetail.getTestItem().getNormalReportTime())
+          .setUrgentReportTime(patientTestDetail.getTestItem().getUrgentReportTime())
+          .setReportGroup(patientTestDetail.getTestItem().getReportGroup())
+          .setLaboratoryInd(patientTestDetail.getTestItem().getLaboratoryInd())
+          .setPathologyInd(patientTestDetail.getTestItem().getPathologyInd())
+          .setBloodBankInd(patientTestDetail.getTestItem().getBloodBankInd())
+        : null
+      )
+      .setPatientTestResultDtoList(CollectionUtils.isEmpty(patientTestDetail.getPatientTestResultList()) ?
         List.of() :
         patientTestDetail.getPatientTestResultList().parallelStream()
           .map(PatientTestResultTransformService::toPatientTestResultDto).collect(Collectors.toList())
-      )*/
+      )
       .setTestItemName(patientTestDetail.getTestItemName())
       .setId(patientTestDetail.getId())
       .setStatus(patientTestDetail.getStatus())
