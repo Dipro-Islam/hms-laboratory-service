@@ -59,6 +59,7 @@ public class PatientTestDetailTransformService {
             .setReportNcId(patientTestDetail.getReportNcId())
             .setComment(patientTestDetail.getComment())
             .setInterpretation(patientTestDetail.getInterpretation())
+            .setTestMethod(patientTestDetail.getTestMethod())
             .setReportDeliveredAt(patientTestDetail.getReportDeliveredAt());
   }
 
@@ -98,6 +99,7 @@ public class PatientTestDetailTransformService {
             .setPrintedAt(patientTestDetailDto.getPrintedAt())
             .setReportNcId(patientTestDetailDto.getReportNcId())
             .setComment(patientTestDetailDto.getComment())
+            .setTestMethod(patientTestDetailDto.getTestMethod())
             .setReportReceivedBy(patientTestDetailDto.getReportReceivedBy())
             .setReportReceivedByName(patientTestDetailDto.getReportReceivedByName())
             .setReportReceivedAt(patientTestDetailDto.getReportReceivedAt())

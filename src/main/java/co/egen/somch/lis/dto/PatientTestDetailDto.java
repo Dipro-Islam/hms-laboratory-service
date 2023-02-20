@@ -124,6 +124,7 @@ public class PatientTestDetailDto extends SearchDto {
     private String interpretation;
 
     private String comment;
+    private String testMethod;
 
     private Boolean addendumStatus;
 
