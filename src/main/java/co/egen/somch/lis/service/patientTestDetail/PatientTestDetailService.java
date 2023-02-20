@@ -58,6 +58,7 @@ import static co.egen.somch.lis.service.transform.PatientTestDetailTransformServ
 import static co.egen.somch.lis.service.transform.PatientTestTransformService.patientTestDto;
 import static co.egen.somch.lis.service.transform.SampleCollectionTransformService.toSampleCollectionDto;
 import static co.egen.somch.lis.service.transform.TestItemTransformService.toTestItemDto;
+import static co.egen.somch.lis.service.transform.TestSampleContainerSetupTransformService.totoTestSampleContainerDto;
 
 @AllArgsConstructor
 @Slf4j
@@ -150,6 +151,44 @@ public class PatientTestDetailService {
             var patientTestDetailDto = patientTestDetailDto(patientTestDetail);
             patientTestDetailDto.setPatientTestDto(patientTestDto(patientTestDetail.getPatientTest()));
             patientTestDetailDto.setTestItemDto(toTestItemDto(patientTestDetail.getTestItem()));
+            patientTestDetailDto.setSampleCollectionDto(toSampleCollectionDto(patientTestDetail.getSampleCollection()));
+            return patientTestDetailDto;
+        }).collect(Collectors.toList());
+
+        return new PageImpl<>(patientTestDetailDtoList, pageable, query.fetchCount());
+    }
+
+
+    public Page<PatientTestDetailDto> searchPatientTestDetailWithPatientTestAndTestItemAndSampleCollectionAndTestSampleContainer(PatientTestDetailSearchDto patientTestDetailSearchDto) {
+        if (patientTestDetailSearchDto == null) {
+            throw new NotFoundException("patientTestDetailReportDto cannot be empty!");
+        }
+        Pageable pageable = PageRequest.of(patientTestDetailSearchDto.getPage(),
+                patientTestDetailSearchDto.getSize(), Sort.by("createdDate").descending());
+        Predicate predicate = PatientTestDetailPredicate.searchPatientTestDetail(patientTestDetailSearchDto);
+
+        final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
+        final QTestItem qTestItem = QTestItem.testItem;
+        final QPatientTest qPatientTest = QPatientTest.patientTest;
+        final QSampleCollection qSampleCollection = QSampleCollection.sampleCollection;
+        final QTestSampleContainer qTestSampleContainer = QTestSampleContainer.testSampleContainer;
+        final JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);
+
+        var patientTestDetailList = query.from(qPatientTestDetail)
+                .leftJoin(qPatientTestDetail.testItem, qTestItem).fetchJoin()
+                .leftJoin(qPatientTestDetail.patientTest, qPatientTest).fetchJoin()
+                .leftJoin(qPatientTestDetail.sampleCollection, qSampleCollection).fetchJoin()
+                .leftJoin(qPatientTestDetail.testSampleContainer, qTestSampleContainer).fetchJoin()
+                .where(predicate)
+                .orderBy(qPatientTestDetail.createdDate.desc())
+                .limit(pageable.getPageSize())
+                .offset(pageable.getOffset())
+                .fetch();
+        List<PatientTestDetailDto> patientTestDetailDtoList = patientTestDetailList.parallelStream().map(patientTestDetail -> {
+            var patientTestDetailDto = patientTestDetailDto(patientTestDetail);
+            patientTestDetailDto.setPatientTestDto(patientTestDto(patientTestDetail.getPatientTest()));
+            patientTestDetailDto.setTestItemDto(toTestItemDto(patientTestDetail.getTestItem()));
+            patientTestDetailDto.setTestSampleContainerDto(totoTestSampleContainerDto(patientTestDetail.getTestSampleContainer(), new TestSampleContainerDto()));
             patientTestDetailDto.setSampleCollectionDto(toSampleCollectionDto(patientTestDetail.getSampleCollection()));
             return patientTestDetailDto;
         }).collect(Collectors.toList());
