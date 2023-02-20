@@ -43,5 +43,7 @@ public class PatientTestReportDto extends PatientTestDto {
 
     private String interpretation;
 
+    private String testMethod;
+
     private MicrobiologyReportObjDto microbiologyResult;
 }

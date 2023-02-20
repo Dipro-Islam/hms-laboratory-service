@@ -165,6 +165,9 @@ public class PatientTestDetail extends Auditable {
     @Column(name = "comments_text")
     private String comment;
 
+    @Column(name = "test_method")
+    private String testMethod;
+
     @Column(name = "addendum_status")
     private Boolean addendumStatus = Boolean.FALSE;
 

@@ -419,6 +419,7 @@ public class PatientTestResultService {
       patientTestReportDto.setFinalizedAt(dateTimeConverter(patientTestDetailDto.getFinalizedAt()));
       patientTestReportDto.setComments(patientTestDetailDto.getComment());
       patientTestReportDto.setInterpretation(patientTestDetailDto.getInterpretation());
+      patientTestReportDto.setTestMethod(patientTestDetailDto.getTestMethod());
       patientTestReportDto.setCollectedAtStr(DateUtility.getStringFromDateTime(patientTestDetailDto.getCollectedAt(), "dd/MM/yy hh:mm a"));
       patientTestReportDto.setReceivedAtStr(DateUtility.getStringFromDateTime(patientTestDetailDto.getReceivedAt(), "dd/MM/yy hh:mm a"));
       patientTestReportDto.setFinalizedAtStr(DateUtility.getStringFromDateTime(patientTestDetailDto.getFinalizedAt(), "dd/MM/yy hh:mm a"));
@@ -580,19 +581,10 @@ public class PatientTestResultService {
       patientTestDetail.setFinalizedAt(LocalDateTime.now());
       patientTestDetail.setStatus(PathologyStatusEnum.REPORT_FINALIZED);
     }
+    patientTestDetail.setComment(patientTestResultEntrySaveDto.getComments());
+    patientTestDetail.setInterpretation(patientTestResultEntrySaveDto.getInterpretation());
+    patientTestDetail.setTestMethod(patientTestResultEntrySaveDto.getTestMethod());
 
-//    patientTestDetail.setVerifiedBy(patientTestResultEntrySaveDto.getVerifiedBy());
-//    patientTestDetail.setFinalizedBy(patientTestResultEntrySaveDto.getFinalizedBy());
-//    patientTestDetail.setPreparedBy(patientTestResultEntrySaveDto.getPreparedBy());
-//    patientTestDetail.setInterpretation(patientTestResultEntrySaveDto.getInterpretation());
-//    patientTestDetail.setComment(patientTestResultEntrySaveDto.getComments());
-//    patientTestDetail.setStatus(PathologyStatusEnum.RESULT_ENTRY);
-//    if (null != patientTestResultEntrySaveDto.getFinalizedBy())
-//      patientTestDetail.setFinalizedAt(LocalDateTime.now());
-//    if (null != patientTestResultEntrySaveDto.getPreparedBy())
-//      patientTestDetail.setPreparedAt(LocalDateTime.now());
-//    if (null != patientTestResultEntrySaveDto.getVerifiedBy())
-//      patientTestDetail.setVerifiedAt(LocalDateTime.now());
     patientTestDetail = patientTestDetailRepository.save(patientTestDetail);
       this.patientTestDetailStatusUpdate(PatientTestResultUpdateStatusDto
               .builder()
