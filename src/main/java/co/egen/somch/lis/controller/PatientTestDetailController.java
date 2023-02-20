@@ -6,6 +6,7 @@ import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.PatientDetailsSearchRadiologyDto;
 import co.egen.somch.lis.dto.PatientTestDetailDto;
 import co.egen.somch.lis.dto.PatientTestDetailSearchDto;
+import co.egen.somch.lis.dto.PatientTestDto;
 import co.egen.somch.lis.projection.PatientTestDetailProjection;
 import co.egen.somch.lis.projection.ResultDataForRadiologyReportProjection;
 import co.egen.somch.lis.projection.ResultEntryProjection;
@@ -113,6 +114,13 @@ public class PatientTestDetailController extends BadRequestHandler {
             @RequestBody PatientTestDetailSearchDto patientTestDetailSearchDto) {
         return apiResponseEntityFactory.getResponse(
                 patientTestDetailService.patientTestDetailForEhr(patientTestDetailSearchDto));
+    }
+
+    @PostMapping("/patient-test-with-test-detail-and-test-detail-result")
+    public ResponseEntity<ApiResponse<Page<PatientTestDetailDto>>> getPatientTestWithTestDetailAndTestDetailResult(
+            @RequestBody PatientTestDetailSearchDto patientTestDetailSearchDto) {
+        return apiResponseEntityFactory.getResponse(
+                patientTestDetailService.patientTestDetailWithTestItemAndTestDetailResult(patientTestDetailSearchDto));
     }
 
 }

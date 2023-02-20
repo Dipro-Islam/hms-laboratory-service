@@ -16,3 +16,20 @@ POST http://localhost:9009/api/v1/lis/patient-test-detail/by-patient-test-detail
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
+###
+POST http://localhost:9009/api/v1/lis/patient-test-detail/patient-test-with-test-detail-and-test-detail-result
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "page": 0,
+  "size": 500,
+  "patientNcId": "R012212000012",
+  "testItemId": "100154"
+}
+
+
+
+
+
+
