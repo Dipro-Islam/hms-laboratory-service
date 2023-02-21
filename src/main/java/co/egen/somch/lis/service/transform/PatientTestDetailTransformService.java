@@ -264,7 +264,8 @@ public class PatientTestDetailTransformService {
       .setComment(patientTestDetail.getComment())
       .setCanceled(patientTestDetail.getCanceled())
       .setPrintedAt(patientTestDetail.getPrintedAt())
-      .setReportNcId(patientTestDetail.getReportNcId());
+      .setReportNcId(patientTestDetail.getReportNcId())
+      .setCreatedDate(patientTestDetail.getCreatedDate());
 
   }
 
