@@ -249,6 +249,7 @@ public class PatientTestDetailService {
                         qPatientTestDetail.urgentFlag,
                         qPatientTestDetail.interpretation,
                         qPatientTestDetail.comment,
+                        qPatientTestDetail.testMethod,
                         qPatientTestDetail.collectedAt,
                         qPatientTestDetail.collectedBy,
                         qPatientTestDetail.preparedAt,

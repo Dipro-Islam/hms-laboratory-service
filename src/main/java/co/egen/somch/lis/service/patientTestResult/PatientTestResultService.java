@@ -545,6 +545,7 @@ public class PatientTestResultService {
       patientTestResult.setNormalRange(patientTestResultEntryItemDto.getNormalRange());
       patientTestResult.setShowInd(patientTestResultEntryItemDto.getShowInd());
       patientTestResult.setPatientTestDetail(patientTestDetailFromDB);
+      patientTestResult.setTestMethod(patientTestResultEntrySaveDto.getTestMethod());
       if (StringUtils.isBlank(patientTestResult.getTestItemAttributeGroupId()) && StringUtils.isNotBlank(patientTestResultEntryItemDto.getAttributeGroupId()))
         patientTestResult.setTestItemAttributeGroup(testItemAttributeGroupRepository.findById(patientTestResultEntryItemDto.getAttributeGroupId()).orElse(null));
 
