@@ -40,6 +40,7 @@ public class PatientTestDetailProjection {
   private Boolean patientTestDetailUrgentFlag;
   private String patientTestDetailInterpretation;
   private String patientTestDetailComment;
+  private String patientTestDetailTestMethod;
 
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
@@ -91,7 +92,7 @@ public class PatientTestDetailProjection {
                                      String patientTestInvoiceId, String patientTestPrescriptionNcId, String patientTestAdmissionNcId,
                                      LocalDate patientTestDob, String patientTestDetailId, PathologyStatusEnum patientTestDetailStatus,
                                      LocalDateTime patientTestDetailReportDeliveredAt, Boolean patientTestDetailUrgentFlag, String patientTestDetailInterpretation,
-                                     String patientTestDetailComment, LocalDateTime patientTestDetailCollectedAt, String patientTestDetailCollectedBy,
+                                     String patientTestDetailComment, String patientTestDetailTestMethod, LocalDateTime patientTestDetailCollectedAt, String patientTestDetailCollectedBy,
                                      LocalDateTime patientTestDetailPreparedAt, String patientTestDetailPreparedBy,String patientTestDetailPreparedByName,
                                      LocalDateTime patientTestDetailVerifiedAt, String patientTestDetailVerifiedBy,  String patientTestDetailVerifiedByName,
                                      LocalDateTime patientTestDetailFinalizedAt, String patientTestDetailFinalizedBy,String patientTestDetailFinalizedByName,
@@ -117,6 +118,7 @@ public class PatientTestDetailProjection {
     this.patientTestDetailUrgentFlag = patientTestDetailUrgentFlag;
     this.patientTestDetailInterpretation = patientTestDetailInterpretation;
     this.patientTestDetailComment = patientTestDetailComment;
+    this.patientTestDetailTestMethod = patientTestDetailTestMethod;
     this.patientTestDetailCollectedAt = patientTestDetailCollectedAt;
     this.patientTestDetailCollectedBy = patientTestDetailCollectedBy;
     this.patientTestDetailPreparedAt = patientTestDetailPreparedAt;
