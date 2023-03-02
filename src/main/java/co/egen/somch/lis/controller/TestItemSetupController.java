@@ -1,6 +1,7 @@
 package co.egen.somch.lis.controller;
 
 import co.egen.somch.common.dto.billing_service.request.TestItemForBillingRequestDto;
+import co.egen.somch.common.dto.lis_service.request_dto.TestItemSearchDto;
 import co.egen.somch.common.dto.ris_service.response_dto.TestItemForBillingDto;
 import co.egen.somch.common.exception.BadRequestHandler;
 import co.egen.somch.common.model.ApiResponse;

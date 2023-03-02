@@ -1,17 +1,14 @@
 package co.egen.somch.lis.service.predicate;
 
-import co.egen.somch.lis.dto.TestItemSearchDto;
+import co.egen.somch.common.dto.lis_service.request_dto.TestItemSearchDto;
 import co.egen.somch.lis.entity.QTestItem;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
 
-import java.util.List;
-import java.util.Objects;
-
 public class TestItemPredicateService {
-  private final static QTestItem Q_TEST_ITEM = QTestItem.testItem;
 
+  private final static QTestItem Q_TEST_ITEM = QTestItem.testItem;
 
   public static Predicate searchEnabledTestItem(TestItemSearchDto testItemSearchDto) {
     BooleanBuilder bb = new BooleanBuilder();
@@ -34,7 +31,6 @@ public class TestItemPredicateService {
     if (StringUtils.isNotBlank(testItemSearchDto.getCode())) {
       bb.and(Q_TEST_ITEM.code.containsIgnoreCase(testItemSearchDto.getCode()));
     }
-
     if (null != testItemSearchDto.getLaboratoryInd()) {
       bb.and(Q_TEST_ITEM.laboratoryInd.eq(testItemSearchDto.getLaboratoryInd()));
     }
@@ -44,7 +40,6 @@ public class TestItemPredicateService {
     if (null != testItemSearchDto.getBloodBankInd()) {
       bb.and(Q_TEST_ITEM.bloodBankInd.eq(testItemSearchDto.getBloodBankInd()));
     }
-
     if (null != testItemSearchDto.getEnabled()) {
       bb.and(Q_TEST_ITEM.enabled.eq(testItemSearchDto.getEnabled()));
     }

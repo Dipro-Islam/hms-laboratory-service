@@ -1,12 +1,12 @@
 package co.egen.somch.lis.service.testItem;
 
 import co.egen.somch.common.dto.billing_service.request.TestItemForBillingRequestDto;
+import co.egen.somch.common.dto.lis_service.request_dto.TestItemSearchDto;
 import co.egen.somch.common.dto.ris_service.response_dto.TestItemForBillingDto;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.lis.dto.TestDetailSearchDto;
 import co.egen.somch.lis.dto.TestItemDto;
 import co.egen.somch.lis.dto.TestItemDtoForPrescription;
-import co.egen.somch.lis.dto.TestItemSearchDto;
 import co.egen.somch.lis.entity.QTestItem;
 import co.egen.somch.lis.entity.TestItem;
 import co.egen.somch.lis.repository.TestItemRepository;
@@ -40,88 +40,88 @@ import java.util.stream.Collectors;
 @AllArgsConstructor
 public class TestItemSetupServiceImpl implements TestItemSetupService {
 
-    private final TestItemRepository testItemRepository;
-    private final EntityManager entityManager;
-    private final EntityValidationService entityValidationService;
+  private final TestItemRepository testItemRepository;
+  private final EntityManager entityManager;
+  private final EntityValidationService entityValidationService;
 
-    private final TestTemplateRepository testTemplateRepository;
+  private final TestTemplateRepository testTemplateRepository;
 
-    @Override
-    public TestItemDto saveTestItemSetup(TestItemDto testItemDto) {
-        var testItem = TestItemTransformSetupService.toTestItem(new TestItem(), testItemDto);
-        return TestItemTransformSetupService.toTestItemDto(testItemRepository.save(testItem), new TestItemDto());
+  @Override
+  public TestItemDto saveTestItemSetup(TestItemDto testItemDto) {
+    var testItem = TestItemTransformSetupService.toTestItem(new TestItem(), testItemDto);
+    return TestItemTransformSetupService.toTestItemDto(testItemRepository.save(testItem), new TestItemDto());
+  }
+
+  //todo need good implementation
+  @Override
+  public TestItemDto updateTestItemSetup(TestItemDto testItemDto) {
+    TestItem testItem = testItemRepository.findById(testItemDto.getId()).orElseThrow(
+      () -> new NotFoundException(String.format("Department not found with id: [%s]", testItemDto.getId())));
+
+    var transformedTestItem = TestItemTransformSetupService.toTestItem(testItem, testItemDto);
+    return TestItemTransformSetupService.toTestItemDto(testItemRepository.save(transformedTestItem), new TestItemDto());
+  }
+
+  @Override
+  public Page<TestItemDto> searchTestItem(TestItemSearchDto testItemSearchDto) {
+    Predicate predicate = TestItemPredicateService.searchEnabledTestItem(testItemSearchDto);
+    if (Objects.nonNull(testItemSearchDto.getPage())) {
+      Pageable pageable = PageRequest.of(testItemSearchDto.getPage(), testItemSearchDto.getSize(), Sort.by("createdDate").descending());
+      Page<TestItem> testItemPage = testItemRepository.findAll(predicate, pageable);
+      List<TestItemDto> testItemDtoList = TestItemTransformService.toTestItemDtoList(testItemPage.getContent(), new ArrayList<>());
+
+      return new PageImpl<>(testItemDtoList, pageable, testItemPage.getTotalElements());
+
+    } else {
+      List<TestItem> testItemList = Lists.newArrayList(testItemRepository.findAll(predicate));
+      List<TestItemDto> testItemDtoList = TestItemTransformService.toTestItemDtoList(testItemList, new ArrayList<>());
+      return new PageImpl<>(testItemDtoList);
     }
+  }
 
-    //todo need good implementation
-    @Override
-    public TestItemDto updateTestItemSetup(TestItemDto testItemDto) {
-        TestItem testItem = testItemRepository.findById(testItemDto.getId()).orElseThrow(
-          () ->  new NotFoundException(String.format("Department not found with id: [%s]", testItemDto.getId())));
+  public List<TestItemDtoForPrescription> testDetailForPrescription(TestDetailSearchDto search) {
+    JPAQuery<TestItem> query = new JPAQuery<>(entityManager);
+    QTestItem qTestItem = QTestItem.testItem;
+    BooleanBuilder bb = new BooleanBuilder();
+    bb.and(qTestItem.enabled.eq(true))
+      .and(qTestItem.name.containsIgnoreCase(search.getSearch()).
+        or(qTestItem.code.containsIgnoreCase(search.getSearch())).
+        or(qTestItem.departmentName.containsIgnoreCase(search.getSearch())));
 
-        var transformedTestItem = TestItemTransformSetupService.toTestItem(testItem, testItemDto);
-        return TestItemTransformSetupService.toTestItemDto(testItemRepository.save(transformedTestItem), new TestItemDto());
-    }
+    return query.from(qTestItem)
+      .where(bb)
+      .fetch()
+      .stream()
+      .map(testItem -> TestItemTransformSetupService.toTestDetailForPrescriptionDto(
+        testItem, new TestItemDtoForPrescription()))
+      .collect(Collectors.toList());
+  }
 
-    @Override
-    public Page<TestItemDto> searchTestItem(TestItemSearchDto testItemSearchDto) {
-        Predicate predicate = TestItemPredicateService.searchEnabledTestItem(testItemSearchDto);
-        if (Objects.nonNull(testItemSearchDto.getPage())) {
-            Pageable pageable = PageRequest.of(testItemSearchDto.getPage(), testItemSearchDto.getSize(), Sort.by("createdDate").descending());
-            Page<TestItem> testItemPage = testItemRepository.findAll(predicate, pageable);
-            List<TestItemDto> testItemDtoList = TestItemTransformService.toTestItemDtoList(testItemPage.getContent(), new ArrayList<>());
+  public List<TestItemForBillingDto> testDetailListForBilling(TestItemForBillingRequestDto testDetailForBillingRequestDto) {
+    JPAQuery<TestItem> query = new JPAQuery<>(entityManager);
+    QTestItem qTestItem = QTestItem.testItem;
+    return query
+      .from(qTestItem)
+      .where(qTestItem.id.in(testDetailForBillingRequestDto.getTestIdList()).and(qTestItem.enabled.eq(true)))
+      .fetch()
+      .stream()
+      .map(testItem -> TestItemTransformSetupService.toTestDetailForBillingDto(testItem, new TestItemForBillingDto()))
+      .collect(Collectors.toList());
 
-            return new PageImpl<>(testItemDtoList, pageable, testItemPage.getTotalElements());
+  }
 
-        } else {
-            List<TestItem> testItemList = Lists.newArrayList(testItemRepository.findAll(predicate));
-            List<TestItemDto> testItemDtoList = TestItemTransformService.toTestItemDtoList(testItemList, new ArrayList<>());
-            return new PageImpl<>(testItemDtoList);
-        }
-    }
+  @Override
+  public boolean isAlreadyItemExistByItemName(String itemName) {
+    return testItemRepository.findByNameEqualsIgnoreCase(itemName).isPresent();
+  }
 
-    public List<TestItemDtoForPrescription> testDetailForPrescription(TestDetailSearchDto search) {
-        JPAQuery<TestItem> query = new JPAQuery<>(entityManager);
-        QTestItem qTestItem = QTestItem.testItem;
-        BooleanBuilder bb = new BooleanBuilder();
-        bb.and(qTestItem.enabled.eq(true))
-          .and(qTestItem.name.containsIgnoreCase(search.getSearch()).
-            or(qTestItem.code.containsIgnoreCase(search.getSearch())).
-            or(qTestItem.departmentName.containsIgnoreCase(search.getSearch())));
+  @Override
+  public boolean isAlreadyItemExistByItemCode(String itemCode) {
+    return testItemRepository.findByCodeEqualsIgnoreCase(itemCode).isPresent();
+  }
 
-        return query.from(qTestItem)
-          .where(bb)
-          .fetch()
-          .stream()
-          .map(testItem -> TestItemTransformSetupService.toTestDetailForPrescriptionDto(
-            testItem, new TestItemDtoForPrescription()))
-          .collect(Collectors.toList());
-    }
-
-    public List<TestItemForBillingDto> testDetailListForBilling(TestItemForBillingRequestDto testDetailForBillingRequestDto) {
-        JPAQuery<TestItem> query = new JPAQuery<>(entityManager);
-        QTestItem qTestItem = QTestItem.testItem;
-        return query
-          .from(qTestItem)
-          .where(qTestItem.id.in(testDetailForBillingRequestDto.getTestIdList()).and(qTestItem.enabled.eq(true)))
-          .fetch()
-          .stream()
-          .map(testItem -> TestItemTransformSetupService.toTestDetailForBillingDto(testItem, new TestItemForBillingDto()))
-          .collect(Collectors.toList());
-
-    }
-
-    @Override
-    public boolean isAlreadyItemExistByItemName(String itemName) {
-        return testItemRepository.findByNameEqualsIgnoreCase(itemName).isPresent();
-    }
-
-    @Override
-    public boolean isAlreadyItemExistByItemCode(String itemCode) {
-        return testItemRepository.findByCodeEqualsIgnoreCase(itemCode).isPresent();
-    }
-
-    @Override
-    public boolean isAlreadyItemExistByItemNameAndItemCode(String itemName, String itemCode) {
-        return testItemRepository.findByNameAndCodeEqualsIgnoreCase(itemName, itemCode).isPresent();
-    }
+  @Override
+  public boolean isAlreadyItemExistByItemNameAndItemCode(String itemName, String itemCode) {
+    return testItemRepository.findByNameAndCodeEqualsIgnoreCase(itemName, itemCode).isPresent();
+  }
 }
