@@ -11,11 +11,13 @@ import org.springframework.data.domain.Page;
 import java.util.List;
 
 public interface TestItemSetupService {
+
   TestItemDto saveTestItemSetup(TestItemDto testItemDto);
 
   TestItemDto updateTestItemSetup(TestItemDto testItemDto);
 
   Page<TestItemDto> searchTestItem(TestItemSearchDto TestItemSearchDto);
+
   List<TestItemDtoForPrescription> testDetailForPrescription(TestDetailSearchDto search);
 
   List<TestItemForBillingDto> testDetailListForBilling(TestItemForBillingRequestDto testDetailForBillingRequestDto);

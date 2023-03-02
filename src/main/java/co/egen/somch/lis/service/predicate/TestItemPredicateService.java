@@ -1,14 +1,34 @@
 package co.egen.somch.lis.service.predicate;
 
+import co.egen.somch.common.dto.billing_service.request.TestItemForBillingRequestDto;
 import co.egen.somch.common.dto.lis_service.request_dto.TestItemSearchDto;
 import co.egen.somch.lis.entity.QTestItem;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.util.CollectionUtils;
 
 public class TestItemPredicateService {
 
   private final static QTestItem Q_TEST_ITEM = QTestItem.testItem;
+
+  public static Predicate searchForBilling(TestItemForBillingRequestDto testItemForBillingRequestDto) {
+    BooleanBuilder bb = new BooleanBuilder();
+    if (!CollectionUtils.isEmpty(testItemForBillingRequestDto.getTestIdList())) {
+      bb.or(Q_TEST_ITEM.id.in(testItemForBillingRequestDto.getTestIdList()));
+    }
+    if (null != testItemForBillingRequestDto.getLaboratoryInd()) {
+      bb.and(Q_TEST_ITEM.laboratoryInd.eq(testItemForBillingRequestDto.getLaboratoryInd()));
+    }
+    if (null != testItemForBillingRequestDto.getPathologyInd()) {
+      bb.and(Q_TEST_ITEM.pathologyInd.eq(testItemForBillingRequestDto.getPathologyInd()));
+    }
+    if (null != testItemForBillingRequestDto.getBloodBankInd()) {
+      bb.and(Q_TEST_ITEM.bloodBankInd.eq(testItemForBillingRequestDto.getBloodBankInd()));
+    }
+    bb.and(Q_TEST_ITEM.enabled.eq(testItemForBillingRequestDto.getEnabled()));
+    return bb;
+  }
 
   public static Predicate searchEnabledTestItem(TestItemSearchDto testItemSearchDto) {
     BooleanBuilder bb = new BooleanBuilder();

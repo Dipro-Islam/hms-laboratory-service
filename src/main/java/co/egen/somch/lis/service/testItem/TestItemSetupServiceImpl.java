@@ -97,16 +97,13 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
       .collect(Collectors.toList());
   }
 
-  public List<TestItemForBillingDto> testDetailListForBilling(TestItemForBillingRequestDto testDetailForBillingRequestDto) {
-
-
-
-
+  public List<TestItemForBillingDto> testDetailListForBilling(TestItemForBillingRequestDto testItemForBillingRequestDto) {
+    Predicate predicate = TestItemPredicateService.searchForBilling(testItemForBillingRequestDto);
     JPAQuery<TestItem> query = new JPAQuery<>(entityManager);
     QTestItem qTestItem = QTestItem.testItem;
     return query
       .from(qTestItem)
-      .where(qTestItem.id.in(testDetailForBillingRequestDto.getTestIdList()).and(qTestItem.enabled.eq(true)))
+      .where(predicate)
       .fetch()
       .stream()
       .map(testItem -> TestItemTransformSetupService.toTestDetailForBillingDto(testItem, new TestItemForBillingDto()))
