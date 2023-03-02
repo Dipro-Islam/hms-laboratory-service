@@ -98,6 +98,10 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
   }
 
   public List<TestItemForBillingDto> testDetailListForBilling(TestItemForBillingRequestDto testDetailForBillingRequestDto) {
+
+
+
+
     JPAQuery<TestItem> query = new JPAQuery<>(entityManager);
     QTestItem qTestItem = QTestItem.testItem;
     return query
