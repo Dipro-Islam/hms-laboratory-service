@@ -2,7 +2,7 @@ package co.egen.somch.lis.service.testItem;
 
 import co.egen.somch.common.dto.billing_service.request.TestItemForBillingRequestDto;
 import co.egen.somch.common.dto.ris_service.response_dto.TestItemForBillingDto;
-import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.lis.dto.TestDetailSearchDto;
 import co.egen.somch.lis.dto.TestItemDto;
 import co.egen.somch.lis.dto.TestItemDtoForPrescription;
@@ -56,7 +56,7 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
     @Override
     public TestItemDto updateTestItemSetup(TestItemDto testItemDto) {
         TestItem testItem = testItemRepository.findById(testItemDto.getId()).orElseThrow(
-          () ->  new NotFoundException(String.format("Department not found with id: [%s]", testItemDto.getId())));
+          () ->  new UserInformException(String.format("Department not found with id: [%s]", testItemDto.getId())));
 
         var transformedTestItem = TestItemTransformSetupService.toTestItem(testItem, testItemDto);
         return TestItemTransformSetupService.toTestItemDto(testItemRepository.save(transformedTestItem), new TestItemDto());

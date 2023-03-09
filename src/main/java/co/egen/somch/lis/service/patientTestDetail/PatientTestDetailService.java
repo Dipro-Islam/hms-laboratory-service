@@ -1,60 +1,40 @@
 package co.egen.somch.lis.service.patientTestDetail;
 
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
-import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
-import co.egen.somch.common.utill.ObjectUtil;
 import co.egen.somch.lis.dto.*;
 import co.egen.somch.lis.entity.*;
-import co.egen.somch.lis.enums.DepartmentCategoryEnum;
 import co.egen.somch.lis.enums.PathologyStatusEnum;
 import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.projection.PatientTestDetailProjection;
 import co.egen.somch.lis.projection.QPatientTestDetailProjection;
-import co.egen.somch.lis.projection.QResultDataForRadiologyReportProjection;
 import co.egen.somch.lis.projection.QResultEntryProjection;
-import co.egen.somch.lis.projection.ResultDataForRadiologyReportProjection;
 import co.egen.somch.lis.projection.ResultEntryProjection;
 import co.egen.somch.lis.proxy.support.RegistrationSupport;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
-import co.egen.somch.lis.service.patientTestResult.PatientTestResultService;
 import co.egen.somch.lis.service.predicate.PatientTestDetailPredicate;
 import co.egen.somch.lis.service.transform.PatientTestDetailTransformService;
 import co.egen.somch.lis.utils.Utils;
-import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import net.sf.jasperreports.engine.JRException;
-import net.sf.jasperreports.engine.JasperCompileManager;
-import net.sf.jasperreports.engine.JasperExportManager;
-import net.sf.jasperreports.engine.JasperFillManager;
-import net.sf.jasperreports.engine.JasperPrint;
-import net.sf.jasperreports.engine.JasperReport;
+import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
+import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 
 import javax.persistence.EntityManager;
 import java.io.InputStream;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
+import java.util.*;
 import java.util.stream.Collectors;
 
-import static co.egen.somch.lis.service.transform.PatientTestDetailTransformService.*;
+import static co.egen.somch.lis.service.transform.PatientTestDetailTransformService.patientTestDetailDto;
+import static co.egen.somch.lis.service.transform.PatientTestDetailTransformService.toPatientTestDetailDto;
 import static co.egen.somch.lis.service.transform.PatientTestTransformService.patientTestDto;
 import static co.egen.somch.lis.service.transform.SampleCollectionTransformService.toSampleCollectionDto;
 import static co.egen.somch.lis.service.transform.TestItemTransformService.toTestItemDto;
@@ -76,7 +56,7 @@ public class PatientTestDetailService {
 
     public PatientTestDetailDto getByTestItemIdAndPatientTestId(String testItemId, String patientTestId) {
         if (StringUtils.isBlank(testItemId)) {
-            throw new NotFoundException(String.format("testItemId cannot be empty [%s]", testItemId));
+            throw new UserInformException(String.format("testItemId cannot be empty [%s]", testItemId));
         }
         PatientTestDetail patientTestDetail = patientTestDetailRepository
                 .findByTestItemIdAndPatientTestId(testItemId, patientTestId)
@@ -95,7 +75,7 @@ public class PatientTestDetailService {
 
     public Page<PatientTestDetailDto> searchPatientTestDetailWithPatientTestAndTestItem(PatientTestDetailSearchDto patientTestDetailSearchDto) {
         if (patientTestDetailSearchDto == null) {
-            throw new NotFoundException("patientTestDetailReportDto cannot be empty!");
+            throw new UserInformException("patientTestDetailReportDto cannot be empty!");
         }
         Pageable pageable = PageRequest.of(patientTestDetailSearchDto.getPage(),
                 patientTestDetailSearchDto.getSize(), Sort.by("createdDate").descending());
@@ -126,7 +106,7 @@ public class PatientTestDetailService {
 
     public Page<PatientTestDetailDto> searchPatientTestDetailWithPatientTestAndTestItemAndSampleCollection(PatientTestDetailSearchDto patientTestDetailSearchDto) {
         if (patientTestDetailSearchDto == null) {
-            throw new NotFoundException("patientTestDetailReportDto cannot be empty!");
+            throw new UserInformException("patientTestDetailReportDto cannot be empty!");
         }
         Pageable pageable = PageRequest.of(patientTestDetailSearchDto.getPage(),
                 patientTestDetailSearchDto.getSize(), Sort.by("createdDate").descending());
@@ -161,7 +141,7 @@ public class PatientTestDetailService {
 
     public Page<PatientTestDetailDto> searchPatientTestDetailWithPatientTestAndTestItemAndSampleCollectionAndTestSampleContainer(PatientTestDetailSearchDto patientTestDetailSearchDto) {
         if (patientTestDetailSearchDto == null) {
-            throw new NotFoundException("patientTestDetailReportDto cannot be empty!");
+            throw new UserInformException("patientTestDetailReportDto cannot be empty!");
         }
         Pageable pageable = PageRequest.of(patientTestDetailSearchDto.getPage(),
                 patientTestDetailSearchDto.getSize(), Sort.by("createdDate").descending());
@@ -198,7 +178,7 @@ public class PatientTestDetailService {
 
     public Page<PatientTestDetailProjection> searchPatientTestDetailPage(PatientTestDetailSearchDto patientTestDetailSearchDto) {
         if (patientTestDetailSearchDto == null) {
-            throw new NotFoundException("patientTestDetailReportDto cannot be empty!");
+            throw new UserInformException("patientTestDetailReportDto cannot be empty!");
         }
         //todo duct_tape
         /*if (isUserHasDepartmentAccess(patientTestDetailSearchDto.getResourceWiseAccessEnumList(),
@@ -384,7 +364,7 @@ public class PatientTestDetailService {
 
     public boolean updatePrint(String patientTestDetailId) {
         PatientTestDetail patientTestDetail = patientTestDetailRepository.findById(patientTestDetailId)
-                .orElseThrow(() -> new NotFoundException("Patient test detail couldn't found " + patientTestDetailId));
+                .orElseThrow(() -> new UserInformException("Patient test detail couldn't found " + patientTestDetailId));
         patientTestDetail.setPrintedAt(LocalDateTime.now());
 //        patientTestDetail.setPrintedBy()
         patientTestDetail.setPrintedCount(null != patientTestDetail.getPrintedCount() ? patientTestDetail.getPrintedCount() + 1 : 1);

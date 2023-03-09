@@ -1,5 +1,6 @@
 package co.egen.somch.lis.service.MicrobiologyResult;
 
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.lis.dto.MicrobiologyReportObjDto;
 import co.egen.somch.lis.dto.MicrobiologyResultDto;
 import co.egen.somch.lis.entity.MicrobiologyResult;
@@ -49,7 +50,7 @@ public class MicrobiologyResultServiceImpl implements MicrobiologyResultService 
     public MicrobiologyReportProjection getMicrobiologyResultByPatientTestDetailId(String id) {
         log.info("getMicrobiologyResultByPatientTestDetailId {} ", id);
         if (null == id) {
-            throw new IllegalArgumentException("patient test details id  cannot be empty!");
+            throw new UserInformException("patient test details id  cannot be empty!");
         }
         Predicate byPatientTestDetailId = MicrobiologyResultPredicate.findByPatientTestDetailId(id);
         final QMicrobiologyResult qMicrobiologyResult = QMicrobiologyResult.microbiologyResult;
@@ -77,7 +78,7 @@ public class MicrobiologyResultServiceImpl implements MicrobiologyResultService 
     public MicrobiologyReportObjDto getMicrobiologyResultObjByPatientTestDetailId(String patientDetailsId) {
         log.info("getMicrobiologyResultObjByPatientTestDetailId {} ", patientDetailsId);
         if (null == patientDetailsId) {
-            throw new IllegalArgumentException("patient test details id  cannot be empty!");
+            throw new UserInformException("patient test details id  cannot be empty!");
         }
         Predicate byPatientTestDetailId = MicrobiologyResultPredicate.findByPatientTestDetailId(patientDetailsId);
         final QMicrobiologyResult qMicrobiologyResult = QMicrobiologyResult.microbiologyResult;

@@ -1,9 +1,9 @@
 package co.egen.somch.lis.service.testSample;
 
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.lis.dto.TestSampleSearchDto;
 import co.egen.somch.lis.dto.TestSampleSetupDto;
 import co.egen.somch.lis.entity.TestSample;
-import co.egen.somch.lis.exception.NotFoundException;
 import co.egen.somch.lis.repository.TestSampleRepository;
 import co.egen.somch.lis.service.predicate.TestSamplePredicate;
 import co.egen.somch.lis.service.transform.TestSampleTransformSetupService;
@@ -55,7 +55,7 @@ public class TestSampleService {
 
     public TestSampleSetupDto getTestSampleSetup(String id) {
         TestSampleSetupDto testSampleSetupDto = new TestSampleSetupDto();
-        return TestSampleTransformSetupService.toTestSampleDto(testSampleRepository.findById(id).orElseThrow(() -> new NotFoundException("Test Sample", "id", id)), testSampleSetupDto);
+        return TestSampleTransformSetupService.toTestSampleDto(testSampleRepository.findById(id).orElseThrow(() -> new UserInformException("Test Sample id: " + id)), testSampleSetupDto);
     }
 
     public List<TestSampleSetupDto> getAllSampleSetup() {

@@ -1,9 +1,9 @@
 package co.egen.somch.lis.service.testSampleContainerSetup;
 
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.lis.dto.TestSampleContainerDto;
 import co.egen.somch.lis.dto.TestSampleContainerSearchDto;
 import co.egen.somch.lis.entity.TestSampleContainer;
-import co.egen.somch.lis.exception.NotFoundException;
 import co.egen.somch.lis.repository.TestSampleContainerSetupRepository;
 import co.egen.somch.lis.service.predicate.TestSampleContainerPredicate;
 import co.egen.somch.lis.service.transform.TestSampleContainerSetupTransformService;
@@ -78,6 +78,6 @@ public class TestSampleContainerSetupServiceImpl implements TestSampleContainerS
     public TestSampleContainerDto getTestSampleContainerContainerSetup(String id) {
         log.info("getTestSampleContainerContainerSetup");
         TestSampleContainerDto TestSampleContainerDto = new TestSampleContainerDto();
-        return TestSampleContainerSetupTransformService.totoTestSampleContainerDto(testSampleContainerSetupRepository.findById(id).orElseThrow(() -> new NotFoundException("Test Sample", "id", id)), TestSampleContainerDto);
+        return TestSampleContainerSetupTransformService.totoTestSampleContainerDto(testSampleContainerSetupRepository.findById(id).orElseThrow(() -> new UserInformException("Test Sample id: " + id)), TestSampleContainerDto);
     }
 }

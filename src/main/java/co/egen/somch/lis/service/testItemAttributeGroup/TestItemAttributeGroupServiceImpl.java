@@ -1,10 +1,10 @@
 package co.egen.somch.lis.service.testItemAttributeGroup;
 
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.lis.dto.GlobalTextSearchDto;
 import co.egen.somch.lis.dto.TestItemAttributeGroupDto;
 import co.egen.somch.lis.entity.QTestItemAttributeGroup;
 import co.egen.somch.lis.entity.TestItemAttributeGroup;
-import co.egen.somch.lis.exception.NotFoundException;
 import co.egen.somch.lis.repository.TestItemAttributeGroupRepository;
 import co.egen.somch.lis.repository.TestItemAttributeRepository;
 import co.egen.somch.lis.service.predicate.TestAttributeGroupPredicate;
@@ -55,7 +55,7 @@ public class TestItemAttributeGroupServiceImpl implements TestItemAttributeGroup
 
     @Override
     public TestItemAttributeGroupDto getTestItemAttributeGroup(String id) {
-        return TestItemAttributeGroupTransformService.toTestItemAttributeGroupDto(testItemAttributeGroupRepository.findById(id).orElseThrow(() -> new NotFoundException("Test Sample", "id", id)), new TestItemAttributeGroupDto());
+        return TestItemAttributeGroupTransformService.toTestItemAttributeGroupDto(testItemAttributeGroupRepository.findById(id).orElseThrow(() -> new UserInformException("Test Sample id: " + id)), new TestItemAttributeGroupDto());
     }
 
     @Override

@@ -11,6 +11,7 @@ import co.egen.somch.lis.request_dto.PathologyReportRequestPatientTestDetailIdDt
 import co.egen.somch.lis.service.patientTestResult.PatientTestResultService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import net.sf.jasperreports.engine.JRException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -79,22 +80,17 @@ public class PatientTestResultController {
 
     @PostMapping("/generate-pathology-hematology-report")
     public ResponseEntity<?> generateLaboratoryHematologyReport(
-      @Valid @RequestBody PathologyReportRequestDto pathologyReportRequestDto) {
-        try {
+      @Valid @RequestBody PathologyReportRequestDto pathologyReportRequestDto) throws JRException{
             String fileName = UUID.randomUUID().toString().concat(".pdf");
             HttpHeaders headers = new HttpHeaders();
             headers.setContentType(MediaType.APPLICATION_PDF);
             headers.setContentDispositionFormData("filename", fileName);
             return ResponseEntity.status(HttpStatus.OK).headers(headers)
                     .body(patientTestResultService.generateLaboratoryHematologyReport(pathologyReportRequestDto));
-        } catch (Exception ex) {
-            log.error("Error in pathology hematology report {}", ex.getMessage());
-            return apiResponseEntityFactory.errorResponse("Error");
-        }
     }
 
     @PostMapping("/generate-pathology-hematology-report-preview")
-    public ResponseEntity<ApiResponse<PatientTestResultPreviewReportDto>> generateLaboratoryHematologyReportPreview(
+    public ResponseEntity<ApiResponse<PatientTestResultPreviewReportDto>> generateLaboratoryHematologyReportPreview (
       @Valid @RequestBody PathologyReportRequestDto pathologyReportRequestDto) {
         try {
             return apiResponseEntityFactory.getResponse(
@@ -107,19 +103,15 @@ public class PatientTestResultController {
 
     @PostMapping("/generate-pathology-hematology-report-by-patient-test-detail-id")
     public ResponseEntity<?> generateLaboratoryHematologyReportByPatientTestDetailId(
-      @RequestBody PathologyReportRequestPatientTestDetailIdDto pathologyReportRequestPatientTestDetailIdDto) {
-        try {
-            String fileName = UUID.randomUUID().toString().concat(".pdf");
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            headers.setContentDispositionFormData("filename", fileName);
-            return ResponseEntity.status(HttpStatus.OK).headers(headers)
-                    .body(patientTestResultService.generateLaboratoryHematologyReport(
-                      patientTestResultService.getPathologyReportRequestByPatientTestDetailId(
-                        pathologyReportRequestPatientTestDetailIdDto) ));
-        } catch (Exception ex) {
-            log.error("Error in pathology hematology report {}", ex.getMessage());
-            return apiResponseEntityFactory.errorResponse("Error");
-        }
+            @RequestBody PathologyReportRequestPatientTestDetailIdDto pathologyReportRequestPatientTestDetailIdDto) throws JRException {
+
+        String fileName = UUID.randomUUID().toString().concat(".pdf");
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_PDF);
+        headers.setContentDispositionFormData("filename", fileName);
+        return ResponseEntity.status(HttpStatus.OK).headers(headers)
+                .body(patientTestResultService.generateLaboratoryHematologyReport(
+                        patientTestResultService.getPathologyReportRequestByPatientTestDetailId(
+                                pathologyReportRequestPatientTestDetailIdDto)));
     }
 }

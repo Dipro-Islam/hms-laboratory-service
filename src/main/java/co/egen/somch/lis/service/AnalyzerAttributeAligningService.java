@@ -1,6 +1,6 @@
 package co.egen.somch.lis.service;
 
-import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.lis.controller.requestDto.AnalyzerAttributeAligningSearchDto;
 import co.egen.somch.lis.dto.AnalyzerAttributeAligningDto;
 import co.egen.somch.lis.entity.AnalyzerAttributeAligning;
@@ -43,7 +43,7 @@ public class AnalyzerAttributeAligningService  {
     public AnalyzerAttributeAligningDto updateAnalyzerAttributeAligning(AnalyzerAttributeAligningDto analyzerAttributeAligningDto) {
         Optional<AnalyzerAttributeAligning> analyzerAttributeAligningOptional = analyzerAttributeAligningRepository.findById(analyzerAttributeAligningDto.getId());
         if (analyzerAttributeAligningOptional.isEmpty()) {
-            throw new NotFoundException(String.format("Analyzer Attribute Aligning is not found with id [%s]", analyzerAttributeAligningDto.getId()));
+            throw new UserInformException(String.format("Analyzer Attribute Aligning is not found with id [%s]", analyzerAttributeAligningDto.getId()));
         }
         AnalyzerAttributeAligning analyzerAttributeAligning = AnalyzerAttributeAligningTransformService.toAnalyzerAttributeAligning(analyzerAttributeAligningOptional.get(), analyzerAttributeAligningDto);
         analyzerAttributeAligning.setEnabled(analyzerAttributeAligningDto.getEnabled());
@@ -62,7 +62,7 @@ public class AnalyzerAttributeAligningService  {
         }
         Optional<AnalyzerAttributeAligning> analyzerAttributeAligningOptional = analyzerAttributeAligningRepository.findById(id);
         if (analyzerAttributeAligningOptional.isEmpty()) {
-            throw new NotFoundException(String.format("Analyzer Attribute Aligning is not found with id [%s]", id));
+            throw new UserInformException(String.format("Analyzer Attribute Aligning is not found with id [%s]", id));
         }
         return AnalyzerAttributeAligningTransformService.toAnalyzerAttributeAligningDto(new AnalyzerAttributeAligningDto(), analyzerAttributeAligningOptional.get());
     }

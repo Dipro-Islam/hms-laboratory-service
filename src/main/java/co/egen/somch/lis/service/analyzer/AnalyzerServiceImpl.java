@@ -1,7 +1,6 @@
 package co.egen.somch.lis.service.analyzer;
 
-import co.egen.somch.common.exception.NotFoundException;
-import co.egen.somch.common.model.ApiResponse;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.AnalyzerDto;
 import co.egen.somch.lis.entity.Analyzer;
@@ -51,15 +50,15 @@ public class AnalyzerServiceImpl implements AnalyzerService {
     public AnalyzerDto updateAnalyzer(AnalyzerDto analyzerDto) {
         Optional<Analyzer> analyzerOptional = analyzerRepository.findById(analyzerDto.getId());
         if (analyzerOptional.isEmpty()) {
-            throw new NotFoundException(String.format("Analyzer is not found with id [%s]", analyzerDto.getId()));
+            throw new UserInformException(String.format("Analyzer is not found with id [%s]", analyzerDto.getId()));
         }
         if (analyzerRepository.findFirstByAnalyzerName(analyzerDto.getAnalyzerName()).isPresent() &&
                 !analyzerDto.getAnalyzerName().equals(analyzerOptional.get().getAnalyzerName())) {
-            throw new IllegalArgumentException(String.format("[%s] Analyzer name already exist", analyzerDto.getAnalyzerName()));
+            throw new UserInformException(String.format("[%s] Analyzer name already exist", analyzerDto.getAnalyzerName()));
         }
         if (analyzerRepository.findFirstByAnalyzerUid(analyzerDto.getAnalyzerUid()).isPresent() &&
                 !analyzerDto.getAnalyzerUid().equals(analyzerOptional.get().getAnalyzerUid())) {
-            throw new IllegalArgumentException(String.format("[%s] Analyzer UID already exist", analyzerDto.getAnalyzerUid()));
+            throw new UserInformException(String.format("[%s] Analyzer UID already exist", analyzerDto.getAnalyzerUid()));
         }
         AtomicReference<Analyzer> analyzerAtom = new AtomicReference<>();
         analyzerOptional.ifPresent(analyzer -> {
@@ -78,11 +77,11 @@ public class AnalyzerServiceImpl implements AnalyzerService {
     @Override
     public AnalyzerDto getByAnalyzerId(String id) {
         if (StringUtils.isBlank(id)) {
-            throw new IllegalArgumentException(String.format("analyzerId cannot be empty [%s]", id));
+            throw new UserInformException(String.format("analyzerId cannot be empty [%s]", id));
         }
         Optional<Analyzer> analyzerOptional = analyzerRepository.findById(id);
         if (analyzerOptional.isEmpty()) {
-            throw new NotFoundException(String.format("Analyzer is not found with id [%s]", id));
+            throw new UserInformException(String.format("Analyzer is not found with id [%s]", id));
         }
         return AnalyzerTransformService.toAnalyzerDto(new AnalyzerDto(), analyzerOptional.get());
     }
@@ -90,7 +89,7 @@ public class AnalyzerServiceImpl implements AnalyzerService {
     @Override
     public Page<AnalyzerDto> searchAnalyzer(AnalyzerDto analyzerDto) {
         if (analyzerDto == null) {
-            throw new IllegalArgumentException("analyzerDto cannot be empty!");
+            throw new UserInformException("analyzerDto cannot be empty!");
         }
         Pageable pageable = PageRequest.of(analyzerDto.getPage(), analyzerDto.getSize(), Sort.by("createdDate").descending());
         Predicate analyzerPredicate = AnalyzerPredicate.searchAnalyzer(analyzerDto);
@@ -131,7 +130,7 @@ public class AnalyzerServiceImpl implements AnalyzerService {
 
         Optional<Analyzer> analyzerOptional = analyzerRepository.findById(analyzerDto.getId());
         if (analyzerOptional.isEmpty()) {
-            throw new NotFoundException(String.format("Analyzer is not found with id [%s]", analyzerDto.getId()));
+            throw new UserInformException(String.format("Analyzer is not found with id [%s]", analyzerDto.getId()));
         }
         if (analyzerRepository.findFirstByAnalyzerName(analyzerDto.getAnalyzerName()).isPresent() &&
                 !analyzerDto.getAnalyzerName().equalsIgnoreCase(analyzerOptional.get().getAnalyzerName())) {

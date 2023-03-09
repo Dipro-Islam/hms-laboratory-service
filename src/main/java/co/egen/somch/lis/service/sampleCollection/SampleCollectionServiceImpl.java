@@ -1,6 +1,5 @@
 package co.egen.somch.lis.service.sampleCollection;
 
-import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.lis.dto.SampleCollectionDto;
@@ -13,18 +12,14 @@ import co.egen.somch.lis.repository.PatientTestDetailRepository;
 import co.egen.somch.lis.repository.PatientTestResultRepository;
 import co.egen.somch.lis.repository.SampleCollectionRepository;
 import co.egen.somch.lis.service.patientTest.PatientTestService;
-import co.egen.somch.lis.service.predicate.PatientTestDetailPredicate;
 import co.egen.somch.lis.service.predicate.SampleCollectionPredicate;
-import co.egen.somch.lis.service.transform.PatientTestResultTransformService;
 import co.egen.somch.lis.service.transform.SampleCollectionTransformService;
-import co.egen.somch.lis.utils.Utils;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -248,7 +243,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
   public SampleCollectionDto update(SampleCollectionDto sampleCollectionDto) {
     Optional<SampleCollection> sampleCollectionOptional = sampleCollectionRepository.findById(sampleCollectionDto.getId());
     if (sampleCollectionOptional.isEmpty()) {
-      throw new NotFoundException(String.format("Sample Collection is not found with id [%s]", sampleCollectionDto.getId()));
+      throw new UserInformException(String.format("Sample Collection is not found with id [%s]", sampleCollectionDto.getId()));
     }
     AtomicReference<SampleCollection> sampleCollectionAtomicReference = new AtomicReference<>();
     sampleCollectionOptional.ifPresent(analyzer -> {
@@ -266,7 +261,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
     }
     Optional<SampleCollection> sampleCollectionOptional = sampleCollectionRepository.findById(id);
     if (sampleCollectionOptional.isEmpty()) {
-      throw new NotFoundException(String.format("sample collection is not found with id [%s]", id));
+      throw new UserInformException(String.format("sample collection is not found with id [%s]", id));
     }
     return SampleCollectionTransformService.toSampleCollectionDto(new SampleCollectionDto(), sampleCollectionOptional.get());
   }
@@ -317,9 +312,9 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
       throw new IllegalArgumentException("patientDetailsId should not be empty!");
     }
     PatientTestDetail patientTestDetail = patientTestDetailRepository.findById(patientDetailsId)
-      .orElseThrow(() -> new NotFoundException(String.format("Patient details is not found with id: [%s]", patientDetailsId)));
+      .orElseThrow(() -> new UserInformException(String.format("Patient details is not found with id: [%s]", patientDetailsId)));
     List<PatientTestResult> patientTestResultList = patientTestResultRepository.findPatientTestResultByPatientTestDetailId(patientDetailsId)
-      .orElseThrow(() -> new NotFoundException(String.format("patientTestResultList is not found with id: [%s]", patientDetailsId)));
+      .orElseThrow(() -> new UserInformException(String.format("patientTestResultList is not found with id: [%s]", patientDetailsId)));
     if (patientTestResultList.size() > 0) {
       patientTestResultRepository.deleteAll(patientTestResultList);
     }
@@ -331,7 +326,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
   @Override
   public Page<SampleCollectionDto> searchSampleCollectionPage(SampleCollectionDto sampleCollectionDto) {
     if (sampleCollectionDto == null) {
-      throw new NotFoundException("sampleCollectionDto cannot be empty!");
+      throw new UserInformException("sampleCollectionDto cannot be empty!");
     }
     Pageable pageable = PageRequest.of(sampleCollectionDto.getOffset(),
       sampleCollectionDto.getSize(), Sort.by("createdDate").descending());
@@ -391,7 +386,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
 
   private static boolean predicate(SampleCollection sampleCollection, Map<List<?>, Boolean> chm) {
     if(null==sampleCollection.getDepartmentId() && null==sampleCollection.getTestSample().getId() && null==sampleCollection.getTestSampleContainer().getId()) {
-      throw new NotFoundException("DepartmentId, testSampleId and testSampleContainerId must not be empty!");
+      throw new UserInformException("DepartmentId, testSampleId and testSampleContainerId must not be empty!");
     }
     return chm.putIfAbsent(List.of(sampleCollection.getDepartmentId(), sampleCollection.getTestSample().getId(), sampleCollection.getTestSampleContainer().getId()), Boolean.TRUE) == null;
   }
