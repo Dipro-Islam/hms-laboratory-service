@@ -34,3 +34,13 @@ Authorization: Bearer {{access_token}}
 {
   "ids": []
 }
+
+###
+POST http://localhost:9009/api/v1/lis/test-item-setup/test-detail-for-billing
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "pathologyInd" : true,
+  "departmentIdList": ["48fa1738-f9d6-4d5f-975f-aebae6a10971", "a837a20c-4de6-42cb-8ce9-b47abd5d1da9"]
+}

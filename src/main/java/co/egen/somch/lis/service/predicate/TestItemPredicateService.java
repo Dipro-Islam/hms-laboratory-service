@@ -26,6 +26,9 @@ public class TestItemPredicateService {
     if (null != testItemForBillingRequestDto.getBloodBankInd()) {
       bb.and(Q_TEST_ITEM.bloodBankInd.eq(testItemForBillingRequestDto.getBloodBankInd()));
     }
+    if (!CollectionUtils.isEmpty(testItemForBillingRequestDto.getDepartmentIdList())) {
+      bb.and(Q_TEST_ITEM.departmentId.in(testItemForBillingRequestDto.getDepartmentIdList()));
+    }
     bb.and(Q_TEST_ITEM.enabled.eq(true));
     return bb;
   }

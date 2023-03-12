@@ -27,10 +27,8 @@ import co.egen.somch.lis.entity.TestItem;
 import co.egen.somch.lis.enums.PathologyStatusEnum;
 import co.egen.somch.lis.enums.ReportTemplateEnum;
 import co.egen.somch.lis.exception.NotFoundException;
-import co.egen.somch.lis.projection.PathologyReportRequestProjection;
 import co.egen.somch.lis.projection.PatientTestResultEntryProjection;
 import co.egen.somch.lis.projection.PatientTestResultProjectionTwo;
-import co.egen.somch.lis.projection.QPathologyReportRequestProjection;
 import co.egen.somch.lis.projection.QPatientTestResultEntryProjection;
 import co.egen.somch.lis.proxy.support.BillingSupport;
 import co.egen.somch.lis.proxy.support.RegistrationSupport;
@@ -46,7 +44,6 @@ import co.egen.somch.lis.service.patientTestDetail.PatientTestDetailService;
 import co.egen.somch.lis.service.predicate.PatientTestDetailPredicate;
 import co.egen.somch.lis.service.reportResourceService.ReportResourceService;
 import co.egen.somch.lis.service.testTemplateSetup.TestTemplateSetupService;
-import co.egen.somch.lis.service.transform.PatientTestDetailTransformService;
 import co.egen.somch.lis.service.transform.PatientTestResultTransformService;
 import co.egen.somch.lis.utils.Constants;
 import co.egen.somch.lis.utils.Utils;
@@ -63,9 +60,7 @@ import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.JasperReport;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.lang3.StringUtils;
-import org.apache.logging.log4j.util.Strings;
 import org.springframework.beans.BeanUtils;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
@@ -212,7 +207,7 @@ public class PatientTestResultService {
     patientTestDetailList = patientTestDetailRepository.saveAll(patientTestDetailList);
     if (!billingSupport.performedBillItems(patientTestDetailList.stream()
       .map(PatientTestDetail::getInvoiceDetailId).collect(Collectors.toList()))) {
-      throw new RuntimeException("Billing perform throw exception!");
+      throw new UserInformException("Billing perform throw exception!");
     }
   }
 

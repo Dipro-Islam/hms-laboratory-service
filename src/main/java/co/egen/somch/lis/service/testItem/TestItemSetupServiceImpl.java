@@ -1,12 +1,12 @@
 package co.egen.somch.lis.service.testItem;
 
 import co.egen.somch.common.dto.billing_service.request.TestItemForBillingRequestDto;
-import co.egen.somch.common.dto.lis_service.request_dto.TestItemSearchDto;
 import co.egen.somch.common.dto.ris_service.response_dto.TestItemForBillingDto;
-import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.lis.dto.TestDetailSearchDto;
 import co.egen.somch.lis.dto.TestItemDto;
 import co.egen.somch.lis.dto.TestItemDtoForPrescription;
+import co.egen.somch.lis.dto.TestItemSearchDto;
 import co.egen.somch.lis.entity.QTestItem;
 import co.egen.somch.lis.entity.TestItem;
 import co.egen.somch.lis.repository.TestItemRepository;
@@ -15,18 +15,13 @@ import co.egen.somch.lis.service.common.EntityValidationService;
 import co.egen.somch.lis.service.predicate.TestItemPredicateService;
 import co.egen.somch.lis.service.transform.TestItemTransformService;
 import co.egen.somch.lis.service.transform.TestItemTransformSetupService;
-import co.egen.somch.lis.utils.Constants;
 import com.google.common.collect.Lists;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
+import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
@@ -52,18 +47,18 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
     return TestItemTransformSetupService.toTestItemDto(testItemRepository.save(testItem), new TestItemDto());
   }
 
-  //todo need good implementation
-  @Override
-  public TestItemDto updateTestItemSetup(TestItemDto testItemDto) {
-    TestItem testItem = testItemRepository.findById(testItemDto.getId()).orElseThrow(
-      () -> new NotFoundException(String.format("Department not found with id: [%s]", testItemDto.getId())));
+    //todo need good implementation
+    @Override
+    public TestItemDto updateTestItemSetup(TestItemDto testItemDto) {
+        TestItem testItem = testItemRepository.findById(testItemDto.getId()).orElseThrow(
+          () ->  new UserInformException(String.format("Department not found with id: [%s]", testItemDto.getId())));
 
     var transformedTestItem = TestItemTransformSetupService.toTestItem(testItem, testItemDto);
     return TestItemTransformSetupService.toTestItemDto(testItemRepository.save(transformedTestItem), new TestItemDto());
   }
 
   @Override
-  public Page<TestItemDto> searchTestItem(TestItemSearchDto testItemSearchDto) {
+  public Page<TestItemDto> searchTestItem(co.egen.somch.common.dto.lis_service.request_dto.TestItemSearchDto testItemSearchDto) {
     Predicate predicate = TestItemPredicateService.searchEnabledTestItem(testItemSearchDto);
     if (Objects.nonNull(testItemSearchDto.getPage())) {
       Pageable pageable = PageRequest.of(testItemSearchDto.getPage(), testItemSearchDto.getSize(), Sort.by("createdDate").descending());
