@@ -328,7 +328,7 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
     if (sampleCollectionDto == null) {
       throw new UserInformException("sampleCollectionDto cannot be empty!");
     }
-    Pageable pageable = PageRequest.of(sampleCollectionDto.getOffset(),
+    Pageable pageable = PageRequest.of(sampleCollectionDto.getPage(),
       sampleCollectionDto.getSize(), Sort.by("createdDate").descending());
     Predicate predicate = SampleCollectionPredicate.searchSampleCollection(sampleCollectionDto);
 

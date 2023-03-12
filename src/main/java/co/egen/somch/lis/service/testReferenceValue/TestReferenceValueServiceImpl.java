@@ -58,7 +58,7 @@ public class TestReferenceValueServiceImpl implements TestReferenceValueService{
         if(testReferenceValueDto == null) {
             throw new IllegalArgumentException("testReferenceValueDto cannot be empty!");
         }
-        Pageable pageable = PageRequest.of(testReferenceValueDto.getOffset(), testReferenceValueDto.getSize(), Sort.by("createdDate").descending());
+        Pageable pageable = PageRequest.of(testReferenceValueDto.getPage(), testReferenceValueDto.getSize(), Sort.by("createdDate").descending());
         Predicate testReferenceValuePredicate = TestReferenceValuePredicate.searchTestReferenceValue(testReferenceValueDto);
         return TestReferenceValueTransformService.toTestReferenceValueDtoPage(testReferenceValueRepository.findAll(testReferenceValuePredicate, pageable), pageable);
     }

@@ -72,7 +72,7 @@ public class AnalyzerAttributeAligningService  {
         if (analyzerAttributeAligningSearchDto == null) {
             throw new IllegalArgumentException("analyzerAttributeAligningDto cannot be empty!");
         }
-        Pageable pageable = PageRequest.of(analyzerAttributeAligningSearchDto.getOffset(),
+        Pageable pageable = PageRequest.of(analyzerAttributeAligningSearchDto.getPage(),
           analyzerAttributeAligningSearchDto.getSize(), Sort.by("createdDate").descending());
         Predicate analyzerAttributeAligningPredicate = AnalyzerAttributeAligningPredicate.searchAnalyzerAttributeAligning(analyzerAttributeAligningSearchDto);
 
