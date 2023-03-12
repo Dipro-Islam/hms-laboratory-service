@@ -1,5 +1,6 @@
 package co.egen.somch.lis.service.MicrobiologyMiscSetup;
 
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.lis.dto.MicrobiologyMiscSetupDto;
 import co.egen.somch.lis.entity.MicrobiologyMiscSetup;
 import co.egen.somch.lis.enums.MBMiscIndicator;
@@ -92,7 +93,7 @@ public class MicrobiologyMiscSetupServiceImpl implements MicrobiologyMiscSetupSe
     @Override
     public Page<MicrobiologyMiscSetupDto> searchMiscSetup(MicrobiologyMiscSetupDto microbiologyMiscSetupDto) {
         if (microbiologyMiscSetupDto == null) {
-            throw new IllegalArgumentException("microbiologyMiscSetupDto cannot be empty!");
+            throw new UserInformException("microbiologyMiscSetupDto cannot be empty!");
         }
         List<String> keys = new ArrayList<>();
         for (MBMiscKey value : MBMiscKey.values()) {

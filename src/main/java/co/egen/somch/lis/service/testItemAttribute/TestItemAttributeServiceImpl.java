@@ -25,12 +25,10 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
-import java.util.ArrayList;
 import java.util.List;
 
 import static co.egen.somch.lis.service.transform.TestItemAttributeSetupTransformService.toTestAttributeDtoList;
 import static co.egen.somch.lis.service.transform.TestItemAttributeSetupTransformService.toTestItemAttribute;
-import static co.egen.somch.lis.service.transform.TestItemAttributeSetupTransformService.toTestItemDtoList;
 
 @Slf4j
 @Service

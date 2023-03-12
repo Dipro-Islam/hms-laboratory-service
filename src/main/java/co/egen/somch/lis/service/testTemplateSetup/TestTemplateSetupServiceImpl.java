@@ -1,5 +1,6 @@
 package co.egen.somch.lis.service.testTemplateSetup;
 
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.lis.dto.TestTemplateDto;
 import co.egen.somch.lis.dto.TestTemplateSearchDto;
 import co.egen.somch.lis.entity.TestTemplate;
@@ -86,7 +87,7 @@ public class TestTemplateSetupServiceImpl implements TestTemplateSetupService {
     public TestTemplateDto getTestTemplateSetup(String id) {
         log.info("getTestTemplateContainerSetup");
         TestTemplateDto TestTemplateDto = new TestTemplateDto();
-        return TestTemplateSetupTransformService.toTestTemplateDto(testTemplateRepository.findById(id).orElseThrow(() -> new NotFoundException("Test Sample", "id", id)), TestTemplateDto);
+        return TestTemplateSetupTransformService.toTestTemplateDto(testTemplateRepository.findById(id).orElseThrow(() -> new UserInformException("Test Sample id: "+ id)), TestTemplateDto);
     }
 
     @Override

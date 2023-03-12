@@ -1,6 +1,6 @@
 package co.egen.somch.lis.service.testReferenceValue;
 
-import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.lis.dto.TestReferenceValueDto;
 import co.egen.somch.lis.entity.TestReferenceValue;
 import co.egen.somch.lis.repository.TestReferenceValueRepository;
@@ -48,7 +48,7 @@ public class TestReferenceValueServiceImpl implements TestReferenceValueService{
         }
         Optional<TestReferenceValue> testReferenceValueOptional = testReferenceValueRepository.findById(id);
         if(testReferenceValueOptional.isEmpty()) {
-            throw new NotFoundException(String.format("TestReferenceValue is not found with id [%s]", id));
+            throw new UserInformException(String.format("TestReferenceValue is not found with id [%s]", id));
         }
         return TestReferenceValueTransformService.toTestReferenceValueDto(new TestReferenceValueDto(), testReferenceValueOptional.get());
     }
