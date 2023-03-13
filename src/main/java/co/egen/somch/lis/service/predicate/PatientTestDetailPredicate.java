@@ -85,9 +85,11 @@ public class PatientTestDetailPredicate {
     }
     if (StringUtils.isNotBlank(patientTestDetailSearchDto.getDepartmentId())) {
       b.and(Q_PATIENT_TEST_DETAIL.departmentId.eq(patientTestDetailSearchDto.getDepartmentId()));
-    } else if (!CollectionUtils.isEmpty(patientTestDetailSearchDto.getDepartmentIdList())) {
+    }
+    if (!CollectionUtils.isEmpty(patientTestDetailSearchDto.getDepartmentIdList())) {
       b.and(Q_PATIENT_TEST_DETAIL.departmentId.in(patientTestDetailSearchDto.getDepartmentIdList()));
-    } else if (StringUtils.isNotBlank(patientTestDetailSearchDto.getReportNcId())) {
+    }
+    if (StringUtils.isNotBlank(patientTestDetailSearchDto.getReportNcId())) {
       b.and(Q_PATIENT_TEST_DETAIL.reportNcId.eq(patientTestDetailSearchDto.getReportNcId()));
     }
     return b;
