@@ -404,8 +404,14 @@ public class PatientTestDetailService {
 
 
     public boolean updatePrint(String patientTestDetailId) {
-        PatientTestDetail patientTestDetail = patientTestDetailRepository.findById(patientTestDetailId)
-                .orElseThrow(() -> new UserInformException("Patient test detail couldn't found " + patientTestDetailId));
+      final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
+      final JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);
+      var patientTestDetail = query.from(qPatientTestDetail)
+              .where(qPatientTestDetail.id.eq(patientTestDetailId))
+              .fetchFirst();
+      if(Objects.isNull(patientTestDetail)) {
+        throw new UserInformException("Patient test details isn't found!");
+      }
         patientTestDetail.setPrintedAt(LocalDateTime.now());
 //        patientTestDetail.setPrintedBy()
     patientTestDetail.setPrintedCount(null != patientTestDetail.getPrintedCount() ? patientTestDetail.getPrintedCount() + 1 : 1);
