@@ -8,9 +8,13 @@ import org.springframework.data.domain.Pageable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class MicrobiologyMiscSetupTransformService {
     public static MicrobiologyMiscSetupDto toMicrobiologyMiscSetupDto(MicrobiologyMiscSetup microbiologyMiscSetup, MicrobiologyMiscSetupDto microbiologyMiscSetupDto) {
+        if(Objects.isNull(microbiologyMiscSetup)) {
+            return null;
+        }
         return microbiologyMiscSetupDto.setId(microbiologyMiscSetup.getId())
                 .setKey(microbiologyMiscSetup.getKey())
                 .setValue(microbiologyMiscSetup.getValue())
@@ -20,6 +24,9 @@ public class MicrobiologyMiscSetupTransformService {
     }
 
     public static MicrobiologyMiscSetup toMicrobiologyMiscSetup(MicrobiologyMiscSetup microbiologyMiscSetup, MicrobiologyMiscSetupDto microbiologyMiscSetupDto) {
+        if(Objects.isNull(microbiologyMiscSetupDto)) {
+            return null;
+        }
         return microbiologyMiscSetup.setId(microbiologyMiscSetupDto.getId())
                 .setKey(microbiologyMiscSetupDto.getKey())
                 .setValue(microbiologyMiscSetupDto.getValue())

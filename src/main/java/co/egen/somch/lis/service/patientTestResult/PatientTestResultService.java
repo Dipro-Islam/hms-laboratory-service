@@ -376,6 +376,11 @@ public class PatientTestResultService {
       return new byte[0];
     }
     List<PatientTestResultProjectionTwo> patientTestResultProjectionTwos;
+
+    if(null==pathologyReportRequestDto.getReportTemplateEnum()) {
+      throw new UserInformException("Report template cannot be empty!");
+    }
+
     if (pathologyReportRequestDto.getReportTemplateEnum().equals(ReportTemplateEnum.MICROBIOLOGY)) {
       patientTestResultProjectionTwos = getSingleAttributeItemEmpty(
         patientTestService.getPatientTestByReportByUUIDForMicrobiology(pathologyReportRequestDto));
@@ -588,7 +593,7 @@ public class PatientTestResultService {
               .finalizeByEmployeeId(patientTestDetail.getFinalizedBy())
               .patientTestDetailId(patientTestDetail.getId())
               .reportNcId(patientTestDetail.getReportNcId())
-              .reportGroup(patientTestResultEntrySaveDto.getReportGroup())
+              .reportGroup(testItem.getReportGroup())
               .sampleCollectionStatus(patientTestDetail.getStatus())
               .build());
     return true;
