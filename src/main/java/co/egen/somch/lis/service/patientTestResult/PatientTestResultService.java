@@ -472,6 +472,10 @@ public class PatientTestResultService {
       reportFile = pathologyReportRequestDto.isIslogo()
         ? this.getClass().getResourceAsStream("/reports/jrxml/transfusion_medicine_report_logo.jrxml")
         : this.getClass().getResourceAsStream("/reports/jrxml/transfusion_medicine_report.jrxml");
+    } else if (pathologyReportRequestDto.getReportTemplateEnum().equals(ReportTemplateEnum.PBF)) {
+      reportFile = pathologyReportRequestDto.isIslogo()
+              ? this.getClass().getResourceAsStream("/reports/jrxml/pbf_report_with_logo.jrxml")
+              : this.getClass().getResourceAsStream("/reports/jrxml/pbf_report.jrxml");
     }
     return reportFile;
   }
