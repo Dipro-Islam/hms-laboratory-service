@@ -13,6 +13,7 @@ public enum ReportTemplateEnum {
     IMMUNOLOGY("Immunology"),
     MICROBIOLOGY("Microbiology"),
     BLOOD_BANK("Blood Bank"),
+    PBF("Peripheral Blood Film"),
     HISTOPATHOLOGY("Histopathology");
 
     private final String value;
