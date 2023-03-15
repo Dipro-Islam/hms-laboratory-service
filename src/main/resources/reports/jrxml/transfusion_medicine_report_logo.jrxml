@@ -86,13 +86,13 @@
 				<text><![CDATA[Medical Rode, Kajolshah, Sylhet-3100, Bangladesh Tel:02996640250/02996640247]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="182" y="13" width="200" height="18" uuid="121875d3-4ec3-45de-91c2-386d12ec91e8">
+				<reportElement x="171" y="13" width="259" height="18" uuid="121875d3-4ec3-45de-91c2-386d12ec91e8">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="12" isBold="true"/>
 				</textElement>
-				<text><![CDATA[Transfusion Medicine]]></text>
+				<text><![CDATA[Department of Transfusion Medicine]]></text>
 			</staticText>
 		</band>
 	</pageHeader>
