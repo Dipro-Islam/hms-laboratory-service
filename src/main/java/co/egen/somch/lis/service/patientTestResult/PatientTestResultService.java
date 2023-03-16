@@ -376,6 +376,11 @@ public class PatientTestResultService {
       return new byte[0];
     }
     List<PatientTestResultProjectionTwo> patientTestResultProjectionTwos;
+
+    if(null==pathologyReportRequestDto.getReportTemplateEnum()) {
+      throw new UserInformException("Report template cannot be empty!");
+    }
+
     if (pathologyReportRequestDto.getReportTemplateEnum().equals(ReportTemplateEnum.MICROBIOLOGY)) {
       patientTestResultProjectionTwos = getSingleAttributeItemEmpty(
         patientTestService.getPatientTestByReportByUUIDForMicrobiology(pathologyReportRequestDto));
@@ -467,6 +472,10 @@ public class PatientTestResultService {
       reportFile = pathologyReportRequestDto.isIslogo()
         ? this.getClass().getResourceAsStream("/reports/jrxml/transfusion_medicine_report_logo.jrxml")
         : this.getClass().getResourceAsStream("/reports/jrxml/transfusion_medicine_report.jrxml");
+    } else if (pathologyReportRequestDto.getReportTemplateEnum().equals(ReportTemplateEnum.PBF)) {
+      reportFile = pathologyReportRequestDto.isIslogo()
+              ? this.getClass().getResourceAsStream("/reports/jrxml/pbf_report_with_logo.jrxml")
+              : this.getClass().getResourceAsStream("/reports/jrxml/pbf_report.jrxml");
     }
     return reportFile;
   }
@@ -588,7 +597,7 @@ public class PatientTestResultService {
               .finalizeByEmployeeId(patientTestDetail.getFinalizedBy())
               .patientTestDetailId(patientTestDetail.getId())
               .reportNcId(patientTestDetail.getReportNcId())
-              .reportGroup(patientTestResultEntrySaveDto.getReportGroup())
+              .reportGroup(testItem.getReportGroup())
               .sampleCollectionStatus(patientTestDetail.getStatus())
               .build());
     return true;

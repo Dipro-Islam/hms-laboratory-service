@@ -116,7 +116,7 @@ public class PatientTestDetailController extends BadRequestHandler {
     }
 
     @PutMapping("/update-print")
-    public ResponseEntity<ApiResponse<Boolean>> updatePrintStatus(@RequestParam("patientTestDetailId") String patientTestDetailId) {
+    public ResponseEntity<ApiResponse<Boolean>> updatePrintStatus(@RequestBody String patientTestDetailId) {
         return apiResponseEntityFactory.getResponse(patientTestDetailService.updatePrint(patientTestDetailId));
     }
 

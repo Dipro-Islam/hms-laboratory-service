@@ -25,6 +25,7 @@ import org.xhtmlrenderer.pdf.ITextRenderer;
 import javax.persistence.EntityManager;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
+import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.FileSystems;
@@ -57,7 +58,7 @@ public class ReportPrintService {
       .where(qPatientTestDetail.id.eq(id));
 
     ReportProjection reportProjection = query.select(new QReportProjection(
-        qPatientTestDetail.prescriptionNcId,
+                    qPatientTest.prescriptionNcId,
         qPatientTest.admissionNcId,
         qPatientTest.invoiceNcId,
         qPatientTestDetail.reportNcId,
@@ -78,7 +79,7 @@ public class ReportPrintService {
 
     ReportDto reportDto = new ReportDto();
     reportDto
-      .setHospitalLogo(Utils.getResouceAsBase64String("/reports/images/somch_logo.png"))
+      .setHospitalLogo(Utils.getResouceAsBase64String(File.separator+"reports"+File.separator +"images"+File.separator+"somch_logo.png"))
       .setHospitalName("Sylhet MAG Osmani Medical College")
       .setHospitalAddress("Medical College Rd, Sylhet")
       .setReportTitle(reportProjection.getReportTitle())
@@ -104,9 +105,6 @@ public class ReportPrintService {
     String image = "data:image/*;base64," + reportDto.getHospitalLogo();
     context.setVariable("image", image);
 
-    String renderedHtmlContent = templateEngine.process("nonLabTemplate_", context);
-    String xHtml = convertToXhtml(renderedHtmlContent);
-
     ITextRenderer renderer = new ITextRenderer();
     renderer.getSharedContext()
       .setReplacedElementFactory(new BarcodeReplacedElementFactory(renderer.getOutputDevice()));
@@ -115,6 +113,10 @@ public class ReportPrintService {
     renderer.getFontResolver().addFont("report-templates/Segoe UI.ttf", IDENTITY_H, EMBEDDED);
 
     String baseUrl = FileSystems.getDefault().getPath("src", "main", "resources", "report-templates").toUri().toURL().toString();
+
+    String renderedHtmlContent = templateEngine.process("nonLabTemplate_", context);
+    String xHtml = convertToXhtml(renderedHtmlContent);
+
     renderer.setDocumentFromString(xHtml, baseUrl);
     renderer.layout();
 

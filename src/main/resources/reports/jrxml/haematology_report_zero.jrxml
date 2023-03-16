@@ -630,7 +630,7 @@
 										<textElement textAlignment="Left" verticalAlignment="Top">
 											<font fontName="SansSerif" size="10"/>
 										</textElement>
-										<textFieldExpression><![CDATA[null!=$F{result} && !$F{result}.isEmpty() ? $F{result}+"  "+$F{measurementUnit} : ""]]></textFieldExpression>
+										<textFieldExpression><![CDATA[(null!=$F{result} && !$F{result}.isEmpty() ? $F{result}+"  ": "")  +  (null!=$F{measurementUnit} && !$F{measurementUnit}.isEmpty()? $F{measurementUnit}+"  " : "")]]></textFieldExpression>
 									</textField>
 								</jr:detailCell>
 							</jr:column>
