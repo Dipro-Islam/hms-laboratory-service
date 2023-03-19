@@ -17,39 +17,34 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class ReportEntryController {
 
-    private final ApiResponseEntityFactory responseFactory;
-    private final ReportEntryService reportEntryService;
+  private final ApiResponseEntityFactory responseFactory;
+  private final ReportEntryService reportEntryService;
 
-    @GetMapping("/get-report-detail")
-    public ResponseEntity<ApiResponse<ReportEntryDetailDto>> getPatientDetail(@RequestParam("id") String id) {
-        try {
+  @GetMapping("/get-report-detail")
+  public ResponseEntity<ApiResponse<ReportEntryDetailDto>> getPatientDetail(@RequestParam("id") String id) {
+    try {
 
-            return responseFactory.getResponse(reportEntryService.getPatientTest(id));
-        } catch (Exception e) {
-            log.error("Error in getting report details using detail id {}", id);
-            return responseFactory.errorResponse("Error");
-        }
+      return responseFactory.getResponse(reportEntryService.getPatientTest(id));
+    } catch (Exception e) {
+      log.error("Error in getting report details using detail id {}", id);
+      return responseFactory.errorResponse("Error");
     }
+  }
 
-    @PutMapping("/save-report-detail")
-    public ResponseEntity<ApiResponse<ReportEntryDetailDto>> saveReportDetail(@RequestBody ReportEntryDto request) {
-        try {
-            return responseFactory.getResponse(reportEntryService.saveTestReport(request));
+  @PutMapping("/save-report-detail")
+  public ResponseEntity<ApiResponse<ReportEntryDetailDto>> saveReportDetail(@RequestBody ReportEntryDto request) {
+    try {
+      return responseFactory.getResponse(reportEntryService.saveTestReport(request));
 
-        } catch (Exception e) {
-            log.error("Error in saving Test Result {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
+    } catch (Exception e) {
+      log.error("Error in saving Test Result {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
     }
+  }
 
-    @PutMapping("/save-patient-test-detail")
-    public ResponseEntity<ApiResponse<PatientTestDetailDto>> resultEntryOnPatientTestDetail(@RequestBody PatientTestDetailDto patientTestDetailDto) {
-        try {
-            return responseFactory.getResponse(reportEntryService.resultEntryOnPatientTestDetail(patientTestDetailDto));
-
-        } catch (Exception e) {
-            log.error("Error in saving Test Result {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
-    }
+  @PutMapping("/save-patient-test-detail")
+  public ResponseEntity<ApiResponse<PatientTestDetailDto>> resultEntryOnPatientTestDetail(
+    @RequestBody PatientTestDetailDto patientTestDetailDto) {
+    return responseFactory.getResponse(reportEntryService.resultEntryOnPatientTestDetail(patientTestDetailDto));
+  }
 }

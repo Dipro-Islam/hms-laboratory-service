@@ -1,0 +1,8 @@
+
+GET http://localhost:9009/api/v1/lis/report-print/print?id=956dba66-ffdf-49df-af60-f1406aaa5eb4&headerFooter=false
+Accept: application/json
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+###
+

@@ -47,6 +47,7 @@ public class ReportPrintService {
 
   @Transactional
   public ResponseEntity<byte[]> generateReport(String id, boolean headerFooter) throws DocumentException, IOException {
+
     final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
     final QPatientTest qPatientTest = QPatientTest.patientTest;
     final QTestItem qTestItem = QTestItem.testItem;
@@ -58,7 +59,7 @@ public class ReportPrintService {
       .where(qPatientTestDetail.id.eq(id));
 
     ReportProjection reportProjection = query.select(new QReportProjection(
-                    qPatientTest.prescriptionNcId,
+        qPatientTest.prescriptionNcId,
         qPatientTest.admissionNcId,
         qPatientTest.invoiceNcId,
         qPatientTestDetail.reportNcId,
@@ -79,7 +80,7 @@ public class ReportPrintService {
 
     ReportDto reportDto = new ReportDto();
     reportDto
-      .setHospitalLogo(Utils.getResouceAsBase64String(File.separator+"reports"+File.separator +"images"+File.separator+"somch_logo.png"))
+      .setHospitalLogo(Utils.getResouceAsBase64String(File.separator + "reports" + File.separator + "images" + File.separator + "somch_logo.png"))
       .setHospitalName("Sylhet MAG Osmani Medical College")
       .setHospitalAddress("Medical College Rd, Sylhet")
       .setReportTitle(reportProjection.getReportTitle())
