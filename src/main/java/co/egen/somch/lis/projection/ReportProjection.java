@@ -58,6 +58,6 @@ public class ReportProjection {
         this.finalizedBy=finalizedBy;
         this.doctorName=doctorName;
         this.appointedAt = Date.from(appointedAt.toLocalDate().atStartOfDay(ZoneId.systemDefault()).toInstant());
-        this.age= AgeUtil.getAge(dob, finalizeDate.toLocalDate(), AgeUtil.AGE_SHORT_FORMATTER);
+        this.age= AgeUtil.getAge(dob, LocalDate.now(), AgeUtil.AGE_SHORT_FORMATTER);
     }
 }
