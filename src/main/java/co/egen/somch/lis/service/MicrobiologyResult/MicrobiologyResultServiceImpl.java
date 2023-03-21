@@ -86,7 +86,9 @@ public class MicrobiologyResultServiceImpl implements MicrobiologyResultService 
 
         var microbiologyResult = query.from(qMicrobiologyResult)
                 .where(byPatientTestDetailId).fetchFirst();
-
+        if(Objects.isNull(microbiologyResult)) {
+            return null;
+        }
         return MicrobiologyReportObjDto
                 .builder()
                 .patientTestDetailsId(Objects.nonNull(microbiologyResult.getPatientTestDetail())? microbiologyResult.getPatientTestDetail().getId(): null)
