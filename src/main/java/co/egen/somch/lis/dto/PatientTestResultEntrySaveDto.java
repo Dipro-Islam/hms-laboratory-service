@@ -26,4 +26,5 @@ public class PatientTestResultEntrySaveDto {
     private String preparedByName;
     private String patientTestDetailId;
     private Boolean reportGroup;
+    private String department;
 }
