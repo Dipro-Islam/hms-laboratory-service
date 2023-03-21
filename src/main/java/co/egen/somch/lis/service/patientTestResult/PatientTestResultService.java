@@ -375,7 +375,7 @@ public class PatientTestResultService {
     if (Objects.isNull(reportFile)) {
       return new byte[0];
     }
-    List<PatientTestResultProjectionTwo> patientTestResultProjectionTwos;
+    List<PatientTestResultProjectionTwo> patientTestResultProjectionTwos = new ArrayList<>();
 
     if(null==pathologyReportRequestDto.getReportTemplateEnum()) {
       throw new UserInformException("Report template cannot be empty!");
@@ -394,7 +394,7 @@ public class PatientTestResultService {
 
     Map<String, Object> params = new HashMap<>();
     params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
-    params.put("reportTitle", patientTestResultProjectionTwos.get(0).getDepartmentName().toUpperCase());
+    params.put("reportTitle", (!CollectionUtils.isEmpty(patientTestResultProjectionTwos))? patientTestResultProjectionTwos.get(0).getDepartmentName().toUpperCase(): "");
     params.put("patientTestResultProjections", patientTestResultProjectionTwos);
     PatientTestDto patientTestDto = patientTestService.getById(pathologyReportRequestDto.getPatientTestId());
     PatientTestReportDto patientTestReportDto = new PatientTestReportDto();
@@ -427,7 +427,7 @@ public class PatientTestResultService {
     }
     if (pathologyReportRequestDto.getReportTemplateEnum().equals(ReportTemplateEnum.HEMATOLOGY)
       || pathologyReportRequestDto.getReportTemplateEnum().equals(ReportTemplateEnum.MICROBIOLOGY)) {
-      patientTestReportDto.setTestItemName(patientTestResultProjectionTwos.get(0).getTestItemName());
+      patientTestReportDto.setTestItemName(!CollectionUtils.isEmpty(patientTestResultProjectionTwos) ? patientTestResultProjectionTwos.get(0).getTestItemName() : "");
     }
     if (null != finalizedByEmployeeDto) {
       patientTestReportDto.setFinalizedByName(finalizedByEmployeeDto.getFullName());
