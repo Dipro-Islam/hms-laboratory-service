@@ -95,9 +95,9 @@ public class ReportPrintService {
       .setAge(reportProjection.getAge())
       .setTestName(reportProjection.getItemName())
       .setReportText(reportProjection.getReportText())
-      .setPreparedByName(registrationSupport.getEmployeeName(reportProjection.getPreparedBy()))
-      .setVerifiedByName(registrationSupport.getEmployeeName(reportProjection.getVerifiedBy()))
-      .setFinalizedByName(registrationSupport.getEmployeeName(reportProjection.getFinalizedBy()))
+      .setPreparedByName(reportProjection.getPreparedBy() != null ? registrationSupport.getEmployeeName(reportProjection.getPreparedBy()) : "")
+      .setVerifiedByName(reportProjection.getVerifiedBy() != null ? registrationSupport.getEmployeeName(reportProjection.getVerifiedBy()) : "")
+      .setFinalizedByName(reportProjection.getFinalizedBy() != null ? registrationSupport.getEmployeeName(reportProjection.getFinalizedBy()) : "")
       .setRefDoctor(reportProjection.getDoctorName())
       .setIncludeHeaderFooter(headerFooter);
 
@@ -110,10 +110,10 @@ public class ReportPrintService {
     renderer.getSharedContext()
       .setReplacedElementFactory(new BarcodeReplacedElementFactory(renderer.getOutputDevice()));
 
-    renderer.getFontResolver().addFont("report-templates/Code39.ttf", IDENTITY_H, EMBEDDED);
-    renderer.getFontResolver().addFont("report-templates/Segoe UI.ttf", IDENTITY_H, EMBEDDED);
+    renderer.getFontResolver().addFont("templates/Code39.ttf", IDENTITY_H, EMBEDDED);
+    renderer.getFontResolver().addFont("templates/Segoe UI.ttf", IDENTITY_H, EMBEDDED);
 
-    String baseUrl = FileSystems.getDefault().getPath("src", "main", "resources", "report-templates").toUri().toURL().toString();
+    String baseUrl = FileSystems.getDefault().getPath("src", "main", "resources", "templates").toUri().toURL().toString();
 
     String renderedHtmlContent = templateEngine.process("nonLabTemplate_", context);
     String xHtml = convertToXhtml(renderedHtmlContent);
