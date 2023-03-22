@@ -62,7 +62,7 @@
 		<band height="11" splitType="Stretch"/>
 	</background>
 	<pageHeader>
-		<band height="379">
+		<band height="254">
 			<line>
 				<reportElement x="17" y="76" width="545" height="1" uuid="e0cadf2e-c5a2-46ca-855c-7c29350d46cb"/>
 			</line>
@@ -671,7 +671,7 @@
 			<frame>
 				<reportElement x="0" y="0" width="191" height="30" uuid="7348c244-712b-4120-a848-adc8a18b026d">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<printWhenExpression><![CDATA[ null!= $P{patientTestResultProjections} && !$P{patientTestResultProjections}.isEmpty()]]></printWhenExpression>
+					<printWhenExpression><![CDATA[null!= $P{patientTestResultProjections} && !$P{patientTestResultProjections}.isEmpty()]]></printWhenExpression>
 				</reportElement>
 				<staticText>
 					<reportElement mode="Opaque" x="18" y="15" width="128" height="15" backcolor="#8CE9F5" uuid="a8a265c1-3f1b-4e23-b675-ba04928c638a">
