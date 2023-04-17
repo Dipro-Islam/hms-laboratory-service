@@ -9,5 +9,5 @@ import java.util.Optional;
 
 @Repository
 public interface TestItemAttributeRepository extends JpaRepository<TestItemAttribute, String>, QuerydslPredicateExecutor<TestItemAttribute> {
-    Optional<TestItemAttribute> findByAttributeName(String attributeName);
+    Optional<TestItemAttribute> findByAttributeNameAndTestItemId(String attributeName, String testItemId);
 }
