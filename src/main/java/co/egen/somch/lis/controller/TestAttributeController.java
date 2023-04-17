@@ -35,7 +35,7 @@ public class TestAttributeController {
     ResponseEntity<ApiResponse<TestItemAttributeDto>> saveTestItemAttribute(@RequestBody TestItemAttributeDto testItemAttributeDto) {
         log.info("req for save saveTestItemAttribute {}", testItemAttributeDto.toString());
         if (testItemAttributeService.isAlreadyTestItemAttributeExistByTestItemAttributeName(testItemAttributeDto.getAttributeName(), testItemAttributeDto.getTestItemId())) {
-            return apiResponseEntityFactory.conflict("Item Attribute Name already exist!");
+            return apiResponseEntityFactory.conflict("Item Attribute Name already exist in the test item!");
         } else {
             return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), testItemAttributeService.saveTestTestItemAttribute(testItemAttributeDto));
         }
