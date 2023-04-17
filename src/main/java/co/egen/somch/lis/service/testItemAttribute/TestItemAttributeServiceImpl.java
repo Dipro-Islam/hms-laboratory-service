@@ -190,8 +190,8 @@ public class TestItemAttributeServiceImpl implements TestItemAttributeService {
   }
 
   @Override
-  public boolean isAlreadyTestItemAttributeExistByTestItemAttributeName(String name) {
-    if (testItemAttributeRepository.findByAttributeName(name).isPresent()) {
+  public boolean isAlreadyTestItemAttributeExistByTestItemAttributeName(String name, String testItemId) {
+    if (testItemAttributeRepository.findByAttributeNameAndTestItemId(name, testItemId).isPresent()) {
       return true;
     }
     return false;

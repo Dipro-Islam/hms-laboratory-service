@@ -25,5 +25,5 @@ public interface TestItemAttributeService {
 
     List<TestItemAttributeDto> getTestItemAttributeByTestItemId(String id);
 
-    boolean isAlreadyTestItemAttributeExistByTestItemAttributeName(String name);
+    boolean isAlreadyTestItemAttributeExistByTestItemAttributeName(String name, String testItemId);
 }
