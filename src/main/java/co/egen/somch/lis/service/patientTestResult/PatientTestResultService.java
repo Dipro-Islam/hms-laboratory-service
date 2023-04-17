@@ -404,14 +404,15 @@ public class PatientTestResultService {
     String finalizedById = StringUtils.EMPTY;
     EmployeeDto finalizedByEmployeeDto;
 
+    final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
+    final QTestItem qTestItem = QTestItem.testItem;
+    final QTestSample qTestSample = QTestSample.testSample;
+    final JPAQuery<PatientTestDetail> patientTestDetailJPAQuery = new JPAQuery<>(entityManager);
+
     if (pathologyReportRequestDto.getReportTemplateEnum().equals(ReportTemplateEnum.MICROBIOLOGY)) {
       patientTestResultProjectionTwos = getSingleAttributeItemEmpty(
         patientTestService.getPatientTestByReportByUUIDForMicrobiology(pathologyReportRequestDto));
       if(Objects.nonNull(patientTestResultProjectionTwos) && patientTestResultProjectionTwos.size()==0) {
-        final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
-        final QTestItem qTestItem = QTestItem.testItem;
-        final QTestSample qTestSample = QTestSample.testSample;
-        final JPAQuery<PatientTestDetail> patientTestDetailJPAQuery = new JPAQuery<>(entityManager);
 
         var microPatientTestDetail = patientTestDetailJPAQuery.from(qPatientTestDetail)
                 .leftJoin(qPatientTestDetail.testItem, qTestItem).fetchJoin()
@@ -445,6 +446,13 @@ public class PatientTestResultService {
             && patientTestResultProjectionTwos.size() > 0 && null != patientTestResultProjectionTwos.get(0).getFinalizedById()) {
       finalizedByEmployeeDto = registrationSupport.getEmployeeById(patientTestResultProjectionTwos.get(0).getFinalizedById());
     } else {
+      var patientTestDetail = patientTestDetailJPAQuery.from(qPatientTestDetail)
+              .leftJoin(qPatientTestDetail.testItem, qTestItem).fetchJoin()
+              .leftJoin(qPatientTestDetail.testSample, qTestSample).fetchJoin()
+              .where(qPatientTestDetail.reportNcId.eq(pathologyReportRequestDto.getReportNcId()))
+              .fetchFirst();
+
+      finalizedById = patientTestDetail.getFinalizedBy();
       finalizedByEmployeeDto = registrationSupport.getEmployeeById(finalizedById);
     }
 
@@ -474,6 +482,8 @@ public class PatientTestResultService {
       }
       patientTestReportDto.setDepartmentName(patientTestResultProjectionTwos.get(0).getDepartmentName());
       patientTestReportDto.setSampleName(patientTestResultProjectionTwos.get(0).getTestSampleName());
+    } else {
+      params.put("reportTitle", pathologyReportRequestDto.getReportTemplateEnum().getValue().toUpperCase());
     }
     if (null != finalizedByEmployeeDto) {
       patientTestReportDto.setFinalizedByName(finalizedByEmployeeDto.getFullName());
