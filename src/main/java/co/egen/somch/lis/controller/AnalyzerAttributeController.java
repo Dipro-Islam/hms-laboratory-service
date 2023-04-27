@@ -33,7 +33,8 @@ public class AnalyzerAttributeController {
         if(StringUtils.isNotBlank(message)) {
             return apiResponseEntityFactory.conflict(message);
         } else {
-            return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(), analyzerAttributeService.saveAnalyzerAttribute(analyzerAttributeDto));
+            return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(),
+                    analyzerAttributeService.saveAnalyzerAttribute(analyzerAttributeDto));
         }
     }
 

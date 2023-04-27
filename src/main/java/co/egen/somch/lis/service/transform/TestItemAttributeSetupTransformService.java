@@ -39,7 +39,7 @@ public class TestItemAttributeSetupTransformService {
         return testItemAttribute.setId(testItemAttributeDto.getId())
                 .setTestItem(new TestItem().setId(testItemAttributeDto.getTestItemId()))
                 .setTestItemId(testItemAttributeDto.getTestItemId())
-                .setTestItemName(testItemAttribute.getTestItemName())
+                .setTestItemName(testItemAttributeDto.getTestItemName())
                 .setAttributeSerialNo(testItemAttributeDto.getAttributeSerialNo())
                 .setAttributeName(testItemAttributeDto.getAttributeName())
                 .setAttributeGroupSerialNo(testItemAttributeDto.getAttributeGroupSerialNo())
