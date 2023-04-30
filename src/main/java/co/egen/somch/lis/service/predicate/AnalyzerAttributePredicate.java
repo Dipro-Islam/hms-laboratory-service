@@ -31,4 +31,12 @@ public class AnalyzerAttributePredicate {
         booleanBuilder.and(Q_ANALYZER_ATTRIBUTE.analyzer.id.eq(id));
         return booleanBuilder;
     }
+
+    public static Predicate duplicateAnalyzerWithAnalyzerAttributeCheck(AnalyzerAttributeDto analyzerAttributeDto) {
+        BooleanBuilder booleanBuilder = new BooleanBuilder();
+        booleanBuilder.and(Q_ANALYZER_ATTRIBUTE.analyzerId.eq(analyzerAttributeDto.getAnalyzerDto().getId()));
+        booleanBuilder.and(Q_ANALYZER_ATTRIBUTE.analyzerAttributeCode.containsIgnoreCase(analyzerAttributeDto.getAnalyzerAttributeCode()));
+        booleanBuilder.and(Q_ANALYZER_ATTRIBUTE.analyzerAttributeName.containsIgnoreCase(analyzerAttributeDto.getAnalyzerAttributeName()));
+        return booleanBuilder;
+    }
 }
