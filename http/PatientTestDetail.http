@@ -28,6 +28,17 @@ Authorization: Bearer {{access_token}}
   "testItemId": "100154"
 }
 
+###
+POST http://localhost:9009/api/v1/lis/patient-test-detail/list-search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "page": 0,
+  "size": 10,
+  "searchTerm": ""
+}
+
 
 
 
