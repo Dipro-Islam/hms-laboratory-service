@@ -717,84 +717,90 @@
 	</pageHeader>
 	<columnHeader>
 		<band height="30" splitType="Stretch">
-			<staticText>
-				<reportElement mode="Opaque" x="0" y="0" width="191" height="15" backcolor="#8CE9F5" uuid="5d4eba8e-1606-4009-9293-2381ad47f6b7">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<frame>
+				<reportElement x="0" y="0" width="191" height="30" uuid="40e5c7cc-f78f-46fe-9939-47f7a4fa181b">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[null!= $P{patientTestResultProjections} && !$P{patientTestResultProjections}.isEmpty()]]></printWhenExpression>
 				</reportElement>
-				<box>
-					<pen lineWidth="0.25"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font isBold="true"/>
-				</textElement>
-				<text><![CDATA[Organism]]></text>
-			</staticText>
-			<staticText>
-				<reportElement mode="Opaque" x="0" y="15" width="18" height="15" backcolor="#8CE9F5" uuid="527c2cb3-870d-49bd-9e55-2fbb940d8e2d">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<box>
-					<pen lineWidth="0.25"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font isBold="true"/>
-				</textElement>
-				<text><![CDATA[SN]]></text>
-			</staticText>
-			<staticText>
-				<reportElement mode="Opaque" x="18" y="15" width="128" height="15" backcolor="#8CE9F5" uuid="a8a265c1-3f1b-4e23-b675-ba04928c638a">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<box>
-					<pen lineWidth="0.25"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font isBold="true"/>
-				</textElement>
-				<text><![CDATA[Antibiotic]]></text>
-			</staticText>
-			<staticText>
-				<reportElement mode="Opaque" x="146" y="15" width="15" height="15" backcolor="#8CE9F5" uuid="5bc9cd5d-a7a3-4019-a565-faa4892f53be">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<box>
-					<pen lineWidth="0.25"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font isBold="true"/>
-				</textElement>
-				<text><![CDATA[A]]></text>
-			</staticText>
-			<staticText>
-				<reportElement mode="Opaque" x="161" y="15" width="15" height="15" backcolor="#8CE9F5" uuid="c6341710-7054-42f9-a32d-45bc26baeb0a">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<box>
-					<pen lineWidth="0.25"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font isBold="true"/>
-				</textElement>
-				<text><![CDATA[B]]></text>
-			</staticText>
-			<staticText>
-				<reportElement mode="Opaque" x="176" y="15" width="15" height="15" backcolor="#8CE9F5" uuid="26e9dfba-884c-41a1-8fd7-2481e4dae092">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<box>
-					<pen lineWidth="0.25"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font isBold="true"/>
-				</textElement>
-				<text><![CDATA[C]]></text>
-			</staticText>
+				<staticText>
+					<reportElement mode="Opaque" x="18" y="15" width="128" height="15" backcolor="#8CE9F5" uuid="d47394b8-f2d4-4a2f-a9bd-5dab10a2155c">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="0.25"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[Antibiotic]]></text>
+				</staticText>
+				<staticText>
+					<reportElement mode="Opaque" x="176" y="15" width="15" height="15" backcolor="#8CE9F5" uuid="d4c97f8c-9783-467c-9604-276cf25bfc0d">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="0.25"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[C]]></text>
+				</staticText>
+				<staticText>
+					<reportElement mode="Opaque" x="0" y="0" width="191" height="15" backcolor="#8CE9F5" uuid="c5a79c04-80bf-4e27-86f2-07f8c56784e2">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="0.25"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[Organism]]></text>
+				</staticText>
+				<staticText>
+					<reportElement mode="Opaque" x="161" y="15" width="15" height="15" backcolor="#8CE9F5" uuid="08b7ed0d-9191-48df-87d9-96d4b25901a2">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="0.25"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[B]]></text>
+				</staticText>
+				<staticText>
+					<reportElement mode="Opaque" x="146" y="15" width="15" height="15" backcolor="#8CE9F5" uuid="a9525725-d50e-4a60-b2cd-338ace24ad70">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="0.25"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[A]]></text>
+				</staticText>
+				<staticText>
+					<reportElement mode="Opaque" x="0" y="15" width="18" height="15" backcolor="#8CE9F5" uuid="8279f9bc-894a-4937-ab86-08016c1cba00">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="0.25"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[SN]]></text>
+				</staticText>
+			</frame>
 		</band>
 	</columnHeader>
 	<detail>
