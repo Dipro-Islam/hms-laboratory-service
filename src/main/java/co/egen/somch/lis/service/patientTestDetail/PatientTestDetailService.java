@@ -338,12 +338,12 @@ public class PatientTestDetailService {
         final JPAQuery<PatientTestDetail> patientTestDetailJPAQuery = new JPAQuery<>(entityManager);
         patientTestDetailJPAQuery
                 .from(qPatientTestDetail)
-                .leftJoin(qPatientTestDetail.patientTest, qPatientTest).fetchJoin()
-                .leftJoin(qPatientTestDetail.testSample, qTestSample).fetchJoin()
-                .leftJoin(qPatientTestDetail.testItem, qTestItem).fetchJoin()
-                .leftJoin(qPatientTestDetail.sampleCollection, qSampleCollection).fetchJoin()
-                .orderBy(qPatientTestDetail.createdDate.desc())
+                .leftJoin(qPatientTestDetail.patientTest, qPatientTest)
+                .leftJoin(qPatientTestDetail.testSample, qTestSample)
+                .leftJoin(qPatientTestDetail.testItem, qTestItem)
+                .leftJoin(qPatientTestDetail.sampleCollection, qSampleCollection)
                 .where(predicate)
+                .orderBy(qPatientTestDetail.createdDate.desc())
                 .limit(pageable.getPageSize())
                 .offset(pageable.getOffset());
 
