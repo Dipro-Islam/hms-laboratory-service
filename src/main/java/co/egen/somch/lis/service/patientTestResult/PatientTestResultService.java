@@ -672,6 +672,8 @@ public class PatientTestResultService {
               .builder()
               .departmentId(patientTestDetail.getDepartmentId())
               .finalizeByEmployeeId(patientTestDetail.getFinalizedBy())
+              .preparedByEmployeeId(patientTestDetail.getPreparedBy())
+              .verifiedByEmployeeId(patientTestDetail.getVerifiedBy())
               .patientTestDetailId(patientTestDetail.getId())
               .reportNcId(patientTestDetail.getReportNcId())
               .reportGroup(testItem.getReportGroup())
