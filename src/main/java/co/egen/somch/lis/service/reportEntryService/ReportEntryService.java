@@ -146,6 +146,9 @@ public class ReportEntryService {
     public PatientTestDetailDto resultEntryOnPatientTestDetail(PatientTestDetailDto patientTestDetailDto) {
         var patientTestDetailFromDb = entityValidationService.validatePatientTestDetail(patientTestDetailDto.getId());
         patientTestDetailFromDb.setReportText(patientTestDetailDto.getReportText());
+        patientTestDetailFromDb.setPrintedAt(LocalDateTime.now());
+        patientTestDetailFromDb.setPrintedByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
+        patientTestDetailFromDb.setPrintedBy(currentEmployeeProvider.getCurrentEmployee().getId());
 
         if (!StringUtils.isEmpty(patientTestDetailDto.getPreparedBy())) {
             patientTestDetailFromDb.setPreparedBy(patientTestDetailDto.getPreparedBy());

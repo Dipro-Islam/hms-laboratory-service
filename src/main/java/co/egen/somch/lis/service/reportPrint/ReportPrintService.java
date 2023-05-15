@@ -1,5 +1,7 @@
 package co.egen.somch.lis.service.reportPrint;
 
+import co.egen.somch.common.exception.UserInformException;
+import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.lis.dto.ReportDto;
 import co.egen.somch.lis.entity.PatientTestDetail;
 import co.egen.somch.lis.entity.QPatientTest;
@@ -8,6 +10,7 @@ import co.egen.somch.lis.entity.QTestItem;
 import co.egen.somch.lis.projection.QReportProjection;
 import co.egen.somch.lis.projection.ReportProjection;
 import co.egen.somch.lis.proxy.support.RegistrationSupport;
+import co.egen.somch.lis.repository.PatientTestDetailRepository;
 import co.egen.somch.lis.service.common.EntityValidationService;
 import co.egen.somch.lis.utils.Utils;
 import com.itextpdf.text.DocumentException;
@@ -29,6 +32,7 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.FileSystems;
+import java.time.LocalDateTime;
 
 import static com.itextpdf.text.pdf.BaseFont.EMBEDDED;
 import static com.itextpdf.text.pdf.BaseFont.IDENTITY_H;
@@ -43,6 +47,8 @@ public class ReportPrintService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
   private final TemplateEngine templateEngine;
+  private final PatientTestDetailRepository patientTestDetailRepository;
+  private final CurrentEmployeeProvider currentEmployeeProvider;
   private static final String UTF_8 = "UTF-8";
 
   @Transactional
@@ -123,6 +129,20 @@ public class ReportPrintService {
 
     final ByteArrayOutputStream os = new ByteArrayOutputStream();
     renderer.createPDF(os);
+
+    PatientTestDetail patientTestDetail = patientTestDetailRepository.findById(id).orElseThrow(
+            () -> new UserInformException("Patient test detail couldn't found " + id));
+
+    patientTestDetail.setPrintedAt(LocalDateTime.now());
+    patientTestDetail.setPrintedBy(currentEmployeeProvider.getCurrentEmployee().getId());
+
+    if (patientTestDetail.getPrintedCount() == null) {
+      patientTestDetail.setPrintedCount(1);
+    } else {
+      patientTestDetail.setPrintedCount(patientTestDetail.getPrintedCount() + 1);
+    }
+
+    patientTestDetailRepository.save(patientTestDetail);
 
     return ResponseEntity.ok().body(os.toByteArray());
   }
