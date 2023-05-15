@@ -12,6 +12,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 @FeignClient(name = "opd-service", fallbackFactory = OpdApiFallbackFactory.class,
         configuration = FeignProxyConfig.class)
 public interface OpdApi {
-    @GetMapping(LaboratoryMicroServiceUsingFeignApi.OPDServiceAPIPrescriptionInfo)
+    @GetMapping(LaboratoryMicroServiceUsingFeignApi.OpdFindOnePrescriptionPrescribeByAnyone)
     ResponseEntity<ApiResponse<InvoiceDto>> getPrescriptionInfo(@RequestParam("prescriptionId") String prescriptionId);
 }
