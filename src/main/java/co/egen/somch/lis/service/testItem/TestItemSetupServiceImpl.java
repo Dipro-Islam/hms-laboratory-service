@@ -63,9 +63,7 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
     if (Objects.nonNull(testItemSearchDto.getPage())) {
       Pageable pageable = PageRequest.of(testItemSearchDto.getPage(), testItemSearchDto.getSize(), Sort.by("createdDate").descending());
       Page<TestItem> testItemPage = testItemRepository.findAll(predicate, pageable);
-      List<TestItemDto> testItemDtoList = TestItemTransformService.toTestItemDtoList(testItemPage.getContent(), new ArrayList<>());
-
-      return new PageImpl<>(testItemDtoList, pageable, testItemPage.getTotalElements());
+      return TestItemTransformService.toTestItemDtoPage(testItemPage, pageable);
 
     } else {
       List<TestItem> testItemList = Lists.newArrayList(testItemRepository.findAll(predicate));
