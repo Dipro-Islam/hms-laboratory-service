@@ -135,6 +135,7 @@ public class ReportPrintService {
 
     patientTestDetail.setPrintedAt(LocalDateTime.now());
     patientTestDetail.setPrintedBy(currentEmployeeProvider.getCurrentEmployee().getId());
+    patientTestDetail.setPrintedByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
 
     if (patientTestDetail.getPrintedCount() == null) {
       patientTestDetail.setPrintedCount(1);
