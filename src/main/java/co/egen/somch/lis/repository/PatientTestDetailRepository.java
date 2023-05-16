@@ -14,4 +14,6 @@ public interface PatientTestDetailRepository extends JpaRepository<PatientTestDe
 
 
     Optional<PatientTestDetail> findByTestItemIdAndPatientTestId(String testItemId, String patientTestId);
+
+    List<PatientTestDetail> findByReportNcId(String reportNcId);
 }

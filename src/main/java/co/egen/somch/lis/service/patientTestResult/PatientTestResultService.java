@@ -185,10 +185,6 @@ public class PatientTestResultService {
   public void patientTestDetailStatusUpdate(PatientTestResultUpdateStatusDto patientTestResultUpdateStatusDto) {
     List<PatientTestDetail> patientTestDetailList = new ArrayList<>();
     log.info("Request to update patientTestDetailStatusUpdate");
-    /*ResultEntryFetchDto dto = new ResultEntryFetchDto();
-    dto.setDepartmentId(patientTestResultUpdateStatusDto.getDepartmentId());
-    dto.setReportGroup(patientTestResultUpdateStatusDto.getReportGroup());
-    dto.setReportNcId(patientTestResultUpdateStatusDto.getReportNcId());*/
 
     final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
     final QTestItem qTestItem = QTestItem.testItem;
@@ -207,15 +203,6 @@ public class PatientTestResultService {
     List<PatientTestDetail> distinctPatientTestDetailsList = patientTestDetails.stream().filter(
             Utils.distinctByKeys(PatientTestDetail::getId)).collect(Collectors.toList());
 
-    /*List<PatientTestResultEntryProjection> patientTestResultEntryProjectionList = getAllPatientTestResultDetail(dto)
-      .stream().filter(
-        Utils.distinctByKeys(PatientTestResultEntryProjection::getPatientTestDetailId)).collect(Collectors.toList());*/
-
-    /*for (PatientTestDetail patientTestDetail : distinctPatientTestDetailsList) {
-      log.info("Updating with patient test detail id : {} ", patientTestDetail.getId());
-      patientTestResultUpdateStatusDto.setPatientTestDetailId(patientTestDetail.getId());
-      patientTestDetailList.add(updatePatientTestDetailStatus(patientTestResultUpdateStatusDto));
-    }*/
     List<PatientTestDetail> finalPatientTestDetailList = patientTestDetailList;
     distinctPatientTestDetailsList.forEach(patientTestDetail -> {
       finalPatientTestDetailList.add(updatePatientTestDetailStatus(patientTestResultUpdateStatusDto.setPatientTestDetailId(patientTestDetail.getId())));
@@ -643,31 +630,44 @@ public class PatientTestResultService {
             patientTestResultEntrySaveDto.getPatientTestResultEntryItemDtoList().get(0))).getPatientTestDetail();
     }
 
-    if (!StringUtils.isEmpty(patientTestResultEntrySaveDto.getPreparedBy())) {
-      patientTestDetail.setPreparedBy(patientTestResultEntrySaveDto.getPreparedBy());
-      patientTestDetail.setPreparedByName(patientTestResultEntrySaveDto.getPreparedByName());
-      patientTestDetail.setPreparedAt(LocalDateTime.now());
-      patientTestDetail.setStatus(PathologyStatusEnum.RESULT_ENTRY);
-    }
-    if (!StringUtils.isEmpty(patientTestResultEntrySaveDto.getVerifiedBy())) {
-      patientTestDetail.setVerifiedBy(patientTestResultEntrySaveDto.getVerifiedBy());
-      patientTestDetail.setVerifiedByName(patientTestResultEntrySaveDto.getVerifiedByName());
-      patientTestDetail.setVerifiedAt(LocalDateTime.now());
-      patientTestDetail.setStatus(PathologyStatusEnum.REPORT_VERIFIED);
-    }
-    if (!StringUtils.isEmpty(patientTestResultEntrySaveDto.getFinalizedBy())) {
-      patientTestDetail.setFinalizedBy(patientTestResultEntrySaveDto.getFinalizedBy());
-      patientTestDetail.setFinalizedByName(patientTestResultEntrySaveDto.getFinalizedByName());
-      patientTestDetail.setFinalizedAt(LocalDateTime.now());
-      patientTestDetail.setStatus(PathologyStatusEnum.REPORT_FINALIZED);
-    }
-    patientTestDetail.setComment(patientTestResultEntrySaveDto.getComments());
-    patientTestDetail.setInterpretation(patientTestResultEntrySaveDto.getInterpretation());
-    patientTestDetail.setTestMethod(patientTestResultEntrySaveDto.getTestMethod());
+    patientTestDetailRepository.findByReportNcId(patientTestResultEntrySaveDto.getReportNcId()).forEach(patientTestDetail1 -> {
+
+      if (!StringUtils.isEmpty(patientTestResultEntrySaveDto.getPreparedBy())) {
+        patientTestDetail1.setPreparedBy(patientTestResultEntrySaveDto.getPreparedBy());
+        patientTestDetail1.setPreparedByName(patientTestResultEntrySaveDto.getPreparedByName());
+        patientTestDetail1.setPreparedAt(LocalDateTime.now());
+        patientTestDetail1.setStatus(PathologyStatusEnum.RESULT_ENTRY);
+      }
+      if (!StringUtils.isEmpty(patientTestResultEntrySaveDto.getVerifiedBy())) {
+        patientTestDetail1.setVerifiedBy(patientTestResultEntrySaveDto.getVerifiedBy());
+        patientTestDetail1.setVerifiedByName(patientTestResultEntrySaveDto.getVerifiedByName());
+        patientTestDetail1.setVerifiedAt(LocalDateTime.now());
+        patientTestDetail1.setStatus(PathologyStatusEnum.REPORT_VERIFIED);
+      }
+      if (!StringUtils.isEmpty(patientTestResultEntrySaveDto.getFinalizedBy())) {
+        patientTestDetail1.setFinalizedBy(patientTestResultEntrySaveDto.getFinalizedBy());
+        patientTestDetail1.setFinalizedByName(patientTestResultEntrySaveDto.getFinalizedByName());
+        patientTestDetail1.setFinalizedAt(LocalDateTime.now());
+        patientTestDetail1.setStatus(PathologyStatusEnum.REPORT_FINALIZED);
+      }
+      patientTestDetail1.setComment(patientTestResultEntrySaveDto.getComments());
+      patientTestDetail1.setInterpretation(patientTestResultEntrySaveDto.getInterpretation());
+      patientTestDetail1.setTestMethod(patientTestResultEntrySaveDto.getTestMethod());
+
+
+      patientTestDetail1.setPrintedBy(currentEmployeeProvider.getCurrentEmployee().getId());
+      patientTestDetail1.setPrintedByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
+      patientTestDetail1.setPrintedAt(LocalDateTime.now());
+      if (patientTestDetail1.getPrintedCount() == null) {
+        patientTestDetail1.setPrintedCount(1);
+      } else {
+        patientTestDetail1.setPrintedCount(patientTestDetail1.getPrintedCount() + 1);
+      }
+    });
+
     if(Objects.isNull(testItem)) {
       testItem = testItemRepository.findById(patientTestDetail.getTestItemId()).orElseThrow(() -> new UserInformException("Test item is not found!"));
     }
-    patientTestDetail = patientTestDetailRepository.save(patientTestDetail);
       this.patientTestDetailStatusUpdate(PatientTestResultUpdateStatusDto
               .builder()
               .departmentId(patientTestDetail.getDepartmentId())

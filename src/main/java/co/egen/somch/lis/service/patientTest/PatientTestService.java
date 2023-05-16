@@ -1,6 +1,8 @@
 package co.egen.somch.lis.service.patientTest;
 
 import co.egen.somch.common.dto.billing_service.InvoiceDto;
+import co.egen.somch.common.dto.opd_service.PrescriptionDto;
+import co.egen.somch.common.dto.opd_service.request_dto.PrescriptionSearchDto;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.common.utill.StringUtil;
@@ -12,6 +14,7 @@ import co.egen.somch.lis.projection.PatientTestResultProjectionTwo;
 import co.egen.somch.lis.projection.QPatientTestDetailForResultProjection;
 import co.egen.somch.lis.projection.QPatientTestResultProjectionTwo;
 import co.egen.somch.lis.proxy.support.BillingSupport;
+import co.egen.somch.lis.proxy.support.OpdSupport;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
 import co.egen.somch.lis.repository.PatientTestRepository;
 import co.egen.somch.lis.request_dto.PathologyReportRequestDto;
@@ -48,6 +51,7 @@ public class PatientTestService {
   private final EntityManager entityManager;
   private final PatientTestDetailRepository patientTestDetailRepository;
   private final BillingSupport billingSupport;
+  private final OpdSupport opdSupport;
   private final CurrentEmployeeProvider currentEmployeeProvider;
 
   @Transactional
@@ -60,10 +64,21 @@ public class PatientTestService {
     }
     var patientTest = InvoiceTransform.toPatientTest(invoiceDto);
     var patientTestFromDb = patientTestRepository.save(patientTest);
+
+    PrescriptionDto prescriptionDto = opdSupport.getPatientTestInfo(PrescriptionSearchDto.builder()
+            .id(patientTestFromDb.getPrescriptionId())
+            .build());
+
     List<PatientTestDetail> patientTestDetailList = InvoiceTransform.toPatientTestDetailList(
       invoiceDto, invoiceDto.getInvoiceDetailDtoList(), patientTestFromDb, PathologyStatusEnum.PENDING);
 
-    patientTestDetailList.forEach(e-> System.out.println(e.getDepartmentId()+e.getDepartmentName()));
+    if(Objects.nonNull(prescriptionDto)) {
+      patientTestDetailList.forEach(patientTestDetail -> {
+        patientTestDetail.setDoctorName(prescriptionDto.getReferredDoctorName());
+        patientTestDetail.setDoctorId(prescriptionDto.getReferredDoctorId());
+      });
+    }
+
     List<PatientTestDetail> patientTestDetailListFromDb = patientTestDetailRepository.saveAll(patientTestDetailList);
     return null;
   }
