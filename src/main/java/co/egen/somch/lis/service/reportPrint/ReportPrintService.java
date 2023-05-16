@@ -26,13 +26,11 @@ import org.w3c.tidy.Tidy;
 import org.xhtmlrenderer.pdf.ITextRenderer;
 
 import javax.persistence.EntityManager;
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import java.io.File;
-import java.io.IOException;
+import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.FileSystems;
 import java.time.LocalDateTime;
+import java.util.function.Function;
 
 import static com.itextpdf.text.pdf.BaseFont.EMBEDDED;
 import static com.itextpdf.text.pdf.BaseFont.IDENTITY_H;
@@ -49,6 +47,7 @@ public class ReportPrintService {
   private final TemplateEngine templateEngine;
   private final PatientTestDetailRepository patientTestDetailRepository;
   private final CurrentEmployeeProvider currentEmployeeProvider;
+  private Function<String, InputStream> functionInputStream = this.getClass()::getResourceAsStream;
   private static final String UTF_8 = "UTF-8";
 
   @Transactional
@@ -86,7 +85,7 @@ public class ReportPrintService {
 
     ReportDto reportDto = new ReportDto();
     reportDto
-      .setHospitalLogo(Utils.getResouceAsBase64String(File.separator + "reports" + File.separator + "images" + File.separator + "somch_logo.png"))
+            .setHospitalLogo(Utils.getResouceAsBase64String(functionInputStream.apply("/reports/images/somch_logo.png")))
       .setHospitalName("Sylhet MAG Osmani Medical College")
       .setHospitalAddress("Medical College Rd, Sylhet")
       .setReportTitle(reportProjection.getReportTitle())
