@@ -13,4 +13,5 @@ public interface PatientTestRepository extends JpaRepository<PatientTest, String
   Optional<PatientTest> findByInvoiceNcId(String invoiceNcId);
 
   Optional<PatientTest> findByInvoiceNcIdAndInvoiceId(String invoiceNcId, String id);
+  Optional<PatientTest> findByInvoiceNcIdOrInvoiceId(String invoiceNcId, String id);
 }

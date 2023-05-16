@@ -57,7 +57,7 @@ public class PatientTestService {
   @Transactional
   public PatientTestDto saveWithDetailByInvoice(InvoiceDto invoiceDto) {
 
-    Optional<PatientTest> optionalPatientTest = patientTestRepository.findByInvoiceNcIdAndInvoiceId(
+    Optional<PatientTest> optionalPatientTest = patientTestRepository.findByInvoiceNcIdOrInvoiceId(
       invoiceDto.getInvoiceNcId(), invoiceDto.getId());
     if (optionalPatientTest.isPresent()) {
       throw new UserInformException("This invoice is already Exist!");
@@ -74,8 +74,8 @@ public class PatientTestService {
 
     if(Objects.nonNull(prescriptionDto)) {
       patientTestDetailList.forEach(patientTestDetail -> {
-        patientTestDetail.setDoctorName(prescriptionDto.getReferredDoctorName());
-        patientTestDetail.setDoctorId(prescriptionDto.getReferredDoctorId());
+        patientTestDetail.setDoctorName(prescriptionDto.getPrescribedById());
+        patientTestDetail.setDoctorId(prescriptionDto.getPrescribedByName());
       });
     }
 
