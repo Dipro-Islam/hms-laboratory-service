@@ -1,8 +1,9 @@
 package co.egen.somch.lis.proxy.opdService;
 
+import co.egen.somch.common.dto.opd_service.PrescriptionDto;
+import co.egen.somch.common.dto.opd_service.request_dto.PrescriptionSearchDto;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
-import co.egen.somch.lis.dto.InvoiceDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cloud.openfeign.FallbackFactory;
 import org.springframework.http.ResponseEntity;
@@ -20,7 +21,7 @@ public class OpdApiFallbackFactory implements FallbackFactory<OpdApi> {
         return new OpdApi() {
 
             @Override
-            public ResponseEntity<ApiResponse<InvoiceDto>> getPrescriptionInfo(String prescriptionId) {
+            public ResponseEntity<ApiResponse<PrescriptionDto>> getPrescriptionInfo(PrescriptionSearchDto searchDto) {
                 return apiResponseEntityFactory.errorResponse("Opd service Error!");
             }
         };
