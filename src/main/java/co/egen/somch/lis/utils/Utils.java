@@ -5,6 +5,7 @@ import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.Resource;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.Period;
@@ -47,6 +48,18 @@ public class Utils {
         try {
             if (resource.exists() && resource.isFile()) {
                 byte[] bytes = IOUtils.toByteArray(resource.getInputStream());
+                return Base64.getEncoder().encodeToString(bytes);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    public static String getResouceAsBase64String(InputStream inputStream) {
+        try {
+            if (Objects.nonNull(inputStream)) {
+                byte[] bytes = IOUtils.toByteArray(inputStream);
                 return Base64.getEncoder().encodeToString(bytes);
             }
         } catch (IOException e) {
