@@ -74,8 +74,8 @@ public class PatientTestService {
 
     if(Objects.nonNull(prescriptionDto)) {
       patientTestDetailList.forEach(patientTestDetail -> {
-        patientTestDetail.setDoctorName(prescriptionDto.getReferredDoctorName());
-        patientTestDetail.setDoctorId(prescriptionDto.getReferredDoctorId());
+        patientTestDetail.setDoctorName(prescriptionDto.getPrescribedById());
+        patientTestDetail.setDoctorId(prescriptionDto.getPrescribedByName());
       });
     }
 
