@@ -1,18 +1,20 @@
 <div th:fragment="nonLabReportHead">
     <table>
         <tr th:if="${data.includeHeaderFooter}">
-            <td class="center" style="padding: 0;" colspan="3">
+            <td class="left" style="padding: 0;">
                 <img th:src="${image}" style="height:80px;"/>
-                <p th:text="${data.hospitalName}" style="font-size: 20px; font-weight: bold;">Sylhet MAG Osmani Medical College</p>
-                <p th:text="${data.hospitalAddress}" style="font-size: 15px; font-weight: normal;">Medical College Rd, Sylhet</p>
+            </td>
+            <td class="center" style="padding: 0;" colspan="2">
+                <p th:text="${data.hospitalName}" style="font-size: 20px; font-weight: bold;margin-left: -220px;">Sylhet MAG Osmani Medical College</p>
+                <p th:text="${data.hospitalAddress}" style="font-size: 12px; font-weight: normal;margin-left: -220px;">Medical College Rd, Sylhet</p>
             </td>
         </tr>
         <tr th:if="${data.includeHeaderFooter==false}" style="height: 80px;">
         </tr>
         <tr>
             <td class="left">
-                <img th:src="${data.invoiceNcId}" type="code128" style="height: 20px; width:170px; padding-top: 10px"/>
-                <p th:text="${data.invoiceNcId}" style="font-size: 13px; font-weight: bold;text-align: center"></p>
+                <img th:src="${data.invoiceNcId}" type="code128" style="height: 25px; width:170px; padding-top: 10px"/>
+                <p th:text="${data.invoiceNcId}" style="font-size: 11px; font-weight: bold;text-align: center; padding: 0px"></p>
 
             </td>
             <td class="center">
