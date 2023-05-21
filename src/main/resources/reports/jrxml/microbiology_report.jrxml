@@ -62,7 +62,7 @@
 		<band height="11" splitType="Stretch"/>
 	</background>
 	<pageHeader>
-		<band height="254">
+		<band height="279">
 			<line>
 				<reportElement x="17" y="76" width="545" height="1" uuid="e0cadf2e-c5a2-46ca-855c-7c29350d46cb"/>
 			</line>
@@ -548,7 +548,7 @@
 				<box leftPadding="2">
 					<pen lineWidth="0.25"/>
 				</box>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
+				<textElement textAlignment="Left" verticalAlignment="Middle" markup="html">
 					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{microbiologyResult.organismUnitA}]]></textFieldExpression>
@@ -573,7 +573,7 @@
 				<box leftPadding="2">
 					<pen lineWidth="0.25"/>
 				</box>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
+				<textElement textAlignment="Left" verticalAlignment="Middle" markup="html">
 					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{microbiologyResult.organismUnitB}]]></textFieldExpression>
@@ -611,7 +611,7 @@
 				<box leftPadding="2">
 					<pen lineWidth="0.25"/>
 				</box>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
+				<textElement textAlignment="Left" verticalAlignment="Middle" markup="html">
 					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{microbiologyResult.organismUnitC}]]></textFieldExpression>

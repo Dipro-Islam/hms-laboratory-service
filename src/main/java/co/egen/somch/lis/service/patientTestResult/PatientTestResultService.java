@@ -460,6 +460,12 @@ public class PatientTestResultService {
       if (pathologyReportRequestDto.getReportTemplateEnum().equals(ReportTemplateEnum.MICROBIOLOGY)) {
         microbiologyReportObjDto = microbiologyResultService.getMicrobiologyResultObjByPatientTestDetailId(
           patientTestDetailDto.getId());
+        if(StringUtils.isNotBlank(microbiologyReportObjDto.organismUnitA))
+          microbiologyReportObjDto.organismUnitA = this.organismUnitConvertToHtmlForPower(microbiologyReportObjDto.organismUnitA);
+        if(StringUtils.isNotBlank(microbiologyReportObjDto.organismUnitB))
+          microbiologyReportObjDto.organismUnitB = this.organismUnitConvertToHtmlForPower(microbiologyReportObjDto.organismUnitB);
+        if(StringUtils.isNotBlank(microbiologyReportObjDto.organismUnitC))
+          microbiologyReportObjDto.organismUnitC = this.organismUnitConvertToHtmlForPower(microbiologyReportObjDto.organismUnitC);
         patientTestReportDto.setMicrobiologyResult(microbiologyReportObjDto);
         params.put("microbiologyResult", microbiologyReportObjDto);
       }
@@ -716,5 +722,10 @@ public class PatientTestResultService {
       return true;
     } else return false;
 
+  }
+
+  private String organismUnitConvertToHtmlForPower(String unit) {
+    String[] arr1 = unit.split("\\˄");
+    return arr1[0] + "<sup>" + arr1[1] + "</sup>";
   }
 }
