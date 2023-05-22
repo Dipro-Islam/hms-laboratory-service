@@ -1,11 +1,9 @@
 package co.egen.somch.lis.projection;
 
 
-import co.egen.somch.common.enums.registration_service.DepartmentTypeEnum;
 import co.egen.somch.lis.enums.PathologyStatusEnum;
 import co.egen.somch.lis.enums.ReportTemplateEnum;
 import com.querydsl.core.annotations.QueryProjection;
-import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -35,6 +33,7 @@ public class ResultEntryProjection {
   private String sampleCollectionId;
   private String sampleCollectionBarcodeUid;
   private ReportTemplateEnum reportTemplateEnum;
+  private String patientTestDetailsCreatedAt;
 
 
   @QueryProjection
@@ -44,7 +43,7 @@ public class ResultEntryProjection {
                                String patientTestDetailId, PathologyStatusEnum patientTestDetailStatus, String patientTestDetailReportNcId,
                                Boolean patientTestDetailCanceled, String testItemId, String testItemName, String testItemDepartmentName,
                                String testItemDepartmentId, Boolean testItemReportGroup, String sampleCollectionId,
-                               String sampleCollectionBarcodeUid, ReportTemplateEnum reportTemplateEnum) {
+                               String sampleCollectionBarcodeUid, ReportTemplateEnum reportTemplateEnum, String patientTestDetailsCreatedAt) {
     this.patientTestId = patientTestId;
     this.patientTestPatientNcId = patientTestPatientNcId;
     this.patientTestPatientName = patientTestPatientName;
@@ -63,5 +62,6 @@ public class ResultEntryProjection {
     this.sampleCollectionId = sampleCollectionId;
     this.sampleCollectionBarcodeUid = sampleCollectionBarcodeUid;
     this.reportTemplateEnum = reportTemplateEnum;
+    this.patientTestDetailsCreatedAt = patientTestDetailsCreatedAt;
   }
 }
