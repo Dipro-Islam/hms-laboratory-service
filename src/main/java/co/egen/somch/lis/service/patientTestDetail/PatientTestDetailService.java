@@ -366,7 +366,8 @@ public class PatientTestDetailService {
                         qTestItem.reportGroup,
                         qSampleCollection.id,
                         qSampleCollection.barcodeUid,
-                        qTestItem.reportTemplateEnumKey
+                        qTestItem.reportTemplateEnumKey,
+                        qPatientTestDetail.createdDate.stringValue()
                 )).fetch();
         return new PageImpl<>(resultEntryProjectionList, pageable, patientTestDetailJPAQuery.fetchCount());
 
