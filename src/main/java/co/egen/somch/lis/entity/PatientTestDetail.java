@@ -1,6 +1,5 @@
 package co.egen.somch.lis.entity;
 
-import co.egen.somch.common.enums.registration_service.DepartmentTypeEnum;
 import co.egen.somch.lis.enums.PathologyStatusEnum;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;
@@ -204,6 +203,9 @@ public class PatientTestDetail extends Auditable {
 
     @Column(name = "sample_collection_id", insertable = false, updatable = false)
     private String sampleCollectionId;
+
+    @Column(name = "prescriptionInvestigationId")
+    private String prescriptionInvestigationId;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "test_item_id", nullable = false)

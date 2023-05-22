@@ -65,6 +65,7 @@ public class InvoiceTransform {
                 .autoApproved(invoiceDetailDto.getApprovedIndicator())
                 .canceled(false)
                 .status(pathologyStatusEnum)
+                .prescriptionInvestigationId(invoiceDetailDto.getReferenceId())
                 .build();
     }
 
