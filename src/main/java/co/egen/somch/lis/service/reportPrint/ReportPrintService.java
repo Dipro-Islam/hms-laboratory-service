@@ -51,7 +51,7 @@ public class ReportPrintService {
   private static final String UTF_8 = "UTF-8";
 
   @Transactional
-  public ResponseEntity<byte[]> generateReport(String id, boolean headerFooter) throws DocumentException, IOException {
+  public ResponseEntity<byte[]> generateReport(String id, boolean headerFooter, boolean isPrintByPatient) throws DocumentException, IOException {
 
     final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
     final QPatientTest qPatientTest = QPatientTest.patientTest;
@@ -131,15 +131,16 @@ public class ReportPrintService {
 
     PatientTestDetail patientTestDetail = patientTestDetailRepository.findById(id).orElseThrow(
             () -> new UserInformException("Patient test detail couldn't found " + id));
+    if(!isPrintByPatient) {
+      patientTestDetail.setPrintedAt(LocalDateTime.now());
+      patientTestDetail.setPrintedBy(currentEmployeeProvider.getCurrentEmployee().getId());
+      patientTestDetail.setPrintedByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
 
-    patientTestDetail.setPrintedAt(LocalDateTime.now());
-    patientTestDetail.setPrintedBy(currentEmployeeProvider.getCurrentEmployee().getId());
-    patientTestDetail.setPrintedByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
-
-    if (patientTestDetail.getPrintedCount() == null) {
-      patientTestDetail.setPrintedCount(1);
-    } else {
-      patientTestDetail.setPrintedCount(patientTestDetail.getPrintedCount() + 1);
+      if (patientTestDetail.getPrintedCount() == null) {
+        patientTestDetail.setPrintedCount(1);
+      } else {
+        patientTestDetail.setPrintedCount(patientTestDetail.getPrintedCount() + 1);
+      }
     }
 
     patientTestDetailRepository.save(patientTestDetail);
