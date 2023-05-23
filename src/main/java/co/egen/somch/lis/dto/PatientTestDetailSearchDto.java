@@ -1,6 +1,7 @@
 package co.egen.somch.lis.dto;
 
 import co.egen.somch.common.dto.SearchDto;
+import co.egen.somch.common.enums.billing_service.InvoiceCreationSource;
 import co.egen.somch.common.enums.registration_service.DepartmentTypeEnum;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.lis.enums.PathologyStatusEnum;
@@ -79,5 +80,5 @@ public class PatientTestDetailSearchDto extends SearchDto {
 
   private List<String> prescriptionIdList;
   private List<String> prescriptionNcIdList;
-
+  private InvoiceCreationSource invoiceCreationSource;
 }
