@@ -21,7 +21,7 @@ public class ReportPrintController {
   private final ReportPrintService reportPrintService;
 
   @GetMapping("/print")
-  public ResponseEntity<byte[]> printReport(@RequestParam String id, @RequestParam boolean headerFooter) throws DocumentException, IOException {
-      return reportPrintService.generateReport(id, headerFooter);
+  public ResponseEntity<byte[]> printReport(@RequestParam String id, @RequestParam boolean headerFooter, @RequestParam(required = false, defaultValue = "false") boolean isPrintByPatient) throws DocumentException, IOException {
+      return reportPrintService.generateReport(id, headerFooter, isPrintByPatient);
   }
 }
