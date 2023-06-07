@@ -48,7 +48,9 @@ public class MicrobiologyMiscSetupPredicate {
     public static Predicate searchMicrobiologyMiscSetup(MicrobiologyMiscSetupDto microbiologyMiscSetupDto) {
         BooleanBuilder booleanBuilder = new BooleanBuilder();
         if (StringUtils.isNotBlank(microbiologyMiscSetupDto.getSearchTerm())) {
-            booleanBuilder.and(Q_MICROBIOLOGY_MISC_SETUP.value.containsIgnoreCase(microbiologyMiscSetupDto.getSearchTerm()));
+            booleanBuilder.or(Q_MICROBIOLOGY_MISC_SETUP.value.containsIgnoreCase(microbiologyMiscSetupDto.getSearchTerm()))
+                    .or(Q_MICROBIOLOGY_MISC_SETUP.key.stringValue().containsIgnoreCase(microbiologyMiscSetupDto.getSearchTerm()))
+                    .or(Q_MICROBIOLOGY_MISC_SETUP.indicator.stringValue().containsIgnoreCase(microbiologyMiscSetupDto.getSearchTerm()));
         }
         if (Objects.nonNull(microbiologyMiscSetupDto.getKey())) {
             booleanBuilder.and(Q_MICROBIOLOGY_MISC_SETUP.key.eq(microbiologyMiscSetupDto.getKey()));

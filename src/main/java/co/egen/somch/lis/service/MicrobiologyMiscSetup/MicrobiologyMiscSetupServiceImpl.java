@@ -95,10 +95,6 @@ public class MicrobiologyMiscSetupServiceImpl implements MicrobiologyMiscSetupSe
         if (microbiologyMiscSetupDto == null) {
             throw new UserInformException("microbiologyMiscSetupDto cannot be empty!");
         }
-        List<String> keys = new ArrayList<>();
-        for (MBMiscKey value : MBMiscKey.values()) {
-            keys.add(value.name());
-        }
         Pageable pageable = PageRequest.of(microbiologyMiscSetupDto.getPage(), microbiologyMiscSetupDto.getSize(), Sort.by("key").ascending());
         Predicate searchMicrobiologyMiscSetup = MicrobiologyMiscSetupPredicate.searchMicrobiologyMiscSetup(microbiologyMiscSetupDto);
         return MicrobiologyMiscSetupTransformService.toMicrobiologyMiscSetupDtoPage(microbiologyMiscSetupRepository.findAll(searchMicrobiologyMiscSetup, pageable), pageable);
