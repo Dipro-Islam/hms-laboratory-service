@@ -62,13 +62,13 @@ public class TestAttributeController {
         log.info("req to get all getAllTestItemAttribute by pageable data");
         return apiResponseEntityFactory.getResponse(testItemAttributeService.getAllTestTestItemAttribute(globalTextSearchDto, pageable));
     }
-
+    // ###use_pagination
     @GetMapping("/get-all")
     ResponseEntity<ApiResponse<List<TestItemAttributeProjection>>> getAllTestItemAttribute() {
         log.info("req to get all getAllTestItemAttribute by pageable data");
         return apiResponseEntityFactory.getResponse(testItemAttributeService.getAllTestTestItemAttribute());
     }
-
+    // ###use_pagination
     @GetMapping("/get-all/by-test-item-id")
     ResponseEntity<ApiResponse<List<TestItemAttributeProjection>>> getAllTestItemAttributeByTestItemId(@RequestParam("id") String id) {
         log.info("req to get all getAllTestItemAttributeByTestItemId by {}", id);
@@ -81,7 +81,7 @@ public class TestAttributeController {
         testItemAttributeService.deleteTestTestItemAttribute(id);
         return apiResponseEntityFactory.deleteResponse();
     }
-
+    // ###use_pagination
     @PostMapping("/attribute-by-test-item-id")
     ResponseEntity<ApiResponse<List<TestItemAttributeDto>>> getAllTestItemAttribute(@RequestParam("testItemId") String testItemId) {
         return apiResponseEntityFactory.getResponse(testItemAttributeService.getTestItemAttributeByTestItemId(testItemId));

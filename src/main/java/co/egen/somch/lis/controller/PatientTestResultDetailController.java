@@ -37,12 +37,14 @@ public class PatientTestResultDetailController {
 
     private final PatientTestResultService patientTestResultService;
 
+    // ###use_pagination
     @PostMapping("/get-reports")
     public ResponseEntity<ApiResponse<List<PatientTestResultEntryProjection>>> patientTestDetailStatusUpdate(
             @RequestBody ResultEntryFetchDto resultEntryFetchDto) {
         return apiResponseEntityFactory.getResponse(patientTestResultService.getAllPatientTestResultDetail(resultEntryFetchDto));
     }
 
+    // ###use_pagination
     @PostMapping("/get-reports/microbiology")
     public ResponseEntity<ApiResponse<List<PatientTestResultEntryProjection>>> getAllPatientTestResultDetailMicrobiology(
             @RequestBody ResultEntryFetchDto resultEntryFetchDto) {

@@ -38,7 +38,7 @@ public class LaboratoryLookupDetailController {
     laboratoryLookupDetailService.update(id, laboratoryLookupDetailDto);
     return responseFactory.updateResponse("Lookup detail updated successfully");
   }
-
+  // ###use_pagination
   @PostMapping("/byEnumKeyList")
   public ResponseEntity<ApiResponse<List<LaboratoryLookupDetailByLookupEnumResponse<LaboratoryLookupDetailDto>>>>
   searchLookupDetailByEnumKeyList(@RequestBody LaboratoryLookupDetailSearchDto laboratoryLookupDetailSearchDto) {

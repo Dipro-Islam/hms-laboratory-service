@@ -52,13 +52,13 @@ public class TestSampleSetupController {
         log.info("req get sample by id  {} : ", id);
         return apiResponseEntityFactory.getResponse(testSampleService.getTestSampleSetup(id));
     }
-
+    // ###use_pagination
     @GetMapping("/all")
     ResponseEntity<ApiResponse<List<TestSampleSetupDto>>> getAllTestSampleSetup() {
         log.info("req get sample by id   : ");
         return apiResponseEntityFactory.getResponse(testSampleService.getAllSampleSetup());
     }
-
+    // ###use_pagination
     @GetMapping("/all-enabled")
     ResponseEntity<ApiResponse<List<TestSampleSetupDto>>> getAllEnabledTestSampleSetup() {
         log.info("getAllEnabledTestSampleSetup");

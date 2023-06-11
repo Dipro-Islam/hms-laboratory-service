@@ -52,26 +52,26 @@ public class MicrobiologyMiscSetupController {
         log.info("req get MicrobiologyMiscSetup by id  {} : ", id);
         return apiResponseEntityFactory.getResponse(microbiologyMiscSetupService.getMicrobiologyMiscSetup(id));
     }
-
+    // ###use_pagination
     @GetMapping("/all")
     ResponseEntity<ApiResponse<List<MicrobiologyMiscSetupDto>>> getMicrobiologyMiscSetup() {
         log.info("req get MicrobiologyMiscSetup by id   : ");
         return apiResponseEntityFactory.getResponse(microbiologyMiscSetupService.getAllMicrobiologyMiscSetup());
     }
-
+    // ###use_pagination
     @GetMapping("/by-key")
     ResponseEntity<ApiResponse<List<MicrobiologyMiscSetupDto>>> findMicrobiologyMiscSetupByKey(@RequestParam("key") MBMiscKey key) {
         log.info("req get findMicrobiologyMiscSetupByIndicator by key {}: ", key);
         return apiResponseEntityFactory.getResponse(microbiologyMiscSetupService.getMicrobiologyMiscSetupByKey(key));
     }
-
+    // ###use_pagination
     @GetMapping("/by-indicator")
     ResponseEntity<ApiResponse<List<MicrobiologyMiscSetupDto>>> findMicrobiologyMiscSetupByIndicator(@RequestParam("indicator") MBMiscIndicator indicator) {
         log.info("req get findMicrobiologyMiscSetupByIndicator by indicator   :  {}", indicator);
         return apiResponseEntityFactory.getResponse(
                 microbiologyMiscSetupService.getMicrobiologyMiscSetupByIndicator(indicator));
     }
-
+    // ###use_pagination
     @GetMapping("/by-key-indicator")
     ResponseEntity<ApiResponse<List<MicrobiologyMiscSetupDto>>> getMicrobiologyMiscSetupByKeyAndIndicator(
             @RequestParam("key") MBMiscKey key, @RequestParam("indicator") MBMiscIndicator indicator) {
