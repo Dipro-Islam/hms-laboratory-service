@@ -60,7 +60,7 @@ public class AnalyzerAttributeController {
     public ResponseEntity<ApiResponse<AnalyzerAttributeDto>> getById(@RequestParam("id") String id) {
         return apiResponseEntityFactory.getResponse(analyzerAttributeService.getByAnalyzerAttributeId(id));
     }
-
+    // ###use_pagination
     @GetMapping("/find-by-analyzer")
     public ResponseEntity<ApiResponse<List<AnalyzerAttributeProjection>>> findListByAnalyzerId(@RequestParam("id") String id) {
         return apiResponseEntityFactory.getResponse(analyzerAttributeService.findListByAnalyzerId(id));
@@ -72,7 +72,7 @@ public class AnalyzerAttributeController {
         return apiResponseEntityFactory.getResponse(
                 analyzerAttributeService.searchAnalyzerAttribute(analyzerAttributeSearchDtoDto));
     }
-
+    // ###use_pagination
     @GetMapping("/all")
     public ResponseEntity<ApiResponse<List<AnalyzerAttributeDto>>> findAllAnalyzerAttribute() {
         return apiResponseEntityFactory.getResponse(analyzerAttributeService.findAllAnalyzerAttribute(true));

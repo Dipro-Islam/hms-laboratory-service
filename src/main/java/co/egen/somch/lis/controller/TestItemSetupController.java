@@ -50,12 +50,13 @@ public class TestItemSetupController extends BadRequestHandler {
       StatusEnum.UPDATE_SUCCESSFULLY.getValue(), testItemSetupService.updateTestItemSetup(testItemDto));
   }
 
+  // ###use_pagination
   @PostMapping("/search")
   ResponseEntity<ApiResponse<Page<TestItemDto>>> searchTestItem(@RequestBody TestItemSearchDto testItemSearchDto) {
     log.info("req to get all item by pageable data");
     return apiResponseEntityFactory.getResponse(testItemSetupService.searchTestItem(testItemSearchDto));
   }
-
+  // ###use_pagination
   @PostMapping("/test-detail-for-billing")
   ResponseEntity<ApiResponse<List<TestItemForBillingDto>>> testDetailForBilling(
     @Valid @RequestBody TestItemForBillingRequestDto testDetailForBillingRequestDto) {
@@ -63,7 +64,7 @@ public class TestItemSetupController extends BadRequestHandler {
     return apiResponseEntityFactory.getResponse(
       testItemSetupService.testDetailListForBilling(testDetailForBillingRequestDto));
   }
-
+  // ###use_pagination
   @PostMapping("/search-test-item-for-prescription")
   public ResponseEntity<ApiResponse<List<TestItemDtoForPrescription>>> testDetailForPrescription(
     @Valid @RequestBody TestDetailSearchDto search) {

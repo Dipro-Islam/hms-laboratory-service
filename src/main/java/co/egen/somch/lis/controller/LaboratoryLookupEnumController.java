@@ -22,7 +22,7 @@ public class LaboratoryLookupEnumController {
   private final LaboratoryLookupEnumService laboratoryLookupEnumService;
   private final ApiResponseEntityFactory responseFactory;
 
-
+  // ###use_pagination
   @GetMapping()
   public ResponseEntity<ApiResponse<List<LookupEnumDto>>> getAll() {
     return responseFactory.getResponse(laboratoryLookupEnumService.getAllLaboratoryLookupEnum());

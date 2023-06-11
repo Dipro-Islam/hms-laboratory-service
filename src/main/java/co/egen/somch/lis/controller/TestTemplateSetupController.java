@@ -58,19 +58,19 @@ public class TestTemplateSetupController {
         return apiResponseEntityFactory.getResponse(
           testTemplateSetupService.searchAllTestTemplateSetup(testTemplateSearchDto));
     }
-
+    // ###use_pagination
     @GetMapping("/get-all")
     ResponseEntity<ApiResponse<List<TestTemplateDto>>> getAllTestTemplateSetup() {
         log.info("req to get all TestTemplate by pageable data");
         return apiResponseEntityFactory.getResponse(testTemplateSetupService.getAllTestTemplateSetup());
     }
-
+    // ###use_pagination
     @GetMapping("/get-all-parent")
     ResponseEntity<ApiResponse<List<TestTemplateDto>>> getAllParentTestTemplateSetup() {
         log.info("req to get all getAllParentTestTemplateSetup by pageable data");
         return apiResponseEntityFactory.getResponse(testTemplateSetupService.getAllParentTestTemplateSetup());
     }
-
+    // ###use_pagination
     @GetMapping("/get-all-enabled")
     ResponseEntity<ApiResponse<List<TestTemplateDto>>> getAllEnabledParentTestTemplate() {
         log.info("getAllEnabledParentTestTemplate");
