@@ -26,6 +26,7 @@ public class ReportTemplateController {
     private final ApiResponseEntityFactory responseFactory;
     private final ReportTemplateService reportTemplateService;
 
+    // ###use_pagination
     @GetMapping("/get-test-department")
     public ResponseEntity<ApiResponse<List<DepartmentDto>>> getTestDepartmentList() {
         try {
@@ -38,7 +39,7 @@ public class ReportTemplateController {
             return responseFactory.errorResponse("Error");
         }
     }
-
+    // ###use_pagination
     @GetMapping("/get-test")
     public ResponseEntity<ApiResponse<List<TestDto>>> getTestList(@RequestParam("departmentId") String departmentId) {
         try {
@@ -65,7 +66,7 @@ public class ReportTemplateController {
             return responseFactory.errorResponse("Error");
         }
     }
-
+    // ###use_pagination
     @PostMapping("/get")
     public ResponseEntity<ApiResponse<Page<ReportTemplateDto>>> getReportTemplateList(
       @RequestBody ReportTemplateSearchDto search) {

@@ -58,7 +58,7 @@ public class PatientTestResultController {
     public ResponseEntity<ApiResponse<PatientTestResultDto>> getById(@RequestParam("id") String id) {
         return apiResponseEntityFactory.getResponse(patientTestResultService.getPatientTestResult(id));
     }
-
+    // ###use_pagination
     @GetMapping("/get-all")
     public ResponseEntity<ApiResponse<List<PatientTestResultDto>>> getAll() {
         return apiResponseEntityFactory.getResponse(patientTestResultService.getAllPatientTestResultDetail());

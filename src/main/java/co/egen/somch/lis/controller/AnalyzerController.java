@@ -72,7 +72,7 @@ public class AnalyzerController {
     public ResponseEntity<ApiResponse<Page<AnalyzerDto>>> searchAnalyzer(@RequestBody AnalyzerDto analyzerDto) {
         return apiResponseEntityFactory.getResponse(analyzerService.searchAnalyzer(analyzerDto));
     }
-
+    // ###use_pagination
     @GetMapping("/all")
     public ResponseEntity<ApiResponse<List<AnalyzerDto>>> findAllAnalyzer() {
         return apiResponseEntityFactory.getResponse(analyzerService.findAllAnalyzer(true));

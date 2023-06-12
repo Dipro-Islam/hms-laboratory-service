@@ -62,13 +62,13 @@ public class TestAttributeGroupController {
         return apiResponseEntityFactory.getResponse(
           testItemAttributeGroupService.getTestItemAttributeGroupPage(globalTextSearchDto));
     }
-
+    // ###use_pagination
     @GetMapping("/get-all")
     ResponseEntity<ApiResponse<List<TestItemAttributeGroupDto>>> getAllTestItemAttributeGroup() {
         log.info("req to get all TestItemAttributeGroupDto by pageable data");
         return apiResponseEntityFactory.getResponse(testItemAttributeGroupService.getAllTestItemAttributeGroup());
     }
-
+    // ###use_pagination
     @GetMapping("/get-all-enabled")
     ResponseEntity<ApiResponse<List<TestItemAttributeGroupDto>>> getAllTestItemAttributeGroupByEnabled() {
         log.info("req to get all TestItemAttributeGroupDto by pageable data");

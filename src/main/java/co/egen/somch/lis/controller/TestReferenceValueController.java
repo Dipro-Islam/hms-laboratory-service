@@ -54,12 +54,12 @@ public class TestReferenceValueController {
     public ResponseEntity<ApiResponse<Page<TestReferenceValueDto>>> searchTestReferenceValue(@RequestBody TestReferenceValueDto testReferenceValueDto) {
         return apiResponseEntityFactory.getResponse(testReferenceValueService.searchTestReferenceValue(testReferenceValueDto));
     }
-
+    // ###use_pagination
     @GetMapping("/all")
     public ResponseEntity<ApiResponse<List<TestReferenceValueDto>>> findAllTestReferenceValue() {
         return apiResponseEntityFactory.getResponse(testReferenceValueService.findAllTestReferenceValue(true));
     }
-
+    // ###use_pagination
     @GetMapping("/all-by-test-item_attribute-id")
     public ResponseEntity<ApiResponse<List<TestReferenceValueDto>>> findAllByTestItemAttributeId(@RequestParam("testItemAttributeId") String testItemAttributeId) {
         return apiResponseEntityFactory.getResponse(testReferenceValueService.findAllByTestItemAttributeId(testItemAttributeId));

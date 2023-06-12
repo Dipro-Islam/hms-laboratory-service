@@ -23,6 +23,7 @@ public class ResourceWiseAccessController {
     private final ApiResponseEntityFactory responseFactory;
     private final ResourceWiseAccessService resourceWiseAccessService;
 
+    // ###use_pagination
     @PostMapping()
     public ResponseEntity<ApiResponse<List<String>>> searchResourceWiseAccessList(@RequestBody List<ResourceWiseAccessEnum> searchRequest) {
         log.info("search ResourceWiseAccessList", searchRequest);

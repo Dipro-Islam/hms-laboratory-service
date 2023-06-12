@@ -76,12 +76,12 @@ public class PatientTestController {
   public ResponseEntity<ApiResponse<PatientTestDto>> getByTestDetailId(@RequestParam("id") String id) {
     return apiResponseEntityFactory.getResponse(patientTestService.getByTestDetailId(id));
   }
-
+  // ###use_pagination
   @GetMapping("/attribute-list-by-test-id-and-test-item-id")
   public ResponseEntity<ApiResponse<List<PatientTestDetailForResultProjection>>> searchPatientTestForTestResult(@RequestParam("patientTestId") String patientTestId, @RequestParam("testItemId") String testItemId) {
     return apiResponseEntityFactory.getResponse(patientTestService.searchPatientTestForTestResult(patientTestId, testItemId));
   }
-
+  // ###use_pagination
   @GetMapping("/attribute-list-by-reportncid")
   public ResponseEntity<ApiResponse<List<PatientTestDetailForResultProjection>>> searchTestAttributesByReportNcId(@RequestParam("reportNcId") String reportNcId) {
     return apiResponseEntityFactory.getResponse(patientTestService.testAttributeListByReportNcId(reportNcId));
@@ -91,7 +91,7 @@ public class PatientTestController {
   public ResponseEntity<ApiResponse<PatientTestDto>> searchPatientTest(@RequestBody PatientTestDto patientTestDto) {
     return apiResponseEntityFactory.getResponse(patientTestService.searchPatientTest(patientTestDto));
   }
-
+  // ###use_pagination
   @PutMapping("/cancel-patient-test-details")
   public ResponseEntity<ApiResponse<List<String>>> cancelPatientTest(@RequestBody List<String> invoiceDetailIdList) {
     if (ObjectUtils.isEmpty(invoiceDetailIdList)) {
