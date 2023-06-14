@@ -388,8 +388,9 @@ public class PatientTestResultService {
     PatientTestReportDto patientTestReportDto = new PatientTestReportDto();
     PatientTestDetailDto patientTestDetailDto;
     MicrobiologyReportObjDto microbiologyReportObjDto = null;
-    String finalizedById = StringUtils.EMPTY;
-    EmployeeDto finalizedByEmployeeDto;
+    EmployeeDto finalizedByEmployeeDto = null;
+    EmployeeDto verifiedByEmployeeDto = null;
+    Boolean isDuplicate = false;
 
     final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
     final QTestItem qTestItem = QTestItem.testItem;
@@ -406,7 +407,6 @@ public class PatientTestResultService {
                 .leftJoin(qPatientTestDetail.testSample, qTestSample).fetchJoin()
                 .where(qPatientTestDetail.reportNcId.eq(pathologyReportRequestDto.getReportNcId()))
                 .fetchFirst();
-        finalizedById = microPatientTestDetail.getFinalizedBy();
         params.put("reportTitle", microPatientTestDetail.getDepartmentName().toUpperCase());
         patientTestReportDto = getPatientTestReportDto(patientTestReportDto,PatientTestDetailTransformService.toPatientTestDetailDto(microPatientTestDetail));
         patientTestReportDto.setDepartmentName(microPatientTestDetail.getDepartmentName());
@@ -420,6 +420,9 @@ public class PatientTestResultService {
                   microPatientTestDetail.getId());
           patientTestReportDto.setMicrobiologyResult(microbiologyReportObjDto);
           params.put("microbiologyResult", microbiologyReportObjDto);
+          if(null!=microPatientTestDetail.getPrintedCount() && microPatientTestDetail.getPrintedCount() >1) {
+            isDuplicate = true;
+          }
         }
 
       } else {
@@ -428,19 +431,29 @@ public class PatientTestResultService {
     } else {
       patientTestResultProjectionTwos = getSingleAttributeItemEmpty(
         patientTestService.getPatientTestForReportByUUID(pathologyReportRequestDto));
+      if((null != patientTestResultProjectionTwos && patientTestResultProjectionTwos.size() > 0) && patientTestResultProjectionTwos.get(0).getPrintCount() > 1) {
+        isDuplicate = true;
+      }
     }
-    if(null != patientTestResultProjectionTwos
-            && patientTestResultProjectionTwos.size() > 0 && null != patientTestResultProjectionTwos.get(0).getFinalizedById()) {
-      finalizedByEmployeeDto = registrationSupport.getEmployeeById(patientTestResultProjectionTwos.get(0).getFinalizedById());
+    if(null != patientTestResultProjectionTwos && patientTestResultProjectionTwos.size() > 0) {
+      if(null != patientTestResultProjectionTwos.get(0).getFinalizedById()) {
+        finalizedByEmployeeDto = registrationSupport.getEmployeeById(patientTestResultProjectionTwos.get(0).getFinalizedById());
+      }
+      if(null != patientTestResultProjectionTwos.get(0).getVerifiedById()) {
+        verifiedByEmployeeDto = registrationSupport.getEmployeeById(patientTestResultProjectionTwos.get(0).getVerifiedById());
+      }
     } else {
       var patientTestDetail = patientTestDetailJPAQuery.from(qPatientTestDetail)
               .leftJoin(qPatientTestDetail.testItem, qTestItem).fetchJoin()
               .leftJoin(qPatientTestDetail.testSample, qTestSample).fetchJoin()
               .where(qPatientTestDetail.reportNcId.eq(pathologyReportRequestDto.getReportNcId()))
               .fetchFirst();
-
-      finalizedById = patientTestDetail.getFinalizedBy();
-      finalizedByEmployeeDto = registrationSupport.getEmployeeById(finalizedById);
+      if(null!=patientTestDetail.getFinalizedBy()) {
+        finalizedByEmployeeDto = registrationSupport.getEmployeeById(patientTestDetail.getFinalizedBy());
+      }
+      if(null!=patientTestDetail.getVerifiedBy()) {
+        verifiedByEmployeeDto = registrationSupport.getEmployeeById(patientTestDetail.getVerifiedBy());
+      }
     }
 
 
@@ -478,11 +491,16 @@ public class PatientTestResultService {
     } else {
       params.put("reportTitle", pathologyReportRequestDto.getReportTemplateEnum().getValue().toUpperCase());
     }
-    if (null != finalizedByEmployeeDto) {
+    if (Objects.nonNull(finalizedByEmployeeDto)) {
       patientTestReportDto.setFinalizedByName(finalizedByEmployeeDto.getFullName());
       patientTestReportDto.setSignatory(finalizedByEmployeeDto.getSignatory());
     }
 
+    if (Objects.nonNull(verifiedByEmployeeDto)) {
+      patientTestReportDto.setVerifiedByName(verifiedByEmployeeDto.getFullName());
+      patientTestReportDto.setVerifiedBySignatory(verifiedByEmployeeDto.getSignatory());
+    }
+    patientTestReportDto.setDuplicate(isDuplicate);
     JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
     JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params,
       new JRBeanCollectionDataSource(Collections.singleton(patientTestReportDto)));

@@ -45,6 +45,8 @@
 	<field name="finalizedAtStr" class="java.lang.String"/>
 	<field name="comments" class="java.lang.String"/>
 	<field name="interpretation" class="java.lang.String"/>
+	<field name="verifiedBySignatory" class="java.lang.String"/>
+	<field name="duplicate" class="java.lang.Boolean"/>
 	<background>
 		<band height="11" splitType="Stretch"/>
 	</background>
@@ -492,6 +494,15 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{reportNcId}]]></textFieldExpression>
 			</textField>
+			<textField>
+				<reportElement x="434" y="133" width="100" height="20" uuid="e98fc86d-0a5c-42b3-b3e2-b3ff1026118a">
+					<printWhenExpression><![CDATA[$F{duplicate}]]></printWhenExpression>
+				</reportElement>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Duplicate Copy"]]></textFieldExpression>
+			</textField>
 		</band>
 	</columnHeader>
 	<detail>
@@ -750,6 +761,17 @@
 					<font fontName="SansSerif" size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{signatory}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Transparent" x="12" y="11" width="214" height="93" uuid="ebf64200-2b80-4abd-8e49-e9910ba06737">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box padding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Top" markup="html">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{verifiedBySignatory}]]></textFieldExpression>
 			</textField>
 		</band>
 	</lastPageFooter>

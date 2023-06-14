@@ -33,7 +33,10 @@ public class PatientTestReportDto extends PatientTestDto {
 
     private String finalizedByName;
 
+    private String verifiedByName;
+
     private String signatory;
+    private String verifiedBySignatory;
 
     private String testItemName;
 
@@ -44,6 +47,8 @@ public class PatientTestReportDto extends PatientTestDto {
     private String interpretation;
 
     private String testMethod;
+
+    private Boolean duplicate;
 
     private MicrobiologyReportObjDto microbiologyResult;
 }
