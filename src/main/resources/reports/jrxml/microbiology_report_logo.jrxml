@@ -68,6 +68,7 @@
 	<field name="finalizedAtStr" class="java.lang.String"/>
 	<field name="comments" class="java.lang.String"/>
 	<field name="interpretation" class="java.lang.String"/>
+	<field name="verifiedBySignatory" class="java.lang.String"/>
 	<background>
 		<band height="11" splitType="Stretch"/>
 	</background>
@@ -975,6 +976,17 @@
 				</textElement>
 				<text><![CDATA[Interpretation:]]></text>
 			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Transparent" x="30" y="63" width="232" height="85" uuid="34997f9b-a1e6-4ba8-a12a-8fc9933944c8">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box padding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Top" markup="html">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{verifiedBySignatory}]]></textFieldExpression>
+			</textField>
 		</band>
 	</pageFooter>
 </jasperReport>
