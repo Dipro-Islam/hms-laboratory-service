@@ -427,6 +427,9 @@ public class PatientTestResultService {
 
       } else {
         patientTestReportDto.setTestItemName(patientTestResultProjectionTwos.get(0).getTestItemName());
+        if(patientTestResultProjectionTwos.get(0).getPrintCount() > 1) {
+          isDuplicate = true;
+        }
       }
     } else {
       patientTestResultProjectionTwos = getSingleAttributeItemEmpty(
