@@ -254,7 +254,8 @@ public class PatientTestService {
           Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.finalizedBy : null,
           Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.verifiedBy : null,
           Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.preparedBy : null,
-          Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.id : null
+          Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.id : null,
+          Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.printedCount : null
         )).fetch();
 
             /*return patientTestResultProjections.stream().map(patientTestResultProjection ->
@@ -305,7 +306,8 @@ public class PatientTestService {
           Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.finalizedBy : null,
           Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.verifiedBy : null,
           Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.preparedBy : null,
-          Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.id : null
+          Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.id : null,
+          Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.printedCount : null
         )).fetch();
 
             /*return patientTestResultProjections.stream().map(patientTestResultProjection ->
@@ -356,7 +358,8 @@ public class PatientTestService {
           Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.finalizedBy : null,
           Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.verifiedBy : null,
           Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.preparedBy : null,
-          Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.id : null
+          Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.id : null,
+          Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.printedCount : null
         )).fetch();
     return patientTestResultProjectionTwos;
   }

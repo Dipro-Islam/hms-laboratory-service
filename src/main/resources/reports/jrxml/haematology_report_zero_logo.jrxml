@@ -47,6 +47,7 @@
 	<field name="comments" class="java.lang.String"/>
 	<field name="interpretation" class="java.lang.String"/>
 	<field name="verifiedBySignatory" class="java.lang.String"/>
+	<field name="duplicate" class="java.lang.Boolean"/>
 	<background>
 		<band height="11" splitType="Stretch"/>
 	</background>
@@ -570,6 +571,15 @@
 				</textElement>
 				<text><![CDATA[:]]></text>
 			</staticText>
+			<textField>
+				<reportElement x="432" y="144" width="100" height="20" uuid="8a2d25b2-0cf4-4c39-8dd9-315f04c3b37a">
+					<printWhenExpression><![CDATA[$F{duplicate}]]></printWhenExpression>
+				</reportElement>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Duplicate Copy"]]></textFieldExpression>
+			</textField>
 		</band>
 	</columnHeader>
 	<detail>

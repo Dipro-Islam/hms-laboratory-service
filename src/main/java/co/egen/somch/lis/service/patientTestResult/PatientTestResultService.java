@@ -390,6 +390,7 @@ public class PatientTestResultService {
     MicrobiologyReportObjDto microbiologyReportObjDto = null;
     EmployeeDto finalizedByEmployeeDto = null;
     EmployeeDto verifiedByEmployeeDto = null;
+    Boolean isDuplicate = false;
 
     final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
     final QTestItem qTestItem = QTestItem.testItem;
@@ -419,6 +420,9 @@ public class PatientTestResultService {
                   microPatientTestDetail.getId());
           patientTestReportDto.setMicrobiologyResult(microbiologyReportObjDto);
           params.put("microbiologyResult", microbiologyReportObjDto);
+          if(null!=microPatientTestDetail.getPrintedCount() && microPatientTestDetail.getPrintedCount() >1) {
+            isDuplicate = true;
+          }
         }
 
       } else {
@@ -427,6 +431,9 @@ public class PatientTestResultService {
     } else {
       patientTestResultProjectionTwos = getSingleAttributeItemEmpty(
         patientTestService.getPatientTestForReportByUUID(pathologyReportRequestDto));
+      if((null != patientTestResultProjectionTwos && patientTestResultProjectionTwos.size() > 0) && patientTestResultProjectionTwos.get(0).getPrintCount() > 1) {
+        isDuplicate = true;
+      }
     }
     if(null != patientTestResultProjectionTwos && patientTestResultProjectionTwos.size() > 0) {
       if(null != patientTestResultProjectionTwos.get(0).getFinalizedById()) {
@@ -493,7 +500,7 @@ public class PatientTestResultService {
       patientTestReportDto.setVerifiedByName(verifiedByEmployeeDto.getFullName());
       patientTestReportDto.setVerifiedBySignatory(verifiedByEmployeeDto.getSignatory());
     }
-
+    patientTestReportDto.setDuplicate(isDuplicate);
     JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
     JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params,
       new JRBeanCollectionDataSource(Collections.singleton(patientTestReportDto)));
