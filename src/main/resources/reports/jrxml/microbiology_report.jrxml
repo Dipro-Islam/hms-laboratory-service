@@ -666,15 +666,6 @@
 					<textFieldExpression><![CDATA[$F{microbiologyResult.incubation}]]></textFieldExpression>
 				</textField>
 			</frame>
-			<textField>
-				<reportElement x="450" y="151" width="100" height="20" uuid="3bfa7584-cd00-4212-99ec-506a8f8488fb">
-					<printWhenExpression><![CDATA[$F{duplicate}]]></printWhenExpression>
-				</reportElement>
-				<textElement>
-					<font isBold="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Duplicate Copy"]]></textFieldExpression>
-			</textField>
 		</band>
 	</pageHeader>
 	<columnHeader>
