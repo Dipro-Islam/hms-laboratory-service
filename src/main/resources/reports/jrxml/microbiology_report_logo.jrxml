@@ -715,15 +715,6 @@
 				</textElement>
 				<text><![CDATA[Mob: 01716114516, Email: magomch@hospi.dghs.gov.bd ]]></text>
 			</staticText>
-			<textField>
-				<reportElement x="460" y="204" width="100" height="20" uuid="8c7d763a-2153-4524-adf0-19373a1e238a">
-					<printWhenExpression><![CDATA[$F{duplicate}]]></printWhenExpression>
-				</reportElement>
-				<textElement>
-					<font isBold="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Duplicate Copy"]]></textFieldExpression>
-			</textField>
 		</band>
 	</pageHeader>
 	<columnHeader>
