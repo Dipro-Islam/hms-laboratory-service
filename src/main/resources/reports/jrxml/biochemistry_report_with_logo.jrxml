@@ -817,12 +817,12 @@
 				</graphicElement>
 			</line>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Transparent" x="330" y="0" width="215" height="103" uuid="7c519592-a861-42ae-aafb-99971a1db022">
+				<reportElement positionType="Float" mode="Transparent" x="330" y="10" width="215" height="93" uuid="7c519592-a861-42ae-aafb-99971a1db022">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<box padding="0"/>
-				<textElement textAlignment="Center" verticalAlignment="Top" markup="html">
+				<textElement textAlignment="Left" verticalAlignment="Top" markup="html">
 					<font fontName="SansSerif" size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{signatory}]]></textFieldExpression>
@@ -833,7 +833,7 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<box padding="0"/>
-				<textElement textAlignment="Center" verticalAlignment="Top" markup="html">
+				<textElement textAlignment="Left" verticalAlignment="Top" markup="html">
 					<font fontName="SansSerif" size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{verifiedBySignatory}]]></textFieldExpression>

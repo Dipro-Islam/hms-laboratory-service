@@ -50,5 +50,7 @@ public class PatientTestReportDto extends PatientTestDto {
 
     private Boolean duplicate;
 
+    private String analyzerInformation;
+
     private MicrobiologyReportObjDto microbiologyResult;
 }
