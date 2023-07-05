@@ -47,6 +47,7 @@
 	<field name="interpretation" class="java.lang.String"/>
 	<field name="verifiedBySignatory" class="java.lang.String"/>
 	<field name="duplicate" class="java.lang.Boolean"/>
+	<field name="analyzerInformation" class="java.lang.String"/>
 	<background>
 		<band height="11" splitType="Stretch"/>
 	</background>
@@ -494,6 +495,15 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{reportNcId}]]></textFieldExpression>
 			</textField>
+			<textField>
+				<reportElement x="1" y="120" width="544" height="30" uuid="12404ddf-7751-49d6-b046-4539dff723dd">
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{analyzerInformation}]]></textFieldExpression>
+			</textField>
 		</band>
 	</columnHeader>
 	<detail>
@@ -748,7 +758,7 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<box padding="0"/>
-				<textElement textAlignment="Center" verticalAlignment="Top" markup="html">
+				<textElement textAlignment="Left" verticalAlignment="Top" markup="html">
 					<font fontName="SansSerif" size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{signatory}]]></textFieldExpression>
@@ -759,7 +769,7 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<box padding="0"/>
-				<textElement textAlignment="Center" verticalAlignment="Top" markup="html">
+				<textElement textAlignment="Left" verticalAlignment="Top" markup="html">
 					<font fontName="SansSerif" size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{verifiedBySignatory}]]></textFieldExpression>

@@ -504,6 +504,9 @@ public class PatientTestResultService {
       patientTestReportDto.setVerifiedBySignatory(verifiedByEmployeeDto.getSignatory());
     }
     patientTestReportDto.setDuplicate(isDuplicate);
+
+    patientTestReportDto.setAnalyzerInformation("(Estimated Results are Carried Out by Thermo Indiko Plus Analyzer)");
+
     JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
     JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params,
       new JRBeanCollectionDataSource(Collections.singleton(patientTestReportDto)));
