@@ -20,7 +20,7 @@ import javax.persistence.UniqueConstraint;
 @Entity
 @Table(name = "lis_analyzer_attribute",
         uniqueConstraints = {
-                @UniqueConstraint(columnNames = {"analyzer_id","analyzer_attribute_code"})
+                @UniqueConstraint(columnNames = {"analyzer_id","analyzer_attribute_code", "analyzer_attribute_name"})
         })
 @Data
 @NoArgsConstructor
