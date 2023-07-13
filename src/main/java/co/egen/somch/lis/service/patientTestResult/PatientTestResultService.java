@@ -446,6 +446,7 @@ public class PatientTestResultService {
 
     params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
     params.put("somchGovtLogo", reportResourceService.getResource(ReportResourceEnum.GOVERNMENT_LOGO));
+    params.put("somchHospitalLogo", reportResourceService.getResource(ReportResourceEnum.HOSPITAL_LOGO));
 
     params.put("patientTestResultProjections", patientTestResultProjectionTwos);
     PatientTestDto patientTestDto = patientTestService.getById(pathologyReportRequestDto.getPatientTestId());
