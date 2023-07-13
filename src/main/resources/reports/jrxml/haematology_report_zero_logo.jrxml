@@ -60,6 +60,8 @@
 	<field name="verifiedBySignatory" class="java.lang.String"/>
 	<field name="duplicate" class="java.lang.Boolean"/>
 	<field name="analyzerInformation" class="java.lang.String"/>
+	<field name="referredByDoctorName" class="java.lang.String"/>
+	<field name="invoiceDateStr" class="java.lang.String"/>
 	<background>
 		<band height="11" splitType="Stretch"/>
 	</background>
@@ -134,7 +136,7 @@
 				</jr:Code128>
 			</componentElement>
 			<componentElement>
-				<reportElement positionType="Float" x="412" y="0" width="129" height="30" uuid="a234dff8-ccee-407a-b2ca-9378ed3335b7"/>
+				<reportElement positionType="Float" x="407" y="0" width="129" height="30" uuid="a234dff8-ccee-407a-b2ca-9378ed3335b7"/>
 				<jr:Code128 xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" moduleWidth="1.0" textPosition="none" quietZone="1.0" verticalQuietZone="1.0">
 					<jr:codeExpression><![CDATA[$F{invoiceNcId}]]></jr:codeExpression>
 				</jr:Code128>
