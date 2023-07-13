@@ -254,6 +254,7 @@ public class PatientTestService {
           Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.finalizedBy : null,
           Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.verifiedBy : null,
           Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.preparedBy : null,
+          Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.doctorName : null,
           Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.id : null,
           Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.printedCount : null
         )).fetch();
@@ -306,6 +307,7 @@ public class PatientTestService {
           Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.finalizedBy : null,
           Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.verifiedBy : null,
           Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.preparedBy : null,
+          Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.doctorName : null,
           Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.id : null,
           Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.printedCount : null
         )).fetch();
@@ -358,6 +360,7 @@ public class PatientTestService {
           Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.finalizedBy : null,
           Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.verifiedBy : null,
           Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.preparedBy : null,
+          Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.doctorName : null,
           Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.id : null,
           Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.printedCount : null
         )).fetch();

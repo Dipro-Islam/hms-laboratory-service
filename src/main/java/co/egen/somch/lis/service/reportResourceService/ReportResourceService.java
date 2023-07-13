@@ -29,6 +29,7 @@ public class ReportResourceService {
             cashResource.put(ReportResourceEnum.SOMCH_LOGO, ImageIO.read(functionInputStream.apply("/reports/images/somch_logo.png")));
             cashResource.put(ReportResourceEnum.E_GENERATION_LOGO, ImageIO.read(functionInputStream.apply("/reports/images/eGeneration.png")));
             cashResource.put(ReportResourceEnum.MARS_LOGO, ImageIO.read(functionInputStream.apply("/reports/images/mars.png")));
+            cashResource.put(ReportResourceEnum.GOVERNMENT_LOGO, ImageIO.read(functionInputStream.apply("/reports/images/govt-logo.png")));
             cashResource.put(ReportResourceEnum.BCC_LOGO, ImageIO.read(functionInputStream.apply("/reports/images/bcc-logo.png")));
             cashResource.put(ReportResourceEnum.SUST_LOGO, ImageIO.read(functionInputStream.apply("/reports/images/sust-logo.png")));
         } catch (Exception e) {

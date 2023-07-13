@@ -5,18 +5,7 @@ import co.egen.somch.common.enums.registration_service.ReportResourceEnum;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.common.utill.DateUtility;
-import co.egen.somch.lis.dto.MicrobiologyReportObjDto;
-import co.egen.somch.lis.dto.PatientTestDetailDto;
-import co.egen.somch.lis.dto.PatientTestDto;
-import co.egen.somch.lis.dto.PatientTestReportDto;
-import co.egen.somch.lis.dto.PatientTestResultDto;
-import co.egen.somch.lis.dto.PatientTestResultEntryItemDto;
-import co.egen.somch.lis.dto.PatientTestResultEntrySaveDto;
-import co.egen.somch.lis.dto.PatientTestResultPreviewReportDto;
-import co.egen.somch.lis.dto.PatientTestResultUpdateStatusDto;
-import co.egen.somch.lis.dto.ReportStatusUpdateDto;
-import co.egen.somch.lis.dto.ResultEntryFetchDto;
-import co.egen.somch.lis.dto.TestTemplateDto;
+import co.egen.somch.lis.dto.*;
 import co.egen.somch.lis.entity.*;
 import co.egen.somch.lis.enums.PathologyStatusEnum;
 import co.egen.somch.lis.enums.ReportTemplateEnum;
@@ -47,12 +36,7 @@ import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import net.sf.jasperreports.engine.JRException;
-import net.sf.jasperreports.engine.JasperCompileManager;
-import net.sf.jasperreports.engine.JasperExportManager;
-import net.sf.jasperreports.engine.JasperFillManager;
-import net.sf.jasperreports.engine.JasperPrint;
-import net.sf.jasperreports.engine.JasperReport;
+import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
@@ -64,14 +48,7 @@ import javax.persistence.EntityManager;
 import java.io.InputStream;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Optional;
+import java.util.*;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.lis.service.transform.PatientTestDetailTransformService.toPatientTestDetailDto;
@@ -398,8 +375,8 @@ public class PatientTestResultService {
     final JPAQuery<PatientTestDetail> patientTestDetailJPAQuery = new JPAQuery<>(entityManager);
 
     if (pathologyReportRequestDto.getReportTemplateEnum().equals(ReportTemplateEnum.MICROBIOLOGY)) {
-      patientTestResultProjectionTwos = getSingleAttributeItemEmpty(
-        patientTestService.getPatientTestByReportByUUIDForMicrobiology(pathologyReportRequestDto));
+      patientTestResultProjectionTwos =
+        patientTestService.getPatientTestByReportByUUIDForMicrobiology(pathologyReportRequestDto);
       if(Objects.nonNull(patientTestResultProjectionTwos) && patientTestResultProjectionTwos.size()==0) {
 
         var microPatientTestDetail = patientTestDetailJPAQuery.from(qPatientTestDetail)
@@ -432,8 +409,15 @@ public class PatientTestResultService {
         }
       }
     } else {
-      patientTestResultProjectionTwos = getSingleAttributeItemEmpty(
-        patientTestService.getPatientTestForReportByUUID(pathologyReportRequestDto));
+      patientTestResultProjectionTwos = patientTestService.getPatientTestForReportByUUID(pathologyReportRequestDto);
+      for(int i = 0; i < patientTestResultProjectionTwos.size(); i++) {
+        if(i==patientTestResultProjectionTwos.size()-1) {
+          patientTestReportDto.setTestItemName(patientTestResultProjectionTwos.get(i).getTestItemName());
+        } else {
+          patientTestReportDto.setTestItemName(patientTestResultProjectionTwos.get(i).getTestItemName() + ", ");
+        }
+      }
+      patientTestResultProjectionTwos = getSingleAttributeItemEmpty(patientTestResultProjectionTwos);
       if((null != patientTestResultProjectionTwos && patientTestResultProjectionTwos.size() > 0) && patientTestResultProjectionTwos.get(0).getPrintCount() > 1) {
         isDuplicate = true;
       }
@@ -461,6 +445,7 @@ public class PatientTestResultService {
 
 
     params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
+    params.put("somchGovtLogo", reportResourceService.getResource(ReportResourceEnum.GOVERNMENT_LOGO));
 
     params.put("patientTestResultProjections", patientTestResultProjectionTwos);
     PatientTestDto patientTestDto = patientTestService.getById(pathologyReportRequestDto.getPatientTestId());
@@ -486,11 +471,13 @@ public class PatientTestResultService {
         params.put("microbiologyResult", microbiologyReportObjDto);
       }
       patientTestReportDto = getPatientTestReportDto(patientTestReportDto, patientTestDetailDto);
-      if (pathologyReportRequestDto.getReportTemplateEnum().equals(ReportTemplateEnum.HEMATOLOGY)) {
+      /*if (pathologyReportRequestDto.getReportTemplateEnum().equals(ReportTemplateEnum.HEMATOLOGY)) {
         patientTestReportDto.setTestItemName(!CollectionUtils.isEmpty(patientTestResultProjectionTwos) ? patientTestResultProjectionTwos.get(0).getTestItemName() : "");
-      }
+      }*/
       patientTestReportDto.setDepartmentName(patientTestResultProjectionTwos.get(0).getDepartmentName());
+      patientTestReportDto.setReferredByDoctorName(patientTestResultProjectionTwos.get(0).getDoctorName());
       patientTestReportDto.setSampleName(patientTestResultProjectionTwos.get(0).getTestSampleName());
+
     } else {
       params.put("reportTitle", pathologyReportRequestDto.getReportTemplateEnum().getValue().toUpperCase());
     }
@@ -504,6 +491,8 @@ public class PatientTestResultService {
       patientTestReportDto.setVerifiedBySignatory(verifiedByEmployeeDto.getSignatory());
     }
     patientTestReportDto.setDuplicate(isDuplicate);
+    if(null!=patientTestDto.getInvoiceDate())
+      patientTestReportDto.setInvoiceDateStr(DateUtility.getStringFromDateTime(patientTestDto.getInvoiceDate(), "dd/MM/yy hh:mm a"));
 
     patientTestReportDto.setAnalyzerInformation("(Estimated Results are Carried Out by Thermo Indiko Plus Analyzer)");
 

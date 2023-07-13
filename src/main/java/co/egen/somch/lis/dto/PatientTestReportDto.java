@@ -25,6 +25,8 @@ public class PatientTestReportDto extends PatientTestDto {
 
     private Date finalizedAt;
 
+    private String invoiceDateStr;
+
     private String receivedAtStr;
 
     private String collectedAtStr;
@@ -51,6 +53,7 @@ public class PatientTestReportDto extends PatientTestDto {
     private Boolean duplicate;
 
     private String analyzerInformation;
+    private String referredByDoctorName;
 
     private MicrobiologyReportObjDto microbiologyResult;
 }
