@@ -625,6 +625,7 @@ public class PatientTestResultService {
         patientTestResult.setResult3(patientTestResultEntryItemDto.getResult3());
         patientTestResult.setUnit(patientTestResultEntryItemDto.getUnit());
         patientTestResult.setAttributeName(patientTestResultEntryItemDto.getAttributeName());
+        patientTestResult.setAttributeSerialNo(patientTestResultEntryItemDto.getAttributeSerialNo());
         patientTestResult.setNormalRange(patientTestResultEntryItemDto.getNormalRange());
         patientTestResult.setShowInd(patientTestResultEntryItemDto.getShowInd());
         patientTestResult.setPatientTestDetail(patientTestDetailFromDB);

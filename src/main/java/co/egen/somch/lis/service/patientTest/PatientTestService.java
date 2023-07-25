@@ -190,6 +190,7 @@ public class PatientTestService {
         qTestItem.testTemplate.id,
         qTestItemAttribute.showInd,
         qTestReferenceValue.gender,
+        qTestItemAttribute.attributeSerialNo,
         qTestItemAttributeGroup.attributeGroupName
       )).fetch();
 
@@ -286,9 +287,10 @@ public class PatientTestService {
       .leftJoin(qTestItem.testSample, qTestSample)
       .leftJoin(qPatientTestResult.testItemAttributeGroup, qTestItemAttributeGroup)
       .where(booleanBuilder)
-      .orderBy(qTestItem.name.asc())
+            .orderBy(qPatientTestResult.attributeSerialNo.asc());
+      /*.orderBy(qTestItem.name.asc())
       .orderBy(qTestItemAttributeGroup.attributeGroupName.asc())
-      .orderBy(qTestItemAttributeGroup.attributeGroupSerialNo.asc());
+      .orderBy(qTestItemAttributeGroup.attributeGroupSerialNo.asc());*/
     List<PatientTestResultProjectionTwo> patientTestResultProjectionTwos =
       patientTestJPAQuery.select(
         new QPatientTestResultProjectionTwo(
@@ -533,7 +535,7 @@ public class PatientTestService {
   }
 
   public List<PatientTestDetailForResultProjection> testAttributeListByReportNcId(String reportNcId) {
-
+    // A ki vai
     Predicate predicate = PatientTestDetailPredicate.getPatientTestDetailByUUID(reportNcId);
     Iterable<PatientTestDetail> patientTestDetailList = patientTestDetailRepository.findAll(predicate);
     //todo fetch data by one query and save data by one query
