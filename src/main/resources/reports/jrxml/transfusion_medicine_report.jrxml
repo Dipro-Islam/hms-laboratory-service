@@ -58,6 +58,8 @@
 	<field name="duplicate" class="java.lang.Boolean"/>
 	<field name="referredByDoctorName" class="java.lang.String"/>
 	<field name="invoiceDateStr" class="java.lang.String"/>
+	<field name="testItemName" class="java.lang.String"/>
+	<field name="analyzerInformation" class="java.lang.String"/>
 	<background>
 		<band height="11" splitType="Stretch"/>
 	</background>
