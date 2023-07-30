@@ -4,6 +4,7 @@ public enum PathologyStatusEnum {
 
     //(0=pending, 1=sample_collection, 2=sample_received, 3=result entry, 4=report verified,
     // 5= report finalized, 6= report addendum, 7=report_printed, 8=report_delivered)
+    CANCELED("CANCELED"),
     PENDING("PENDING"), //sample pending
     SAMPLE_COLLECTION("SAMPLE_COLLECTION"),  //sample collected
     SAMPLE_RECEIVED("SAMPLE_RECEIVED"),

@@ -536,6 +536,7 @@
 			<textField textAdjust="StretchHeight">
 				<reportElement positionType="Float" x="18" y="228" width="408" height="22" uuid="57b557ca-a397-4a49-a614-a8ce85485fed">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[($F{microbiologyResult.incubation} !=null && !$F{microbiologyResult.incubation}.isEmpty() ) ]]></printWhenExpression>
 				</reportElement>
 				<box leftPadding="2">
 					<pen lineWidth="0.25"/>
@@ -658,7 +659,9 @@
 				<textFieldExpression><![CDATA[3]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement positionType="Float" x="426" y="228" width="112" height="22" uuid="b2073538-9b47-436d-b4a4-838bcb8c696e"/>
+				<reportElement positionType="Float" x="426" y="228" width="112" height="22" uuid="b2073538-9b47-436d-b4a4-838bcb8c696e">
+					<printWhenExpression><![CDATA[($F{microbiologyResult.incubation} !=null && !$F{microbiologyResult.incubation}.isEmpty() ) ]]></printWhenExpression>
+				</reportElement>
 				<box leftPadding="2">
 					<pen lineWidth="0.25"/>
 				</box>

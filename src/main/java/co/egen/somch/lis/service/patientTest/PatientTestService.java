@@ -528,6 +528,7 @@ public class PatientTestService {
     var patientTestDetailIterable = patientTestDetailRepository.findAll(bb);
     patientTestDetailIterable.forEach(patientTestDetail -> patientTestDetail
       .setCanceled(true)
+            .setStatus(PathologyStatusEnum.CANCELED)
       .setCanceledBy(currentEmployeeProvider.getCurrentEmployee().getId())
       .setCanceledAt(LocalDateTime.now()));
     var patientTestDetailList = patientTestDetailRepository.saveAll(patientTestDetailIterable);
