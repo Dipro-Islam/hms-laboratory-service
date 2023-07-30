@@ -29,7 +29,7 @@
 	</subDataset>
 	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
 	<parameter name="TEST_RESULTS_DATA" class="java.util.List"/>
-	<parameter name="patientTestResultProjectionTwos" class="java.util.Collection"/>
+	<parameter name="patientTestResultProjections" class="java.util.Collection"/>
 	<parameter name="reportTitle" class="java.lang.String"/>
 	<parameter name="somchLogo" class="java.awt.Image"/>
 	<parameter name="somchGovtLogo" class="java.awt.Image"/>
