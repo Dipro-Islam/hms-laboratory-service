@@ -409,14 +409,20 @@ public class PatientTestResultService {
         }
       }
     } else {
+      Set<String> itemNameSet = new HashSet<>();
       patientTestResultProjectionTwos = patientTestService.getPatientTestForReportByUUID(pathologyReportRequestDto);
-      for(int i = 0; i < patientTestResultProjectionTwos.size(); i++) {
-        if(i==patientTestResultProjectionTwos.size()-1) {
-          patientTestReportDto.setTestItemName(patientTestResultProjectionTwos.get(i).getTestItemName());
+      patientTestResultProjectionTwos.forEach(patientTestResultProjectionTwo -> itemNameSet.add(patientTestResultProjectionTwo.getTestItemName()));
+      String testItemsName = StringUtils.EMPTY;
+      int i = 0;
+      for(String item: itemNameSet) {
+        if(i==itemNameSet.size()-1) {
+          testItemsName += item;
         } else {
-          patientTestReportDto.setTestItemName(patientTestResultProjectionTwos.get(i).getTestItemName() + ", ");
+          testItemsName += item + ", ";
         }
+        i++;
       }
+      patientTestReportDto.setTestItemName(testItemsName);
       patientTestResultProjectionTwos = getSingleAttributeItemEmpty(patientTestResultProjectionTwos);
       if((null != patientTestResultProjectionTwos && patientTestResultProjectionTwos.size() > 0) && patientTestResultProjectionTwos.get(0).getPrintCount() > 1) {
         isDuplicate = true;
