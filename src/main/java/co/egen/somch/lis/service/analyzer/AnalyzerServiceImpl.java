@@ -71,6 +71,7 @@ public class AnalyzerServiceImpl implements AnalyzerService {
 
     @Override
     public void delete(String id) {
+
         analyzerRepository.deleteById(id);
     }
 

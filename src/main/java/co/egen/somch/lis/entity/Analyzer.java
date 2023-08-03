@@ -1,19 +1,13 @@
 package co.egen.somch.lis.entity;
 
 
+import co.egen.somch.lis.enums.LisInterfaceEnum;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.OneToMany;
-import javax.persistence.Table;
-import javax.persistence.UniqueConstraint;
+import javax.persistence.*;
 import java.util.List;
 
 // todo first remove duplicate data then do uniqueConstraints
@@ -36,9 +30,9 @@ public class Analyzer extends Auditable {
     @Column(name = "analyzer_name")
     private String analyzerName;
 
-    //(0=by test name, 1=by test code)
-    @Column(name = "lis_interface")
-    private Integer lisInterface;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "lis_interface_enum_key")
+    private LisInterfaceEnum lisInterfaceEnumKey;
 
     @OneToMany(mappedBy = "analyzer", fetch = FetchType.LAZY)
     private List<AnalyzerAttribute> analyzerAttributeList;

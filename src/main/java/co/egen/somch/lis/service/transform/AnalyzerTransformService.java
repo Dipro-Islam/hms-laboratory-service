@@ -15,14 +15,14 @@ public class AnalyzerTransformService {
         return analyzer.setId(analyzerDto.getId())
                 .setAnalyzerUid(analyzerDto.getAnalyzerUid())
                 .setAnalyzerName(analyzerDto.getAnalyzerName())
-                .setLisInterface(analyzerDto.getLisInterface());
+                .setLisInterfaceEnumKey(analyzerDto.getLisInterfaceEnumKey());
     }
 
     public static AnalyzerDto toAnalyzerDto(AnalyzerDto analyzerDto, Analyzer analyzer) {
         return analyzerDto.setId(analyzer.getId())
                 .setAnalyzerUid(analyzer.getAnalyzerUid())
                 .setAnalyzerName(analyzer.getAnalyzerName())
-                .setLisInterface(analyzer.getLisInterface())
+                .setLisInterfaceEnumKey(analyzer.getLisInterfaceEnumKey())
                 .setEnabled(analyzer.getEnabled());
     }
 
