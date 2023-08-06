@@ -4,7 +4,6 @@ import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.lis.controller.requestDto.AnalyzerAttributeSearchDto;
 import co.egen.somch.lis.dto.AnalyzerAttributeDto;
 import co.egen.somch.lis.entity.AnalyzerAttribute;
-import co.egen.somch.lis.entity.QAnalyzer;
 import co.egen.somch.lis.entity.QAnalyzerAttribute;
 import co.egen.somch.lis.projection.AnalyzerAttributeProjection;
 import co.egen.somch.lis.projection.QAnalyzerAttributeProjection;
@@ -36,23 +35,9 @@ public class AnalyzerAttributeServiceImpl implements AnalyzerAttributeService {
 
     @Override
     public AnalyzerAttributeDto saveAnalyzerAttribute(AnalyzerAttributeDto analyzerAttributeDto) {
-
-//        if (analyzerAttributeRepository.findFirstByAnalyzerAttributeCode(analyzerAttributeDto.getAnalyzerAttributeCode()).isPresent()) {
-//            throw new UserInformException(String.format("[%s] Analyzer attribute code already exist", analyzerAttributeDto.getAnalyzerAttributeCode()));
-//        }
-//        if (analyzerAttributeRepository.findFirstByAnalyzerAttributeName(analyzerAttributeDto.getAnalyzerAttributeName()).isPresent()) {
-//            throw new UserInformException(String.format("[%s] Analyzer attribute name already exist", analyzerAttributeDto.getAnalyzerAttributeName()));
-//        }
         Predicate analyzerAttributePredicate = AnalyzerAttributePredicate.duplicateAnalyzerWithAnalyzerAttributeCheck(analyzerAttributeDto);
-        final QAnalyzerAttribute qAnalyzerAttribute = QAnalyzerAttribute.analyzerAttribute;
-        final JPAQuery<AnalyzerAttribute> query = new JPAQuery<>(entityManager);
-        AnalyzerAttribute analyzerAttributeFromDb = query
-                .from(qAnalyzerAttribute)
-                .where(analyzerAttributePredicate)
-                .fetchFirst();
-
-        if (!ObjectUtils.isEmpty(analyzerAttributeFromDb)) {
-            throw new UserInformException(String.format("Analyzer attribute [%s] and analyzer code [%s] already exist.", analyzerAttributeDto.getAnalyzerDto().getAnalyzerName(), analyzerAttributeDto.getAnalyzerAttributeCode()));
+        if (analyzerAttributeRepository.exists(analyzerAttributePredicate)) {
+            throw new UserInformException(String.format("Analyzer attribute [%s] and analyzer code [%s] already exist.", analyzerAttributeDto.getAnalyzerDto().getAnalyzerName(), analyzerAttributeDto.getAnalyzerAttributeUid()));
         }
         AnalyzerAttribute analyzerAttribute = AnalyzerAttributeTransformService.toAnalyzerAttribute(new AnalyzerAttribute(), analyzerAttributeDto);
         analyzerAttribute.setEnabled(analyzerAttributeDto.getEnabled());
@@ -85,7 +70,7 @@ public class AnalyzerAttributeServiceImpl implements AnalyzerAttributeService {
                 .fetchFirst();
 
         if (!ObjectUtils.isEmpty(analyzerAttributeFromDb)) {
-            throw new UserInformException(String.format("Analyzer attribute [%s] and analyzer code [%s] already exist.", analyzerAttributeDto.getAnalyzerDto().getAnalyzerName(), analyzerAttributeDto.getAnalyzerAttributeCode()));
+            throw new UserInformException(String.format("Analyzer attribute [%s] and analyzer code [%s] already exist.", analyzerAttributeDto.getAnalyzerDto().getAnalyzerName(), analyzerAttributeDto.getAnalyzerAttributeUid()));
         }
         AtomicReference<AnalyzerAttribute> analyzerAttributeAtom = new AtomicReference<>();
         analyzerAttributeOptional.ifPresent(analyzer -> {

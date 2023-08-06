@@ -22,7 +22,7 @@ public class AnalyzerAttributeAligningPredicate {
                     .or(Q_ANALYZER_ATTRIBUTE_ALIGNING.testItemAttribute.testItem.name.containsIgnoreCase(analyzerAttributeAligningSearchDto.getSearchTerm()))
                     .or(Q_ANALYZER_ATTRIBUTE_ALIGNING.testItemAttribute.attributeName.containsIgnoreCase(analyzerAttributeAligningSearchDto.getSearchTerm()))
                     .or(Q_ANALYZER_ATTRIBUTE_ALIGNING.analyzerAttribute.analyzer.analyzerName.containsIgnoreCase(analyzerAttributeAligningSearchDto.getSearchTerm()))
-                    .or(Q_ANALYZER_ATTRIBUTE_ALIGNING.analyzerAttribute.analyzerAttributeCode.containsIgnoreCase(analyzerAttributeAligningSearchDto.getSearchTerm()))
+                    .or(Q_ANALYZER_ATTRIBUTE_ALIGNING.analyzerAttribute.analyzerAttributeUid.containsIgnoreCase(analyzerAttributeAligningSearchDto.getSearchTerm()))
 
             ;
         }

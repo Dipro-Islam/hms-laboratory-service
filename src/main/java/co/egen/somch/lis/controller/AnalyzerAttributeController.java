@@ -28,7 +28,6 @@ public class AnalyzerAttributeController {
 
     @PostMapping()
     public ResponseEntity<ApiResponse<AnalyzerAttributeDto>> save(@Valid @RequestBody AnalyzerAttributeDto analyzerAttributeDto) {
-        log.info("Saving analyzer attribute", analyzerAttributeDto);
         String message = analyzerAttributeService.analyzerSaveValidation(analyzerAttributeDto);
         if(StringUtils.isNotBlank(message)) {
             return apiResponseEntityFactory.conflict(message);
