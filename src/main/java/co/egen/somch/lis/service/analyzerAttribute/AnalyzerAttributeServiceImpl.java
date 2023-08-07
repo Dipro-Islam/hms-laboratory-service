@@ -111,7 +111,7 @@ public class AnalyzerAttributeServiceImpl implements AnalyzerAttributeService {
         query.from(qAnalyzerAttribute).where(analyzerAttributePredicate);
 
         List<AnalyzerAttributeProjection> analyzerAttributeAligningProjectionList =
-                query.select(new QAnalyzerAttributeProjection(qAnalyzerAttribute.id, qAnalyzerAttribute.id,
+                query.select(new QAnalyzerAttributeProjection(qAnalyzerAttribute.id, qAnalyzerAttribute.analyzerAttributeUid,
                 qAnalyzerAttribute.analyzerAttributeName
         )).fetch();
 

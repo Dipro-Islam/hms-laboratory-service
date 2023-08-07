@@ -35,8 +35,7 @@ public class TestItemAttribute extends Auditable{
     private String id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "test_item_id", nullable = false,
-            foreignKey = @ForeignKey(name = "fk_lis_test_item_attribute_test_item_id"))
+    @JoinColumn(name = "test_item_id", nullable = false, foreignKey = @ForeignKey(name = "fk_lis_test_item_attribute_test_item_id"))
     private TestItem testItem;
 
     @Column(name = "test_item_id", insertable = false, updatable = false)
@@ -84,5 +83,8 @@ public class TestItemAttribute extends Auditable{
 
     @OneToMany(mappedBy = "testItemAttribute", fetch = FetchType.LAZY)
     private List<TestReferenceValue> testReferenceValueList;
+
+    @OneToMany(mappedBy = "testItemAttribute", fetch = FetchType.LAZY)
+    private List<AnalyzerAttributeAligning> analyzerAttributeAligningList;
 
 }

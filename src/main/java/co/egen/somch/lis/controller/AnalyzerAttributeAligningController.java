@@ -20,40 +20,38 @@ import javax.validation.Valid;
 @RequestMapping(path = "/analyzer-attribute-aligning")
 public class AnalyzerAttributeAligningController {
 
-    private final ApiResponseEntityFactory apiResponseEntityFactory;
-    private final AnalyzerAttributeAligningService analyzerAttributeAligningService;
+  private final ApiResponseEntityFactory apiResponseEntityFactory;
+  private final AnalyzerAttributeAligningService analyzerAttributeAligningService;
 
-    @PostMapping()
-    public ResponseEntity<ApiResponse<AnalyzerAttributeAligningDto>> save(
+  @PostMapping()
+  public ResponseEntity<ApiResponse<AnalyzerAttributeAligningDto>> save(
       @Valid @RequestBody AnalyzerAttributeAligningDto analyzerAttributeAligningDto) {
-        log.info("Saving analyzer attribute aligning", analyzerAttributeAligningDto);
-        return apiResponseEntityFactory.saveResponse(
-          StatusEnum.SAVE_SUCCESSFULLY.getValue(),
-          analyzerAttributeAligningService.saveAnalyzerAttributeAligning(analyzerAttributeAligningDto));
-    }
+    analyzerAttributeAligningService.saveAnalyzerAttributeAligning(analyzerAttributeAligningDto);
+    return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue());
+  }
 
-    @PutMapping()
-    public ResponseEntity<ApiResponse<AnalyzerAttributeAligningDto>> update(
+  @PutMapping()
+  public ResponseEntity<ApiResponse<AnalyzerAttributeAligningDto>> update(
       @Valid @RequestBody AnalyzerAttributeAligningDto analyzerAttributeAligningDto) {
-        return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(),
-                analyzerAttributeAligningService.updateAnalyzerAttributeAligning(analyzerAttributeAligningDto));
-    }
+    analyzerAttributeAligningService.updateAnalyzerAttributeAligning(analyzerAttributeAligningDto);
+    return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue());
+  }
 
-    @DeleteMapping()
-    public ResponseEntity<ApiResponse<Object>> delete(@RequestParam("id") String id) {
-        analyzerAttributeAligningService.delete(id);
-        return apiResponseEntityFactory.deleteResponse();
-    }
+  @DeleteMapping()
+  public ResponseEntity<ApiResponse<Object>> delete(@RequestParam("id") String id) {
+    analyzerAttributeAligningService.delete(id);
+    return apiResponseEntityFactory.deleteResponse();
+  }
 
-    @GetMapping()
-    public ResponseEntity<ApiResponse<AnalyzerAttributeAligningDto>> getById(@RequestParam("id") String id) {
-        return apiResponseEntityFactory.getResponse(analyzerAttributeAligningService.getByAnalyzerAttributeAligningId(id));
-    }
+  @GetMapping()
+  public ResponseEntity<ApiResponse<AnalyzerAttributeAligningDto>> getById(@RequestParam("id") String id) {
+    return apiResponseEntityFactory.getResponse(analyzerAttributeAligningService.getByAnalyzerAttributeAligningId(id));
+  }
 
-    @PostMapping("/search")
-    public ResponseEntity<ApiResponse<Page<AnalyzerAttributeAligningDto>>> searchAnalyzerAttributeAligning(
+  @PostMapping("/search")
+  public ResponseEntity<ApiResponse<Page<AnalyzerAttributeAligningDto>>> searchAnalyzerAttributeAligning(
       @RequestBody AnalyzerAttributeAligningSearchDto analyzerAttributeAligningSearchDto) {
-        return apiResponseEntityFactory.getResponse(
-          analyzerAttributeAligningService.searchAnalyzerAttributeAligning(analyzerAttributeAligningSearchDto));
-    }
+    return apiResponseEntityFactory.getResponse(
+        analyzerAttributeAligningService.searchAnalyzerAttributeAligning(analyzerAttributeAligningSearchDto));
+  }
 }

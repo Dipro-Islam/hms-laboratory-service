@@ -35,7 +35,6 @@ public class AnalyzerController {
     @PostMapping()
     public ResponseEntity<ApiResponse<AnalyzerDto>> save(
             @Valid @RequestBody AnalyzerDto analyzerDto) {
-        log.info("Saving analyzer", analyzerDto);
         String message = analyzerService.analyzerSaveValidation(analyzerDto);
         if (StringUtils.isNotBlank(message)) {
             throw new UserInformException("Duplicate Analyzer Name.");

@@ -37,4 +37,7 @@ public class Analyzer extends Auditable {
     @OneToMany(mappedBy = "analyzer", fetch = FetchType.LAZY)
     private List<AnalyzerAttribute> analyzerAttributeList;
 
+    @OneToMany(mappedBy = "analyzer", fetch = FetchType.LAZY)
+    private List<AnalyzerAttributeAligning> analyzerAttributeAligningList;
+
 }
