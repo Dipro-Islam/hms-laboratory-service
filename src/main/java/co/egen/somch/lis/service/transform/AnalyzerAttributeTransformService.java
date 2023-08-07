@@ -13,34 +13,38 @@ import java.util.List;
 
 public class AnalyzerAttributeTransformService {
 
-    public static AnalyzerAttribute toAnalyzerAttribute(AnalyzerAttribute analyzerAttribute, AnalyzerAttributeDto analyzerAttributeDto) {
-        return analyzerAttribute.setAnalyzerAttributeName(analyzerAttributeDto.getAnalyzerAttributeName())
-                .setAnalyzer(AnalyzerTransformService.toAnalyzer(new Analyzer(), analyzerAttributeDto.getAnalyzerDto()))
-                .setAnalyzerAttributeCode(analyzerAttributeDto.getAnalyzerAttributeCode())
-                .setAnalyzerName(analyzerAttributeDto.getAnalyzerDto().getAnalyzerName())
-                .setResultUnit(analyzerAttributeDto.getResultUnit())
-                .setNormalRange(analyzerAttributeDto.getNormalRange());
-    }
+  public static AnalyzerAttribute toAnalyzerAttribute(AnalyzerAttribute analyzerAttribute, AnalyzerAttributeDto analyzerAttributeDto) {
+    return analyzerAttribute
+        .setAnalyzer(AnalyzerTransformService.toAnalyzer(new Analyzer(), analyzerAttributeDto.getAnalyzerDto()))
+        .setAnalyzerUid(analyzerAttributeDto.getAnalyzerDto().getAnalyzerUid())
+        .setAnalyzerName(analyzerAttributeDto.getAnalyzerDto().getAnalyzerName())
+        .setAnalyzerAttributeUid(analyzerAttributeDto.getAnalyzerAttributeUid())
+        .setAnalyzerAttributeName(analyzerAttributeDto.getAnalyzerAttributeName())
+        .setLisActionModeEnumKey(analyzerAttributeDto.getLisActionModeEnumKey())
+        .setResultUnit(analyzerAttributeDto.getResultUnit())
+        .setNormalRange(analyzerAttributeDto.getNormalRange());
+  }
 
-    public static AnalyzerAttributeDto toAnalyzerAttributeDto(AnalyzerAttributeDto analyzerAttributeDto, AnalyzerAttribute analyzerAttribute) {
-        return analyzerAttributeDto.setAnalyzerAttributeName(analyzerAttribute.getAnalyzerAttributeName())
-                .setAnalyzerDto(AnalyzerTransformService.toAnalyzerDto(new AnalyzerDto(), analyzerAttribute.getAnalyzer()))
-                .setAnalyzerAttributeCode(analyzerAttribute.getAnalyzerAttributeCode())
-                .setResultUnit(analyzerAttribute.getResultUnit())
-                .setId(analyzerAttribute.getId())
-                .setNormalRange(analyzerAttribute.getNormalRange())
-                .setEnabled(analyzerAttribute.getEnabled());
-    }
+  public static AnalyzerAttributeDto toAnalyzerAttributeDto(AnalyzerAttributeDto analyzerAttributeDto, AnalyzerAttribute analyzerAttribute) {
+    return analyzerAttributeDto.setId(analyzerAttribute.getId())
+        .setAnalyzerDto(AnalyzerTransformService.toAnalyzerDto(new AnalyzerDto(), analyzerAttribute.getAnalyzer()))
+        .setAnalyzerAttributeUid(analyzerAttribute.getAnalyzerAttributeUid())
+        .setAnalyzerAttributeName(analyzerAttribute.getAnalyzerAttributeName())
+        .setLisActionModeEnumKey(analyzerAttribute.getLisActionModeEnumKey())
+        .setResultUnit(analyzerAttribute.getResultUnit())
+        .setNormalRange(analyzerAttribute.getNormalRange())
+        .setEnabled(analyzerAttribute.getEnabled());
+  }
 
-    public static List<AnalyzerAttributeDto> toAnalyzerAttributeDtoList(List<AnalyzerAttribute> analyzerAttributes, List<AnalyzerAttributeDto> analyzerAttributeDtos) {
-        analyzerAttributes.forEach(analyzerAttribute -> {
-            analyzerAttributeDtos.add(toAnalyzerAttributeDto(new AnalyzerAttributeDto(), analyzerAttribute));
-        });
-        return analyzerAttributeDtos;
-    }
+  public static List<AnalyzerAttributeDto> toAnalyzerAttributeDtoList(List<AnalyzerAttribute> analyzerAttributes, List<AnalyzerAttributeDto> analyzerAttributeDtos) {
+    analyzerAttributes.forEach(analyzerAttribute -> {
+      analyzerAttributeDtos.add(toAnalyzerAttributeDto(new AnalyzerAttributeDto(), analyzerAttribute));
+    });
+    return analyzerAttributeDtos;
+  }
 
-    public static Page<AnalyzerAttributeDto> toAnalyzerAttributeDtoPage(Page<AnalyzerAttribute> analyzerAttributePage, Pageable pageable) {
-        List<AnalyzerAttributeDto> analyzerAttributeDtos = new ArrayList<>();
-        return new PageImpl<>(toAnalyzerAttributeDtoList(analyzerAttributePage.getContent(), analyzerAttributeDtos), pageable, analyzerAttributePage.getTotalElements());
-    }
+  public static Page<AnalyzerAttributeDto> toAnalyzerAttributeDtoPage(Page<AnalyzerAttribute> analyzerAttributePage, Pageable pageable) {
+    List<AnalyzerAttributeDto> analyzerAttributeDtos = new ArrayList<>();
+    return new PageImpl<>(toAnalyzerAttributeDtoList(analyzerAttributePage.getContent(), analyzerAttributeDtos), pageable, analyzerAttributePage.getTotalElements());
+  }
 }
