@@ -7,8 +7,8 @@ import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 
 import javax.persistence.*;
+import java.util.List;
 
-// todo first remove duplicate data then do uniqueConstraints
 @Entity
 @Table(name = "lis_analyzer_attribute")
 @Data
@@ -50,7 +50,8 @@ public class AnalyzerAttribute extends Auditable {
     @Column(name = "normal_range")
     private String normalRange;
 
-    public AnalyzerAttribute(String id) {
-        this.id = id;
-    }
+    @OneToMany(mappedBy = "analyzerAttribute", fetch = FetchType.LAZY)
+    private List<AnalyzerAttributeAligning> analyzerAttributeAligningList;
 }
+
+
