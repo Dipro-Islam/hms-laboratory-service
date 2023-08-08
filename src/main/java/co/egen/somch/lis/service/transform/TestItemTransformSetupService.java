@@ -32,6 +32,7 @@ public class TestItemTransformSetupService {
       .setNormalReportTime(testItem.getNormalReportTime())
       .setName(testItem.getName())
       .setUrgentReportTime(testItem.getUrgentReportTime())
+            .setSerialNo(testItem.getSerialNo())
       .setEnabled(testItem.getEnabled());
   }
 
@@ -59,6 +60,7 @@ public class TestItemTransformSetupService {
       .setLaboratoryInd(testItemDto.getLaboratoryInd())
       .setPathologyInd(testItemDto.getPathologyInd())
       .setBloodBankInd(testItemDto.getBloodBankInd())
+            .setSerialNo(testItemDto.getSerialNo())
       ;
     testItem1.setEnabled(testItemDto.getEnabled());
     return testItem1;
