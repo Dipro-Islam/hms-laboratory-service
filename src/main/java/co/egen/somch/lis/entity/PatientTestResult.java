@@ -150,6 +150,7 @@ public class PatientTestResult extends Auditable {
     @Column(name = "normal_range")
     private String normalRange;
 
+    //todo need to add testItemAttribute foreign key
     @Column(name = "test_item_attribute_id")
     private String testItemAttributeId;
 

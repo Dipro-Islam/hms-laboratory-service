@@ -40,6 +40,9 @@ public class AnalyzerAttributeAligning extends Auditable {
     @Column(name = "analyzer_name")
     private String analyzerName;
 
+    @Column(name = "analyzer_enabled", nullable = false)
+    protected Boolean analyzerEnabled = true;
+
     @ManyToOne
     @JoinColumn(name = "analyzer_attribute_id", nullable = false, foreignKey = @ForeignKey(name = "fk_lis_analyzer_attribute_aligning_analyzer_attribute_id"))
     private AnalyzerAttribute analyzerAttribute;
@@ -52,6 +55,9 @@ public class AnalyzerAttributeAligning extends Auditable {
 
     @Column(name = "analyzer_attribute_name")
     private String analyzerAttributeName;
+
+    @Column(name = "analyzer_attribute_enabled", nullable = false)
+    protected Boolean analyzerAttributeEnabled = true;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "test_item_id", nullable = false, foreignKey = @ForeignKey(name = "fk_lis_analyzer_attribute_aligning_test_item_id"))

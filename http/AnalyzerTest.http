@@ -1,0 +1,12 @@
+###
+POST http://localhost:9009/api/v1/lis/analyzer-test/result
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "analyzerUid": "SYSMEX_XN_1000_L1M1",
+  "barcodeUid": "S1230725546",
+  "analyzerAttributeUid": "WBC",
+  "analyzerAttributeResult": "12",
+  "analyzerAttributeResultUnit": "mg"
+}
