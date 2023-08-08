@@ -47,6 +47,8 @@ public class TestItemDto {
     private Boolean pathologyInd;
     private Boolean bloodBankInd;
 
+    private Long serialNo;
+
 
     private List<TestItemAttributeDto> testItemAttributeDtoList;
     private List<AnalyzerAttributeAligningDto> analyzerAttributeAligningDtoList;
