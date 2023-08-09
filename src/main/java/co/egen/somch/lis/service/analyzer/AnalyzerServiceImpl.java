@@ -1,7 +1,6 @@
 package co.egen.somch.lis.service.analyzer;
 
 import co.egen.somch.common.exception.UserInformException;
-import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.AnalyzerDto;
 import co.egen.somch.lis.entity.*;
 import co.egen.somch.lis.repository.AnalyzerAttributeAligningRepository;
@@ -23,7 +22,6 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Optional;
-import java.util.concurrent.atomic.AtomicReference;
 
 @Service
 @AllArgsConstructor
@@ -59,23 +57,25 @@ public class AnalyzerServiceImpl implements AnalyzerService {
 
     QAnalyzerAttribute qAnalyzerAttribute = QAnalyzerAttribute.analyzerAttribute;
     BooleanBuilder bb = new BooleanBuilder();
-    bb.and(qAnalyzerAttribute.analyzerId.eq(analyzerDto.getId()));
+    bb.and(qAnalyzerAttribute.analyzerId.eq(analyzer.getId()));
     Iterator<AnalyzerAttribute> analyzerAttributeIterator = analyzerAttributeRepository.findAll(bb).iterator();
     while (analyzerAttributeIterator.hasNext()) {
       AnalyzerAttribute analyzerAttribute = analyzerAttributeIterator.next();
       analyzerAttribute.setAnalyzerUid(analyzer.getAnalyzerUid());
       analyzerAttribute.setAnalyzerName(analyzer.getAnalyzerName());
+      analyzerAttribute.setAnalyzerEnabled(analyzer.getEnabled());
       analyzerAttributeRepository.save(analyzerAttribute);
     }
 
     QAnalyzerAttributeAligning qAnalyzerAttributeAligning = QAnalyzerAttributeAligning.analyzerAttributeAligning;
     BooleanBuilder bb1 = new BooleanBuilder();
-    bb1.and(qAnalyzerAttributeAligning.analyzerId.eq(analyzerDto.getId()));
+    bb1.and(qAnalyzerAttributeAligning.analyzerId.eq(analyzer.getId()));
     Iterator<AnalyzerAttributeAligning> analyzerAttributeAligningIterator = analyzerAttributeAligningRepository.findAll(bb1).iterator();
     while (analyzerAttributeAligningIterator.hasNext()) {
       AnalyzerAttributeAligning analyzerAttributeAligning = analyzerAttributeAligningIterator.next();
       analyzerAttributeAligning.setAnalyzerUid(analyzer.getAnalyzerUid());
       analyzerAttributeAligning.setAnalyzerName(analyzer.getAnalyzerName());
+      analyzerAttributeAligning.setAnalyzerEnabled(analyzer.getEnabled());
       analyzerAttributeAligningRepository.save(analyzerAttributeAligning);
     }
     return AnalyzerTransformService.toAnalyzerDto(new AnalyzerDto(), analyzer);

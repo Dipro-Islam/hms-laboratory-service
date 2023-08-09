@@ -29,11 +29,11 @@ public class AnalyzerAttributeAligningPredicate {
     BooleanBuilder b = new BooleanBuilder();
 
     if (StringUtils.isNotBlank(analyzerAttributeAligningSearchDto.getSearchTerm())) {
-      b.or(qAnalyzerAttributeAligning.analyzerAttribute.analyzerAttributeName.containsIgnoreCase(analyzerAttributeAligningSearchDto.getSearchTerm()))
-          .or(qAnalyzerAttributeAligning.testItemAttribute.testItem.name.containsIgnoreCase(analyzerAttributeAligningSearchDto.getSearchTerm()))
-          .or(qAnalyzerAttributeAligning.testItemAttribute.attributeName.containsIgnoreCase(analyzerAttributeAligningSearchDto.getSearchTerm()))
-          .or(qAnalyzerAttributeAligning.analyzerAttribute.analyzer.analyzerName.containsIgnoreCase(analyzerAttributeAligningSearchDto.getSearchTerm()))
-          .or(qAnalyzerAttributeAligning.analyzerAttribute.analyzerAttributeUid.containsIgnoreCase(analyzerAttributeAligningSearchDto.getSearchTerm()));
+      b.or(qAnalyzerAttributeAligning.analyzer.analyzerName.containsIgnoreCase(analyzerAttributeAligningSearchDto.getSearchTerm()))
+          .or(qAnalyzerAttributeAligning.analyzer.analyzerUid.containsIgnoreCase(analyzerAttributeAligningSearchDto.getSearchTerm()))
+          .or(qAnalyzerAttributeAligning.analyzerAttribute.analyzerAttributeName.containsIgnoreCase(analyzerAttributeAligningSearchDto.getSearchTerm()))
+          .or(qAnalyzerAttributeAligning.testItem.name.containsIgnoreCase(analyzerAttributeAligningSearchDto.getSearchTerm()))
+          .or(qAnalyzerAttributeAligning.testItemAttribute.attributeName.containsIgnoreCase(analyzerAttributeAligningSearchDto.getSearchTerm()));
     }
     return b;
   }

@@ -19,6 +19,8 @@ public class AnalyzerAttributePredicate {
     if (StringUtils.isNotBlank(analyzerAttributeSearchDto.getSearchTerm())) {
       b.or(Q_ANALYZER_ATTRIBUTE.analyzerAttributeUid.containsIgnoreCase(analyzerAttributeSearchDto.getSearchTerm()))
           .or(Q_ANALYZER_ATTRIBUTE.analyzerAttributeName.containsIgnoreCase(analyzerAttributeSearchDto.getSearchTerm()))
+          .or(Q_ANALYZER_ATTRIBUTE.analyzerName.containsIgnoreCase(analyzerAttributeSearchDto.getSearchTerm()))
+          .or(Q_ANALYZER_ATTRIBUTE.analyzerUid.containsIgnoreCase(analyzerAttributeSearchDto.getSearchTerm()))
           .or(Q_ANALYZER_ATTRIBUTE.resultUnit.containsIgnoreCase(analyzerAttributeSearchDto.getSearchTerm()))
           .or(Q_ANALYZER_ATTRIBUTE.normalRange.containsIgnoreCase(analyzerAttributeSearchDto.getSearchTerm()));
 
