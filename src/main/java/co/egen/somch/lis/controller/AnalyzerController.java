@@ -46,8 +46,16 @@ public class AnalyzerController {
 
   @DeleteMapping()
   public ResponseEntity<ApiResponse<Object>> delete(@RequestParam("id") String id) {
-    analyzerService.delete(id);
-    return apiResponseEntityFactory.deleteResponse();
+    try {
+      analyzerService.delete(id);
+      return apiResponseEntityFactory.deleteResponse();
+    } catch (Exception e) {
+      if (e.getMessage().contains("ConstraintViolationException")) {
+        throw new UserInformException("This Analyzer has reference value");
+      } else {
+        throw new UserInformException("Error in deleting Analyzer");
+      }
+    }
   }
 
   @GetMapping()

@@ -14,9 +14,11 @@ public class AnalyzerAttributeAligningTransformService {
     analyzerAttributeAligning.setAnalyzer(copyProp(analyzerAttributeAligningDto.getAnalyzerDto(), Analyzer.class));
     analyzerAttributeAligning.setAnalyzerUid(analyzerAttributeAligningDto.getAnalyzerDto().getAnalyzerUid());
     analyzerAttributeAligning.setAnalyzerName(analyzerAttributeAligningDto.getAnalyzerDto().getAnalyzerName());
+    analyzerAttributeAligning.setAnalyzerEnabled(analyzerAttributeAligningDto.getAnalyzerDto().getEnabled());
     analyzerAttributeAligning.setAnalyzerAttribute(copyProp(analyzerAttributeAligningDto.getAnalyzerAttributeDto(), AnalyzerAttribute.class));
     analyzerAttributeAligning.setAnalyzerAttributeUid(analyzerAttributeAligningDto.getAnalyzerAttributeDto().getAnalyzerAttributeUid());
     analyzerAttributeAligning.setAnalyzerAttributeName(analyzerAttributeAligningDto.getAnalyzerAttributeDto().getAnalyzerAttributeName());
+    analyzerAttributeAligning.setAnalyzerAttributeEnabled(analyzerAttributeAligningDto.getAnalyzerAttributeDto().getEnabled());
     analyzerAttributeAligning.setTestItem(copyProp(analyzerAttributeAligningDto.getTestItemDto(), TestItem.class));
     analyzerAttributeAligning.setTestItemName(analyzerAttributeAligningDto.getTestItemDto().getName());
     analyzerAttributeAligning.setTestItemAttribute(copyProp(analyzerAttributeAligningDto.getTestItemAttributeDto(), TestItemAttribute.class));
@@ -31,9 +33,11 @@ public class AnalyzerAttributeAligningTransformService {
     analyzerAttributeAligningDto.setAnalyzerDto(copyProp(analyzerAttributeAligning.getAnalyzer(), AnalyzerDto.class));
     analyzerAttributeAligningDto.setAnalyzerUid(analyzerAttributeAligning.getAnalyzerUid());
     analyzerAttributeAligningDto.setAnalyzerName(analyzerAttributeAligning.getAnalyzerName());
+    analyzerAttributeAligningDto.setAnalyzerEnabled(analyzerAttributeAligning.getAnalyzerEnabled());
     analyzerAttributeAligningDto.setAnalyzerAttributeDto(copyProp(analyzerAttributeAligning.getAnalyzerAttribute(), AnalyzerAttributeDto.class));
     analyzerAttributeAligningDto.setAnalyzerAttributeUid(analyzerAttributeAligning.getAnalyzerAttributeUid());
     analyzerAttributeAligningDto.setAnalyzerAttributeName(analyzerAttributeAligning.getAnalyzerAttributeName());
+    analyzerAttributeAligningDto.setAnalyzerAttributeEnabled(analyzerAttributeAligning.getAnalyzerAttributeEnabled());
     analyzerAttributeAligningDto.setTestItemDto(copyProp(analyzerAttributeAligning.getTestItem(), TestItemDto.class));
     analyzerAttributeAligningDto.setTestItemName(analyzerAttributeAligning.getTestItemName());
     analyzerAttributeAligningDto.setTestItemAttributeDto(copyProp(analyzerAttributeAligning.getTestItemAttribute(), TestItemAttributeDto.class));

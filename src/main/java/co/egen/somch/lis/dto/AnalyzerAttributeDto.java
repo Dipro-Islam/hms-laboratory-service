@@ -21,6 +21,7 @@ public class AnalyzerAttributeDto {
     private String analyzerId;
     private String analyzerUid;
     private String analyzerName;
+    private Boolean analyzerEnabled = true;
     private String analyzerAttributeUid;
     private String analyzerAttributeName;
     @Enumerated(EnumType.STRING)

@@ -8,32 +8,33 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 
+import static co.egen.somch.common.utill.TransformUtil.copyProp;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class AnalyzerAttributeTransformService {
 
   public static AnalyzerAttribute toAnalyzerAttribute(AnalyzerAttribute analyzerAttribute, AnalyzerAttributeDto analyzerAttributeDto) {
-    return analyzerAttribute
-        .setAnalyzer(AnalyzerTransformService.toAnalyzer(new Analyzer(), analyzerAttributeDto.getAnalyzerDto()))
-        .setAnalyzerUid(analyzerAttributeDto.getAnalyzerDto().getAnalyzerUid())
-        .setAnalyzerName(analyzerAttributeDto.getAnalyzerDto().getAnalyzerName())
-        .setAnalyzerAttributeUid(analyzerAttributeDto.getAnalyzerAttributeUid())
-        .setAnalyzerAttributeName(analyzerAttributeDto.getAnalyzerAttributeName())
-        .setLisActionModeEnumKey(analyzerAttributeDto.getLisActionModeEnumKey())
-        .setResultUnit(analyzerAttributeDto.getResultUnit())
-        .setNormalRange(analyzerAttributeDto.getNormalRange());
+    analyzerAttribute = copyProp(analyzerAttributeDto, AnalyzerAttribute.class);
+    analyzerAttribute.setAnalyzer(copyProp(analyzerAttributeDto.getAnalyzerDto(), Analyzer.class));
+    analyzerAttribute.setAnalyzerUid(analyzerAttributeDto.getAnalyzerDto().getAnalyzerUid());
+    analyzerAttribute.setAnalyzerName(analyzerAttributeDto.getAnalyzerDto().getAnalyzerName());
+    analyzerAttribute.setAnalyzerEnabled(analyzerAttributeDto.getAnalyzerDto().getEnabled());
+    analyzerAttribute.setEnabled(analyzerAttributeDto.getEnabled());
+
+    return analyzerAttribute;
   }
 
   public static AnalyzerAttributeDto toAnalyzerAttributeDto(AnalyzerAttributeDto analyzerAttributeDto, AnalyzerAttribute analyzerAttribute) {
-    return analyzerAttributeDto.setId(analyzerAttribute.getId())
-        .setAnalyzerDto(AnalyzerTransformService.toAnalyzerDto(new AnalyzerDto(), analyzerAttribute.getAnalyzer()))
-        .setAnalyzerAttributeUid(analyzerAttribute.getAnalyzerAttributeUid())
-        .setAnalyzerAttributeName(analyzerAttribute.getAnalyzerAttributeName())
-        .setLisActionModeEnumKey(analyzerAttribute.getLisActionModeEnumKey())
-        .setResultUnit(analyzerAttribute.getResultUnit())
-        .setNormalRange(analyzerAttribute.getNormalRange())
-        .setEnabled(analyzerAttribute.getEnabled());
+    analyzerAttributeDto = copyProp(analyzerAttribute, AnalyzerAttributeDto.class);
+    analyzerAttributeDto.setAnalyzerDto(copyProp(analyzerAttribute.getAnalyzer(), AnalyzerDto.class));
+    analyzerAttributeDto.setAnalyzerUid(analyzerAttribute.getAnalyzer().getAnalyzerUid());
+    analyzerAttributeDto.setAnalyzerName(analyzerAttribute.getAnalyzer().getAnalyzerName());
+    analyzerAttributeDto.setAnalyzerEnabled(analyzerAttribute.getAnalyzer().getEnabled());
+    analyzerAttributeDto.setEnabled(analyzerAttribute.getEnabled());
+
+    return analyzerAttributeDto;
   }
 
   public static List<AnalyzerAttributeDto> toAnalyzerAttributeDtoList(List<AnalyzerAttribute> analyzerAttributes, List<AnalyzerAttributeDto> analyzerAttributeDtos) {

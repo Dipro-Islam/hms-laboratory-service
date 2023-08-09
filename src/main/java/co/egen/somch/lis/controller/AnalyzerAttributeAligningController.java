@@ -1,5 +1,6 @@
 package co.egen.somch.lis.controller;
 
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.controller.requestDto.AnalyzerAttributeAligningSearchDto;
@@ -39,8 +40,16 @@ public class AnalyzerAttributeAligningController {
 
   @DeleteMapping()
   public ResponseEntity<ApiResponse<Object>> delete(@RequestParam("id") String id) {
-    analyzerAttributeAligningService.delete(id);
-    return apiResponseEntityFactory.deleteResponse();
+    try {
+      analyzerAttributeAligningService.delete(id);
+      return apiResponseEntityFactory.deleteResponse();
+    } catch (Exception e) {
+      if (e.getMessage().contains("ConstraintViolationException")) {
+        throw new UserInformException("This Analyzer Attribute Aligning has reference value");
+      } else {
+        throw new UserInformException("Error in deleting Analyzer Attribute Aligning");
+      }
+    }
   }
 
   @GetMapping()
