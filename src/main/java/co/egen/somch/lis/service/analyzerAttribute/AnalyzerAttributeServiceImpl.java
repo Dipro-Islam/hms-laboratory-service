@@ -34,7 +34,6 @@ import java.util.Optional;
 @RequiredArgsConstructor
 @Service
 public class AnalyzerAttributeServiceImpl implements AnalyzerAttributeService {
-  private final ApiResponseEntityFactory apiResponseEntityFactory;
   private final AnalyzerAttributeRepository analyzerAttributeRepository;
   private final AnalyzerAttributeAligningRepository analyzerAttributeAligningRepository;
 

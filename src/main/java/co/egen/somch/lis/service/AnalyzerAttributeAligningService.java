@@ -43,7 +43,7 @@ public class AnalyzerAttributeAligningService {
 
   public AnalyzerAttributeAligningDto updateAnalyzerAttributeAligning(AnalyzerAttributeAligningDto analyzerAttributeAligningDto) {
     Optional<AnalyzerAttributeAligning> analyzerAttributeAligningOptional = analyzerAttributeAligningRepository.findById(analyzerAttributeAligningDto.getId());
-    if (!analyzerAttributeAligningOptional.isPresent()) {
+    if (analyzerAttributeAligningOptional.isEmpty()) {
       throw new UserInformException(String.format("Analyzer Attribute Aligning is not found with id [%s]", analyzerAttributeAligningDto.getId()));
     }
     Predicate predicate = AnalyzerAttributeAligningPredicate.duplicateAnalyzerAttributeAligningCheck(analyzerAttributeAligningDto);

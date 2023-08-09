@@ -1,7 +1,6 @@
 package co.egen.somch.lis.service.analyzer;
 
 import co.egen.somch.common.exception.UserInformException;
-import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.AnalyzerDto;
 import co.egen.somch.lis.entity.*;
 import co.egen.somch.lis.repository.AnalyzerAttributeAligningRepository;
@@ -23,7 +22,6 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Optional;
-import java.util.concurrent.atomic.AtomicReference;
 
 @Service
 @AllArgsConstructor
