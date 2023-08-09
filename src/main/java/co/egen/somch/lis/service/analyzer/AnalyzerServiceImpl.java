@@ -3,8 +3,9 @@ package co.egen.somch.lis.service.analyzer;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.dto.AnalyzerDto;
-import co.egen.somch.lis.entity.Analyzer;
-import co.egen.somch.lis.entity.QAnalyzer;
+import co.egen.somch.lis.entity.*;
+import co.egen.somch.lis.repository.AnalyzerAttributeAligningRepository;
+import co.egen.somch.lis.repository.AnalyzerAttributeRepository;
 import co.egen.somch.lis.repository.AnalyzerRepository;
 import co.egen.somch.lis.service.predicate.AnalyzerPredicate;
 import co.egen.somch.lis.service.transform.AnalyzerTransformService;
@@ -19,6 +20,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicReference;
@@ -27,121 +29,132 @@ import java.util.concurrent.atomic.AtomicReference;
 @AllArgsConstructor
 public class AnalyzerServiceImpl implements AnalyzerService {
 
-    private final AnalyzerRepository analyzerRepository;
-    private final ApiResponseEntityFactory apiResponseEntityFactory;
+  private final AnalyzerRepository analyzerRepository;
+  private final AnalyzerAttributeRepository analyzerAttributeRepository;
+  private final AnalyzerAttributeAligningRepository analyzerAttributeAligningRepository;
 
-    @Override
-    public AnalyzerDto saveAnalyzer(AnalyzerDto analyzerDto) {
-        QAnalyzer qAnalyzer=QAnalyzer.analyzer;
-        BooleanBuilder bb=new BooleanBuilder();
-        bb.and(qAnalyzer.analyzerUid.equalsIgnoreCase(analyzerDto.getAnalyzerUid()));
-
-        if (analyzerRepository.exists(bb)) {
-            throw new IllegalArgumentException(String.format("[%s] Analyzer UID already exist", analyzerDto.getAnalyzerUid()));
-        }
-
-        Analyzer analyzer=AnalyzerTransformService.toAnalyzer(new Analyzer(), analyzerDto);
-        analyzer.setEnabled(analyzerDto.getEnabled());
-        analyzer = analyzerRepository.save(analyzer);
-        return AnalyzerTransformService.toAnalyzerDto(new AnalyzerDto(), analyzer);
+  @Override
+  public AnalyzerDto saveAnalyzer(AnalyzerDto analyzerDto) {
+    if (analyzerRepository.exists(AnalyzerPredicate.duplicateAnalyzerCheck(analyzerDto))) {
+      throw new IllegalArgumentException(String.format("[%s] Analyzer UID already exist", analyzerDto.getAnalyzerUid()));
     }
 
-    @Override
-    public AnalyzerDto updateAnalyzer(AnalyzerDto analyzerDto) {
-        Optional<Analyzer> analyzerOptional = analyzerRepository.findById(analyzerDto.getId());
-        if (analyzerOptional.isEmpty()) {
-            throw new UserInformException(String.format("Analyzer is not found with id [%s]", analyzerDto.getId()));
-        }
-        if (analyzerRepository.findFirstByAnalyzerName(analyzerDto.getAnalyzerName()).isPresent() &&
-                !analyzerDto.getAnalyzerName().equals(analyzerOptional.get().getAnalyzerName())) {
-            throw new UserInformException(String.format("[%s] Analyzer name already exist", analyzerDto.getAnalyzerName()));
-        }
-        if (analyzerRepository.findFirstByAnalyzerUid(analyzerDto.getAnalyzerUid()).isPresent() &&
-                !analyzerDto.getAnalyzerUid().equals(analyzerOptional.get().getAnalyzerUid())) {
-            throw new UserInformException(String.format("[%s] Analyzer UID already exist", analyzerDto.getAnalyzerUid()));
-        }
-        AtomicReference<Analyzer> analyzerAtom = new AtomicReference<>();
-        analyzerOptional.ifPresent(analyzer -> {
-            Analyzer analyzer1 = AnalyzerTransformService.toAnalyzer(analyzerOptional.get(), analyzerDto);
-            analyzer1.setEnabled(analyzerDto.getEnabled());
-            analyzerAtom.set(analyzerRepository.save(analyzer1));
-        });
-        return AnalyzerTransformService.toAnalyzerDto(new AnalyzerDto(), analyzerAtom.get());
+    Analyzer analyzer = AnalyzerTransformService.toAnalyzer(new Analyzer(), analyzerDto);
+    analyzerRepository.save(analyzer);
+    return AnalyzerTransformService.toAnalyzerDto(new AnalyzerDto(), analyzer);
+  }
+
+  @Override
+  public AnalyzerDto updateAnalyzer(AnalyzerDto analyzerDto) {
+    Optional<Analyzer> analyzerOptional = analyzerRepository.findById(analyzerDto.getId());
+    if (analyzerOptional.isEmpty()) {
+      throw new UserInformException(String.format("Analyzer is not found with id [%s]", analyzerDto.getId()));
+    }
+    if (analyzerRepository.exists(AnalyzerPredicate.duplicateAnalyzerCheck(analyzerDto))) {
+      throw new IllegalArgumentException(String.format("[%s] Analyzer UID already exist", analyzerDto.getAnalyzerUid()));
     }
 
-    @Override
-    public void delete(String id) {
+    Analyzer analyzer = AnalyzerTransformService.toAnalyzer(analyzerOptional.get(), analyzerDto);
+    analyzerRepository.save(analyzer);
 
-        analyzerRepository.deleteById(id);
+    QAnalyzerAttribute qAnalyzerAttribute = QAnalyzerAttribute.analyzerAttribute;
+    BooleanBuilder bb = new BooleanBuilder();
+    bb.and(qAnalyzerAttribute.analyzerId.eq(analyzerDto.getId()));
+    Iterator<AnalyzerAttribute> analyzerAttributeIterator = analyzerAttributeRepository.findAll(bb).iterator();
+    while (analyzerAttributeIterator.hasNext()) {
+      AnalyzerAttribute analyzerAttribute = analyzerAttributeIterator.next();
+      analyzerAttribute.setAnalyzerUid(analyzer.getAnalyzerUid());
+      analyzerAttribute.setAnalyzerName(analyzer.getAnalyzerName());
+      analyzerAttributeRepository.save(analyzerAttribute);
     }
 
-    @Override
-    public AnalyzerDto getByAnalyzerId(String id) {
-        if (StringUtils.isBlank(id)) {
-            throw new UserInformException(String.format("analyzerId cannot be empty [%s]", id));
-        }
-        Optional<Analyzer> analyzerOptional = analyzerRepository.findById(id);
-        if (analyzerOptional.isEmpty()) {
-            throw new UserInformException(String.format("Analyzer is not found with id [%s]", id));
-        }
-        return AnalyzerTransformService.toAnalyzerDto(new AnalyzerDto(), analyzerOptional.get());
+    QAnalyzerAttributeAligning qAnalyzerAttributeAligning = QAnalyzerAttributeAligning.analyzerAttributeAligning;
+    BooleanBuilder bb1 = new BooleanBuilder();
+    bb1.and(qAnalyzerAttributeAligning.analyzerId.eq(analyzerDto.getId()));
+    Iterator<AnalyzerAttributeAligning> analyzerAttributeAligningIterator = analyzerAttributeAligningRepository.findAll(bb1).iterator();
+    while (analyzerAttributeAligningIterator.hasNext()) {
+      AnalyzerAttributeAligning analyzerAttributeAligning = analyzerAttributeAligningIterator.next();
+      analyzerAttributeAligning.setAnalyzerUid(analyzer.getAnalyzerUid());
+      analyzerAttributeAligning.setAnalyzerName(analyzer.getAnalyzerName());
+      analyzerAttributeAligningRepository.save(analyzerAttributeAligning);
     }
+    return AnalyzerTransformService.toAnalyzerDto(new AnalyzerDto(), analyzer);
+  }
 
-    @Override
-    public Page<AnalyzerDto> searchAnalyzer(AnalyzerDto analyzerDto) {
-        if (analyzerDto == null) {
-            throw new UserInformException("analyzerDto cannot be empty!");
-        }
-        Pageable pageable = PageRequest.of(analyzerDto.getPage(), analyzerDto.getSize(), Sort.by("createdDate").descending());
-        Predicate analyzerPredicate = AnalyzerPredicate.searchAnalyzer(analyzerDto);
-        return AnalyzerTransformService.toAnalyzerDtoPage(analyzerRepository.findAll(analyzerPredicate, pageable), pageable);
+  @Override
+  public void delete(String id) {
+
+    analyzerRepository.deleteById(id);
+  }
+
+  @Override
+  public AnalyzerDto getByAnalyzerId(String id) {
+    if (StringUtils.isBlank(id)) {
+      throw new UserInformException(String.format("analyzerId cannot be empty [%s]", id));
     }
-
-    @Override
-    public List<AnalyzerDto> findAllAnalyzer(Boolean enabled) {
-        return AnalyzerTransformService.toAnalyzerDtoList(analyzerRepository.findAllByEnabled(enabled), new ArrayList<>());
+    Optional<Analyzer> analyzerOptional = analyzerRepository.findById(id);
+    if (analyzerOptional.isEmpty()) {
+      throw new UserInformException(String.format("Analyzer is not found with id [%s]", id));
     }
+    return AnalyzerTransformService.toAnalyzerDto(new AnalyzerDto(), analyzerOptional.get());
+  }
 
-    @Override
-    public boolean isAlreadyAnalyzerAvailable(String analyzerName) {
-        if (analyzerRepository.findByAnalyzerName(analyzerName).isPresent()) {
-            return true;
-        }
-        return false;
+  @Override
+  public Page<AnalyzerDto> searchAnalyzer(AnalyzerDto analyzerDto) {
+    if (analyzerDto == null) {
+      throw new UserInformException("analyzerDto cannot be empty!");
     }
+    Pageable pageable = PageRequest.of(analyzerDto.getPage(), analyzerDto.getSize(), Sort.by("createdDate").descending());
+    Predicate analyzerPredicate = AnalyzerPredicate.searchAnalyzer(analyzerDto);
+    return AnalyzerTransformService.toAnalyzerDtoPage(analyzerRepository.findAll(analyzerPredicate, pageable), pageable);
+  }
 
-    @Override
-    public boolean isAlreadyAnalyzerAvailable(AnalyzerDto analyzerDto) {
-        if(analyzerRepository.findByIdNotContainingAndAnalyzerName(analyzerDto.getId(), analyzerDto.getAnalyzerName()).isPresent()) return true;
-        return false;
+  @Override
+  public List<AnalyzerDto> findAllAnalyzer(Boolean enabled) {
+    return AnalyzerTransformService.toAnalyzerDtoList(analyzerRepository.findAllByEnabled(enabled), new ArrayList<>());
+  }
+
+  @Override
+  public boolean isAlreadyAnalyzerAvailable(String analyzerName) {
+    if (analyzerRepository.findByAnalyzerName(analyzerName).isPresent()) {
+      return true;
     }
+    return false;
+  }
 
-    public String  analyzerSaveValidation(AnalyzerDto analyzerDto) {
+  @Override
+  public boolean isAlreadyAnalyzerAvailable(AnalyzerDto analyzerDto) {
+    if (analyzerRepository.findByIdNotContainingAndAnalyzerName(analyzerDto.getId(), analyzerDto.getAnalyzerName()).isPresent())
+      return true;
+    return false;
+  }
 
-        if (analyzerRepository.findFirstByAnalyzerName(analyzerDto.getAnalyzerName()).isPresent()) {
-            return String.format("[%s] Analyzer name already exist", analyzerDto.getAnalyzerName());
-        }
-        if (analyzerRepository.findFirstByAnalyzerUid(analyzerDto.getAnalyzerUid()).isPresent()) {
-            return String.format("[%s] Analyzer UID already exist", analyzerDto.getAnalyzerUid());
-        }
-        return null;
+  public String analyzerSaveValidation(AnalyzerDto analyzerDto) {
+
+    if (analyzerRepository.findFirstByAnalyzerName(analyzerDto.getAnalyzerName()).isPresent()) {
+      return String.format("[%s] Analyzer name already exist", analyzerDto.getAnalyzerName());
     }
-
-    public String  analyzerUpdateValidation(AnalyzerDto analyzerDto) {
-
-        Optional<Analyzer> analyzerOptional = analyzerRepository.findById(analyzerDto.getId());
-        if (analyzerOptional.isEmpty()) {
-            throw new UserInformException(String.format("Analyzer is not found with id [%s]", analyzerDto.getId()));
-        }
-        if (analyzerRepository.findFirstByAnalyzerName(analyzerDto.getAnalyzerName()).isPresent() &&
-                !analyzerDto.getAnalyzerName().equalsIgnoreCase(analyzerOptional.get().getAnalyzerName())) {
-            return String.format("[%s] Analyzer name already exist", analyzerDto.getAnalyzerName());
-        }
-        if (analyzerRepository.findFirstByAnalyzerUid(analyzerDto.getAnalyzerUid()).isPresent() &&
-                !analyzerDto.getAnalyzerUid().equalsIgnoreCase(analyzerOptional.get().getAnalyzerUid())) {
-            return String.format("[%s] Analyzer UID already exist", analyzerDto.getAnalyzerUid());
-        }
-        return null;
-
+    if (analyzerRepository.findFirstByAnalyzerUid(analyzerDto.getAnalyzerUid()).isPresent()) {
+      return String.format("[%s] Analyzer UID already exist", analyzerDto.getAnalyzerUid());
     }
+    return null;
+  }
+
+  public String analyzerUpdateValidation(AnalyzerDto analyzerDto) {
+
+    Optional<Analyzer> analyzerOptional = analyzerRepository.findById(analyzerDto.getId());
+    if (analyzerOptional.isEmpty()) {
+      throw new UserInformException(String.format("Analyzer is not found with id [%s]", analyzerDto.getId()));
+    }
+    if (analyzerRepository.findFirstByAnalyzerName(analyzerDto.getAnalyzerName()).isPresent() &&
+        !analyzerDto.getAnalyzerName().equalsIgnoreCase(analyzerOptional.get().getAnalyzerName())) {
+      return String.format("[%s] Analyzer name already exist", analyzerDto.getAnalyzerName());
+    }
+    if (analyzerRepository.findFirstByAnalyzerUid(analyzerDto.getAnalyzerUid()).isPresent() &&
+        !analyzerDto.getAnalyzerUid().equalsIgnoreCase(analyzerOptional.get().getAnalyzerUid())) {
+      return String.format("[%s] Analyzer UID already exist", analyzerDto.getAnalyzerUid());
+    }
+    return null;
+
+  }
 }

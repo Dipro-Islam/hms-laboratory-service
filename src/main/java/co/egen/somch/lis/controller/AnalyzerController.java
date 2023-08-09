@@ -28,54 +28,42 @@ import java.util.List;
 @Slf4j
 @RequiredArgsConstructor
 public class AnalyzerController {
-    
-    private final ApiResponseEntityFactory apiResponseEntityFactory;
-    private final AnalyzerService analyzerService;
-    
-    @PostMapping()
-    public ResponseEntity<ApiResponse<AnalyzerDto>> save(
-            @Valid @RequestBody AnalyzerDto analyzerDto) {
-        String message = analyzerService.analyzerSaveValidation(analyzerDto);
-        if (StringUtils.isNotBlank(message)) {
-            throw new UserInformException("Duplicate Analyzer Name.");
-        } else {
-            return apiResponseEntityFactory.saveResponse(
-                    StatusEnum.SAVE_SUCCESSFULLY.getValue(), analyzerService.saveAnalyzer(analyzerDto));
-        }
-    }
-    
-    @PutMapping()
-    public ResponseEntity<ApiResponse<AnalyzerDto>> update(@Valid @RequestBody AnalyzerDto analyzerDto) {
-        
-        String message = analyzerService.analyzerUpdateValidation(analyzerDto);
-        if (StringUtils.isNotBlank(message)) {
-            return apiResponseEntityFactory.conflict(message);
-        } else {
-            return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue(),
-                    analyzerService.updateAnalyzer(analyzerDto));
-        }
-    }
-    
-    @DeleteMapping()
-    public ResponseEntity<ApiResponse<Object>> delete(@RequestParam("id") String id) {
-        analyzerService.delete(id);
-        return apiResponseEntityFactory.deleteResponse();
-    }
-    
-    @GetMapping()
-    public ResponseEntity<ApiResponse<AnalyzerDto>> getById(@RequestParam("id") String id) {
-        return apiResponseEntityFactory.getResponse(analyzerService.getByAnalyzerId(id));
-    }
-    
-    @PostMapping("/search")
-    public ResponseEntity<ApiResponse<Page<AnalyzerDto>>> searchAnalyzer(@RequestBody AnalyzerDto analyzerDto) {
-        return apiResponseEntityFactory.getResponse(analyzerService.searchAnalyzer(analyzerDto));
-    }
-    
-    // ###use_pagination
-    @GetMapping("/all")
-    public ResponseEntity<ApiResponse<List<AnalyzerDto>>> findAllAnalyzer() {
-        return apiResponseEntityFactory.getResponse(analyzerService.findAllAnalyzer(true));
-    }
-    
+
+  private final ApiResponseEntityFactory apiResponseEntityFactory;
+  private final AnalyzerService analyzerService;
+
+  @PostMapping()
+  public ResponseEntity<ApiResponse<AnalyzerDto>> save(@Valid @RequestBody AnalyzerDto analyzerDto) {
+    analyzerService.saveAnalyzer(analyzerDto);
+    return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue());
+  }
+
+  @PutMapping()
+  public ResponseEntity<ApiResponse<AnalyzerDto>> update(@Valid @RequestBody AnalyzerDto analyzerDto) {
+    analyzerService.updateAnalyzer(analyzerDto);
+    return apiResponseEntityFactory.updateResponse(StatusEnum.UPDATE_SUCCESSFULLY.getValue());
+  }
+
+  @DeleteMapping()
+  public ResponseEntity<ApiResponse<Object>> delete(@RequestParam("id") String id) {
+    analyzerService.delete(id);
+    return apiResponseEntityFactory.deleteResponse();
+  }
+
+  @GetMapping()
+  public ResponseEntity<ApiResponse<AnalyzerDto>> getById(@RequestParam("id") String id) {
+    return apiResponseEntityFactory.getResponse(analyzerService.getByAnalyzerId(id));
+  }
+
+  @PostMapping("/search")
+  public ResponseEntity<ApiResponse<Page<AnalyzerDto>>> searchAnalyzer(@RequestBody AnalyzerDto analyzerDto) {
+    return apiResponseEntityFactory.getResponse(analyzerService.searchAnalyzer(analyzerDto));
+  }
+
+  // ###use_pagination
+  @GetMapping("/all")
+  public ResponseEntity<ApiResponse<List<AnalyzerDto>>> findAllAnalyzer() {
+    return apiResponseEntityFactory.getResponse(analyzerService.findAllAnalyzer(true));
+  }
+
 }

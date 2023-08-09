@@ -34,6 +34,9 @@ public class AnalyzerAttribute extends Auditable {
     @Column(name = "analyzer_name")
     private String analyzerName;
 
+    @Column(name = "analyzer_enabled", nullable = false)
+    protected Boolean analyzerEnabled = true;
+
     @Column(name = "analyzer_attribute_uid")
     private String analyzerAttributeUid;
 
