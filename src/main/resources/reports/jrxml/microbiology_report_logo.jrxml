@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.17.0.final using JasperReports Library version 6.17.0-6d93193241dd8cc42629e188b94f9e0bc5722efd  -->
+<!-- Created with Jaspersoft Studio version 6.16.0.final using JasperReports Library version 6.16.0-48579d909b7943b64690c65c71e07e0b80981928  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="microbiology_report" columnCount="3" pageWidth="595" pageHeight="842" columnWidth="191" leftMargin="10" rightMargin="10" topMargin="20" bottomMargin="20" uuid="dee5d0e2-3415-4610-9eff-671aebebba0a">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="com.jaspersoft.studio.unit." value="pixel"/>
@@ -536,7 +536,7 @@
 			<textField textAdjust="StretchHeight">
 				<reportElement positionType="Float" x="18" y="228" width="408" height="22" uuid="57b557ca-a397-4a49-a614-a8ce85485fed">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<printWhenExpression><![CDATA[($F{microbiologyResult.incubation} !=null && !$F{microbiologyResult.incubation}.isEmpty() ) ]]></printWhenExpression>
+					<printWhenExpression><![CDATA[($F{microbiologyResult.incubation} !=null && !$F{microbiologyResult.incubation}.isEmpty() )]]></printWhenExpression>
 				</reportElement>
 				<box leftPadding="2">
 					<pen lineWidth="0.25"/>
@@ -660,7 +660,7 @@
 			</textField>
 			<staticText>
 				<reportElement positionType="Float" x="426" y="228" width="112" height="22" uuid="b2073538-9b47-436d-b4a4-838bcb8c696e">
-					<printWhenExpression><![CDATA[($F{microbiologyResult.incubation} !=null && !$F{microbiologyResult.incubation}.isEmpty() ) ]]></printWhenExpression>
+					<printWhenExpression><![CDATA[($F{microbiologyResult.incubation} !=null && !$F{microbiologyResult.incubation}.isEmpty() )]]></printWhenExpression>
 				</reportElement>
 				<box leftPadding="2">
 					<pen lineWidth="0.25"/>
@@ -673,7 +673,36 @@
 				<imageExpression><![CDATA[$P{somchLogo}]]></imageExpression>
 			</image>
 			<staticText>
-				<reportElement x="126" y="4" width="380" height="22" uuid="ba821697-ea35-4554-8ae1-087f24e49f20">
+				<reportElement x="119" y="46" width="380" height="15" uuid="0cd675aa-7c92-4243-81a5-41b90f6f89d2">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Web: www.somch.gov.bd]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="119" y="31" width="380" height="15" uuid="a6229c69-6aff-44ed-98cc-c4a5127d6ff3">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Email: magomch@hospi.dghs.gov.bd]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="119" y="13" width="380" height="18" uuid="da2b4366-7741-4226-98c1-c9cee30d4f67">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Kazol Howar, Sylhet]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="119" y="-9" width="380" height="22" uuid="ebeda99c-e855-4a30-9347-d8d0feecd504">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -681,35 +710,6 @@
 					<font size="14" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Sylhet MAG Osmani Medical College Hospital]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="185" y="26" width="200" height="18" uuid="a61335cb-0fd6-46fb-8972-56fe4d995de4">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="12" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Department of Pathology]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="126" y="44" width="380" height="15" uuid="082293bf-6cf3-462c-b82f-3d7b59b91229">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Medical Rode, Kajolshah, Sylhet-3100, Bangladesh Tel:02996640250/02996640247]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="126" y="59" width="380" height="15" uuid="bd65494a-9a6d-487d-ac47-89a3d05eabfc">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Mob: 01716114516, Email: magomch@hospi.dghs.gov.bd ]]></text>
 			</staticText>
 		</band>
 	</pageHeader>
@@ -984,6 +984,16 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{verifiedBySignatory}]]></textFieldExpression>
 			</textField>
+			<staticText>
+				<reportElement x="26" y="133" width="544" height="15" uuid="f08aa2cf-01db-437c-b13f-00c90bca4d00">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Phone: 02996631213		PABX: 02997700931-5]]></text>
+			</staticText>
 		</band>
 	</pageFooter>
 </jasperReport>
