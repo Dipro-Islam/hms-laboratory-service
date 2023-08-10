@@ -7,7 +7,6 @@ import co.egen.somch.lis.controller.requestDto.AnalyzerTestResultDto;
 import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.projection.AnalyzerTestOrderProjection;
 import co.egen.somch.lis.service.AnalyzerTestService;
-import co.egen.somch.lis.service.patientTestResult.PatientTestResultService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
