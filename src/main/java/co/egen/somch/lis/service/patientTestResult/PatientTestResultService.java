@@ -5,13 +5,14 @@ import co.egen.somch.common.enums.registration_service.ReportResourceEnum;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.common.utill.DateUtility;
-import co.egen.somch.lis.controller.requestDto.AnalyzerTestResultDto;
 import co.egen.somch.lis.dto.*;
 import co.egen.somch.lis.entity.*;
 import co.egen.somch.lis.enums.PathologyStatusEnum;
 import co.egen.somch.lis.enums.ReportTemplateEnum;
 import co.egen.somch.lis.exception.NotFoundException;
-import co.egen.somch.lis.projection.*;
+import co.egen.somch.lis.projection.PatientTestResultEntryProjection;
+import co.egen.somch.lis.projection.PatientTestResultProjectionTwo;
+import co.egen.somch.lis.projection.QPatientTestResultEntryProjection;
 import co.egen.somch.lis.proxy.support.BillingSupport;
 import co.egen.somch.lis.proxy.support.RegistrationSupport;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
@@ -32,13 +33,11 @@ import co.egen.somch.lis.utils.Constants;
 import co.egen.somch.lis.utils.Utils;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
-import com.querydsl.core.types.dsl.Expressions;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
-import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
@@ -746,58 +745,7 @@ public class PatientTestResultService {
 
   }
 
-  public AnalyzerTestResultEntryProjection saveAnalyzerTestResult(AnalyzerTestResultDto analyzerTestResultDto) {
 
-    QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
-    QSampleCollection qSampleCollection = QSampleCollection.sampleCollection;
-    QTestItemAttribute qTestItemAttribute = QTestItemAttribute.testItemAttribute;
-    QTestItemAttributeGroup qTestItemAttributeGroup = QTestItemAttributeGroup.testItemAttributeGroup;
-    QAnalyzerAttributeAligning qAnalyzerAttributeAligning = QAnalyzerAttributeAligning.analyzerAttributeAligning;
-
-    JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);
-
-    var patientTestResultEntry = query
-        .select(new QAnalyzerTestResultEntryProjection(qPatientTestDetail.id,qAnalyzerAttributeAligning.analyzerId,
-            qTestItemAttribute.testItemId, qTestItemAttribute.id,qTestItemAttribute.attributeSerialNo,
-            qTestItemAttribute.attributeName, qTestItemAttribute.testItemAttributeGroupId,
-            qTestItemAttribute.attributeGroupSerialNo,qTestItemAttribute.testItemAttributeGroup.attributeGroupName,
-            Expressions.asString(analyzerTestResultDto.getAnalyzerAttributeResult()),
-            Expressions.asString(analyzerTestResultDto.getAnalyzerAttributeResult()),
-            Expressions.asString(analyzerTestResultDto.getAnalyzerAttributeResultUnit()), qTestItemAttribute.normalRange,
-            Expressions.asBoolean(true)
-            ))
-        .from(qPatientTestDetail)
-        .leftJoin(qPatientTestDetail.sampleCollection, qSampleCollection)
-        .join(qTestItemAttribute).on(qTestItemAttribute.testItemId.eq(qPatientTestDetail.testItemId))
-        .leftJoin(qTestItemAttribute.testItemAttributeGroup, qTestItemAttributeGroup)
-        .join(qAnalyzerAttributeAligning).on(qAnalyzerAttributeAligning.testAttributeId.eq(qTestItemAttribute.id))
-        .where(qSampleCollection.barcodeUid.eq(analyzerTestResultDto.getBarcodeUid())
-            .and(qAnalyzerAttributeAligning.analyzerAttributeUid.equalsIgnoreCase(analyzerTestResultDto.getAnalyzerAttributeUid()))
-            .and(qAnalyzerAttributeAligning.analyzerUid.equalsIgnoreCase(analyzerTestResultDto.getAnalyzerUid()))
-        )
-        .fetchFirst();
-
-    if(ObjectUtils.isNotEmpty(patientTestResultEntry)){
-      PatientTestResult patientTestResult=new PatientTestResult();
-      patientTestResult.setPatientTestDetail(new PatientTestDetail().setPatientTestId(patientTestResultEntry.getPatientTestDetailId()));
-      patientTestResult.setAnalyzerId(patientTestResultEntry.getAnalyzerId());
-      patientTestResult.setTestItem(new TestItem().setId(patientTestResultEntry.getItemId()));
-      patientTestResult.setTestItemAttributeId(patientTestResultEntry.getTestItemAttributeId());
-      patientTestResult.setAttributeSerialNo(patientTestResultEntry.getAttributeSerialNo());
-      patientTestResult.setAttributeName(patientTestResultEntry.getAttributeName());
-      patientTestResult.setTestItemAttributeGroup(new TestItemAttributeGroup().setId(patientTestResultEntry.getAttributeGroupId()));
-      patientTestResult.setAttributeGroupSerialNo(patientTestResultEntry.getAttributeGroupSerialNo());
-      patientTestResult.setOriginalResult(patientTestResultEntry.getOriginalResult());
-      patientTestResult.setResult(patientTestResultEntry.getResult());
-      patientTestResult.setUnit(patientTestResultEntry.getUnit());
-      patientTestResult.setNormalRange(patientTestResultEntry.getNormalRange());
-      patientTestResult.setShowInd(patientTestResultEntry.getShowInd());
-      patientTestResultRepository.save(patientTestResult);
-    }
-
-    return patientTestResultEntry;
-
-  }
 
   private String organismUnitConvertToHtmlForPower(String unit) {
     String[] arr1 = unit.split("\\˄");
