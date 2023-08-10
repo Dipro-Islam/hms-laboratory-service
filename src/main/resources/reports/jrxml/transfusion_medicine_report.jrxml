@@ -864,6 +864,22 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{verifiedBySignatory}]]></textFieldExpression>
 			</textField>
+			<staticText>
+				<reportElement x="1" y="88" width="546" height="15" uuid="a3247c88-f8a5-4ee3-8bcb-1f6e3f7c7c30">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Phone: 02996631213		PABX: 02997700931-5]]></text>
+			</staticText>
 		</band>
 	</lastPageFooter>
 </jasperReport>
