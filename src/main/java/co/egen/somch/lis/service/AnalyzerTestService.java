@@ -43,7 +43,7 @@ public class AnalyzerTestService {
     QAnalyzerAttributeAligning qAnalyzerAttributeAligning = QAnalyzerAttributeAligning.analyzerAttributeAligning;
 
     JPAQuery<AnalyzerAttributeAligning> query = new JPAQuery<>(entityManager);
-    var analyzerTestOrderList = query
+    List<AnalyzerTestOrderProjection> analyzerTestOrderList = query
         .select(new QAnalyzerTestOrderProjection(
             qSampleCollection.barcodeUid,
             qAnalyzerAttributeAligning.analyzerAttributeUid,
