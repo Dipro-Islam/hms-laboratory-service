@@ -287,6 +287,7 @@ public class PatientTestService {
       .leftJoin(qTestItem.testSample, qTestSample)
       .leftJoin(qPatientTestResult.testItemAttributeGroup, qTestItemAttributeGroup)
       .where(booleanBuilder)
+            .orderBy(qTestItem.serialNo.asc())
             .orderBy(qPatientTestResult.attributeSerialNo.asc());
       /*.orderBy(qTestItem.name.asc())
       .orderBy(qTestItemAttributeGroup.attributeGroupName.asc())
@@ -340,7 +341,6 @@ public class PatientTestService {
       .leftJoin(qTestItem.testSample, qTestSample)
       .leftJoin(qPatientTestResult.testItemAttributeGroup, qTestItemAttributeGroup)
       .where(booleanBuilder)
-      .orderBy(qTestItem.serialNo.asc())
       .orderBy(qTestItemAttributeGroup.attributeGroupName.asc())
       .orderBy(qTestItemAttributeGroup.attributeGroupSerialNo.asc());
 
