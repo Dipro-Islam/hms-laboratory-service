@@ -290,7 +290,7 @@
 				<reportElement x="94" y="60" width="150" height="14" uuid="7da7b326-d421-4b4c-858d-4da4b8392dc2"/>
 				<box leftPadding="2"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="SansSerif" size="9" isBold="true"/>
+					<font fontName="Kalpurush" size="9" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{patientName}]]></textFieldExpression>
 			</textField>
@@ -464,7 +464,7 @@
 				</textElement>
 			</textField>
 			<staticText>
-				<reportElement x="459" y="111" width="5" height="14" uuid="ccbb2200-ce85-49b2-9b0a-3615f5707d1b">
+				<reportElement x="452" y="111" width="5" height="14" uuid="ccbb2200-ce85-49b2-9b0a-3615f5707d1b">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -486,7 +486,7 @@
 				<text><![CDATA[Bed]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="459" y="96" width="5" height="14" uuid="a1d41dd1-eb12-4b0e-93fc-880f30ed8c2a">
+				<reportElement x="452" y="96" width="5" height="14" uuid="a1d41dd1-eb12-4b0e-93fc-880f30ed8c2a">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
