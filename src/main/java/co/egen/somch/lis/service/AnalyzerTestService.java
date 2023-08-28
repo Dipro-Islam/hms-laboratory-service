@@ -102,9 +102,11 @@ public class AnalyzerTestService {
       }
       //todo need to add analyzer result DateTime
       patientTestResultRepository.save(patientTestResult);
-    }
 
-    return PatientTestResultTransformService.toPatientTestResultDto(patientTestResult);
+      return PatientTestResultTransformService.toPatientTestResultDto(patientTestResult);
+    }else {
+      return null;
+    }
   }
 
   public void savePatientTestAttributeToPatientTestResult(AnalyzerTestResultDto analyzerTestResultDto) {
