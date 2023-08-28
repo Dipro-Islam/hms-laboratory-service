@@ -68,7 +68,6 @@ public class AnalyzerTestService {
 
     QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
     QSampleCollection qSampleCollection = QSampleCollection.sampleCollection;
-    QTestItemAttribute qTestItemAttribute = QTestItemAttribute.testItemAttribute;
     QAnalyzerAttributeAligning qAnalyzerAttributeAligning = QAnalyzerAttributeAligning.analyzerAttributeAligning;
     QPatientTestResult qPatientTestResult = QPatientTestResult.patientTestResult;
 
@@ -92,12 +91,15 @@ public class AnalyzerTestService {
     if (ObjectUtils.isNotEmpty(patientTestResult)) {
       QAnalyzer qAnalyzer = QAnalyzer.analyzer;
       JPAQuery<Analyzer> analyzerQuery = new JPAQuery<>(entityManager);
-      var analyzer = analyzerQuery.from(qAnalyzer).where(qAnalyzer.analyzerUid.eq(analyzerTestResultDto.getAnalyzerUid()))
+      var analyzer = analyzerQuery.from(qAnalyzer)
+          .where(qAnalyzer.analyzerUid.eq(analyzerTestResultDto.getAnalyzerUid()))
           .fetchOne();
 
-      patientTestResult.setAnalyzerId(analyzer.getId());
-      patientTestResult.setOriginalResult(analyzerTestResultDto.getAnalyzerAttributeResult());
-      patientTestResult.setResult(analyzerTestResultDto.getAnalyzerAttributeResult());
+      if (ObjectUtils.isNotEmpty(analyzer)) {
+        patientTestResult.setAnalyzerId(analyzer.getId());
+        patientTestResult.setOriginalResult(analyzerTestResultDto.getAnalyzerAttributeResult());
+        patientTestResult.setResult(analyzerTestResultDto.getAnalyzerAttributeResult());
+      }
       //todo need to add analyzer result DateTime
       patientTestResultRepository.save(patientTestResult);
     }
@@ -130,7 +132,7 @@ public class AnalyzerTestService {
             .and(qTestItemAttribute.id
                 .notIn(JPAExpressions
                     .select(qPatientTestResult.testItemAttributeId).from(qPatientTestResult)
-                .where(qPatientTestResult.patientTestDetailId.eq(qPatientTestDetail.id))))
+                    .where(qPatientTestResult.patientTestDetailId.eq(qPatientTestDetail.id))))
             .and(qPatientTestDetail.status.notIn(PathologyStatusEnum.REPORT_FINALIZED, PathologyStatusEnum.REPORT_PRINTED,
                 PathologyStatusEnum.REPORT_RECEIVED, PathologyStatusEnum.REPORT_RECEIVED))
         )
