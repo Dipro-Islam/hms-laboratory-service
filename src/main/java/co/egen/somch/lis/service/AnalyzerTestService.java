@@ -51,8 +51,8 @@ public class AnalyzerTestService {
         .join(qTestItemAttribute).on(qTestItemAttribute.testItemId.eq(qPatientTestDetail.testItemId))
         .join(qAnalyzerAttributeAligning).on(qAnalyzerAttributeAligning.testAttributeId.eq(qTestItemAttribute.id))
         .where(qSampleCollection.barcodeUid.eq(analyzerTestOrderDto.getBarcodeUid())
-            .and(qPatientTestDetail.status.notIn(PathologyStatusEnum.REPORT_FINALIZED, PathologyStatusEnum.REPORT_PRINTED,
-                PathologyStatusEnum.REPORT_RECEIVED, PathologyStatusEnum.REPORT_RECEIVED))
+            .and(qPatientTestDetail.status.in(PathologyStatusEnum.SAMPLE_COLLECTION, PathologyStatusEnum.SAMPLE_RECEIVED,
+                PathologyStatusEnum.RESULT_ENTRY, PathologyStatusEnum.REPORT_VERIFIED, PathologyStatusEnum.REPORT_ADDENDUM))
             .and(qAnalyzerAttributeAligning.analyzerUid.equalsIgnoreCase(analyzerTestOrderDto.getAnalyzerUid()))
             .and(qAnalyzerAttributeAligning.analyzerEnabled.eq(true))
             .and(qAnalyzerAttributeAligning.analyzerAttributeEnabled.eq(true))
@@ -77,11 +77,10 @@ public class AnalyzerTestService {
         .from(qPatientTestResult)
         .leftJoin(qPatientTestResult.patientTestDetail, qPatientTestDetail)
         .leftJoin(qPatientTestDetail.sampleCollection, qSampleCollection)
-        .join(qTestItemAttribute).on(qTestItemAttribute.testItemId.eq(qPatientTestDetail.testItemId))
-        .join(qAnalyzerAttributeAligning).on(qAnalyzerAttributeAligning.testAttributeId.eq(qTestItemAttribute.id))
+        .join(qAnalyzerAttributeAligning).on(qAnalyzerAttributeAligning.testAttributeId.eq(qPatientTestResult.testItemAttributeId))
         .where(qSampleCollection.barcodeUid.eq(analyzerTestResultDto.getBarcodeUid())
-            .and(qPatientTestDetail.status.notIn(PathologyStatusEnum.REPORT_FINALIZED, PathologyStatusEnum.REPORT_PRINTED,
-                PathologyStatusEnum.REPORT_RECEIVED, PathologyStatusEnum.REPORT_RECEIVED))
+            .and(qPatientTestDetail.status.in(PathologyStatusEnum.SAMPLE_COLLECTION, PathologyStatusEnum.SAMPLE_RECEIVED,
+                PathologyStatusEnum.RESULT_ENTRY, PathologyStatusEnum.REPORT_VERIFIED, PathologyStatusEnum.REPORT_ADDENDUM))
             .and(qAnalyzerAttributeAligning.analyzerAttributeUid.equalsIgnoreCase(analyzerTestResultDto.getAnalyzerAttributeUid()))
             .and(qAnalyzerAttributeAligning.analyzerUid.equalsIgnoreCase(analyzerTestResultDto.getAnalyzerUid()))
             .and(qAnalyzerAttributeAligning.analyzerEnabled.eq(true))
@@ -156,7 +155,7 @@ public class AnalyzerTestService {
         TestItemAttributeGroup testItemAttributeGroup = testItemAttributeGroupRepository
             .getById(patientTestResultProjection.getAttributeGroupId());
         patientTestResult.setTestItemAttributeGroup(testItemAttributeGroup);
-        patientTestResult.setAttributeGroupSerialNo(testItemAttributeGroup.getAttributeGroupSerialNo());
+        patientTestResult.setAttributeGroupSerialNo(patientTestResultProjection.getAttributeGroupSerialNo());
       }
       //todo need to modify (should be as test setup)
       patientTestResult.setShowInd(true);
