@@ -2,17 +2,14 @@ package co.egen.somch.lis.service;
 
 import co.egen.somch.lis.controller.requestDto.AnalyzerTestOrderDto;
 import co.egen.somch.lis.controller.requestDto.AnalyzerTestResultDto;
+import co.egen.somch.lis.dto.PatientTestResultDto;
 import co.egen.somch.lis.entity.*;
 import co.egen.somch.lis.enums.PathologyStatusEnum;
-import co.egen.somch.lis.projection.AnalyzerTestOrderProjection;
-import co.egen.somch.lis.projection.AnalyzerTestResultEntryProjection;
-import co.egen.somch.lis.projection.QAnalyzerTestOrderProjection;
-import co.egen.somch.lis.projection.QAnalyzerTestResultEntryProjection;
-import co.egen.somch.lis.repository.PatientTestDetailRepository;
-import co.egen.somch.lis.repository.PatientTestResultRepository;
-import co.egen.somch.lis.repository.TestItemAttributeGroupRepository;
-import co.egen.somch.lis.repository.TestItemRepository;
+import co.egen.somch.lis.projection.*;
+import co.egen.somch.lis.repository.*;
+import co.egen.somch.lis.service.transform.PatientTestResultTransformService;
 import com.querydsl.core.types.dsl.Expressions;
+import com.querydsl.jpa.JPAExpressions;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -28,8 +25,9 @@ import java.util.List;
 @RequiredArgsConstructor
 public class AnalyzerTestService {
 
-  private final PatientTestResultRepository patientTestResultRepository;
+
   private final PatientTestDetailRepository patientTestDetailRepository;
+  private final PatientTestResultRepository patientTestResultRepository;
   private final TestItemRepository testItemRepository;
   private final TestItemAttributeGroupRepository testItemAttributeGroupRepository;
   private final EntityManager entityManager;
@@ -53,7 +51,8 @@ public class AnalyzerTestService {
         .join(qTestItemAttribute).on(qTestItemAttribute.testItemId.eq(qPatientTestDetail.testItemId))
         .join(qAnalyzerAttributeAligning).on(qAnalyzerAttributeAligning.testAttributeId.eq(qTestItemAttribute.id))
         .where(qSampleCollection.barcodeUid.eq(analyzerTestOrderDto.getBarcodeUid())
-            .and(qPatientTestDetail.status.eq(PathologyStatusEnum.SAMPLE_COLLECTION))
+            .and(qPatientTestDetail.status.notIn(PathologyStatusEnum.REPORT_FINALIZED, PathologyStatusEnum.REPORT_PRINTED,
+                PathologyStatusEnum.REPORT_RECEIVED, PathologyStatusEnum.REPORT_RECEIVED))
             .and(qAnalyzerAttributeAligning.analyzerUid.equalsIgnoreCase(analyzerTestOrderDto.getAnalyzerUid()))
             .and(qAnalyzerAttributeAligning.analyzerEnabled.eq(true))
             .and(qAnalyzerAttributeAligning.analyzerAttributeEnabled.eq(true))
@@ -63,33 +62,26 @@ public class AnalyzerTestService {
     return analyzerTestOrderList;
   }
 
-  public AnalyzerTestResultEntryProjection saveAnalyzerTestResult(AnalyzerTestResultDto analyzerTestResultDto) {
+  public PatientTestResultDto saveAnalyzerTestResult(AnalyzerTestResultDto analyzerTestResultDto) {
+
+    savePatientTestAttributeToPatientTestResult(analyzerTestResultDto);
 
     QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
     QSampleCollection qSampleCollection = QSampleCollection.sampleCollection;
     QTestItemAttribute qTestItemAttribute = QTestItemAttribute.testItemAttribute;
-    QTestItemAttributeGroup qTestItemAttributeGroup = QTestItemAttributeGroup.testItemAttributeGroup;
     QAnalyzerAttributeAligning qAnalyzerAttributeAligning = QAnalyzerAttributeAligning.analyzerAttributeAligning;
+    QPatientTestResult qPatientTestResult = QPatientTestResult.patientTestResult;
 
-    JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);
-
-    var patientTestResultEntry = query
-        .select(new QAnalyzerTestResultEntryProjection(qPatientTestDetail.id, qAnalyzerAttributeAligning.analyzerId,
-            qTestItemAttribute.testItemId, qTestItemAttribute.id, qTestItemAttribute.attributeSerialNo,
-            qTestItemAttribute.attributeName, qTestItemAttribute.testItemAttributeGroupId,
-            qTestItemAttribute.attributeGroupSerialNo, qTestItemAttribute.testItemAttributeGroup.attributeGroupName,
-            Expressions.asString(analyzerTestResultDto.getAnalyzerAttributeResult()),
-            Expressions.asString(analyzerTestResultDto.getAnalyzerAttributeResult()),
-            Expressions.asString(analyzerTestResultDto.getAnalyzerAttributeResultUnit()), qTestItemAttribute.normalRange,
-            Expressions.asBoolean(true)
-        ))
-        .from(qPatientTestDetail)
+    JPAQuery<PatientTestResult> query = new JPAQuery<>(entityManager);
+    var patientTestResult = query
+        .from(qPatientTestResult)
+        .leftJoin(qPatientTestResult.patientTestDetail, qPatientTestDetail)
         .leftJoin(qPatientTestDetail.sampleCollection, qSampleCollection)
         .join(qTestItemAttribute).on(qTestItemAttribute.testItemId.eq(qPatientTestDetail.testItemId))
-        .leftJoin(qTestItemAttribute.testItemAttributeGroup, qTestItemAttributeGroup)
         .join(qAnalyzerAttributeAligning).on(qAnalyzerAttributeAligning.testAttributeId.eq(qTestItemAttribute.id))
         .where(qSampleCollection.barcodeUid.eq(analyzerTestResultDto.getBarcodeUid())
-            .and(qPatientTestDetail.status.eq(PathologyStatusEnum.SAMPLE_COLLECTION))
+            .and(qPatientTestDetail.status.notIn(PathologyStatusEnum.REPORT_FINALIZED, PathologyStatusEnum.REPORT_PRINTED,
+                PathologyStatusEnum.REPORT_RECEIVED, PathologyStatusEnum.REPORT_RECEIVED))
             .and(qAnalyzerAttributeAligning.analyzerAttributeUid.equalsIgnoreCase(analyzerTestResultDto.getAnalyzerAttributeUid()))
             .and(qAnalyzerAttributeAligning.analyzerUid.equalsIgnoreCase(analyzerTestResultDto.getAnalyzerUid()))
             .and(qAnalyzerAttributeAligning.analyzerEnabled.eq(true))
@@ -98,35 +90,77 @@ public class AnalyzerTestService {
         )
         .fetchFirst();
 
-    if (ObjectUtils.isNotEmpty(patientTestResultEntry)) {
-      PatientTestResult patientTestResult = new PatientTestResult();
-      PatientTestDetail patientTestDetail=patientTestDetailRepository.getById(patientTestResultEntry.getPatientTestDetailId());
-      if(ObjectUtils.isNotEmpty(patientTestDetail)){
-        patientTestResult.setPatientTestDetail(patientTestDetail);
-      }
-      patientTestResult.setAnalyzerId(patientTestResultEntry.getAnalyzerId());
+    if (ObjectUtils.isNotEmpty(patientTestResult)) {
+      QAnalyzer qAnalyzer = QAnalyzer.analyzer;
+      JPAQuery<Analyzer> analyzerQuery = new JPAQuery<>(entityManager);
+      var analyzer = analyzerQuery.from(qAnalyzer).where(qAnalyzer.analyzerUid.eq(analyzerTestResultDto.getAnalyzerUid()))
+          .fetchOne();
 
-      TestItem testItem=testItemRepository.getById(patientTestResultEntry.getItemId());
-      if(ObjectUtils.isNotEmpty(testItem)){
-        patientTestResult.setTestItem(testItem);
-      }
-      patientTestResult.setTestItemAttributeId(patientTestResultEntry.getTestItemAttributeId());
-      patientTestResult.setAttributeSerialNo(patientTestResultEntry.getAttributeSerialNo());
-      patientTestResult.setAttributeName(patientTestResultEntry.getAttributeName());
-
-      if(StringUtils.isNotBlank(patientTestResultEntry.getAttributeGroupId())){
-        TestItemAttributeGroup testItemAttributeGroup=testItemAttributeGroupRepository.getById(patientTestResultEntry.getAttributeGroupId());
-        patientTestResult.setTestItemAttributeGroup(testItemAttributeGroup);
-        patientTestResult.setAttributeGroupSerialNo(testItemAttributeGroup.getAttributeGroupSerialNo());
-      }
-      patientTestResult.setOriginalResult(patientTestResultEntry.getOriginalResult());
-      patientTestResult.setResult(patientTestResultEntry.getResult());
-      patientTestResult.setUnit(patientTestResultEntry.getUnit());
-      patientTestResult.setNormalRange(patientTestResultEntry.getNormalRange());
-      patientTestResult.setShowInd(patientTestResultEntry.getShowInd());
+      patientTestResult.setAnalyzerId(analyzer.getId());
+      patientTestResult.setOriginalResult(analyzerTestResultDto.getAnalyzerAttributeResult());
+      patientTestResult.setResult(analyzerTestResultDto.getAnalyzerAttributeResult());
+      //todo need to add analyzer result DateTime
       patientTestResultRepository.save(patientTestResult);
     }
 
-    return patientTestResultEntry;
+    return PatientTestResultTransformService.toPatientTestResultDto(patientTestResult);
+  }
+
+  public void savePatientTestAttributeToPatientTestResult(AnalyzerTestResultDto analyzerTestResultDto) {
+
+    QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
+    QPatientTestResult qPatientTestResult = QPatientTestResult.patientTestResult;
+    QSampleCollection qSampleCollection = QSampleCollection.sampleCollection;
+    QTestItemAttribute qTestItemAttribute = QTestItemAttribute.testItemAttribute;
+    QTestItemAttributeGroup qTestItemAttributeGroup = QTestItemAttributeGroup.testItemAttributeGroup;
+
+    JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);
+
+    var patientTestResultProjectionList = query
+        .select(new QPatientTestResultProjection(qPatientTestDetail.id,
+            qTestItemAttribute.testItemId, qTestItemAttribute.id, qTestItemAttribute.attributeSerialNo,
+            qTestItemAttribute.attributeName, qTestItemAttribute.testItemAttributeGroupId,
+            qTestItemAttribute.attributeGroupSerialNo,
+            Expressions.asString(analyzerTestResultDto.getAnalyzerAttributeResultUnit()), qTestItemAttribute.normalRange
+        ))
+        .from(qPatientTestDetail)
+        .leftJoin(qPatientTestDetail.sampleCollection, qSampleCollection)
+        .join(qTestItemAttribute).on(qTestItemAttribute.testItemId.eq(qPatientTestDetail.testItemId))
+        .leftJoin(qTestItemAttribute.testItemAttributeGroup, qTestItemAttributeGroup)
+        .where(qSampleCollection.barcodeUid.eq(analyzerTestResultDto.getBarcodeUid())
+            .and(qTestItemAttribute.id
+                .notIn(JPAExpressions
+                    .select(qPatientTestResult.testItemAttributeId).from(qPatientTestResult)
+                .where(qPatientTestResult.patientTestDetailId.eq(qPatientTestDetail.id))))
+            .and(qPatientTestDetail.status.notIn(PathologyStatusEnum.REPORT_FINALIZED, PathologyStatusEnum.REPORT_PRINTED,
+                PathologyStatusEnum.REPORT_RECEIVED, PathologyStatusEnum.REPORT_RECEIVED))
+        )
+        .fetch();
+
+    for (PatientTestResultProjection patientTestResultProjection : patientTestResultProjectionList) {
+      PatientTestResult patientTestResult = new PatientTestResult();
+
+      PatientTestDetail patientTestDetail = patientTestDetailRepository.getById(patientTestResultProjection.getPatientTestDetailId());
+      if (ObjectUtils.isNotEmpty(patientTestDetail)) {
+        patientTestResult.setPatientTestDetail(patientTestDetail);
+      }
+      TestItem testItem = testItemRepository.getById(patientTestResultProjection.getTestItemId());
+      if (ObjectUtils.isNotEmpty(testItem)) {
+        patientTestResult.setTestItem(testItem);
+      }
+      patientTestResult.setTestItemAttributeId(patientTestResultProjection.getTestItemAttributeId());
+      patientTestResult.setAttributeSerialNo(patientTestResultProjection.getAttributeSerialNo());
+      patientTestResult.setAttributeName(patientTestResultProjection.getAttributeName());
+
+      if (StringUtils.isNotBlank(patientTestResultProjection.getAttributeGroupId())) {
+        TestItemAttributeGroup testItemAttributeGroup = testItemAttributeGroupRepository
+            .getById(patientTestResultProjection.getAttributeGroupId());
+        patientTestResult.setTestItemAttributeGroup(testItemAttributeGroup);
+        patientTestResult.setAttributeGroupSerialNo(testItemAttributeGroup.getAttributeGroupSerialNo());
+      }
+      //todo need to modify (should be as test setup)
+      patientTestResult.setShowInd(true);
+      patientTestResultRepository.save(patientTestResult);
+    }
   }
 }
