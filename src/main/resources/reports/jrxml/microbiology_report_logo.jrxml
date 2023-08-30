@@ -364,7 +364,7 @@
 				<reportElement x="426" y="129" width="136" height="14" uuid="e6a3ad98-bdf4-4aaa-809b-acdf889d368b"/>
 				<box leftPadding="2"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="SansSerif" size="9"/>
+					<font fontName="Kalpurush" size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{patientName}]]></textFieldExpression>
 			</textField>
