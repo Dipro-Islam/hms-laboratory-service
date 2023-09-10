@@ -18,6 +18,7 @@ import co.egen.somch.lis.proxy.support.OpdSupport;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
 import co.egen.somch.lis.repository.PatientTestRepository;
 import co.egen.somch.lis.request_dto.PathologyReportRequestDto;
+import co.egen.somch.lis.service.CommonService;
 import co.egen.somch.lis.service.predicate.PatientTestDetailPredicate;
 import co.egen.somch.lis.service.predicate.PatientTestPredicate;
 import co.egen.somch.lis.service.transform.InvoiceTransform;
@@ -53,6 +54,7 @@ public class PatientTestService {
   private final BillingSupport billingSupport;
   private final OpdSupport opdSupport;
   private final CurrentEmployeeProvider currentEmployeeProvider;
+  private final CommonService commonService;
 
   @Transactional
   public PatientTestDto saveWithDetailByInvoice(InvoiceDto invoiceDto) {

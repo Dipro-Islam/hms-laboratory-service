@@ -97,9 +97,9 @@ public class PatientTestDetailPredicate {
     if (StringUtils.isNotBlank(patientTestDetailSearchDto.getReportNcId())) {
       b.and(Q_PATIENT_TEST_DETAIL.reportNcId.eq(patientTestDetailSearchDto.getReportNcId()));
     }
-    if (!Objects.isNull(patientTestDetailSearchDto.getInvoiceCreationSource())) {
+    /*if (!Objects.isNull(patientTestDetailSearchDto.getInvoiceCreationSource())) {
       b.and(Q_PATIENT_TEST.invoiceCreationSourceKey.eq(patientTestDetailSearchDto.getInvoiceCreationSource()));
-    }
+    }*/
     return b;
   }
 
