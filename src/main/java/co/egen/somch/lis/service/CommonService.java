@@ -6,7 +6,6 @@ import co.egen.somch.common.enums.billing_service.InvoiceCreationSource;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
-@RequiredArgsConstructor
 @Component
 public class CommonService {
 
