@@ -25,7 +25,7 @@ public class InvoiceTransform {
                 .prescriptionId(invoiceDto.getPrescriptionId())
                 .prescriptionNcId(invoiceDto.getPrescriptionNcId())
                 .admissionId(invoiceDto.getAdmissionId())
-                .admissionNcId(null)
+                .admissionNcId(invoiceDto.getAdmissionNcId())
                 .invoiceId(invoiceDto.getId())
                 .invoiceNcId(invoiceDto.getInvoiceNcId())
                 .invoiceCreationSourceKey(invoiceDto.getInvoiceCreationSource())
