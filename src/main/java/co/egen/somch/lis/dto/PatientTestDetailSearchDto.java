@@ -81,4 +81,5 @@ public class PatientTestDetailSearchDto extends SearchDto {
   private List<String> prescriptionIdList;
   private List<String> prescriptionNcIdList;
   private InvoiceCreationSource invoiceCreationSource;
+  private List<InvoiceCreationSource> invoiceCreationSourceList;
 }

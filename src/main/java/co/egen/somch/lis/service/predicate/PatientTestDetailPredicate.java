@@ -100,6 +100,9 @@ public class PatientTestDetailPredicate {
     if (!Objects.isNull(patientTestDetailSearchDto.getInvoiceCreationSource())) {
       b.and(Q_PATIENT_TEST.invoiceCreationSourceKey.eq(patientTestDetailSearchDto.getInvoiceCreationSource()));
     }
+    if (!CollectionUtils.isEmpty(patientTestDetailSearchDto.getInvoiceCreationSourceList())) {
+      b.and(Q_PATIENT_TEST.invoiceCreationSourceKey.in(patientTestDetailSearchDto.getInvoiceCreationSourceList()));
+    }
     return b;
   }
 
