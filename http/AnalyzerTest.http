@@ -5,7 +5,7 @@ Authorization: Bearer {{access_token}}
 
 {
   "analyzerUid": "ERBA_XL_200_L1M1",
-  "barcodeUid": "S1230730699"
+  "barcodeUid": "S1230828630"
 }
 
 ### Test Result
@@ -15,8 +15,8 @@ Authorization: Bearer {{access_token}}
 
 {
   "analyzerUid": "ERBA_XL_200_L1M1",
-  "barcodeUid": "S1230730699",
+  "barcodeUid": "S1230828630",
   "analyzerAttributeUid": "TG",
-  "analyzerAttributeResult": "12",
+  "analyzerAttributeResult": "15.5",
   "analyzerAttributeResultUnit": "mg"
 }

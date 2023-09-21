@@ -6,6 +6,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.Accessors;
 
+import java.time.LocalDateTime;
+
 @Getter
 @Setter
 @NoArgsConstructor
@@ -17,6 +19,6 @@ public class AnalyzerTestResultDto {
   private String analyzerAttributeUid;
   private String analyzerAttributeResult;
   private String analyzerAttributeResultUnit;
-  private String analyzerAttributeResultAt;
+  private LocalDateTime analyzerAttributeResultAt;
 
 }
