@@ -46,6 +46,17 @@ services:
       JAVA_TOOL_OPTIONS: "-Dspring.profiles.active=prod"
       TZ: "Asia/Dhaka"
 
+  laboratory-service-demo-1:
+    image: shaiful365/laboratory-service-0.0.1
+    container_name: laboratory-service-demo-1
+    profiles:
+      - "demo"
+    ports:
+      - '9021:9021'
+    environment:
+      JAVA_TOOL_OPTIONS: "-Dspring.profiles.active=demo"
+      TZ: "Asia/Dhaka"
+
 # docker-compose -f docker-compose.yml up -d
 
 
