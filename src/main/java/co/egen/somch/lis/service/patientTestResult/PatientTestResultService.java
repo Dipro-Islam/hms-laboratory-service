@@ -14,6 +14,7 @@ import co.egen.somch.lis.projection.PatientTestResultEntryProjection;
 import co.egen.somch.lis.projection.PatientTestResultProjectionTwo;
 import co.egen.somch.lis.projection.QPatientTestResultEntryProjection;
 import co.egen.somch.lis.proxy.support.BillingSupport;
+import co.egen.somch.lis.proxy.support.ClinicalSupport;
 import co.egen.somch.lis.proxy.support.RegistrationSupport;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
 import co.egen.somch.lis.repository.PatientTestResultRepository;
@@ -70,6 +71,7 @@ public class PatientTestResultService {
   private final ReportResourceService reportResourceService;
   private final BillingSupport billingSupport;
   private final CurrentEmployeeProvider currentEmployeeProvider;
+  private final ClinicalSupport clinicalSupport;
 
   private final TestItemAttributeGroupRepository testItemAttributeGroupRepository;
 
