@@ -60,6 +60,8 @@ public class PatientTestDetailTransformService {
             .setComment(patientTestDetail.getComment())
             .setInterpretation(patientTestDetail.getInterpretation())
             .setTestMethod(patientTestDetail.getTestMethod())
+            .setDonorRegistrationId(patientTestDetail.getDonorRegistrationId())
+            .setDonorRegistrationName(patientTestDetail.getDonorRegistrationName())
             .setReportDeliveredAt(patientTestDetail.getReportDeliveredAt());
   }
 

@@ -1,14 +1,10 @@
 package co.egen.somch.lis.dto;
 
-import co.egen.somch.lis.request_dto.SearchDto;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.Date;
-import java.util.List;
 
 @Getter
 @Setter
@@ -51,6 +47,9 @@ public class PatientTestReportDto extends PatientTestDto {
     private String testMethod;
 
     private Boolean duplicate;
+
+    private String donorRegistrationId;
+    private String donorRegistrationName;
 
     private String analyzerInformation;
     private String referredByDoctorName;

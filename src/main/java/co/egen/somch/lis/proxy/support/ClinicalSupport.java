@@ -12,10 +12,10 @@ import org.springframework.stereotype.Component;
 public class ClinicalSupport {
     private final ClinicalApi clinicalApi;
 
-    public Boolean findBloodDonorInfo(BloodDonorRegistrationSearchDto bloodDonorRegistrationSearchDto){
+    public BloodDonorRegistrationDto findBloodDonorInfo(BloodDonorRegistrationSearchDto bloodDonorRegistrationSearchDto){
         ApiResponse<BloodDonorRegistrationDto> response = clinicalApi.findBloodDonorInfo(bloodDonorRegistrationSearchDto).getBody();
         assert response != null;
-        return response.getMessage().contains("Success");
+        return response.getData();
     }
 
 }

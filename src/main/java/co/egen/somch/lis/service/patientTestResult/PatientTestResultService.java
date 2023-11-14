@@ -1,5 +1,7 @@
 package co.egen.somch.lis.service.patientTestResult;
 
+import co.egen.somch.common.dto.clinical_service.BloodDonorRegistrationDto;
+import co.egen.somch.common.dto.clinical_service.request_dto.BloodDonorRegistrationSearchDto;
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.enums.registration_service.ReportResourceEnum;
 import co.egen.somch.common.exception.UserInformException;
@@ -467,6 +469,10 @@ public class PatientTestResultService {
       params.put("reportTitle", patientTestResultProjectionTwos.get(0).getDepartmentName().toUpperCase());
       patientTestDetailDto = patientTestDetailService.getByTestItemIdAndPatientTestId(
           patientTestResultProjectionTwos.get(0).getTestItemId(), pathologyReportRequestDto.getPatientTestId());
+      if(StringUtils.isNotBlank(patientTestDetailDto.getDonorRegistrationId())) {
+        patientTestReportDto.setDonorRegistrationId(patientTestDetailDto.getDonorRegistrationId());
+        patientTestReportDto = getBloodDonorInformation(patientTestReportDto);
+      }
       if (pathologyReportRequestDto.getReportTemplateEnum().equals(ReportTemplateEnum.MICROBIOLOGY)) {
         microbiologyReportObjDto = microbiologyResultService.getMicrobiologyResultObjByPatientTestDetailId(
             patientTestDetailDto.getId());
@@ -510,6 +516,19 @@ public class PatientTestResultService {
         new JRBeanCollectionDataSource(Collections.singleton(patientTestReportDto)));
 
     return JasperExportManager.exportReportToPdf(jasperPrint);
+  }
+
+  public PatientTestReportDto getBloodDonorInformation(PatientTestReportDto patientTestReportDto) {
+    BloodDonorRegistrationDto bloodDonorRegistrationDto = clinicalSupport.findBloodDonorInfo(BloodDonorRegistrationSearchDto
+            .builder()
+            .id(patientTestReportDto.getDonorRegistrationId())
+            .build());
+    patientTestReportDto.setDonorRegistrationName(bloodDonorRegistrationDto.getDonorName());
+    patientTestReportDto.setGenderId(bloodDonorRegistrationDto.getGenderId());
+    patientTestReportDto.setGenderName(bloodDonorRegistrationDto.getGenderName());
+    patientTestReportDto.setAge(Utils.getAge(bloodDonorRegistrationDto.getDob()));
+
+    return patientTestReportDto;
   }
 
   public Date dateTimeConverter(LocalDateTime localDateTime) {
