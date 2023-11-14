@@ -1,5 +1,7 @@
 package co.egen.somch.lis.service.patientTestResult;
 
+import co.egen.somch.common.dto.clinical_service.BloodDonorRegistrationDto;
+import co.egen.somch.common.dto.clinical_service.request_dto.BloodDonorRegistrationSearchDto;
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.enums.registration_service.ReportResourceEnum;
 import co.egen.somch.common.exception.UserInformException;
@@ -14,6 +16,7 @@ import co.egen.somch.lis.projection.PatientTestResultEntryProjection;
 import co.egen.somch.lis.projection.PatientTestResultProjectionTwo;
 import co.egen.somch.lis.projection.QPatientTestResultEntryProjection;
 import co.egen.somch.lis.proxy.support.BillingSupport;
+import co.egen.somch.lis.proxy.support.ClinicalSupport;
 import co.egen.somch.lis.proxy.support.RegistrationSupport;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
 import co.egen.somch.lis.repository.PatientTestResultRepository;
@@ -70,6 +73,7 @@ public class PatientTestResultService {
   private final ReportResourceService reportResourceService;
   private final BillingSupport billingSupport;
   private final CurrentEmployeeProvider currentEmployeeProvider;
+  private final ClinicalSupport clinicalSupport;
 
   private final TestItemAttributeGroupRepository testItemAttributeGroupRepository;
 
@@ -377,7 +381,7 @@ public class PatientTestResultService {
     if (pathologyReportRequestDto.getReportTemplateEnum().equals(ReportTemplateEnum.MICROBIOLOGY)) {
       patientTestResultProjectionTwos =
           patientTestService.getPatientTestByReportByUUIDForMicrobiology(pathologyReportRequestDto);
-      if (Objects.nonNull(patientTestResultProjectionTwos) && patientTestResultProjectionTwos.size() == 0) {
+      if (Objects.nonNull(patientTestResultProjectionTwos) && patientTestResultProjectionTwos.isEmpty()) {
 
         var microPatientTestDetail = patientTestDetailJPAQuery.from(qPatientTestDetail)
             .leftJoin(qPatientTestDetail.testItem, qTestItem).fetchJoin()
@@ -424,11 +428,11 @@ public class PatientTestResultService {
       }
       patientTestReportDto.setTestItemName(testItemsName);
       patientTestResultProjectionTwos = getSingleAttributeItemEmpty(patientTestResultProjectionTwos);
-      if ((null != patientTestResultProjectionTwos && patientTestResultProjectionTwos.size() > 0) && patientTestResultProjectionTwos.get(0).getPrintCount() > 1) {
+      if ((null != patientTestResultProjectionTwos && !patientTestResultProjectionTwos.isEmpty()) && patientTestResultProjectionTwos.get(0).getPrintCount() > 1) {
         isDuplicate = true;
       }
     }
-    if (null != patientTestResultProjectionTwos && patientTestResultProjectionTwos.size() > 0) {
+    if (null != patientTestResultProjectionTwos && !patientTestResultProjectionTwos.isEmpty()) {
       if (null != patientTestResultProjectionTwos.get(0).getFinalizedById()) {
         finalizedByEmployeeDto = registrationSupport.getEmployeeById(patientTestResultProjectionTwos.get(0).getFinalizedById());
       }
@@ -461,10 +465,14 @@ public class PatientTestResultService {
 
     if (null != patientTestDto.getDob())
       patientTestReportDto.setAge(Utils.getAge(patientTestReportDto.getDob()));
-    if (patientTestResultProjectionTwos.size() > 0) {
+    if (!patientTestResultProjectionTwos.isEmpty()) {
       params.put("reportTitle", patientTestResultProjectionTwos.get(0).getDepartmentName().toUpperCase());
       patientTestDetailDto = patientTestDetailService.getByTestItemIdAndPatientTestId(
           patientTestResultProjectionTwos.get(0).getTestItemId(), pathologyReportRequestDto.getPatientTestId());
+      if(StringUtils.isNotBlank(patientTestDetailDto.getDonorRegistrationId())) {
+        patientTestReportDto.setDonorRegistrationId(patientTestDetailDto.getDonorRegistrationId());
+        patientTestReportDto = getBloodDonorInformation(patientTestReportDto);
+      }
       if (pathologyReportRequestDto.getReportTemplateEnum().equals(ReportTemplateEnum.MICROBIOLOGY)) {
         microbiologyReportObjDto = microbiologyResultService.getMicrobiologyResultObjByPatientTestDetailId(
             patientTestDetailDto.getId());
@@ -508,6 +516,19 @@ public class PatientTestResultService {
         new JRBeanCollectionDataSource(Collections.singleton(patientTestReportDto)));
 
     return JasperExportManager.exportReportToPdf(jasperPrint);
+  }
+
+  public PatientTestReportDto getBloodDonorInformation(PatientTestReportDto patientTestReportDto) {
+    BloodDonorRegistrationDto bloodDonorRegistrationDto = clinicalSupport.findBloodDonorInfo(BloodDonorRegistrationSearchDto
+            .builder()
+            .id(patientTestReportDto.getDonorRegistrationId())
+            .build());
+    patientTestReportDto.setDonorRegistrationName(bloodDonorRegistrationDto.getDonorName());
+    patientTestReportDto.setGenderId(bloodDonorRegistrationDto.getGenderId());
+    patientTestReportDto.setGenderName(bloodDonorRegistrationDto.getGenderName());
+    patientTestReportDto.setAge(Utils.getAge(bloodDonorRegistrationDto.getDob()));
+
+    return patientTestReportDto;
   }
 
   public Date dateTimeConverter(LocalDateTime localDateTime) {

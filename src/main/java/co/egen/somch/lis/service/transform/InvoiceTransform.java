@@ -65,6 +65,8 @@ public class InvoiceTransform {
                 .departmentId(invoiceDetailDto.getDepartmentId())
                 .departmentName(invoiceDetailDto.getDepartmentName())
                 .autoApproved(invoiceDetailDto.getApprovedIndicator())
+                .donorRegistrationId(invoiceDetailDto.getDonorRegistrationId())
+                .donorRegistrationName(invoiceDetailDto.getDonorRegistrationName())
                 .canceled(false)
                 .status(pathologyStatusEnum)
                 .prescriptionInvestigationId(invoiceDetailDto.getReferenceId())

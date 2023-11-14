@@ -240,6 +240,12 @@ public class PatientTestDetail extends Auditable {
     @Column(name = "test_sample_container_name")
     private String testSampleContainerName; //todo check data in db
 
+    @Column(name = "donor_registration_id")
+    private String donorRegistrationId;
+
+    @Column(name = "donor_registration_name")
+    private String donorRegistrationName;
+
     @OneToMany(mappedBy = "patientTestDetail", fetch = FetchType.LAZY)
     private List<PatientTestResult> patientTestResultList;
 
