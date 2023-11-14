@@ -381,7 +381,7 @@ public class PatientTestResultService {
     if (pathologyReportRequestDto.getReportTemplateEnum().equals(ReportTemplateEnum.MICROBIOLOGY)) {
       patientTestResultProjectionTwos =
           patientTestService.getPatientTestByReportByUUIDForMicrobiology(pathologyReportRequestDto);
-      if (Objects.nonNull(patientTestResultProjectionTwos) && patientTestResultProjectionTwos.size() == 0) {
+      if (Objects.nonNull(patientTestResultProjectionTwos) && patientTestResultProjectionTwos.isEmpty()) {
 
         var microPatientTestDetail = patientTestDetailJPAQuery.from(qPatientTestDetail)
             .leftJoin(qPatientTestDetail.testItem, qTestItem).fetchJoin()
@@ -428,11 +428,11 @@ public class PatientTestResultService {
       }
       patientTestReportDto.setTestItemName(testItemsName);
       patientTestResultProjectionTwos = getSingleAttributeItemEmpty(patientTestResultProjectionTwos);
-      if ((null != patientTestResultProjectionTwos && patientTestResultProjectionTwos.size() > 0) && patientTestResultProjectionTwos.get(0).getPrintCount() > 1) {
+      if ((null != patientTestResultProjectionTwos && !patientTestResultProjectionTwos.isEmpty()) && patientTestResultProjectionTwos.get(0).getPrintCount() > 1) {
         isDuplicate = true;
       }
     }
-    if (null != patientTestResultProjectionTwos && patientTestResultProjectionTwos.size() > 0) {
+    if (null != patientTestResultProjectionTwos && !patientTestResultProjectionTwos.isEmpty()) {
       if (null != patientTestResultProjectionTwos.get(0).getFinalizedById()) {
         finalizedByEmployeeDto = registrationSupport.getEmployeeById(patientTestResultProjectionTwos.get(0).getFinalizedById());
       }
@@ -465,7 +465,7 @@ public class PatientTestResultService {
 
     if (null != patientTestDto.getDob())
       patientTestReportDto.setAge(Utils.getAge(patientTestReportDto.getDob()));
-    if (patientTestResultProjectionTwos.size() > 0) {
+    if (!patientTestResultProjectionTwos.isEmpty()) {
       params.put("reportTitle", patientTestResultProjectionTwos.get(0).getDepartmentName().toUpperCase());
       patientTestDetailDto = patientTestDetailService.getByTestItemIdAndPatientTestId(
           patientTestResultProjectionTwos.get(0).getTestItemId(), pathologyReportRequestDto.getPatientTestId());

@@ -63,6 +63,7 @@
 	<field name="referredByDoctorName" class="java.lang.String"/>
 	<field name="testItemName" class="java.lang.String"/>
 	<field name="invoiceDateStr" class="java.lang.String"/>
+	<field name="donorRegistrationName" class="java.lang.String"/>
 	<background>
 		<band height="11" splitType="Stretch"/>
 	</background>
@@ -291,9 +292,9 @@
 				<reportElement x="94" y="60" width="150" height="14" uuid="ab74ff40-defc-4e65-9ccb-7d0f23868cc8"/>
 				<box leftPadding="2"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Kalpurush" size="9" isBold="true"/>
+					<font fontName="SansSerif" size="9" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{patientName}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{donorRegistrationName} != null ? $F{donorRegistrationName} : $F{patientName}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="89" y="60" width="5" height="14" uuid="6600bdba-e1a8-48ff-8291-745480ec93ad">
@@ -304,18 +305,6 @@
 					<font fontName="SansSerif" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[:]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="14" y="60" width="74" height="14" uuid="c1a4049f-da0a-4433-ac75-7571432d3880">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<box leftPadding="1">
-					<leftPen lineWidth="0.0"/>
-				</box>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="SansSerif" size="9" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Patient Name]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="15" y="111" width="73" height="14" uuid="6f7d74e3-dc03-464a-ab4f-82ba926b956f">
@@ -589,6 +578,13 @@
 				</textElement>
 				<text><![CDATA[Delivery Date]]></text>
 			</staticText>
+			<textField>
+				<reportElement x="15" y="59" width="85" height="16" uuid="02cf1074-3242-466f-803b-74edcfd155d5"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{donorRegistrationName} != null ? "Donor Name" : "Patient Name"]]></textFieldExpression>
+			</textField>
 		</band>
 	</columnHeader>
 	<detail>
