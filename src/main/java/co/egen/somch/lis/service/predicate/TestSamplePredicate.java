@@ -6,6 +6,8 @@ import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
 
+import java.util.Objects;
+
 public class TestSamplePredicate {
     private final static QTestSample qItemSample = QTestSample.testSample;
 
@@ -16,6 +18,10 @@ public class TestSamplePredicate {
             storeBB.and(qItemSample.sampleName.containsIgnoreCase(testSampleSearchDto.getSampleName()));
             b.and(storeBB);
         }
+        if (Objects.nonNull(testSampleSearchDto.getEnabled())) {
+            b.and(qItemSample.enabled.eq(testSampleSearchDto.getEnabled()));
+        }
+
         return b;
     }
 }
