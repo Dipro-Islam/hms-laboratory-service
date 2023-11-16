@@ -12,6 +12,6 @@ import lombok.experimental.Accessors;
 public class PathologyReportRequestPatientTestDetailIdDto {
 
     private String patientTestDetailId;
-
+    private String invoiceDetailId;
     private boolean islogo;
 }

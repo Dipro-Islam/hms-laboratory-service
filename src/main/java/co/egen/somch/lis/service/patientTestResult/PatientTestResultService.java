@@ -328,9 +328,29 @@ public class PatientTestResultService {
     return patientTestDetailDtoList;
   }
 
+  public PathologyReportRequestDto getLaboratoryPathologyBloodBankReportRequestByInvoiceDetailId(
+          PathologyReportRequestPatientTestDetailIdDto pathologyReportRequestPatientTestDetailIdDto) {
+    final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
+    final QTestItem qTestItem = QTestItem.testItem;
+    final JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);
 
-  //todo not_working
-  public PathologyReportRequestDto getPathologyReportRequestByPatientTestDetailId(
+    var patientTestDetail =
+            query.from(qPatientTestDetail)
+                    .leftJoin(qPatientTestDetail.testItem, qTestItem).fetchJoin()
+                    .where(qPatientTestDetail.invoiceDetailId.eq(pathologyReportRequestPatientTestDetailIdDto.getInvoiceDetailId())).fetchOne();
+    return PathologyReportRequestDto.builder()
+            .reportNcId(patientTestDetail.getReportNcId())
+            .patientTestId(patientTestDetail.getPatientTestId())
+            .departmentId(patientTestDetail.getDepartmentId())
+            .sampleId(patientTestDetail.getTestSampleId())
+            .reportGroup(patientTestDetail.getTestItem().getReportGroup())
+            .testTemplateId(patientTestDetail.getTestItem().getTestTemplateId())
+            .islogo(pathologyReportRequestPatientTestDetailIdDto.isIslogo())
+            .reportTemplateEnum(patientTestDetail.getTestItem().getReportTemplateEnumKey())
+            .build();
+  }
+
+  public PathologyReportRequestDto getLaboratoryPathologyBloodBankReportRequestByPatientTestDetailId(
       PathologyReportRequestPatientTestDetailIdDto pathologyReportRequestPatientTestDetailIdDto) {
     final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
     final QTestItem qTestItem = QTestItem.testItem;
@@ -354,7 +374,7 @@ public class PatientTestResultService {
         .build();
   }
 
-  public byte[] generateLaboratoryHematologyReport(PathologyReportRequestDto pathologyReportRequestDto) throws JRException {
+  public byte[] generateLaboratoryPathologyBloodBankReport(PathologyReportRequestDto pathologyReportRequestDto) throws JRException {
     InputStream reportFile = this.getReportFile(pathologyReportRequestDto);
     if (Objects.isNull(reportFile)) {
       return new byte[0];
