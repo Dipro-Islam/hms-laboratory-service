@@ -337,7 +337,10 @@ public class PatientTestResultService {
     var patientTestDetail =
             query.from(qPatientTestDetail)
                     .leftJoin(qPatientTestDetail.testItem, qTestItem).fetchJoin()
-                    .where(qPatientTestDetail.invoiceDetailId.eq(pathologyReportRequestPatientTestDetailIdDto.getInvoiceDetailId())).fetchOne();
+                    .where(qPatientTestDetail.donorRegistrationId.eq(pathologyReportRequestPatientTestDetailIdDto.getDonorRegistrationId())).fetchOne();
+    if(StringUtils.isBlank(patientTestDetail.getReportNcId())) {
+      throw new UserInformException("Sample collection is not completed!");
+    }
     return PathologyReportRequestDto.builder()
             .reportNcId(patientTestDetail.getReportNcId())
             .patientTestId(patientTestDetail.getPatientTestId())

@@ -13,5 +13,6 @@ public class PathologyReportRequestPatientTestDetailIdDto {
 
     private String patientTestDetailId;
     private String invoiceDetailId;
+    private String donorRegistrationId;
     private boolean islogo;
 }
