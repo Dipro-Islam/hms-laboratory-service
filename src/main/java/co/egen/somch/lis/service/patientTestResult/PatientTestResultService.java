@@ -396,21 +396,13 @@ public class PatientTestResultService {
     EmployeeDto verifiedByEmployeeDto = null;
     Boolean isDuplicate = false;
 
-    final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
-    final QTestItem qTestItem = QTestItem.testItem;
-    final QTestSample qTestSample = QTestSample.testSample;
-    final JPAQuery<PatientTestDetail> patientTestDetailJPAQuery = new JPAQuery<>(entityManager);
-
     if (pathologyReportRequestDto.getReportTemplateEnum().equals(ReportTemplateEnum.MICROBIOLOGY)) {
       patientTestResultProjectionTwos =
           patientTestService.getPatientTestByReportByUUIDForMicrobiology(pathologyReportRequestDto);
       if (Objects.nonNull(patientTestResultProjectionTwos) && patientTestResultProjectionTwos.isEmpty()) {
 
-        var microPatientTestDetail = patientTestDetailJPAQuery.from(qPatientTestDetail)
-            .leftJoin(qPatientTestDetail.testItem, qTestItem).fetchJoin()
-            .leftJoin(qPatientTestDetail.testSample, qTestSample).fetchJoin()
-            .where(qPatientTestDetail.reportNcId.eq(pathologyReportRequestDto.getReportNcId()))
-            .fetchFirst();
+        var microPatientTestDetail = getPatientTestDetailByReportNcId(pathologyReportRequestDto.getReportNcId());
+
         params.put("reportTitle", microPatientTestDetail.getDepartmentName().toUpperCase());
         patientTestReportDto = getPatientTestReportDto(patientTestReportDto, PatientTestDetailTransformService.toPatientTestDetailDto(microPatientTestDetail));
         patientTestReportDto.setDepartmentName(microPatientTestDetail.getDepartmentName());
@@ -436,20 +428,8 @@ public class PatientTestResultService {
         }
       }
     } else {
-      Set<String> itemNameSet = new HashSet<>();
       patientTestResultProjectionTwos = patientTestService.getPatientTestForReportByUUID(pathologyReportRequestDto);
-      patientTestResultProjectionTwos.forEach(patientTestResultProjectionTwo -> itemNameSet.add(patientTestResultProjectionTwo.getTestItemName()));
-      String testItemsName = StringUtils.EMPTY;
-      int i = 0;
-      for (String item : itemNameSet) {
-        if (i == itemNameSet.size() - 1) {
-          testItemsName += item;
-        } else {
-          testItemsName += item + ", ";
-        }
-        i++;
-      }
-      patientTestReportDto.setTestItemName(testItemsName);
+      patientTestReportDto.setTestItemName(getTestNames(patientTestResultProjectionTwos));
       patientTestResultProjectionTwos = getSingleAttributeItemEmpty(patientTestResultProjectionTwos);
       if ((null != patientTestResultProjectionTwos && !patientTestResultProjectionTwos.isEmpty()) && patientTestResultProjectionTwos.get(0).getPrintCount() > 1) {
         isDuplicate = true;
@@ -463,11 +443,7 @@ public class PatientTestResultService {
         verifiedByEmployeeDto = registrationSupport.getEmployeeById(patientTestResultProjectionTwos.get(0).getVerifiedById());
       }
     } else {
-      var patientTestDetail = patientTestDetailJPAQuery.from(qPatientTestDetail)
-          .leftJoin(qPatientTestDetail.testItem, qTestItem).fetchJoin()
-          .leftJoin(qPatientTestDetail.testSample, qTestSample).fetchJoin()
-          .where(qPatientTestDetail.reportNcId.eq(pathologyReportRequestDto.getReportNcId()))
-          .fetchFirst();
+      var patientTestDetail = getPatientTestDetailByReportNcId(pathologyReportRequestDto.getReportNcId());
       if (null != patientTestDetail.getFinalizedBy()) {
         finalizedByEmployeeDto = registrationSupport.getEmployeeById(patientTestDetail.getFinalizedBy());
       }
@@ -475,7 +451,6 @@ public class PatientTestResultService {
         verifiedByEmployeeDto = registrationSupport.getEmployeeById(patientTestDetail.getVerifiedBy());
       }
     }
-
 
     params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
     params.put("somchGovtLogo", reportResourceService.getResource(ReportResourceEnum.GOVERNMENT_LOGO));
@@ -509,9 +484,6 @@ public class PatientTestResultService {
         params.put("microbiologyResult", microbiologyReportObjDto);
       }
       patientTestReportDto = getPatientTestReportDto(patientTestReportDto, patientTestDetailDto);
-      /*if (pathologyReportRequestDto.getReportTemplateEnum().equals(ReportTemplateEnum.HEMATOLOGY)) {
-        patientTestReportDto.setTestItemName(!CollectionUtils.isEmpty(patientTestResultProjectionTwos) ? patientTestResultProjectionTwos.get(0).getTestItemName() : "");
-      }*/
       patientTestReportDto.setDepartmentName(patientTestResultProjectionTwos.get(0).getDepartmentName());
       patientTestReportDto.setReferredByDoctorName(patientTestResultProjectionTwos.get(0).getDoctorName());
       patientTestReportDto.setSampleName(patientTestResultProjectionTwos.get(0).getTestSampleName());
@@ -539,6 +511,18 @@ public class PatientTestResultService {
         new JRBeanCollectionDataSource(Collections.singleton(patientTestReportDto)));
 
     return JasperExportManager.exportReportToPdf(jasperPrint);
+  }
+
+  public PatientTestDetail getPatientTestDetailByReportNcId(String reportNcId) {
+    final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
+    final QTestItem qTestItem = QTestItem.testItem;
+    final QTestSample qTestSample = QTestSample.testSample;
+    final JPAQuery<PatientTestDetail> patientTestDetailJPAQuery = new JPAQuery<>(entityManager);
+    return patientTestDetailJPAQuery.from(qPatientTestDetail)
+            .leftJoin(qPatientTestDetail.testItem, qTestItem).fetchJoin()
+            .leftJoin(qPatientTestDetail.testSample, qTestSample).fetchJoin()
+            .where(qPatientTestDetail.reportNcId.eq(reportNcId))
+            .fetchFirst();
   }
 
   public PatientTestReportDto getBloodDonorInformation(PatientTestReportDto patientTestReportDto) {
@@ -617,7 +601,7 @@ public class PatientTestResultService {
     PatientTestReportDto patientTestReportDto = new PatientTestReportDto();
     BeanUtils.copyProperties(patientTestDto, patientTestReportDto);
     patientTestReportDto.setAge(Utils.getAge(patientTestReportDto.getDob()));
-    if (patientTestResultProjectionTwos.size() > 0) {
+    if (!patientTestResultProjectionTwos.isEmpty()) {
       patientTestReportDto.setDepartmentName(patientTestResultProjectionTwos.get(0).getDepartmentName());
       patientTestReportDto.setSampleName(patientTestResultProjectionTwos.get(0).getTestSampleName());
       patientTestDetailDto = patientTestDetailService.getByTestItemIdAndPatientTestId(
@@ -751,6 +735,22 @@ public class PatientTestResultService {
         .sampleCollectionStatus(patientTestDetail.getStatus())
         .build());
     return true;
+  }
+
+  private String getTestNames(List<PatientTestResultProjectionTwo> patientTestResultProjectionTwoList) {
+    Set<String> itemNameSet = new HashSet<>();
+    patientTestResultProjectionTwoList.forEach(patientTestResultProjectionTwo -> itemNameSet.add(patientTestResultProjectionTwo.getTestItemName()));
+    String testItemsName = StringUtils.EMPTY;
+    int i = 0;
+    for (String item : itemNameSet) {
+      if (i == itemNameSet.size() - 1) {
+        testItemsName += item;
+      } else {
+        testItemsName += item + ", ";
+      }
+      i++;
+    }
+    return testItemsName;
   }
 
   List<PatientTestResultProjectionTwo> getSingleAttributeItemEmpty(List<PatientTestResultProjectionTwo> patientTestResultProjectionTwos) {
