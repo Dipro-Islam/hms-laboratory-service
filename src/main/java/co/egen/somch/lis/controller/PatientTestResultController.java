@@ -86,7 +86,7 @@ public class PatientTestResultController {
             headers.setContentType(MediaType.APPLICATION_PDF);
             headers.setContentDispositionFormData("filename", fileName);
             return ResponseEntity.status(HttpStatus.OK).headers(headers)
-                    .body(patientTestResultService.generateLaboratoryHematologyReport(pathologyReportRequestDto));
+                    .body(patientTestResultService.generateLaboratoryPathologyBloodBankReport(pathologyReportRequestDto));
     }
 
     @PostMapping("/generate-pathology-hematology-report-preview")
@@ -101,17 +101,31 @@ public class PatientTestResultController {
         }
     }
 
-    @PostMapping("/generate-pathology-hematology-report-by-patient-test-detail-id")
-    public ResponseEntity<?> generateLaboratoryHematologyReportByPatientTestDetailId(
+    @PostMapping("/generate-donor-report-by-invoice-detail-id")
+    public ResponseEntity<?> generateLaboratoryPathologyBloodBankReportByInvoiceDetailId(
             @RequestBody PathologyReportRequestPatientTestDetailIdDto pathologyReportRequestPatientTestDetailIdDto) throws JRException {
 
-        String fileName = UUID.randomUUID().toString().concat(".pdf");
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_PDF);
+        String fileName = UUID.randomUUID().toString().concat(".pdf");
         headers.setContentDispositionFormData("filename", fileName);
         return ResponseEntity.status(HttpStatus.OK).headers(headers)
-                .body(patientTestResultService.generateLaboratoryHematologyReport(
-                        patientTestResultService.getPathologyReportRequestByPatientTestDetailId(
+                .body(patientTestResultService.generateLaboratoryPathologyBloodBankReport(
+                        patientTestResultService.getLaboratoryPathologyBloodBankReportRequestByInvoiceDetailId(
+                                pathologyReportRequestPatientTestDetailIdDto)));
+    }
+
+    @PostMapping("/generate-laboratory-pathology-bloodbank-report-by-patient-test-detail-id")
+    public ResponseEntity<?> generateLaboratoryPathologyBloodBankReportByPatientTestDetailId(
+            @RequestBody PathologyReportRequestPatientTestDetailIdDto pathologyReportRequestPatientTestDetailIdDto) throws JRException {
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_PDF);
+        String fileName = UUID.randomUUID().toString().concat(".pdf");
+        headers.setContentDispositionFormData("filename", fileName);
+        return ResponseEntity.status(HttpStatus.OK).headers(headers)
+                .body(patientTestResultService.generateLaboratoryPathologyBloodBankReport(
+                        patientTestResultService.getLaboratoryPathologyBloodBankReportRequestByPatientTestDetailId(
                                 pathologyReportRequestPatientTestDetailIdDto)));
     }
 }
