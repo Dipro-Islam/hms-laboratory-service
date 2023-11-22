@@ -343,8 +343,7 @@ public class PatientTestService {
       .leftJoin(qTestItem.testSample, qTestSample)
       .leftJoin(qPatientTestResult.testItemAttributeGroup, qTestItemAttributeGroup)
       .where(booleanBuilder)
-      .orderBy(qTestItemAttributeGroup.attributeGroupName.asc())
-      .orderBy(qTestItemAttributeGroup.attributeGroupSerialNo.asc());
+      .orderBy(qPatientTestResult.attributeName.asc());
 
     List<PatientTestResultProjectionTwo> patientTestResultProjectionTwos =
       patientTestJPAQuery.select(
