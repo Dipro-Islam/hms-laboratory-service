@@ -52,6 +52,9 @@ public class PatientTestDetailPredicate {
     if (StringUtils.isNotBlank(patientTestDetailSearchDto.getPatientTestId())) {
       b.and(Q_PATIENT_TEST_DETAIL.patientTestId.containsIgnoreCase(patientTestDetailSearchDto.getPatientTestId()));
     }
+    if (StringUtils.isNotBlank(patientTestDetailSearchDto.getPrescriptionInvestigationId())) {
+      b.and(Q_PATIENT_TEST_DETAIL.prescriptionInvestigationId.eq(patientTestDetailSearchDto.getPrescriptionInvestigationId()));
+    }
     if (StringUtils.isNotBlank(patientTestDetailSearchDto.getAdmissionNcId())) {
       b.and(Q_PATIENT_TEST_DETAIL.patientTest.admissionNcId.containsIgnoreCase(patientTestDetailSearchDto.getAdmissionNcId()));
     }

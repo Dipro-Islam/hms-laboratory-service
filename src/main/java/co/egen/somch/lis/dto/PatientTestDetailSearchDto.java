@@ -70,6 +70,8 @@ public class PatientTestDetailSearchDto extends SearchDto {
 
   private List<String> patientTestIdList;
 
+  private String prescriptionInvestigationId;
+
   @Enumerated(EnumType.STRING)
   private List<PathologyStatusEnum> pathologyStatusEnumList;
 
