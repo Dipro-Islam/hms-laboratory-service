@@ -41,6 +41,12 @@ public class PatientTestDto extends SearchDto {
 
     private String admissionNcId;
 
+    private String wardId;
+    private String wardName;
+
+    private String bedId;
+    private String bedName;
+
     private String invoiceId;
 
     private String invoiceNcId;
