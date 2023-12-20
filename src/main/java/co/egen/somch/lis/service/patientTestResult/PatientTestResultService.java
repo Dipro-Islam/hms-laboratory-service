@@ -487,6 +487,8 @@ public class PatientTestResultService {
       patientTestReportDto.setDepartmentName(patientTestResultProjectionTwos.get(0).getDepartmentName());
       patientTestReportDto.setReferredByDoctorName(patientTestResultProjectionTwos.get(0).getDoctorName());
       patientTestReportDto.setSampleName(patientTestResultProjectionTwos.get(0).getTestSampleName());
+      patientTestReportDto.setWardName(patientTestDto.getWardName());
+      patientTestReportDto.setBedName(patientTestDto.getBedName());
 
     } else {
       params.put("reportTitle", pathologyReportRequestDto.getReportTemplateEnum().getValue().toUpperCase());

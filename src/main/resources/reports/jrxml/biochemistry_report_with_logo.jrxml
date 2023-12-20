@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.16.0.final using JasperReports Library version 6.16.0-48579d909b7943b64690c65c71e07e0b80981928  -->
+<!-- Created with Jaspersoft Studio version 6.17.0.final using JasperReports Library version 6.17.0-6d93193241dd8cc42629e188b94f9e0bc5722efd  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="pathology_report" pageWidth="612" pageHeight="792" columnWidth="537" leftMargin="50" rightMargin="25" topMargin="40" bottomMargin="30" uuid="dee5d0e2-3415-4610-9eff-671aebebba0a">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<subDataset name="pathDataSet" uuid="70a223c8-01ac-425f-bfc4-3e99f086ab4b">
@@ -54,6 +54,8 @@
 	<field name="referredByDoctorName" class="java.lang.String"/>
 	<field name="testItemName" class="java.lang.String"/>
 	<field name="invoiceDateStr" class="java.lang.String"/>
+	<field name="wardName" class="java.lang.String"/>
+	<field name="bedName" class="java.lang.String"/>
 	<background>
 		<band height="11" splitType="Stretch"/>
 	</background>
@@ -303,11 +305,12 @@
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="95" y="111" width="65" height="14" uuid="77512515-eade-49c7-a428-44cc92e030c5"/>
+				<reportElement x="95" y="111" width="121" height="14" uuid="77512515-eade-49c7-a428-44cc92e030c5"/>
 				<box leftPadding="2"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="SansSerif" size="9"/>
 				</textElement>
+				<textFieldExpression><![CDATA[$F{wardName}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="14" y="97" width="74" height="14" uuid="158d57a6-ecab-454a-a9d8-364a7111c007">
@@ -454,6 +457,7 @@
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="SansSerif" size="9"/>
 				</textElement>
+				<textFieldExpression><![CDATA[$F{bedName}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="452" y="111" width="5" height="14" uuid="940a6fc8-7d3f-4c02-9c6d-b222e6766af6">
