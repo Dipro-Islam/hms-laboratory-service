@@ -347,6 +347,8 @@ public class PatientTestDetailService {
                 .limit(pageable.getPageSize())
                 .offset(pageable.getOffset());
 
+        List<PatientTestDetail> det = patientTestDetailJPAQuery.fetch();
+
         List<ResultEntryProjection> resultEntryProjectionList =
                 patientTestDetailJPAQuery.select(new QResultEntryProjection(
                         qPatientTest.id,

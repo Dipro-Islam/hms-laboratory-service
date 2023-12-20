@@ -64,11 +64,15 @@ public class PatientTestDetailSearchDto extends SearchDto {
   private String invoiceNcId;
 
   private String testItemId;
+  private List<String> testItemIdList;
   private String testItemName;
 
   private String patientTestId;
 
   private List<String> patientTestIdList;
+
+  private String prescriptionInvestigationId;
+  private List<String> prescriptionInvestigationIdList;
 
   @Enumerated(EnumType.STRING)
   private List<PathologyStatusEnum> pathologyStatusEnumList;
