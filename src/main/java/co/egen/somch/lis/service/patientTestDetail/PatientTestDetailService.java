@@ -356,7 +356,7 @@ public class PatientTestDetailService {
                         qPatientTest.patientName,
                         qPatientTest.admissionNcId,
                         qPatientTest.invoiceNcId,
-                        qPatientTest.prescriptionNcId,
+                        qPatientTestDetail.prescriptionNcId,
                         qPatientTestDetail.id,
                         qPatientTestDetail.status,
                         qPatientTestDetail.reportNcId,
