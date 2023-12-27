@@ -60,18 +60,6 @@ public class PatientTest extends Auditable {
     @Column(name = "admission_ncid")
     private String admissionNcId;
 
-    @Column(name = "ward_id")
-    private String wardId;
-
-    @Column(name = "ward_name")
-    private String wardName;
-
-    @Column(name = "bed_id")
-    private String bedId;
-
-    @Column(name = "bed_name")
-    private String bedName;
-
     @Column(name = "invoice_id")
     private String invoiceId;
 
@@ -101,6 +89,18 @@ public class PatientTest extends Auditable {
 
     @Column(name = "blood_group_name")
     private String bloodGroupName;
+
+    @Column(name = "bed_id")
+    private String bedId;
+
+    @Column(name = "bed_name")
+    private String bedName;
+
+    @Column(name = "ward_id")
+    private String wardId;
+
+    @Column(name = "ward_name")
+    private String wardName;
 
     @OneToMany(mappedBy = "patientTest", fetch = FetchType.LAZY)
     private List<PatientTestDetail> patientTestDetailList;
