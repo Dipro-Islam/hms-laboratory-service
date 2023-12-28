@@ -54,5 +54,11 @@ public class PatientTestReportDto extends PatientTestDto {
     private String analyzerInformation;
     private String referredByDoctorName;
 
+    private String wardId;
+    private String wardName;
+
+    private String bedId;
+    private String bedName;
+
     private MicrobiologyReportObjDto microbiologyResult;
 }

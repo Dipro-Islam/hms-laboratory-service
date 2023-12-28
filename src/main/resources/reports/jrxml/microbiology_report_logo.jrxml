@@ -70,6 +70,8 @@
 	<field name="interpretation" class="java.lang.String"/>
 	<field name="verifiedBySignatory" class="java.lang.String"/>
 	<field name="duplicate" class="java.lang.Boolean"/>
+	<field name="wardName" class="java.lang.String"/>
+	<field name="bedName" class="java.lang.String"/>
 	<background>
 		<band height="11" splitType="Stretch"/>
 	</background>
@@ -711,6 +713,14 @@
 				</textElement>
 				<text><![CDATA[Sylhet MAG Osmani Medical College Hospital]]></text>
 			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="277" y="164" width="80" height="14" uuid="30e16a96-83a3-4f3d-a9b4-9d70cb952546"/>
+				<box leftPadding="2"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{wardName}]]></textFieldExpression>
+			</textField>
 		</band>
 	</pageHeader>
 	<columnHeader>

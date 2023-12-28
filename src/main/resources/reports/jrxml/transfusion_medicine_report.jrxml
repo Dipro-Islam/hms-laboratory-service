@@ -61,6 +61,8 @@
 	<field name="testItemName" class="java.lang.String"/>
 	<field name="analyzerInformation" class="java.lang.String"/>
 	<field name="donorRegistrationName" class="java.lang.String"/>
+	<field name="wardName" class="java.lang.String"/>
+	<field name="bedName" class="java.lang.String"/>
 	<background>
 		<band height="11" splitType="Stretch"/>
 	</background>
@@ -282,11 +284,12 @@
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="95" y="111" width="65" height="14" uuid="1f20f8db-d02b-48f4-b832-896e3d68e5c2"/>
+				<reportElement x="95" y="111" width="119" height="14" uuid="1f20f8db-d02b-48f4-b832-896e3d68e5c2"/>
 				<box leftPadding="2"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="SansSerif" size="9"/>
 				</textElement>
+				<textFieldExpression><![CDATA[$F{wardName}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="14" y="97" width="74" height="14" uuid="0175affa-481b-40ae-9ce4-2cd410de7f24">
@@ -405,6 +408,7 @@
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="SansSerif" size="9"/>
 				</textElement>
+				<textFieldExpression><![CDATA[$F{bedName}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="453" y="111" width="5" height="14" uuid="970c4ccf-55a5-4ca1-b1b8-2f46b13f39a0">
