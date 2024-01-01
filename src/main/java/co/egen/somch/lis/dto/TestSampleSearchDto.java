@@ -13,4 +13,5 @@ import lombok.experimental.Accessors;
 public class TestSampleSearchDto extends SearchDto {
 
   private String sampleName;
+  private Boolean enabled;
 }

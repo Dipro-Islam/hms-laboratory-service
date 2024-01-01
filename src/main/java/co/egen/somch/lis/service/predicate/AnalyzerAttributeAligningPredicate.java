@@ -8,24 +8,33 @@ import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
 
 public class AnalyzerAttributeAligningPredicate {
-    private final static QAnalyzerAttributeAligning Q_ANALYZER_ATTRIBUTE_ALIGNING = QAnalyzerAttributeAligning.analyzerAttributeAligning;
+  private final static QAnalyzerAttributeAligning qAnalyzerAttributeAligning = QAnalyzerAttributeAligning.analyzerAttributeAligning;
 
-    public AnalyzerAttributeAligningPredicate(){
-        super();
+  public AnalyzerAttributeAligningPredicate() {
+    super();
+  }
+
+  public static Predicate duplicateAnalyzerAttributeAligningCheck(AnalyzerAttributeAligningDto analyzerAttributeAligningDto) {
+    BooleanBuilder bb = new BooleanBuilder();
+
+    bb.and(qAnalyzerAttributeAligning.analyzerAttributeId.eq(analyzerAttributeAligningDto.getAnalyzerAttributeDto().getId()));
+    bb.and(qAnalyzerAttributeAligning.testAttributeId.eq(analyzerAttributeAligningDto.getTestItemAttributeDto().getId()));
+    if (StringUtils.isNotBlank(analyzerAttributeAligningDto.getId())) {
+      bb.and(qAnalyzerAttributeAligning.id.ne(analyzerAttributeAligningDto.getId()));
     }
+    return bb;
+  }
 
-    public static Predicate searchAnalyzerAttributeAligning(AnalyzerAttributeAligningSearchDto analyzerAttributeAligningSearchDto) {
-        BooleanBuilder b = new BooleanBuilder();
+  public static Predicate searchAnalyzerAttributeAligning(AnalyzerAttributeAligningSearchDto analyzerAttributeAligningSearchDto) {
+    BooleanBuilder b = new BooleanBuilder();
 
-        if(StringUtils.isNotBlank(analyzerAttributeAligningSearchDto.getSearchTerm())) {
-            b.or(Q_ANALYZER_ATTRIBUTE_ALIGNING.analyzerAttribute.analyzerAttributeName.containsIgnoreCase(analyzerAttributeAligningSearchDto.getSearchTerm()))
-                    .or(Q_ANALYZER_ATTRIBUTE_ALIGNING.testItemAttribute.testItem.name.containsIgnoreCase(analyzerAttributeAligningSearchDto.getSearchTerm()))
-                    .or(Q_ANALYZER_ATTRIBUTE_ALIGNING.testItemAttribute.attributeName.containsIgnoreCase(analyzerAttributeAligningSearchDto.getSearchTerm()))
-                    .or(Q_ANALYZER_ATTRIBUTE_ALIGNING.analyzerAttribute.analyzer.analyzerName.containsIgnoreCase(analyzerAttributeAligningSearchDto.getSearchTerm()))
-                    .or(Q_ANALYZER_ATTRIBUTE_ALIGNING.analyzerAttribute.analyzerAttributeCode.containsIgnoreCase(analyzerAttributeAligningSearchDto.getSearchTerm()))
-
-            ;
-        }
-        return b;
+    if (StringUtils.isNotBlank(analyzerAttributeAligningSearchDto.getSearchTerm())) {
+      b.or(qAnalyzerAttributeAligning.analyzer.analyzerName.containsIgnoreCase(analyzerAttributeAligningSearchDto.getSearchTerm()))
+          .or(qAnalyzerAttributeAligning.analyzer.analyzerUid.containsIgnoreCase(analyzerAttributeAligningSearchDto.getSearchTerm()))
+          .or(qAnalyzerAttributeAligning.analyzerAttribute.analyzerAttributeName.containsIgnoreCase(analyzerAttributeAligningSearchDto.getSearchTerm()))
+          .or(qAnalyzerAttributeAligning.testItem.name.containsIgnoreCase(analyzerAttributeAligningSearchDto.getSearchTerm()))
+          .or(qAnalyzerAttributeAligning.testItemAttribute.attributeName.containsIgnoreCase(analyzerAttributeAligningSearchDto.getSearchTerm()));
     }
+    return b;
+  }
 }

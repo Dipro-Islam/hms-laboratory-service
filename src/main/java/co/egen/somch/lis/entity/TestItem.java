@@ -107,6 +107,9 @@ public class TestItem extends Auditable {
     @Column(name = "blood_bank_ind")
     private Boolean bloodBankInd;
 
+    @Column(name = "serial_no")
+    private Long serialNo;
+
     @OneToMany(mappedBy = "testItem", fetch = FetchType.LAZY)
     private List<TestItemAttribute> testItemAttributeList;
 
@@ -118,5 +121,9 @@ public class TestItem extends Auditable {
 
     @OneToMany(mappedBy = "testItem", fetch = FetchType.LAZY)
     private List<ReportTemplate> reportTemplateList;
+
+    @OneToMany(mappedBy = "testItem", fetch = FetchType.LAZY)
+    private List<AnalyzerAttributeAligning> analyzerAttributeAligningList;
+
 
 }

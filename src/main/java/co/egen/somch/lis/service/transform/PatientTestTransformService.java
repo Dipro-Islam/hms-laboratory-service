@@ -57,6 +57,10 @@ public class PatientTestTransformService {
         patientTestDto.setDob(patientTest.getDob());
         patientTestDto.setContactNo(patientTest.getContactNo());
         patientTestDto.setAdmissionNcId(patientTest.getAdmissionNcId());
+        patientTestDto.setBedId(patientTest.getBedId());
+        patientTestDto.setBedName(patientTest.getBedName());
+        patientTestDto.setWardId(patientTest.getWardId());
+        patientTestDto.setWardName(patientTest.getWardName());
 
         return patientTestDto;
 

@@ -60,6 +60,8 @@ public class PatientTestDetailTransformService {
             .setComment(patientTestDetail.getComment())
             .setInterpretation(patientTestDetail.getInterpretation())
             .setTestMethod(patientTestDetail.getTestMethod())
+            .setDonorRegistrationId(patientTestDetail.getDonorRegistrationId())
+            .setDonorRegistrationName(patientTestDetail.getDonorRegistrationName())
             .setReportDeliveredAt(patientTestDetail.getReportDeliveredAt());
   }
 
@@ -153,6 +155,10 @@ public class PatientTestDetailTransformService {
             .setPrescriptionNcId(patientTestDetail.getPrescriptionNcId())
             .setInvoiceNcId(patientTestDetail.getPatientTest().getInvoiceNcId())
             .setPrescriptionNcId(patientTestDetail.getPatientTest().getPrescriptionNcId())
+                  .setBedName(patientTestDetail.getPatientTest().getBedName())
+                  .setBedId(patientTestDetail.getPatientTest().getBedId())
+                  .setWardId(patientTestDetail.getPatientTest().getWardId())
+                  .setWardName(patientTestDetail.getPatientTest().getWardName())
           : null)
       .setTestItemDto(Objects.nonNull(patientTestDetail.getTestItem()) ?
         new TestItemDto()

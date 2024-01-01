@@ -44,10 +44,16 @@ public class PatientTestResultProjectionTwo {
     private String finalizedById;
     private String verifiedById;
     private String preparedById;
+    private String doctorName;
     private String patientTestDetailsId;
+    private Integer printCount;
+    private String wardId;
+    private String wardName;
+    private String bedId;
+    private String bedName;
 
     @QueryProjection
-    public PatientTestResultProjectionTwo(String testItemName, String result, String result1, String result2, String measurementUnit, String normalRange, String attributeName, String attributeGroupName, Integer attributeGroupSerialNo, String departmentName, String testSampleName, String testItemId, String finalizedById, String verifiedById, String preparedById, String patientTestDetailsId) {
+    public PatientTestResultProjectionTwo(String testItemName, String result, String result1, String result2, String measurementUnit, String normalRange, String attributeName, String attributeGroupName, Integer attributeGroupSerialNo, String departmentName, String testSampleName, String testItemId, String finalizedById, String verifiedById, String preparedById, String doctorName, String patientTestDetailsId, Integer printCount, String wardId, String wardName, String bedId, String bedName) {
         this.testItemName = testItemName;
         this.result = result;
         this.result1 = result1;
@@ -63,7 +69,13 @@ public class PatientTestResultProjectionTwo {
         this.finalizedById = finalizedById;
         this.verifiedById = verifiedById;
         this.preparedById = preparedById;
+        this.doctorName = doctorName;
+        this.printCount = printCount;
         this.patientTestDetailsId = patientTestDetailsId;
+        this.wardId = wardId;
+        this.wardName = wardName;
+        this.bedId = bedId;
+        this.bedName = bedName;
     }
 
     @QueryProjection

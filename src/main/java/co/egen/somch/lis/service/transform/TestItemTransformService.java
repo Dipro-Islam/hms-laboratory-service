@@ -37,6 +37,7 @@ public class TestItemTransformService {
             .setReportTemplateEnumKey(testItem.getReportTemplateEnumKey())
             .setNormalReportTime(testItem.getNormalReportTime())
             .setName(testItem.getName())
+            .setSerialNo(testItem.getSerialNo())
             .setUrgentReportTime(testItem.getUrgentReportTime())
             .setEnabled(testItem.getEnabled());
   }
@@ -62,6 +63,7 @@ public class TestItemTransformService {
       .setNormalReportTime(testItemDto.getNormalReportTime())
       .setUrgentReportTime(testItemDto.getUrgentReportTime())
       .setReportGroup(testItemDto.getReportGroup())
+            .setSerialNo(testItemDto.getSerialNo())
       .setLaboratoryInd(testItemDto.getLaboratoryInd())
       .setPathologyInd(testItemDto.getPathologyInd())
       .setBloodBankInd(testItemDto.getBloodBankInd())

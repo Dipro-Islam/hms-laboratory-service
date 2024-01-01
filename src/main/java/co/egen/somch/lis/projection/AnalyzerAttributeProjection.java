@@ -11,13 +11,13 @@ import lombok.Setter;
 public class AnalyzerAttributeProjection {
 
     private String id;
-    private String analyzerAttributeId;
+    private String analyzerAttributeUid;
     private String analyzerAttributeName;
 
     @QueryProjection
-    public AnalyzerAttributeProjection(String id, String AnalyzerAttributeId, String analyzerAttributeName) {
+    public AnalyzerAttributeProjection(String id, String analyzerAttributeUid, String analyzerAttributeName) {
         this.id = id;
-        this.analyzerAttributeId = AnalyzerAttributeId;
+        this.analyzerAttributeUid = analyzerAttributeUid;
         this.analyzerAttributeName = analyzerAttributeName;
     }
 }

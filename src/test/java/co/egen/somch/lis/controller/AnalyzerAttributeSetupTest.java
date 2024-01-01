@@ -75,7 +75,7 @@ public class AnalyzerAttributeSetupTest {
         mapper.registerModule(new JavaTimeModule());
         AnalyzerAttributeDto analyzerAttributeDto = new AnalyzerAttributeDto();
         analyzerAttributeDto.setAnalyzerDto(analyzerService.getByAnalyzerId("f23acb8e-7cd2-41d9-8577-63a22d9eaa5d"));
-        analyzerAttributeDto.setAnalyzerAttributeCode("M-001");
+        analyzerAttributeDto.setAnalyzerAttributeUid("M-001");
         analyzerAttributeDto.setAnalyzerAttributeName("Mock Attribute");
         analyzerAttributeDto.setResultUnit("ml");
         analyzerAttributeDto.setNormalRange("20-30");
@@ -97,7 +97,7 @@ public class AnalyzerAttributeSetupTest {
         mapper.registerModule(new JavaTimeModule());
         AnalyzerAttributeDto analyzerAttributeDto = new AnalyzerAttributeDto();
         analyzerAttributeDto.setAnalyzerDto(analyzerService.getByAnalyzerId("f23acb8e-7cd2-41d9-8577-63a22d9eaa5d"));
-        analyzerAttributeDto.setAnalyzerAttributeCode("M-001");
+        analyzerAttributeDto.setAnalyzerAttributeUid("M-001");
         analyzerAttributeDto.setAnalyzerAttributeName("Mock Attribute");
         analyzerAttributeDto.setResultUnit("ml");
         analyzerAttributeDto.setNormalRange("20-30");

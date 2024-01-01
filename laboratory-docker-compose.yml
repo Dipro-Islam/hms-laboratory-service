@@ -31,7 +31,40 @@ services:
     ports:
       - '9021:9021'
     environment:
-      - JAVA_TOOL_OPTIONS= "-Dspring.profiles.active=stage"
+      JAVA_TOOL_OPTIONS: "-Dspring.profiles.active=stage"
+      TZ: "Asia/Dhaka"
+
+
+  laboratory-service-prod-1:
+    image: shaiful365/laboratory-service-0.0.1
+    container_name: laboratory-service-prod-1
+    profiles:
+      - "prod"
+    ports:
+      - '9021:9021'
+    environment:
+      JAVA_TOOL_OPTIONS: "-Dspring.profiles.active=prod"
+      TZ: "Asia/Dhaka"
+      JVM_OPTS: "-Xmx8g -Xms8g"
+    deploy:
+      resources:
+        limits:
+          cpus: "8"
+          memory: 8G
+        reservations:
+          cpus: "8"
+          memory: 8G
+
+  laboratory-service-demo-1:
+    image: shaiful365/laboratory-service-0.0.1
+    container_name: laboratory-service-demo-1
+    profiles:
+      - "demo"
+    ports:
+      - '9021:9021'
+    environment:
+      JAVA_TOOL_OPTIONS: "-Dspring.profiles.active=demo"
+      TZ: "Asia/Dhaka"
 
 # docker-compose -f docker-compose.yml up -d
 

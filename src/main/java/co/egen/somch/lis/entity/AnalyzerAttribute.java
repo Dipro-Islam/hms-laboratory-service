@@ -1,27 +1,16 @@
 package co.egen.somch.lis.entity;
 
+import co.egen.somch.lis.enums.LisActionModeEnum;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.ForeignKey;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
-import javax.persistence.Table;
-import javax.persistence.UniqueConstraint;
+import javax.persistence.*;
+import java.util.List;
 
-// todo first remove duplicate data then do uniqueConstraints
 @Entity
-@Table(name = "lis_analyzer_attribute",
-        uniqueConstraints = {
-                @UniqueConstraint(columnNames = {"analyzer_id","analyzer_attribute_code"})
-        })
+@Table(name = "lis_analyzer_attribute")
 @Data
 @NoArgsConstructor
 @Accessors(chain = true)
@@ -39,14 +28,24 @@ public class AnalyzerAttribute extends Auditable {
     @Column(name = "analyzer_id", insertable = false, updatable = false)
     private String analyzerId;
 
+    @Column(name = "analyzer_uid")
+    private String analyzerUid;
+
     @Column(name = "analyzer_name")
     private String analyzerName;
 
-    @Column(name = "analyzer_attribute_code")
-    private String analyzerAttributeCode;
+    @Column(name = "analyzer_enabled")
+    private Boolean analyzerEnabled = true;
+
+    @Column(name = "analyzer_attribute_uid")
+    private String analyzerAttributeUid;
 
     @Column(name = "analyzer_attribute_name")
     private String analyzerAttributeName;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "lis_action_mode_enum_key")
+    private LisActionModeEnum lisActionModeEnumKey;
 
     @Column(name = "result_unit")
     private String resultUnit;
@@ -54,7 +53,8 @@ public class AnalyzerAttribute extends Auditable {
     @Column(name = "normal_range")
     private String normalRange;
 
-    public AnalyzerAttribute(String id) {
-        this.id = id;
-    }
+    @OneToMany(mappedBy = "analyzerAttribute", fetch = FetchType.LAZY)
+    private List<AnalyzerAttributeAligning> analyzerAttributeAligningList;
 }
+
+

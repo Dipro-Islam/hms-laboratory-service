@@ -121,6 +121,9 @@ public class PatientTestDetailDto extends SearchDto {
 
     private Boolean urgentFlag;
 
+    private String donorRegistrationId;
+    private String donorRegistrationName;
+
     private List<PatientTestResultDto> patientTestResultDtoList;
 
     private String interpretation;

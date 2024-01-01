@@ -35,6 +35,7 @@ public class PatientTestDetailForResultProjection {
   private String testTemplateId;
   private Boolean showInd;
   private String gender;
+  private Integer attributeSerialNo;
 
   private String attributeGroupName;
 
@@ -44,7 +45,7 @@ public class PatientTestDetailForResultProjection {
                                               String testItemId, Integer testItemAttributeSerialNo, String attributeGroupId, String testItemAttributeName,
                                               String testItemAttributeUnit, String testGroupId, String referenceID, String referenceValue, Integer attributeGroupSerialNo,
                                               String measurementUnit, String departmentId, String departmentName, Integer urgentReportTime, String patientTestDetailId,
-                                              String normalRange, String testTemplateId, Boolean showInd, String gender, String attributeGroupName) {
+                                              String normalRange, String testTemplateId, Boolean showInd, String gender, Integer attributeSerialNo, String attributeGroupName) {
     this.patientTestId = patientTestId;
     this.testItemAttributeId = testItemAttributeId;
     this.invoiceId = invoiceId;
@@ -67,6 +68,7 @@ public class PatientTestDetailForResultProjection {
     this.testTemplateId = testTemplateId;
     this.showInd = showInd;
     this.gender = gender;
+    this.attributeSerialNo = attributeSerialNo;
     this.attributeGroupName = attributeGroupName;
   }
 }

@@ -7,19 +7,29 @@ import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
 
 public class AnalyzerPredicate {
-    private final static QAnalyzer qAnalyzer = QAnalyzer.analyzer;
+  private final static QAnalyzer qAnalyzer = QAnalyzer.analyzer;
 
-    public AnalyzerPredicate() {
-        super();
-    }
+  public AnalyzerPredicate() {
+    super();
+  }
 
-    public static Predicate searchAnalyzer(AnalyzerDto analyzerDto) {
-        BooleanBuilder b = new BooleanBuilder();
-        if(StringUtils.isNotBlank(analyzerDto.getSearchTerm())) {
-            b.or(qAnalyzer.analyzerUid.containsIgnoreCase(analyzerDto.getSearchTerm()))
-                    .or(qAnalyzer.analyzerName.containsIgnoreCase(analyzerDto.getSearchTerm()));
-        }
-        return b;
+  public static Predicate duplicateAnalyzerCheck(AnalyzerDto analyzerDto) {
+    BooleanBuilder bb = new BooleanBuilder();
+    bb.and(qAnalyzer.analyzerUid.equalsIgnoreCase(analyzerDto.getAnalyzerUid()));
+
+    if (StringUtils.isNotBlank(analyzerDto.getId())) {
+      bb.and(qAnalyzer.id.ne(analyzerDto.getId()));
     }
+    return bb;
+  }
+
+  public static Predicate searchAnalyzer(AnalyzerDto analyzerDto) {
+    BooleanBuilder b = new BooleanBuilder();
+    if (StringUtils.isNotBlank(analyzerDto.getSearchTerm())) {
+      b.or(qAnalyzer.analyzerUid.containsIgnoreCase(analyzerDto.getSearchTerm()))
+          .or(qAnalyzer.analyzerName.containsIgnoreCase(analyzerDto.getSearchTerm()));
+    }
+    return b;
+  }
 
 }
