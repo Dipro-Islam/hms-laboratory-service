@@ -68,6 +68,7 @@ public class InvoiceTransform {
                 .testItemName(invoiceDetailDto.getTestName())
                 .testItemCode(invoiceDetailDto.getTestCode())
                 .prescriptionId(invoiceDetailDto.getPrescriptionId())
+
                 .prescriptionNcId(invoiceDetailDto.getPrescriptionNcId())
                 .departmentId(invoiceDetailDto.getDepartmentId())
                 .departmentName(invoiceDetailDto.getDepartmentName())
