@@ -77,7 +77,7 @@ public class ReportPrintService {
         qPatientTestDetail.preparedBy,
         qPatientTestDetail.verifiedBy,
         qPatientTestDetail.finalizedBy,
-        qPatientTestDetail.doctorName,
+        qPatientTestDetail.preparedByName,
         qPatientTestDetail.receivedAt,
         qPatientTest.dob,
         qPatientTestDetail.finalizedAt))

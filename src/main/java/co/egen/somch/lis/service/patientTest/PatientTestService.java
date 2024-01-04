@@ -67,19 +67,8 @@ public class PatientTestService {
         var patientTest = InvoiceTransform.toPatientTest(invoiceDto);
         var patientTestFromDb = patientTestRepository.save(patientTest);
 
-        PrescriptionDto prescriptionDto = opdSupport.getPatientTestInfo(PrescriptionSearchDto.builder()
-                .id(patientTestFromDb.getPrescriptionId())
-                .build());
-
         List<PatientTestDetail> patientTestDetailList = InvoiceTransform.toPatientTestDetailList(
                 invoiceDto, invoiceDto.getInvoiceDetailDtoList(), patientTestFromDb, PathologyStatusEnum.PENDING);
-
-        if (Objects.nonNull(prescriptionDto)) {
-            patientTestDetailList.forEach(patientTestDetail -> {
-                patientTestDetail.setDoctorName(prescriptionDto.getPrescribedByName());
-                patientTestDetail.setDoctorId(prescriptionDto.getPrescribedById());
-            });
-        }
 
         List<PatientTestDetail> patientTestDetailListFromDb = patientTestDetailRepository.saveAll(patientTestDetailList);
         return null;
@@ -257,7 +246,7 @@ public class PatientTestService {
                                 Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.finalizedBy : null,
                                 Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.verifiedBy : null,
                                 Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.preparedBy : null,
-                                Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.doctorName : null,
+                                Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.preparedByName : null,
                                 Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.id : null,
                                 Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.printedCount : null,
                                 Objects.nonNull(qPatientTest) ? qPatientTest.wardId : null,
@@ -317,7 +306,7 @@ public class PatientTestService {
                                 Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.finalizedBy : null,
                                 Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.verifiedBy : null,
                                 Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.preparedBy : null,
-                                Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.doctorName : null,
+                                Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.prescribedByName : null,
                                 Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.id : null,
                                 Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.printedCount : null,
                                 Objects.nonNull(qPatientTest) ? qPatientTest.wardId : null,
@@ -373,7 +362,7 @@ public class PatientTestService {
                                 Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.finalizedBy : null,
                                 Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.verifiedBy : null,
                                 Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.preparedBy : null,
-                                Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.doctorName : null,
+                                Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.prescribedByName : null,
                                 Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.id : null,
                                 Objects.nonNull(qPatientTestDetail) ? qPatientTestDetail.printedCount : null,
                                 Objects.nonNull(qPatientTest) ? qPatientTest.wardId : null,

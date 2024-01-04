@@ -184,11 +184,11 @@ public class PatientTestDetail extends Auditable {
     @Column(name = "prescription_ncid")
     private String prescriptionNcId;
 
-    @Column(name = "doctorId")
+    /*@Column(name = "doctorId")
     private String doctorId;
 
     @Column(name = "doctor_name")
-    private String doctorName;
+    private String doctorName;*/
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "patient_test_id", nullable = false)
@@ -245,6 +245,12 @@ public class PatientTestDetail extends Auditable {
 
     @Column(name = "donor_registration_name")
     private String donorRegistrationName;
+
+    @Column(name = "prescribed_by_id")
+    private String prescribedById;
+
+    @Column(name = "prescribed_by_name")
+    private String prescribedByName;
 
     @OneToMany(mappedBy = "patientTestDetail", fetch = FetchType.LAZY)
     private List<PatientTestResult> patientTestResultList;
