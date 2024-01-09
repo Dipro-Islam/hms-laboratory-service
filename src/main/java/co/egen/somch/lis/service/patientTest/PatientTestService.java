@@ -252,7 +252,8 @@ public class PatientTestService {
                                 Objects.nonNull(qPatientTest) ? qPatientTest.wardId : null,
                                 Objects.nonNull(qPatientTest) ? qPatientTest.wardName : null,
                                 Objects.nonNull(qPatientTest) ? qPatientTest.bedId : null,
-                                Objects.nonNull(qPatientTest) ? qPatientTest.bedName : null
+                                Objects.nonNull(qPatientTest) ? qPatientTest.bedName : null,
+                                Objects.nonNull(qPatientTest) ? qPatientTest.admissionNcId : null
 
                         )).fetch();
 
@@ -312,7 +313,8 @@ public class PatientTestService {
                                 Objects.nonNull(qPatientTest) ? qPatientTest.wardId : null,
                                 Objects.nonNull(qPatientTest) ? qPatientTest.wardName : null,
                                 Objects.nonNull(qPatientTest) ? qPatientTest.bedId : null,
-                                Objects.nonNull(qPatientTest) ? qPatientTest.bedName : null
+                                Objects.nonNull(qPatientTest) ? qPatientTest.bedName : null,
+                                Objects.nonNull(qPatientTest) ? qPatientTest.admissionNcId : null
 
                         )).fetch();
 
@@ -368,7 +370,8 @@ public class PatientTestService {
                                 Objects.nonNull(qPatientTest) ? qPatientTest.wardId : null,
                                 Objects.nonNull(qPatientTest) ? qPatientTest.wardName : null,
                                 Objects.nonNull(qPatientTest) ? qPatientTest.bedId : null,
-                                Objects.nonNull(qPatientTest) ? qPatientTest.bedName : null
+                                Objects.nonNull(qPatientTest) ? qPatientTest.bedName : null,
+                                Objects.nonNull(qPatientTest) ? qPatientTest.admissionNcId : null
                         )).fetch();
         return patientTestResultProjectionTwos;
     }

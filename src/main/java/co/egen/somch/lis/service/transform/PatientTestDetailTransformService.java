@@ -155,6 +155,7 @@ public class PatientTestDetailTransformService {
             .setPrescriptionNcId(patientTestDetail.getPrescriptionNcId())
             .setInvoiceNcId(patientTestDetail.getPatientTest().getInvoiceNcId())
             .setPrescriptionNcId(patientTestDetail.getPatientTest().getPrescriptionNcId())
+                  .setAdmissionNcId(patientTestDetail.getPatientTest().getAdmissionNcId())
                   .setBedName(patientTestDetail.getPatientTest().getBedName())
                   .setBedId(patientTestDetail.getPatientTest().getBedId())
                   .setWardId(patientTestDetail.getPatientTest().getWardId())

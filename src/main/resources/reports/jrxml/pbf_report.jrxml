@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.16.0.final using JasperReports Library version 6.16.0-48579d909b7943b64690c65c71e07e0b80981928  -->
+<!-- Created with Jaspersoft Studio version 6.17.0.final using JasperReports Library version 6.17.0-6d93193241dd8cc42629e188b94f9e0bc5722efd  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="pathology_report" pageWidth="612" pageHeight="792" columnWidth="537" leftMargin="50" rightMargin="25" topMargin="40" bottomMargin="30" uuid="dee5d0e2-3415-4610-9eff-671aebebba0a">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="com.jaspersoft.studio.unit." value="pixel"/>
@@ -453,13 +453,6 @@
 				</textElement>
 				<text><![CDATA[:]]></text>
 			</staticText>
-			<textField isBlankWhenNull="true">
-				<reportElement x="452" y="96" width="76" height="14" uuid="6aedfcf3-29d9-49ff-9dc8-c31f5e8d54b9"/>
-				<box leftPadding="2"/>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="SansSerif" size="9"/>
-				</textElement>
-			</textField>
 			<staticText>
 				<reportElement x="409" y="96" width="41" height="14" uuid="eb080da3-1eac-42ee-9377-a6b10fc1a3d0">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -546,6 +539,14 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{finalizedAtStr}]]></textFieldExpression>
 			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="452" y="96" width="85" height="14" uuid="4aa9193e-757d-4ca2-ae65-8f79032752af"/>
+				<box leftPadding="2"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{admissionNcId}]]></textFieldExpression>
+			</textField>
 		</band>
 	</columnHeader>
 	<detail>
@@ -631,13 +632,13 @@
 					<datasetRun subDataset="pathDataSet" uuid="9fa30e99-58e2-4648-a33c-33de9cd9f2b0">
 						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{patientTestResultProjections})]]></dataSourceExpression>
 					</datasetRun>
-					<jr:columnGroup width="545" uuid="2befa15a-b312-4300-a915-033486843497">
-						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Columns [3]"/>
+					<jr:columnGroup width="523" uuid="2befa15a-b312-4300-a915-033486843497">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Columns [2]"/>
 						<jr:groupHeader groupName="Group1">
 							<jr:cell height="20" rowSpan="1">
 								<property name="com.jaspersoft.studio.unit.height" value="px"/>
 								<textField isBlankWhenNull="true">
-									<reportElement positionType="Float" x="0" y="0" width="545" height="20" uuid="4a3a51cd-b363-452b-aff2-b9d3a77d9106"/>
+									<reportElement positionType="Float" x="0" y="0" width="523" height="20" uuid="4a3a51cd-b363-452b-aff2-b9d3a77d9106"/>
 									<box leftPadding="0"/>
 									<textElement textAlignment="Left" verticalAlignment="Middle">
 										<font fontName="SansSerif" size="11" isBold="true" isUnderline="true"/>
@@ -693,7 +694,7 @@
 								</textField>
 							</jr:detailCell>
 						</jr:column>
-						<jr:column width="150" uuid="b0c1eddf-87c5-4b8e-aed8-5edb2b04f782">
+						<jr:column width="328" uuid="b0c1eddf-87c5-4b8e-aed8-5edb2b04f782">
 							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column2"/>
 							<jr:columnHeader height="20" rowSpan="1">
 								<box>
@@ -703,7 +704,7 @@
 									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 								</box>
 								<staticText>
-									<reportElement mode="Opaque" x="0" y="0" width="150" height="20" backcolor="rgba(217, 217, 217, 0.33333334)" uuid="cc03a662-c868-4719-9a56-e2beae8fadca"/>
+									<reportElement mode="Opaque" x="0" y="0" width="328" height="20" backcolor="rgba(217, 217, 217, 0.33333334)" uuid="cc03a662-c868-4719-9a56-e2beae8fadca"/>
 									<textElement textAlignment="Left" verticalAlignment="Middle">
 										<font fontName="SansSerif" isBold="true"/>
 									</textElement>
@@ -718,44 +719,11 @@
 									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 								</box>
 								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-									<reportElement positionType="Float" x="0" y="0" width="150" height="12" uuid="987908ea-e3e7-44ca-a4ad-4a958a8459af"/>
+									<reportElement positionType="Float" x="0" y="0" width="328" height="12" uuid="987908ea-e3e7-44ca-a4ad-4a958a8459af"/>
 									<textElement textAlignment="Left" verticalAlignment="Top">
 										<font fontName="SansSerif" size="10"/>
 									</textElement>
 									<textFieldExpression><![CDATA[(null!=$F{result} && !$F{result}.isEmpty() ? $F{result}+"  ": "")  +  (null!=$F{measurementUnit} && !$F{measurementUnit}.isEmpty()? $F{measurementUnit}+"  " : "")]]></textFieldExpression>
-								</textField>
-							</jr:detailCell>
-						</jr:column>
-						<jr:column width="200" uuid="72527113-7ba8-4f7a-872d-4cdc12d4da11">
-							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column3"/>
-							<jr:columnHeader height="20" rowSpan="1">
-								<box>
-									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-								</box>
-								<staticText>
-									<reportElement mode="Opaque" x="0" y="0" width="200" height="20" backcolor="rgba(217, 217, 217, 0.33333334)" uuid="98b93cd4-0dae-40ba-ad9a-31208deae624"/>
-									<textElement textAlignment="Left" verticalAlignment="Middle">
-										<font fontName="SansSerif" isBold="true"/>
-									</textElement>
-									<text><![CDATA[Reference Value]]></text>
-								</staticText>
-							</jr:columnHeader>
-							<jr:detailCell height="12">
-								<box>
-									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-								</box>
-								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-									<reportElement positionType="Float" x="0" y="0" width="200" height="12" uuid="9b17dd35-42c4-402e-8800-6b77011e9191"/>
-									<textElement textAlignment="Left" verticalAlignment="Top">
-										<font fontName="SansSerif" size="10"/>
-									</textElement>
-									<textFieldExpression><![CDATA[$F{normalRange}]]></textFieldExpression>
 								</textField>
 							</jr:detailCell>
 						</jr:column>
