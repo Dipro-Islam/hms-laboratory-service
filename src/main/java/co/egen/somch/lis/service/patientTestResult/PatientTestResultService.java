@@ -487,6 +487,7 @@ public class PatientTestResultService {
       patientTestReportDto.setDepartmentName(patientTestResultProjectionTwos.get(0).getDepartmentName());
       patientTestReportDto.setReferredByDoctorName(patientTestResultProjectionTwos.get(0).getDoctorName());
       patientTestReportDto.setSampleName(patientTestResultProjectionTwos.get(0).getTestSampleName());
+      patientTestReportDto.setAdmissionNcId(StringUtils.isNotBlank(patientTestResultProjectionTwos.get(0).getAdmissionNcId()) ? patientTestResultProjectionTwos.get(0).getAdmissionNcId() : patientTestDto.getAdmissionNcId());
       patientTestReportDto.setWardName(patientTestDto.getWardName());
       patientTestReportDto.setBedName(patientTestDto.getBedName());
 
@@ -506,7 +507,7 @@ public class PatientTestResultService {
     if (null != patientTestDto.getInvoiceDate())
       patientTestReportDto.setInvoiceDateStr(DateUtility.getStringFromDateTime(patientTestDto.getInvoiceDate(), "dd/MM/yy hh:mm a"));
 
-    patientTestReportDto.setAnalyzerInformation("(Estimated Results are Carried Out by Thermo Indiko Plus Analyzer)");
+    patientTestReportDto.setAnalyzerInformation(""); //(Estimated Results are Carried Out by Thermo Indiko Plus Analyzer)
 
     JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
     JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params,

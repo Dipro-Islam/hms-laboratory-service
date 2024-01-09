@@ -17,7 +17,7 @@ import java.util.List;
 @Getter
 @Setter
 @Accessors(chain = true)
-public class PatientTestDto extends SearchDto {
+public class    PatientTestDto extends SearchDto {
 
     private String id;
 
