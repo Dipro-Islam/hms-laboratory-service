@@ -63,16 +63,16 @@ public class PatientTestResult extends Auditable {
     @Lob
     private String reportText;
 
-    @Column(name = "result")
+    @Column(name = "result", length = 5000)
     private String result;
 
-    @Column(name = "result1")
+    @Column(name = "result1", length = 5000)
     private String result1;
 
-    @Column(name = "result2")
+    @Column(name = "result2", length = 5000)
     private String result2;
 
-    @Column(name = "result3")
+    @Column(name = "result3", length = 5000)
     private String result3;
 
     @Column(name = "comments")

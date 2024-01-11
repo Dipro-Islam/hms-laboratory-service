@@ -158,13 +158,13 @@ public class PatientTestDetail extends Auditable {
     @Column(name = "urgent_flag")
     private Boolean urgentFlag = false;
 
-    @Column(name = "interpretation")
+    @Column(name = "interpretation", length = 5000)
     private String interpretation;
 
-    @Column(name = "comments_text")
+    @Column(name = "comments_text", length = 5000)
     private String comment;
 
-    @Column(name = "test_method")
+    @Column(name = "test_method", length = 5000)
     private String testMethod;
 
     @Column(name = "addendum_status")
