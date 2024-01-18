@@ -205,8 +205,8 @@ public class PatientTestDetailTransformService {
       .setComment(patientTestDetail.getComment())
       .setCanceled(patientTestDetail.getCanceled())
       .setPrintedAt(patientTestDetail.getPrintedAt())
+      .setPrescriptionInvestigationId(patientTestDetail.getPrescriptionInvestigationId())
       .setReportNcId(patientTestDetail.getReportNcId());
-
   }
 
 
