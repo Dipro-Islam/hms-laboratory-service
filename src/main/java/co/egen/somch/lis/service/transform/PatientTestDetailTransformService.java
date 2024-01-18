@@ -206,6 +206,7 @@ public class PatientTestDetailTransformService {
       .setCanceled(patientTestDetail.getCanceled())
       .setPrintedAt(patientTestDetail.getPrintedAt())
       .setPrescriptionInvestigationId(patientTestDetail.getPrescriptionInvestigationId())
+      .setCreatedDate(patientTestDetail.getCreatedDate())
       .setReportNcId(patientTestDetail.getReportNcId());
   }
 
