@@ -121,6 +121,36 @@ public class PatientTestDetailService {
         return new PageImpl<>(patientTestDetailDtoList, pageable, query.fetchCount());
     }
 
+    public Page<PatientTestDetailDto> searchPatientTestDetailWithPatientTestAndTestItemWithoutDepartment(
+      PatientTestDetailSearchDto patientTestDetailSearchDto) {
+        if (patientTestDetailSearchDto == null) {
+            throw new UserInformException("patientTestDetailReportDto cannot be empty!");
+        }
+        Pageable pageable = PageRequest.of(patientTestDetailSearchDto.getPage(),
+                patientTestDetailSearchDto.getSize(), Sort.by("createdDate").descending());
+        Predicate predicate = PatientTestDetailPredicate.searchPatientTestDetail(patientTestDetailSearchDto);
+        final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
+        final QTestItem qTestItem = QTestItem.testItem;
+        final QPatientTest qPatientTest = QPatientTest.patientTest;
+        final JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);
+
+        var patientTestDetailList = query.from(qPatientTestDetail)
+                .leftJoin(qPatientTestDetail.testItem, qTestItem).fetchJoin()
+                .leftJoin(qPatientTestDetail.patientTest, qPatientTest).fetchJoin()
+                .where(predicate)
+                .orderBy(qPatientTestDetail.createdDate.desc())
+                .limit(pageable.getPageSize())
+                .offset(pageable.getOffset())
+                .fetch();
+        List<PatientTestDetailDto> patientTestDetailDtoList = patientTestDetailList.parallelStream().map(patientTestDetail -> {
+            var patientTestDetailDto = patientTestDetailDto(patientTestDetail);
+            patientTestDetailDto.setPatientTestDto(patientTestDto(patientTestDetail.getPatientTest()));
+            patientTestDetailDto.setTestItemDto(toTestItemDto(patientTestDetail.getTestItem()));
+            return patientTestDetailDto;
+        }).collect(Collectors.toList());
+        return new PageImpl<>(patientTestDetailDtoList, pageable, query.fetchCount());
+    }
+
     public PatientTestDetailDto searchPatientTestDetailWithPatientTestAndTestItem2(PatientTestDetailSearchDto patientTestDetailSearchDto) {
         if (patientTestDetailSearchDto == null) {
             throw new UserInformException("patientTestDetailReportDto cannot be empty!");

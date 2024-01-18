@@ -47,6 +47,13 @@ public class PatientTestDetailController extends BadRequestHandler {
           patientTestDetailService.searchPatientTestDetailPage(patientTestDetailSearchDto));
     }
 
+    @PostMapping("/search/with-patient-test-and-test-item-without-department")
+    public ResponseEntity<ApiResponse<Page<PatientTestDetailDto>>> searchPatientTestDetailWithPatientTestAndTestItemWithoutDepartment(
+            @RequestBody PatientTestDetailSearchDto patientTestDetailSearchDto) {
+        return apiResponseEntityFactory.getResponse(
+          patientTestDetailService.searchPatientTestDetailWithPatientTestAndTestItemWithoutDepartment(patientTestDetailSearchDto));
+    }
+
     @PostMapping("/search/with-patient-test-and-test-item")
     public ResponseEntity<ApiResponse<Page<PatientTestDetailDto>>> searchPatientTestDetailWithPatientTestAndTestItem(
             @RequestBody PatientTestDetailSearchDto patientTestDetailSearchDto) {
