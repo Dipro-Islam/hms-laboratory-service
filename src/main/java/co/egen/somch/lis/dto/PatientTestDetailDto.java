@@ -63,6 +63,8 @@ public class PatientTestDetailDto extends SearchDto {
 
     private String sampleCollectionId;
 
+    private String prescriptionInvestigationId;
+
     private Integer collectedCount;
 
     private String collectedBy;
