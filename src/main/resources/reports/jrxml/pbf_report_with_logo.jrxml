@@ -668,12 +668,13 @@
 				</jr:Code128>
 			</componentElement>
 			<componentElement>
-				<reportElement stretchType="ElementGroupBottom" x="14" y="0" width="523" height="52" uuid="7aabe6db-f623-4a8d-bb15-9360a05db2fe">
+				<reportElement stretchType="ElementGroupBottom" x="14" y="0" width="523" height="54" uuid="7aabe6db-f623-4a8d-bb15-9360a05db2fe">
 					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
 					<property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
 					<property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
 					<property name="com.jaspersoft.studio.table.style.detail" value="Table_TD"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
 					<datasetRun subDataset="pathDataSet" uuid="b1cc0452-2d46-4c76-9b4a-5424556e5fa6">
