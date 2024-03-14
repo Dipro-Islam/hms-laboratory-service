@@ -1,7 +1,6 @@
 ### Test Order
 POST http://localhost:9009/api/v1/lis/analyzer-test/order
 Content-Type: application/json
-Authorization: Bearer {{access_token}}
 
 {
   "analyzerUid": "ERBA_XL_200_L1M1",
@@ -11,7 +10,6 @@ Authorization: Bearer {{access_token}}
 ### Test Result
 POST http://localhost:9009/api/v1/lis/analyzer-test/result
 Content-Type: application/json
-Authorization: Bearer {{access_token}}
 
 {
   "analyzerUid": "ERBA_XL_200_L1M1",

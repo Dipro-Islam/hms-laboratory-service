@@ -25,7 +25,9 @@ public class PermissionServiceImpl implements PermissionService {
       new ApiInfoDto("get","/api/v1/lis/v3/api-docs/swagger-config"),
       new ApiInfoDto("get","/api/v1/lis/swagger-ui/favicon-32x32.png"),
       new ApiInfoDto("get","/api/v1/lis/v3/api-docs"),
-      new ApiInfoDto("post","/api/v1/lis/test-with-out-auth")
+      new ApiInfoDto("post","/api/v1/lis/test-with-out-auth"),
+      new ApiInfoDto("post","/api/v1/lis/analyzer-test/order"),
+      new ApiInfoDto("post","/api/v1/lis/analyzer-test/result")
     );
 
     return permitAllApiInfoDtoList;
