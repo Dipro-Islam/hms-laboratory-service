@@ -29,6 +29,7 @@ import java.util.stream.Collectors;
 @Service
 @Slf4j
 @RequiredArgsConstructor
+@org.springframework.transaction.annotation.Transactional
 public class ReportTemplateService {
 
     private final EntityManager entityManager;
@@ -45,7 +46,6 @@ public class ReportTemplateService {
                 .fetch();
         List<DepartmentDto> dtoList = new ArrayList<>();
         tupleList.forEach(tuple -> dtoList.add(new DepartmentDto(tuple.get(ti.departmentId), tuple.get(ti.departmentName))));
-
         return dtoList;
     }
 
@@ -60,11 +60,9 @@ public class ReportTemplateService {
                 .fetch();
         List<TestDto> dtoList = new ArrayList<>();
         tupleList.forEach(tuple -> dtoList.add(new TestDto(tuple.get(ti.id), tuple.get(ti.name))));
-
         return dtoList;
     }
 
-    @Transactional
     public Boolean saveReportTemplate(ReportTemplateDetailDto request) {
         if (entityValidationService.validateDuplicateReportTemplate(request)) {
             return false;
@@ -73,17 +71,12 @@ public class ReportTemplateService {
             reportTemplate.setEnabled(request.getEnabled());
             reportTemplateRepository.save(reportTemplate);
             return true;
-
         }
     }
 
-    @Transactional
     public Page<ReportTemplateDto> getReportTemplateList(ReportTemplateSearchDto search) {
         JPAQuery<ReportTemplate> query = new JPAQuery<>(entityManager);
         QReportTemplate rt = QReportTemplate.reportTemplate;
-
-
-
         if (search.getSize()>0) {
             Pageable pageable = PageRequest.of(search.getPage(), search.getSize());
             var reportTemplateList = query
@@ -108,9 +101,9 @@ public class ReportTemplateService {
         }
     }
 
-    @Transactional
     public ReportTemplateDetailDto getReportTemplate(String id) {
         var reportTemplate = entityValidationService.validateReportTemplate(id);
         return ReportTemplateTransform.toReportTemplateDetailDto(reportTemplate, new ReportTemplateDetailDto());
     }
+
 }

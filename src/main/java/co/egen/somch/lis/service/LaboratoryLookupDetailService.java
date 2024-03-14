@@ -16,16 +16,14 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
-
 import javax.persistence.EntityManager;
-import javax.transaction.Transactional;
 import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
 @Slf4j
 @AllArgsConstructor
-@Transactional
+@org.springframework.transaction.annotation.Transactional
 public class LaboratoryLookupDetailService extends BadRequestHandler {
 
   private final EntityManager entityManager;
@@ -33,7 +31,6 @@ public class LaboratoryLookupDetailService extends BadRequestHandler {
   private final EntityValidationService entityValidationService;
 
   public LaboratoryLookupDetailDto save(LaboratoryLookupDetailDto laboratoryLookupDetailDto) {
-
     LaboratoryLookupDetail laboratoryLookupDetail = LaboratoryLookupDetailTransformService.toLaboratoryLookupDetail(laboratoryLookupDetailDto);
     laboratoryLookupDetail.setEnabled(laboratoryLookupDetailDto.getEnabled());
     LaboratoryLookupDetail lookupDetail = laboratoryLookupDetailRepository.save(laboratoryLookupDetail);
@@ -56,7 +53,6 @@ public class LaboratoryLookupDetailService extends BadRequestHandler {
     var laboratoryLookupDetailList = query.from(ld)
       .where(predicate)
       .fetch();
-
     return laboratoryLookupDetailSearchDto.getLookupEnumKeyList()
       .stream()
       .map(key -> LaboratoryLookupDetailTransformService.mapToLookupDetailByLookupEnumResponse(key, laboratoryLookupDetailList))
@@ -73,6 +69,5 @@ public class LaboratoryLookupDetailService extends BadRequestHandler {
       .collect(Collectors.toList());
     return new PageImpl<>(laboratoryLookupDetailDtoList, pageable, laboratoryLookupDetailPage.getTotalElements());
   }
-
 
 }

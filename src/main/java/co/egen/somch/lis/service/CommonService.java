@@ -10,13 +10,11 @@ import org.springframework.stereotype.Component;
 public class CommonService {
 
     public Boolean isInvoiceFromIPD(InvoiceDto invoiceDto) {
-
         if(invoiceDto.getInvoiceCreationSource().equals(InvoiceCreationSource.PATHOLOGY_IPD)
                 || invoiceDto.getInvoiceCreationSource().equals(InvoiceCreationSource.BLOOD_BANK_IPD)
                 || invoiceDto.getInvoiceCreationSource().equals(InvoiceCreationSource.LABORATORY_IPD)) {
             return true;
         }
-
         return false;
     }
 }

@@ -29,8 +29,8 @@ import java.util.Optional;
 @Slf4j
 @Service
 @AllArgsConstructor
+@org.springframework.transaction.annotation.Transactional
 public class TestItemAttributeGroupServiceImpl implements TestItemAttributeGroupService {
-    private final TestItemAttributeRepository testItemAttributeRepository;
 
     private final TestItemAttributeGroupRepository testItemAttributeGroupRepository;
 
@@ -83,29 +83,19 @@ public class TestItemAttributeGroupServiceImpl implements TestItemAttributeGroup
 
     @Override
     public Page<TestItemAttributeGroupDto> getTestItemAttributeGroupPage(GlobalTextSearchDto globalTextSearchDto) {
-
         Predicate predicate = TestAttributeGroupPredicate.searchTestItemAttributeGroup(globalTextSearchDto);
-
         if (Objects.nonNull(globalTextSearchDto.getPage())) {
             Pageable pageable = PageRequest.of(globalTextSearchDto.getPage(), globalTextSearchDto.getSize(), Sort.by("createdDate").descending());
-
             Page<TestItemAttributeGroup> testItemAttributeGroupPage = testItemAttributeGroupRepository.findAll(predicate, pageable);
-
             List<TestItemAttributeGroupDto> testItemAttributeGroupDtoList = TestItemAttributeGroupTransformService
                     .toTestAttributeGroupDtoList(testItemAttributeGroupPage.getContent(), new ArrayList<>());
-
             return new PageImpl<>(testItemAttributeGroupDtoList, pageable, testItemAttributeGroupPage.getTotalElements());
-
         } else {
             List<TestItemAttributeGroup> testItemAttributeGroupList = Lists.newArrayList(testItemAttributeGroupRepository.findAll(predicate));
-
             List<TestItemAttributeGroupDto> testItemAttributeGroupDtoList = TestItemAttributeGroupTransformService
                     .toTestAttributeGroupDtoList(testItemAttributeGroupList, new ArrayList<>());
-
             return new PageImpl<>(testItemAttributeGroupDtoList);
         }
-
     }
-
 
 }

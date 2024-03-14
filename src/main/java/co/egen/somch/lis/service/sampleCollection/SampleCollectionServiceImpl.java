@@ -45,6 +45,7 @@ import java.util.stream.Collectors;
 @AllArgsConstructor
 @Slf4j
 @Service
+@org.springframework.transaction.annotation.Transactional
 public class SampleCollectionServiceImpl implements SampleCollectionService {
 
   private final SampleCollectionRepository sampleCollectionRepository;
@@ -61,7 +62,6 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
         new SampleCollection(), sampleCollectionDto)));
   }*/
 
-
   public SampleCollection alreadySavedSampleCollectForPatientTestDetail(
     PatientTestDetailProjection patientTestDetailProjection, int index, List<SampleCollection> sampleCollectionList){
     for(int j=0;j<sampleCollectionList.size();j++){
@@ -77,7 +77,6 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
     return null;
   }
 
-  @Transactional
   public String save1(List<PatientTestDetailProjection> patientTestDetailProjectionList) {
     List<SampleCollection> proxySampleCollectionList = new ArrayList<>();
     for (int i = 0; i < patientTestDetailProjectionList.size(); i++) {
@@ -118,14 +117,11 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
     return StatusEnum.SAVE_SUCCESSFULLY.getValue();
   }
 
-  @Transactional
   @Override
   public String save(List<PatientTestDetailProjection> patientTestDetailProjections) {
-
     if(Objects.isNull(patientTestDetailProjections) || patientTestDetailProjections.size() == 0){
       throw new UserInformException("In sample collection, Request parameter patientTestDetailProjections cannot be empty!");
     }
-
     var sampleCollectionList = SampleCollectionTransformService.toSampleCollectionList(patientTestDetailProjections);
     var sampleCollectionDistinctList = getUniqueSampleCollectionWithDepartmentAndSampleAndSampleContainer(sampleCollectionList);
 
@@ -161,7 +157,6 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
     List<PatientTestDetail> patientTestDetails = query.from(qPatientTestDetail)
       .where(qPatientTestDetail.id.in(patientTestDetailIdList))
       .fetch();
-
     for (int i = 0; i < patientTestDetails.size(); i++) {
       if (Objects.equals(patientTestDetails.get(i).getStatus(), PathologyStatusEnum.PENDING)) {
         for(int k = 0; k< patientTestDetailProjections.size(); k++) {
@@ -190,23 +185,19 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
       }
     }
     var patientTestDetailSaved = patientTestDetailRepository.saveAll(patientTestDetails);
-
     patientTestService.generatingPatientReportNcId(patientTestDetailSaved.get(0).getPatientTestId(),
             patientTestDetailSaved.stream().map(PatientTestDetail::getId).collect(Collectors.toList())
     );
-
     return StatusEnum.SAVE_SUCCESSFULLY.getValue();
   }
 
   public List<PatientTestDetailForResultProjection> concatenationTestReferenceValueForSameItemAttribute(
     List<PatientTestDetailForResultProjection> patientTestDetailForResultProjectionList) {
-
     if (patientTestDetailForResultProjectionList != null && patientTestDetailForResultProjectionList.size() == 1) {
       return patientTestDetailForResultProjectionList;
     } else if (Objects.isNull(patientTestDetailForResultProjectionList)) {
       return null;
     }
-
     PatientTestDetailForResultProjection patientTestDetailForResultProjection = null;
     List<PatientTestDetailForResultProjection> patientTestDetailForResultProjectionList1 = new ArrayList<>();
 
@@ -222,7 +213,6 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
           patientTestDetailForResultProjection.getNormalRange() + ", "
             + patientTestDetailForResultProjectionList.get(i + 1).getGender() + ": "
             + patientTestDetailForResultProjectionList.get(i + 1).getNormalRange());
-
       } else {
         patientTestDetailForResultProjectionList1.add(patientTestDetailForResultProjectionList.get(i));
         if (Objects.nonNull(patientTestDetailForResultProjection)) {
@@ -230,7 +220,6 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
           patientTestDetailForResultProjection = null;
         }
       }
-
       if (Objects.nonNull(patientTestDetailForResultProjection) && patientTestDetailForResultProjectionList.size() == i + 1) {
         patientTestDetailForResultProjectionList1.add(patientTestDetailForResultProjection);
         patientTestDetailForResultProjection = null;
@@ -252,7 +241,6 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
     });
     return SampleCollectionTransformService.toSampleCollectionDto(new SampleCollectionDto(), sampleCollectionAtomicReference.get());
   }
-
 
   @Override
   public SampleCollectionDto getById(String id) {
@@ -278,7 +266,6 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
             .from(qSampleCollection)
             .where(qSampleCollection.barcodeUid.eq(barcode))
             .fetchFirst();
-
     if (Objects.nonNull(sampleCollection)) {
       List<PatientTestDetail> patientTestDetails = patientTestDetailRepository.findBySampleCollectionId(sampleCollection.getId());
 
@@ -305,7 +292,6 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
     return StatusEnum.ONLY_LAB_ID_IS_WORKING_HERE.getValue();
   }
 
-  @Transactional
   @Override
   public String sampleRecollect(String patientDetailsId) {
     if (StringUtils.isBlank(patientDetailsId)) {
@@ -344,7 +330,6 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
       .orderBy(qSampleCollection.createdDate.desc())
       .limit(pageable.getPageSize())
       .offset(pageable.getOffset());
-
     return null;
   }
 
@@ -369,7 +354,6 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
     synchronized (this) {
       final QSampleCollection qSampleCollection = QSampleCollection.sampleCollection;
       final JPAQuery<SampleCollection> query = new JPAQuery<>(entityManager);
-
       return query.from(qSampleCollection)
         .where(qSampleCollection.barcodeUid.like("%" + barcodeValue + "%"))
         .orderBy(qSampleCollection.id.desc())
@@ -377,7 +361,8 @@ public class SampleCollectionServiceImpl implements SampleCollectionService {
     }
   }
 
-  public List<SampleCollection> getUniqueSampleCollectionWithDepartmentAndSampleAndSampleContainer(List<SampleCollection> sampleCollectionList){
+  public List<SampleCollection> getUniqueSampleCollectionWithDepartmentAndSampleAndSampleContainer(
+    List<SampleCollection> sampleCollectionList){
     final Map<List<?>, Boolean> chm = new ConcurrentHashMap<>();
     return sampleCollectionList.stream()
             .filter(e-> predicate(e, chm))

@@ -21,11 +21,11 @@ import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
 @Service
+@org.springframework.transaction.annotation.Transactional
 public class AnalyzerAttributeAligningService {
 
   private final AnalyzerAttributeAligningRepository analyzerAttributeAligningRepository;
   private final EntityManager entityManager;
-
 
   public AnalyzerAttributeAligningDto saveAnalyzerAttributeAligning(AnalyzerAttributeAligningDto analyzerAttributeAligningDto) {
     Predicate predicate = AnalyzerAttributeAligningPredicate.duplicateAnalyzerAttributeAligningCheck(analyzerAttributeAligningDto);
@@ -39,7 +39,6 @@ public class AnalyzerAttributeAligningService {
     analyzerAttributeAligningRepository.save(analyzerAttributeAligning);
     return AnalyzerAttributeAligningTransformService.toAnalyzerAttributeAligningDto(new AnalyzerAttributeAligningDto(), analyzerAttributeAligning);
   }
-
 
   public AnalyzerAttributeAligningDto updateAnalyzerAttributeAligning(AnalyzerAttributeAligningDto analyzerAttributeAligningDto) {
     Optional<AnalyzerAttributeAligning> analyzerAttributeAligningOptional = analyzerAttributeAligningRepository.findById(analyzerAttributeAligningDto.getId());
@@ -55,13 +54,11 @@ public class AnalyzerAttributeAligningService {
     AnalyzerAttributeAligning analyzerAttributeAligning = AnalyzerAttributeAligningTransformService
         .toAnalyzerAttributeAligning(analyzerAttributeAligningOptional.get(), analyzerAttributeAligningDto);
     analyzerAttributeAligningRepository.save(analyzerAttributeAligning);
-
     return AnalyzerAttributeAligningTransformService.toAnalyzerAttributeAligningDto(new AnalyzerAttributeAligningDto(), analyzerAttributeAligning);
   }
 
 
   public void delete(String id) {
-
     analyzerAttributeAligningRepository.deleteById(id);
   }
 
@@ -79,8 +76,8 @@ public class AnalyzerAttributeAligningService {
   }
 
 
-  public Page<AnalyzerAttributeAligningDto> searchAnalyzerAttributeAligning(AnalyzerAttributeAligningSearchDto
-                                                                                analyzerAttributeAligningSearchDto) {
+  public Page<AnalyzerAttributeAligningDto> searchAnalyzerAttributeAligning(
+    AnalyzerAttributeAligningSearchDto analyzerAttributeAligningSearchDto) {
     if (analyzerAttributeAligningSearchDto == null) {
       throw new IllegalArgumentException("analyzerAttributeAligningDto cannot be empty!");
     }
@@ -88,13 +85,10 @@ public class AnalyzerAttributeAligningService {
         analyzerAttributeAligningSearchDto.getSize(), Sort.by("createdDate").descending());
     Predicate analyzerAttributeAligningPredicate = AnalyzerAttributeAligningPredicate
         .searchAnalyzerAttributeAligning(analyzerAttributeAligningSearchDto);
-
     final QAnalyzerAttributeAligning qAnalyzerAttributeAligning = QAnalyzerAttributeAligning.analyzerAttributeAligning;
     final QAnalyzerAttribute qAnalyzerAttribute = QAnalyzerAttribute.analyzerAttribute;
     final QTestItemAttribute qTestItemAttribute = QTestItemAttribute.testItemAttribute;
     final QTestItem qTestItem = QTestItem.testItem;
-
-
     final JPAQuery<AnalyzerAttributeAligning> query = new JPAQuery<>(entityManager);
     var analyzerAttributeAligningList = query.from(qAnalyzerAttributeAligning)
         .leftJoin(qAnalyzerAttributeAligning.analyzerAttribute, qAnalyzerAttribute).fetchJoin()
@@ -109,7 +103,6 @@ public class AnalyzerAttributeAligningService {
             AnalyzerAttributeAligningTransformService
                 .toAnalyzerAttributeAligningDto(new AnalyzerAttributeAligningDto(), analyzerAttributeAligning))
         .collect(Collectors.toList());
-
     return new PageImpl<>(attributeAligningDtoList, pageable, query.fetchCount());
   }
 }

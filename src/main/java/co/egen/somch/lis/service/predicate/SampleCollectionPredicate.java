@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Objects;
 
 public class SampleCollectionPredicate {
+
     private final static QSampleCollection Q_SAMPLE_COLLECTION = QSampleCollection.sampleCollection;
 
     public SampleCollectionPredicate() {

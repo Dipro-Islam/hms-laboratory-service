@@ -7,6 +7,7 @@ import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
 
 public class TestTemplatePredicate {
+
     private final static QTestTemplate qTestTemplate = QTestTemplate.testTemplate;
 
     public static Predicate searchTestTemplate(TestTemplateSearchDto testTemplateSearchDto) {

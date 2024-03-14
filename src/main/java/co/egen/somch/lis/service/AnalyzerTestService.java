@@ -23,8 +23,8 @@ import java.util.List;
 @Slf4j
 @Service
 @RequiredArgsConstructor
+@org.springframework.transaction.annotation.Transactional
 public class AnalyzerTestService {
-
 
   private final PatientTestDetailRepository patientTestDetailRepository;
   private final PatientTestResultRepository patientTestResultRepository;
@@ -32,9 +32,7 @@ public class AnalyzerTestService {
   private final TestItemAttributeGroupRepository testItemAttributeGroupRepository;
   private final EntityManager entityManager;
 
-
   public List<AnalyzerTestOrderProjection> getAnalyzerTestOrder(AnalyzerTestOrderDto analyzerTestOrderDto) {
-
     QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
     QSampleCollection qSampleCollection = QSampleCollection.sampleCollection;
     QTestItemAttribute qTestItemAttribute = QTestItemAttribute.testItemAttribute;
@@ -63,14 +61,11 @@ public class AnalyzerTestService {
   }
 
   public PatientTestResultDto saveAnalyzerTestResult(AnalyzerTestResultDto analyzerTestResultDto) {
-
     savePatientTestAttributeToPatientTestResult(analyzerTestResultDto);
-
     QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
     QSampleCollection qSampleCollection = QSampleCollection.sampleCollection;
     QAnalyzerAttributeAligning qAnalyzerAttributeAligning = QAnalyzerAttributeAligning.analyzerAttributeAligning;
     QPatientTestResult qPatientTestResult = QPatientTestResult.patientTestResult;
-
     JPAQuery<PatientTestResult> query = new JPAQuery<>(entityManager);
     var patientTestResult = query
         .from(qPatientTestResult)
@@ -87,14 +82,12 @@ public class AnalyzerTestService {
             .and(qAnalyzerAttributeAligning.enabled.eq(true))
         )
         .fetchFirst();
-
     if (ObjectUtils.isNotEmpty(patientTestResult)) {
       QAnalyzer qAnalyzer = QAnalyzer.analyzer;
       JPAQuery<Analyzer> analyzerQuery = new JPAQuery<>(entityManager);
       var analyzer = analyzerQuery.from(qAnalyzer)
           .where(qAnalyzer.analyzerUid.eq(analyzerTestResultDto.getAnalyzerUid()))
           .fetchOne();
-
       if (ObjectUtils.isNotEmpty(analyzer)) {
         patientTestResult.setAnalyzerId(analyzer.getId());
         patientTestResult.setOriginalResult(analyzerTestResultDto.getAnalyzerAttributeResult());
@@ -102,7 +95,6 @@ public class AnalyzerTestService {
       }
       //todo need to add analyzer result DateTime
       patientTestResultRepository.save(patientTestResult);
-
       return PatientTestResultTransformService.toPatientTestResultDto(patientTestResult);
     }else {
       return null;
@@ -110,15 +102,12 @@ public class AnalyzerTestService {
   }
 
   public void savePatientTestAttributeToPatientTestResult(AnalyzerTestResultDto analyzerTestResultDto) {
-
     QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;
     QPatientTestResult qPatientTestResult = QPatientTestResult.patientTestResult;
     QSampleCollection qSampleCollection = QSampleCollection.sampleCollection;
     QTestItemAttribute qTestItemAttribute = QTestItemAttribute.testItemAttribute;
     QTestItemAttributeGroup qTestItemAttributeGroup = QTestItemAttributeGroup.testItemAttributeGroup;
-
     JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);
-
     var patientTestResultProjectionList = query
         .select(new QPatientTestResultProjection(qPatientTestDetail.id,
             qTestItemAttribute.testItemId, qTestItemAttribute.id, qTestItemAttribute.attributeSerialNo,
@@ -139,10 +128,8 @@ public class AnalyzerTestService {
                 PathologyStatusEnum.REPORT_RECEIVED, PathologyStatusEnum.REPORT_RECEIVED))
         )
         .fetch();
-
     for (PatientTestResultProjection patientTestResultProjection : patientTestResultProjectionList) {
       PatientTestResult patientTestResult = new PatientTestResult();
-
       PatientTestDetail patientTestDetail = patientTestDetailRepository.getById(patientTestResultProjection.getPatientTestDetailId());
       if (ObjectUtils.isNotEmpty(patientTestDetail)) {
         patientTestResult.setPatientTestDetail(patientTestDetail);
@@ -154,7 +141,6 @@ public class AnalyzerTestService {
       patientTestResult.setTestItemAttributeId(patientTestResultProjection.getTestItemAttributeId());
       patientTestResult.setAttributeSerialNo(patientTestResultProjection.getAttributeSerialNo());
       patientTestResult.setAttributeName(patientTestResultProjection.getAttributeName());
-
       if (StringUtils.isNotBlank(patientTestResultProjection.getAttributeGroupId())) {
         TestItemAttributeGroup testItemAttributeGroup = testItemAttributeGroupRepository
             .getById(patientTestResultProjection.getAttributeGroupId());
@@ -166,4 +152,5 @@ public class AnalyzerTestService {
       patientTestResultRepository.save(patientTestResult);
     }
   }
+
 }

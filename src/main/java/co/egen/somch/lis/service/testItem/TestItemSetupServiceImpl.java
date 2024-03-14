@@ -33,13 +33,11 @@ import java.util.stream.Collectors;
 @Slf4j
 @Service
 @AllArgsConstructor
+@org.springframework.transaction.annotation.Transactional
 public class TestItemSetupServiceImpl implements TestItemSetupService {
 
   private final TestItemRepository testItemRepository;
   private final EntityManager entityManager;
-  private final EntityValidationService entityValidationService;
-
-  private final TestTemplateRepository testTemplateRepository;
 
   @Override
   public TestItemDto saveTestItemSetup(TestItemDto testItemDto) {
@@ -47,12 +45,11 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
     return TestItemTransformSetupService.toTestItemDto(testItemRepository.save(testItem), new TestItemDto());
   }
 
-    //todo need good implementation
-    @Override
-    public TestItemDto updateTestItemSetup(TestItemDto testItemDto) {
-        TestItem testItem = testItemRepository.findById(testItemDto.getId()).orElseThrow(
-          () ->  new UserInformException(String.format("Department not found with id: [%s]", testItemDto.getId())));
-
+  //todo need good implementation
+  @Override
+  public TestItemDto updateTestItemSetup(TestItemDto testItemDto) {
+    TestItem testItem = testItemRepository.findById(testItemDto.getId()).orElseThrow(
+      () -> new UserInformException(String.format("Department not found with id: [%s]", testItemDto.getId())));
     var transformedTestItem = TestItemTransformSetupService.toTestItem(testItem, testItemDto);
     return TestItemTransformSetupService.toTestItemDto(testItemRepository.save(transformedTestItem), new TestItemDto());
   }
@@ -64,7 +61,6 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
       Pageable pageable = PageRequest.of(testItemSearchDto.getPage(), testItemSearchDto.getSize(), Sort.by("createdDate").descending());
       Page<TestItem> testItemPage = testItemRepository.findAll(predicate, pageable);
       return TestItemTransformService.toTestItemDtoPage(testItemPage, pageable);
-
     } else {
       List<TestItem> testItemList = Lists.newArrayList(testItemRepository.findAll(predicate));
       List<TestItemDto> testItemDtoList = TestItemTransformService.toTestItemDtoList(testItemList, new ArrayList<>());
@@ -80,7 +76,6 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
       .and(qTestItem.name.containsIgnoreCase(search.getSearch()).
         or(qTestItem.code.containsIgnoreCase(search.getSearch())).
         or(qTestItem.departmentName.containsIgnoreCase(search.getSearch())));
-
     return query.from(qTestItem)
       .where(bb)
       .fetch()
@@ -101,7 +96,6 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
       .stream()
       .map(testItem -> TestItemTransformSetupService.toTestDetailForBillingDto(testItem, new TestItemForBillingDto()))
       .collect(Collectors.toList());
-
   }
 
   @Override
@@ -118,4 +112,5 @@ public class TestItemSetupServiceImpl implements TestItemSetupService {
   public boolean isAlreadyItemExistByItemNameAndItemCode(String itemName, String itemCode) {
     return testItemRepository.findByNameAndCodeEqualsIgnoreCase(itemName, itemCode).isPresent();
   }
+
 }

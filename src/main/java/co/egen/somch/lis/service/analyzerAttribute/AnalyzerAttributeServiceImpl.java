@@ -33,7 +33,9 @@ import java.util.Optional;
 
 @RequiredArgsConstructor
 @Service
+@org.springframework.transaction.annotation.Transactional
 public class AnalyzerAttributeServiceImpl implements AnalyzerAttributeService {
+
   private final AnalyzerAttributeRepository analyzerAttributeRepository;
   private final AnalyzerAttributeAligningRepository analyzerAttributeAligningRepository;
 
@@ -56,7 +58,6 @@ public class AnalyzerAttributeServiceImpl implements AnalyzerAttributeService {
     if (analyzerAttributeOptional.isEmpty()) {
       throw new UserInformException(String.format("Analyzer Attribute is not found with id [%s]", analyzerAttributeDto.getId()));
     }
-
     Predicate analyzerAttributePredicate = AnalyzerAttributePredicate.duplicateAnalyzerWithAnalyzerAttributeCheck(analyzerAttributeDto);
     if (analyzerAttributeRepository.exists(analyzerAttributePredicate)) {
       throw new UserInformException(String.format("Analyzer attribute [%s] and analyzer code [%s] already exist.", analyzerAttributeDto.getAnalyzerDto().getAnalyzerName(), analyzerAttributeDto.getAnalyzerAttributeUid()));

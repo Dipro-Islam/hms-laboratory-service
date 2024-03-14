@@ -24,6 +24,7 @@ import java.util.List;
 @Slf4j
 @Service
 @AllArgsConstructor
+@org.springframework.transaction.annotation.Transactional
 public class MicrobiologyMiscSetupServiceImpl implements MicrobiologyMiscSetupService {
     private final MicrobiologyMiscSetupRepository microbiologyMiscSetupRepository;
 

@@ -7,6 +7,7 @@ import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
 
 public class TestSampleContainerPredicate {
+
     private final static QTestSampleContainer qTestSampleContainer = QTestSampleContainer.testSampleContainer;
 
     public static Predicate searchTestSampleContainerSetup(TestSampleContainerSearchDto testSampleContainerSearchDto) {

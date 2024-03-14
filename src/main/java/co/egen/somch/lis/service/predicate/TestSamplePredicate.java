@@ -9,6 +9,7 @@ import org.apache.commons.lang3.StringUtils;
 import java.util.Objects;
 
 public class TestSamplePredicate {
+
     private final static QTestSample qItemSample = QTestSample.testSample;
 
     public static Predicate searchTestSampleSetup(TestSampleSearchDto testSampleSearchDto) {

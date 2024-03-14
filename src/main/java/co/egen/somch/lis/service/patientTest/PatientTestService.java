@@ -35,7 +35,6 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
-import javax.transaction.Transactional;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -46,19 +45,16 @@ import java.util.stream.Collectors;
 @Slf4j
 @AllArgsConstructor
 @Service
+@org.springframework.transaction.annotation.Transactional
 public class PatientTestService {
 
     private final PatientTestRepository patientTestRepository;
     private final EntityManager entityManager;
     private final PatientTestDetailRepository patientTestDetailRepository;
     private final BillingSupport billingSupport;
-    private final OpdSupport opdSupport;
     private final CurrentEmployeeProvider currentEmployeeProvider;
-    private final CommonService commonService;
 
-    @Transactional
     public PatientTestDto saveWithDetailByInvoice(InvoiceDto invoiceDto) {
-
         Optional<PatientTest> optionalPatientTest = patientTestRepository.findByInvoiceNcIdOrInvoiceId(
                 invoiceDto.getInvoiceNcId(), invoiceDto.getId());
         if (optionalPatientTest.isPresent()) {
@@ -74,7 +70,6 @@ public class PatientTestService {
         return null;
     }
 
-    @Transactional
     public PatientTestDto save(PatientTestDto patientTestDto) throws DuplicateMemberException {
         Optional<PatientTest> optionalPatientTest = patientTestRepository.findByInvoiceNcId(patientTestDto.getInvoiceNcId());
         if (optionalPatientTest.isPresent()) {

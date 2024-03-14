@@ -21,6 +21,7 @@ import java.util.Optional;
 
 @AllArgsConstructor
 @Service
+@org.springframework.transaction.annotation.Transactional
 public class TestReferenceValueServiceImpl implements TestReferenceValueService{
 
     private final TestReferenceValueRepository testReferenceValueRepository;

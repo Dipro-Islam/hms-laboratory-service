@@ -22,6 +22,7 @@ import java.util.Objects;
 @Slf4j
 @Service
 @AllArgsConstructor
+@org.springframework.transaction.annotation.Transactional
 public class MicrobiologyResultServiceImpl implements MicrobiologyResultService {
     private final MicrobiologyResultRepository microbiologyResultRepository;
     private final EntityManager entityManager;

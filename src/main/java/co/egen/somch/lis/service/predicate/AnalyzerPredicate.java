@@ -7,6 +7,7 @@ import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
 
 public class AnalyzerPredicate {
+
   private final static QAnalyzer qAnalyzer = QAnalyzer.analyzer;
 
   public AnalyzerPredicate() {

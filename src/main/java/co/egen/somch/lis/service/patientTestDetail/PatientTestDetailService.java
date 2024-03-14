@@ -57,6 +57,7 @@ import static co.egen.somch.lis.service.transform.TestSampleContainerSetupTransf
 @AllArgsConstructor
 @Slf4j
 @Service
+@org.springframework.transaction.annotation.Transactional
 public class PatientTestDetailService {
 
     private final PatientTestDetailRepository patientTestDetailRepository;

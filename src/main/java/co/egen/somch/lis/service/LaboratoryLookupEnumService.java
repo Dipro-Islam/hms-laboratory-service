@@ -11,7 +11,6 @@ import java.util.stream.Collectors;
 public class LaboratoryLookupEnumService {
 
   public List<LookupEnumDto> getAllLaboratoryLookupEnum() {
-
     return LaboratoryLookupEnum.getEnumListWithKeyAndValue().stream()
       .map(le -> new LookupEnumDto()
         .setLookupKey(le.getValue0())

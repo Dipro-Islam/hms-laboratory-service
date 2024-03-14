@@ -22,9 +22,10 @@ import java.util.List;
 @Slf4j
 @Service
 @AllArgsConstructor
+@org.springframework.transaction.annotation.Transactional
 public class TestSampleContainerSetupServiceImpl implements TestSampleContainerSetupService {
-    private final TestSampleContainerSetupRepository testSampleContainerSetupRepository;
 
+    private final TestSampleContainerSetupRepository testSampleContainerSetupRepository;
 
     @Override
     public TestSampleContainerDto saveTestSampleContainerSetup(TestSampleContainerDto testSampleContainerDto) {
@@ -80,4 +81,5 @@ public class TestSampleContainerSetupServiceImpl implements TestSampleContainerS
         TestSampleContainerDto TestSampleContainerDto = new TestSampleContainerDto();
         return TestSampleContainerSetupTransformService.totoTestSampleContainerDto(testSampleContainerSetupRepository.findById(id).orElseThrow(() -> new UserInformException("Test Sample id: " + id)), TestSampleContainerDto);
     }
+
 }

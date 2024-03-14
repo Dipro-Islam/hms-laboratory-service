@@ -8,6 +8,7 @@ import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
 
 public class AnalyzerAttributePredicate {
+
   private final static QAnalyzerAttribute Q_ANALYZER_ATTRIBUTE = QAnalyzerAttribute.analyzerAttribute;
 
   public AnalyzerAttributePredicate() {

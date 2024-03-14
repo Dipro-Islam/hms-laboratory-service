@@ -39,6 +39,7 @@ import static com.itextpdf.text.pdf.BaseFont.IDENTITY_H;
 @Service
 @Slf4j
 @RequiredArgsConstructor
+@org.springframework.transaction.annotation.Transactional
 public class ReportPrintService {
 
   private final RegistrationSupport registrationSupport;
@@ -50,7 +51,6 @@ public class ReportPrintService {
   private Function<String, InputStream> functionInputStream = this.getClass()::getResourceAsStream;
   private static final String UTF_8 = "UTF-8";
 
-  @Transactional
   public ResponseEntity<byte[]> generateReport(String id, boolean headerFooter, boolean isPrintByPatient) throws DocumentException, IOException {
 
     final QPatientTestDetail qPatientTestDetail = QPatientTestDetail.patientTestDetail;

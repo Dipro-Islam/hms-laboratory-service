@@ -7,6 +7,7 @@ import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
 
 public class TestAttributeGroupPredicate {
+
     private final static QTestItemAttributeGroup qTestItemAttributeGroup = QTestItemAttributeGroup.testItemAttributeGroup;
 
     public static Predicate searchTestItemAttributeGroup(GlobalTextSearchDto globalTextSearchDto) {

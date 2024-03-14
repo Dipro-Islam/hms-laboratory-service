@@ -26,7 +26,9 @@ import java.util.List;
 @Slf4j
 @Service
 @AllArgsConstructor
+@org.springframework.transaction.annotation.Transactional
 public class RoomServiceImpl implements RoomService {
+
     private final RoomRepository roomRepository;
     private final EntityManager entityManager;
 
@@ -128,6 +130,5 @@ public class RoomServiceImpl implements RoomService {
         }
         return false;
     }
-
 
 }

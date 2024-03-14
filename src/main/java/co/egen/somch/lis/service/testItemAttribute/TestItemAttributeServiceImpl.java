@@ -33,6 +33,7 @@ import static co.egen.somch.lis.service.transform.TestItemAttributeSetupTransfor
 @Slf4j
 @Service
 @AllArgsConstructor
+@org.springframework.transaction.annotation.Transactional
 public class TestItemAttributeServiceImpl implements TestItemAttributeService {
 
   private final TestItemAttributeRepository testItemAttributeRepository;
@@ -72,7 +73,6 @@ public class TestItemAttributeServiceImpl implements TestItemAttributeService {
       .where(predicate).orderBy(qTestItemAttribute.createdDate.desc())
       .limit(pageable1.getPageSize())
       .offset(pageable1.getOffset());
-
     List<TestItemAttributeProjection> testItemAttributeProjectionList = testItemAttributeJPAQuery.select(new QTestItemAttributeProjection(
       qTestItemAttribute.id,
       qTestItem.id,
@@ -140,7 +140,6 @@ public class TestItemAttributeServiceImpl implements TestItemAttributeService {
         qTestItemAttribute.enabled,
         qTestItemAttribute.measurementUnit
       )).fetchFirst();
-
   }
 
   @Override
@@ -171,17 +170,13 @@ public class TestItemAttributeServiceImpl implements TestItemAttributeService {
         qTestItemAttribute.groupInd,
         qTestItemAttribute.measurementUnit
       )).fetch();
-
-
   }
 
   @Override
   public List<TestItemAttributeDto> getTestItemAttributeByTestItemId(String id) {
-
     final QTestItemAttribute qTestItemAttribute = QTestItemAttribute.testItemAttribute;
     final QTestItem qTestItem = QTestItem.testItem;
     final JPAQuery<TestItemAttribute> qTestItemJPAQuery = new JPAQuery<>(entityManager);
-
     List<TestItemAttribute> testItemAttributeList = qTestItemJPAQuery.from(qTestItemAttribute)
             .leftJoin(qTestItemAttribute.testItem, qTestItem).fetchJoin()
             .where(qTestItemAttribute.testItem.id.eq(id).and(qTestItemAttribute.enabled.eq(true)))

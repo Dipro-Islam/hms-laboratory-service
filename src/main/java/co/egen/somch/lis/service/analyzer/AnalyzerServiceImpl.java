@@ -25,6 +25,7 @@ import java.util.Optional;
 
 @Service
 @AllArgsConstructor
+@org.springframework.transaction.annotation.Transactional
 public class AnalyzerServiceImpl implements AnalyzerService {
 
   private final AnalyzerRepository analyzerRepository;

@@ -25,12 +25,10 @@ public class BarcodeReplacedElementFactory extends ITextReplacedElementFactory {
 	@Override
 	public ReplacedElement createReplacedElement(LayoutContext c, BlockBox box,
 			UserAgentCallback uac, int cssWidth, int cssHeight) {
-
 		Element e = box.getElement();
 		if (e == null) {
 			return null;
 		}
-
 		String nodeName = e.getNodeName();
 		if (nodeName.equals("img")) {
 			if ("code128".equals(e.getAttribute("type"))) {
@@ -61,7 +59,6 @@ public class BarcodeReplacedElementFactory extends ITextReplacedElementFactory {
 				}
 			}
 		}
-
 		return super.createReplacedElement(c, box, uac, cssWidth, cssHeight);
 	}
 
@@ -70,31 +67,25 @@ public class BarcodeReplacedElementFactory extends ITextReplacedElementFactory {
 		if (cssWidth == -1 && cssHeight == -1) {
 			return null;
 		}
-
 		int newWidth = -1;
 		int newHeight = fsImage.getHeight();
-
 		// Downsize an maintain aspect ratio...
 		if (fsImage.getWidth() > cssWidth && cssWidth > -1) {
 			newWidth = cssWidth;
 			newHeight = (newWidth * fsImage.getHeight()) / fsImage.getWidth();
 		}
-
 		if (cssHeight > -1 && newHeight > cssHeight) {
 			newHeight = cssHeight;
 			newWidth = (newHeight * fsImage.getWidth()) / fsImage.getHeight();
 		}
-
 		// No resize required
 		if (newWidth == -1) {
 			return null;
 		}
-
 		// No upscaling!
 		if (newWidth > fsImage.getWidth() || newWidth > fsImage.getHeight()) {
 			return null;
 		}
-
 		return new Tuple<Integer, Integer>(newWidth, newHeight);
 	}
 }

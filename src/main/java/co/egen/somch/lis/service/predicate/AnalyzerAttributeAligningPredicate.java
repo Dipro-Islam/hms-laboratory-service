@@ -8,6 +8,7 @@ import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
 
 public class AnalyzerAttributeAligningPredicate {
+
   private final static QAnalyzerAttributeAligning qAnalyzerAttributeAligning = QAnalyzerAttributeAligning.analyzerAttributeAligning;
 
   public AnalyzerAttributeAligningPredicate() {

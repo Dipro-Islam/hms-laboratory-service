@@ -34,6 +34,7 @@ import java.time.LocalDateTime;
 @Service
 @Slf4j
 @RequiredArgsConstructor
+@org.springframework.transaction.annotation.Transactional
 public class ReportEntryService {
 
     private final EntityValidationService entityValidationService;
@@ -42,9 +43,7 @@ public class ReportEntryService {
     private final EntityManager entityManager;
     private final PatientTestDetailRepository patientTestDetailRepository;
 
-    @Transactional
     public ReportEntryDetailDto getPatientTest(String id) {
-
         JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);
         QPatientTest pt = QPatientTest.patientTest;
         QPatientTestDetail ptd = QPatientTestDetail.patientTestDetail;
@@ -57,7 +56,6 @@ public class ReportEntryService {
                 .innerJoin(ptd.sampleCollection, sc).fetchJoin()
                 .where(ptd.id.eq(id))
                 .fetchOne();
-
         ReportEntryDetailDto dto = PatientTestDetailTransformService.toReportEntryDetailDto(patientTestDetail, new ReportEntryDetailDto());
         dto.setPreparedBy(ObjectUtils.isNotEmpty(dto.getPreparedBy()) ? dto.getPreparedBy() : currentEmployeeProvider.getCurrentEmployee().getId());
         dto.setPreparedByName(registrationSupport.getEmployeeName(dto.getPreparedBy()));
@@ -65,24 +63,18 @@ public class ReportEntryService {
         dto.setFinalizedByName(ObjectUtils.isNotEmpty(dto.getFinalizedBy()) ? registrationSupport.getEmployeeName(dto.getFinalizedBy()) : null);
         dto.setVerifiedByList(registrationSupport.getEmployeeList());
         dto.setFinalizedByList(registrationSupport.getEmployeeList());
-
         return dto;
     }
 
-    @Transactional
     public ReportEntryDetailDto saveTestReport(ReportEntryDto reportEntryDto) {
-
         var patientTestDetail = entityValidationService.validatePatientTestDetail(reportEntryDto.getId());
         patientTestDetail.setReportText(reportEntryDto.getReportText())
                 .setPreparedBy(StringUtils.isNotBlank(reportEntryDto.getPreparedBy()) ? reportEntryDto.getPreparedBy() : patientTestDetail.getPreparedBy())
                 .setPreparedAt(StringUtils.isNotBlank(reportEntryDto.getPreparedBy()) ? LocalDateTime.now() : patientTestDetail.getPreparedAt())
-
                 .setVerifiedBy(StringUtils.isNotBlank(reportEntryDto.getVerifiedBy()) ? reportEntryDto.getVerifiedBy() : patientTestDetail.getVerifiedBy())
                 .setVerifiedAt(StringUtils.isNotBlank(reportEntryDto.getVerifiedBy()) ? LocalDateTime.now() : patientTestDetail.getVerifiedAt())
-
                 .setFinalizedBy(StringUtils.isNotBlank(reportEntryDto.getFinalizedBy()) ? reportEntryDto.getFinalizedBy() : patientTestDetail.getFinalizedBy())
                 .setFinalizedAt(StringUtils.isNotBlank(reportEntryDto.getFinalizedBy()) ? LocalDateTime.now() : patientTestDetail.getFinalizedAt())
-
                 .setStatus(StringUtils.isNotBlank(reportEntryDto.getFinalizedBy()) ? PathologyStatusEnum.REPORT_FINALIZED : (StringUtils.isNotBlank(reportEntryDto.getVerifiedBy()) ? PathologyStatusEnum.REPORT_VERIFIED : PathologyStatusEnum.RESULT_ENTRY));
         PatientTestDetail patientTestDetail1 = patientTestDetailRepository.save(patientTestDetail);
 
@@ -99,7 +91,6 @@ public class ReportEntryService {
                 .leftJoin(qPatientTestDetail.patientTest, qPatientTest)
                 .leftJoin(qPatientTestDetail.sampleCollection, qSampleCollection)
                 .where(PatientTestDetailPredicate.getPatientTestDetail(patientTestDetail1.getId()));
-
         ReportEntryDetailProjection reportEntryDetailProjection = query.select(new QReportEntryDetailProjection(
                 qPatientTestDetail.id,
                 qTestItem.departmentName,
@@ -119,7 +110,6 @@ public class ReportEntryService {
                 qPatientTestDetail.verifiedBy,
                 qPatientTestDetail.finalizedBy
         )).fetchOne();
-
         return ReportEntryDetailDto.builder()
                 .id(reportEntryDetailProjection.getId())
                 .departmentName(reportEntryDetailProjection.getDepartmentName())
@@ -141,8 +131,6 @@ public class ReportEntryService {
                 .build();
     }
 
-
-    @Transactional
     public PatientTestDetailDto resultEntryOnPatientTestDetail(PatientTestDetailDto patientTestDetailDto) {
         var patientTestDetailFromDb = entityValidationService.validatePatientTestDetail(patientTestDetailDto.getId());
         patientTestDetailFromDb.setReportText(patientTestDetailDto.getReportText());

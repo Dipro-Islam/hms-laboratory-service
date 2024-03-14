@@ -25,9 +25,10 @@ import java.util.List;
 @Slf4j
 @Service
 @AllArgsConstructor
+@org.springframework.transaction.annotation.Transactional
 public class TestTemplateSetupServiceImpl implements TestTemplateSetupService {
-    private final TestTemplateRepository testTemplateRepository;
 
+    private final TestTemplateRepository testTemplateRepository;
 
     @Override
     public TestTemplateDto saveTestTemplateSetup(TestTemplateDto testTemplateDto) {

@@ -17,6 +17,7 @@ import java.util.stream.Collectors;
 @Service
 @Slf4j
 @RequiredArgsConstructor
+@org.springframework.transaction.annotation.Transactional
 public class ResourceWiseAccessServiceImpl implements ResourceWiseAccessService {
 
     private final RegistrationSupport registrationSupport;

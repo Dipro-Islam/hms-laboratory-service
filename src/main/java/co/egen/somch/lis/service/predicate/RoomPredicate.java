@@ -8,6 +8,7 @@ import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
 
 public class RoomPredicate {
+
     private final static QRoom qRoom = QRoom.room;
 
     public static Predicate searchRoom(GlobalTextSearchDto globalTextSearchDto) {

@@ -6,6 +6,7 @@ import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
 
 public class MicrobiologyResultPredicate {
+
     private final static QMicrobiologyResult Q_MICROBIOLOGY_RESULT = QMicrobiologyResult.microbiologyResult;
 
     public MicrobiologyResultPredicate() {

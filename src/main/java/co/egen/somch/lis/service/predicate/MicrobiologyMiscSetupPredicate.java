@@ -12,6 +12,7 @@ import org.apache.commons.lang3.StringUtils;
 import java.util.Objects;
 
 public class MicrobiologyMiscSetupPredicate {
+
     private final static QMicrobiologyMiscSetup Q_MICROBIOLOGY_MISC_SETUP = QMicrobiologyMiscSetup.microbiologyMiscSetup;
 
     public MicrobiologyMiscSetupPredicate() {
