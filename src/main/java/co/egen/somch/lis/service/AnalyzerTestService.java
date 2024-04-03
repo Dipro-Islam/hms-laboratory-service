@@ -1,14 +1,17 @@
 package co.egen.somch.lis.service;
 
+import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.lis.controller.requestDto.AnalyzerTestOrderDto;
 import co.egen.somch.lis.controller.requestDto.AnalyzerTestResultDto;
 import co.egen.somch.lis.dto.PatientTestResultDto;
 import co.egen.somch.lis.entity.*;
 import co.egen.somch.lis.enums.PathologyStatusEnum;
-import co.egen.somch.lis.projection.*;
+import co.egen.somch.lis.projection.AnalyzerTestOrderProjection;
+import co.egen.somch.lis.projection.PatientTestResultProjection;
+import co.egen.somch.lis.projection.QAnalyzerTestOrderProjection;
+import co.egen.somch.lis.projection.QPatientTestResultProjection;
 import co.egen.somch.lis.repository.*;
 import co.egen.somch.lis.service.transform.PatientTestResultTransformService;
-import com.querydsl.core.types.dsl.Expressions;
 import com.querydsl.jpa.JPAExpressions;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
@@ -29,6 +32,7 @@ public class AnalyzerTestService {
   private final PatientTestDetailRepository patientTestDetailRepository;
   private final PatientTestResultRepository patientTestResultRepository;
   private final TestItemRepository testItemRepository;
+  private final TestItemAttributeRepository testItemAttributeRepository;
   private final TestItemAttributeGroupRepository testItemAttributeGroupRepository;
   private final EntityManager entityManager;
 
@@ -75,13 +79,17 @@ public class AnalyzerTestService {
         .where(qSampleCollection.barcodeUid.eq(analyzerTestResultDto.getBarcodeUid())
             .and(qPatientTestDetail.status.in(PathologyStatusEnum.SAMPLE_COLLECTION, PathologyStatusEnum.SAMPLE_RECEIVED,
                 PathologyStatusEnum.RESULT_ENTRY, PathologyStatusEnum.REPORT_VERIFIED, PathologyStatusEnum.REPORT_ADDENDUM))
-            .and(qAnalyzerAttributeAligning.analyzerAttributeUid.equalsIgnoreCase(analyzerTestResultDto.getAnalyzerAttributeUid()))
+            .and(qAnalyzerAttributeAligning.analyzerAttributeUid.equalsIgnoreCase(analyzerTestResultDto.getAnalyzerAttributeUid())
+                .or(qAnalyzerAttributeAligning.analyzerAttributeName.endsWithIgnoreCase(analyzerTestResultDto.getAnalyzerAttributeName())))
             .and(qAnalyzerAttributeAligning.analyzerUid.equalsIgnoreCase(analyzerTestResultDto.getAnalyzerUid()))
             .and(qAnalyzerAttributeAligning.analyzerEnabled.eq(true))
             .and(qAnalyzerAttributeAligning.analyzerAttributeEnabled.eq(true))
             .and(qAnalyzerAttributeAligning.enabled.eq(true))
         )
         .fetchFirst();
+    if (ObjectUtils.isEmpty(patientTestResult)) {
+      throw new NotFoundException("Not Found");
+    }
     if (ObjectUtils.isNotEmpty(patientTestResult)) {
       QAnalyzer qAnalyzer = QAnalyzer.analyzer;
       JPAQuery<Analyzer> analyzerQuery = new JPAQuery<>(entityManager);
@@ -92,11 +100,11 @@ public class AnalyzerTestService {
         patientTestResult.setAnalyzerId(analyzer.getId());
         patientTestResult.setOriginalResult(analyzerTestResultDto.getAnalyzerAttributeResult());
         patientTestResult.setResult(analyzerTestResultDto.getAnalyzerAttributeResult());
+        patientTestResult.setTestResultDate(analyzerTestResultDto.getAnalyzerAttributeResultAt());
       }
-      //todo need to add analyzer result DateTime
       patientTestResultRepository.save(patientTestResult);
       return PatientTestResultTransformService.toPatientTestResultDto(patientTestResult);
-    }else {
+    } else {
       return null;
     }
   }
@@ -107,18 +115,21 @@ public class AnalyzerTestService {
     QSampleCollection qSampleCollection = QSampleCollection.sampleCollection;
     QTestItemAttribute qTestItemAttribute = QTestItemAttribute.testItemAttribute;
     QTestItemAttributeGroup qTestItemAttributeGroup = QTestItemAttributeGroup.testItemAttributeGroup;
+    QTestReferenceValue qTestReferenceValue=QTestReferenceValue.testReferenceValue;
     JPAQuery<PatientTestDetail> query = new JPAQuery<>(entityManager);
     var patientTestResultProjectionList = query
         .select(new QPatientTestResultProjection(qPatientTestDetail.id,
             qTestItemAttribute.testItemId, qTestItemAttribute.id, qTestItemAttribute.attributeSerialNo,
             qTestItemAttribute.attributeName, qTestItemAttribute.testItemAttributeGroupId,
             qTestItemAttribute.attributeGroupSerialNo,
-            Expressions.asString(analyzerTestResultDto.getAnalyzerAttributeResultUnit()), qTestItemAttribute.normalRange
+            qTestItemAttribute.measurementUnit, qTestReferenceValue.normalResult,
+            qTestItemAttribute.showInd
         ))
         .from(qPatientTestDetail)
         .leftJoin(qPatientTestDetail.sampleCollection, qSampleCollection)
         .join(qTestItemAttribute).on(qTestItemAttribute.testItemId.eq(qPatientTestDetail.testItemId))
         .leftJoin(qTestItemAttribute.testItemAttributeGroup, qTestItemAttributeGroup)
+        .leftJoin(qTestItemAttribute.testReferenceValueList,qTestReferenceValue)
         .where(qSampleCollection.barcodeUid.eq(analyzerTestResultDto.getBarcodeUid())
             .and(qTestItemAttribute.id
                 .notIn(JPAExpressions
@@ -147,8 +158,9 @@ public class AnalyzerTestService {
         patientTestResult.setTestItemAttributeGroup(testItemAttributeGroup);
         patientTestResult.setAttributeGroupSerialNo(patientTestResultProjection.getAttributeGroupSerialNo());
       }
-      //todo need to modify (should be as test setup)
-      patientTestResult.setShowInd(true);
+      patientTestResult.setUnit(patientTestResultProjection.getResultUnit());
+      patientTestResult.setNormalRange(patientTestResultProjection.getNormalRange());
+      patientTestResult.setShowInd(patientTestResultProjection.getShowInd());
       patientTestResultRepository.save(patientTestResult);
     }
   }

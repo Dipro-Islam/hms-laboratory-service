@@ -4,11 +4,13 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.lis.controller.requestDto.AnalyzerTestOrderDto;
 import co.egen.somch.lis.controller.requestDto.AnalyzerTestResultDto;
+import co.egen.somch.lis.dto.PatientTestResultDto;
 import co.egen.somch.lis.enums.StatusEnum;
 import co.egen.somch.lis.projection.AnalyzerTestOrderProjection;
 import co.egen.somch.lis.service.AnalyzerTestService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.ObjectUtils;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -37,9 +39,12 @@ public class AnalyzerTestController {
   @PostMapping("/result")
   public ResponseEntity<ApiResponse<Object>> result(
       @Valid @RequestBody AnalyzerTestResultDto analyzerTestResultDto) {
-    return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue(),
-        analyzerTestService.saveAnalyzerTestResult(analyzerTestResultDto)
-    );
+    PatientTestResultDto patientTestResultDto = analyzerTestService.saveAnalyzerTestResult(analyzerTestResultDto);
+    if (ObjectUtils.isNotEmpty(patientTestResultDto)) {
+      return apiResponseEntityFactory.saveResponse(StatusEnum.SAVE_SUCCESSFULLY.getValue());
+    } else {
+      return apiResponseEntityFactory.errorResponse(StatusEnum.DATA_IS_NOT_FOUND.getValue());
+    }
   }
 
 }
