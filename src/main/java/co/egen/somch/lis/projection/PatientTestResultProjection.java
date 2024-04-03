@@ -30,7 +30,7 @@ public class PatientTestResultProjection {
   private String testMethod;
   private String interpretation;
   private String reportComment;
-  private Integer showInd;
+  private Boolean showInd;
   private Integer hideResultInd;
 
 
@@ -58,7 +58,7 @@ public class PatientTestResultProjection {
   public PatientTestResultProjection(String patientTestDetailId, String testItemId,
                                      String testItemAttributeId, Integer attributeSerialNo, String attributeName,
                                      String attributeGroupId, Integer attributeGroupSerialNo,
-                                     String resultUnit, String normalRange) {
+                                     String resultUnit, String normalRange,Boolean showInd) {
     this.patientTestDetailId = patientTestDetailId;
     this.testItemId = testItemId;
     this.testItemAttributeId = testItemAttributeId;
@@ -68,5 +68,6 @@ public class PatientTestResultProjection {
     this.attributeGroupSerialNo = attributeGroupSerialNo;
     this.resultUnit = resultUnit;
     this.normalRange = normalRange;
+    this.showInd = showInd;
   }
 }
