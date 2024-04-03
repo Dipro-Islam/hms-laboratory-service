@@ -1,16 +1,17 @@
 package co.egen.somch.lis.service;
 
 import co.egen.somch.common.exception.NotFoundException;
-import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.lis.controller.requestDto.AnalyzerTestOrderDto;
 import co.egen.somch.lis.controller.requestDto.AnalyzerTestResultDto;
 import co.egen.somch.lis.dto.PatientTestResultDto;
 import co.egen.somch.lis.entity.*;
 import co.egen.somch.lis.enums.PathologyStatusEnum;
-import co.egen.somch.lis.projection.*;
+import co.egen.somch.lis.projection.AnalyzerTestOrderProjection;
+import co.egen.somch.lis.projection.PatientTestResultProjection;
+import co.egen.somch.lis.projection.QAnalyzerTestOrderProjection;
+import co.egen.somch.lis.projection.QPatientTestResultProjection;
 import co.egen.somch.lis.repository.*;
 import co.egen.somch.lis.service.transform.PatientTestResultTransformService;
-import com.querydsl.core.types.dsl.Expressions;
 import com.querydsl.jpa.JPAExpressions;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
