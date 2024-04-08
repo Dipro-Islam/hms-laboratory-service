@@ -131,6 +131,7 @@ public class AnalyzerTestService {
         .leftJoin(qTestItemAttribute.testItemAttributeGroup, qTestItemAttributeGroup)
         .leftJoin(qTestItemAttribute.testReferenceValueList,qTestReferenceValue)
         .where(qSampleCollection.barcodeUid.eq(analyzerTestResultDto.getBarcodeUid())
+            .and(qTestItemAttribute.enabled.eq(true))
             .and(qTestItemAttribute.id
                 .notIn(JPAExpressions
                     .select(qPatientTestResult.testItemAttributeId).from(qPatientTestResult)
