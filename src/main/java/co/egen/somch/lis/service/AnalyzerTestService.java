@@ -32,7 +32,6 @@ public class AnalyzerTestService {
   private final PatientTestDetailRepository patientTestDetailRepository;
   private final PatientTestResultRepository patientTestResultRepository;
   private final TestItemRepository testItemRepository;
-  private final TestItemAttributeRepository testItemAttributeRepository;
   private final TestItemAttributeGroupRepository testItemAttributeGroupRepository;
   private final EntityManager entityManager;
 
