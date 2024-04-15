@@ -1,7 +1,6 @@
 package co.egen.somch.lis.projection;
 
 import com.querydsl.core.annotations.QueryProjection;
-import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;

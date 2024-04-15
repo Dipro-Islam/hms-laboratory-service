@@ -1,8 +1,6 @@
 package co.egen.somch.lis.service.patientTest;
 
 import co.egen.somch.common.dto.billing_service.InvoiceDto;
-import co.egen.somch.common.dto.opd_service.PrescriptionDto;
-import co.egen.somch.common.dto.opd_service.request_dto.PrescriptionSearchDto;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.common.utill.StringUtil;
@@ -14,11 +12,9 @@ import co.egen.somch.lis.projection.PatientTestResultProjectionTwo;
 import co.egen.somch.lis.projection.QPatientTestDetailForResultProjection;
 import co.egen.somch.lis.projection.QPatientTestResultProjectionTwo;
 import co.egen.somch.lis.proxy.support.BillingSupport;
-import co.egen.somch.lis.proxy.support.OpdSupport;
 import co.egen.somch.lis.repository.PatientTestDetailRepository;
 import co.egen.somch.lis.repository.PatientTestRepository;
 import co.egen.somch.lis.request_dto.PathologyReportRequestDto;
-import co.egen.somch.lis.service.CommonService;
 import co.egen.somch.lis.service.predicate.PatientTestDetailPredicate;
 import co.egen.somch.lis.service.predicate.PatientTestPredicate;
 import co.egen.somch.lis.service.transform.InvoiceTransform;
