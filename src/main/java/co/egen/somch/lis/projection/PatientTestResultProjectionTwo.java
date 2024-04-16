@@ -38,6 +38,7 @@ public class    PatientTestResultProjectionTwo {
     private String attributeName;
     private String attributeGroupName;
     private Integer attributeGroupSerialNo;
+    private String testMethod;
     private String departmentName;
     private String testSampleName;
     private String testItemId;
@@ -54,7 +55,7 @@ public class    PatientTestResultProjectionTwo {
     private String admissionNcId;
 
     @QueryProjection
-    public PatientTestResultProjectionTwo(String testItemName, String result, String result1, String result2, String measurementUnit, String normalRange, String attributeName, String attributeGroupName, Integer attributeGroupSerialNo, String departmentName, String testSampleName, String testItemId, String finalizedById, String verifiedById, String preparedById, String doctorName, String patientTestDetailsId, Integer printCount, String wardId, String wardName, String bedId, String bedName, String admissionNcId) {
+    public PatientTestResultProjectionTwo(String testItemName, String result, String result1, String result2, String measurementUnit, String normalRange, String attributeName, String attributeGroupName, Integer attributeGroupSerialNo, String testMethod, String departmentName, String testSampleName, String testItemId, String finalizedById, String verifiedById, String preparedById, String doctorName, String patientTestDetailsId, Integer printCount, String wardId, String wardName, String bedId, String bedName, String admissionNcId) {
         this.testItemName = testItemName;
         this.result = result;
         this.result1 = result1;
@@ -64,6 +65,7 @@ public class    PatientTestResultProjectionTwo {
         this.attributeName = attributeName;
         this.attributeGroupName = attributeGroupName;
         this.attributeGroupSerialNo = attributeGroupSerialNo;
+        this.testMethod=testMethod;
         this.departmentName = departmentName;
         this.testSampleName = testSampleName;
         this.testItemId = testItemId;

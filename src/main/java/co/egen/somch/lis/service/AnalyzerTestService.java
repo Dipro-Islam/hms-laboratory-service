@@ -32,7 +32,6 @@ public class AnalyzerTestService {
   private final PatientTestDetailRepository patientTestDetailRepository;
   private final PatientTestResultRepository patientTestResultRepository;
   private final TestItemRepository testItemRepository;
-  private final TestItemAttributeRepository testItemAttributeRepository;
   private final TestItemAttributeGroupRepository testItemAttributeGroupRepository;
   private final EntityManager entityManager;
 
@@ -131,6 +130,7 @@ public class AnalyzerTestService {
         .leftJoin(qTestItemAttribute.testItemAttributeGroup, qTestItemAttributeGroup)
         .leftJoin(qTestItemAttribute.testReferenceValueList,qTestReferenceValue)
         .where(qSampleCollection.barcodeUid.eq(analyzerTestResultDto.getBarcodeUid())
+            .and(qTestItemAttribute.enabled.eq(true))
             .and(qTestItemAttribute.id
                 .notIn(JPAExpressions
                     .select(qPatientTestResult.testItemAttributeId).from(qPatientTestResult)
