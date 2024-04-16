@@ -26,7 +26,7 @@ spring:
     # jdbc:postgresql://192.168.10.84:5432/somch_laboratory_dev?user=somch_dev_user&password=somch_dev_user
     name: somch_laboratory_dev
     username: somch_dev_user
-    password: somch_dev_user
+    password: somch_dev_user2024
   cloud:
     config:
       uri: http://localhost:9014
